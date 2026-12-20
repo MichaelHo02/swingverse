@@ -22,7 +22,11 @@ const heights=levels.map(([x,samples])=>samples.map((h,j)=>{
   landing(-745,-580,-350,-182,11.5) // Library and Melbourne Central
   landing(-350,-174,-317,-47,0) // Bourke Street Mall and arcade approaches
   landing(-116,115,-350,0,0) // Swanston porticos and City Square
-  landing(-350,0,-1100,-900,20) // Parliament and Treasury stairs
+  // Parliament and Gordon Reserve stand at 34 m AHD. Descend to the
+  // Treasury steps at 30 m instead of lowering the whole precinct.
+  landing(-350,-86,-1100,-900,24)
+  landing(-5,0,-1100,-900,20)
+  landing(-58,-58,-1100,-900,22.5)
   landing(-350,115,760,985,0) // Southern Cross
   landing(58,115,515,985,0) // Rialto launch
   // The level station approach reaches up to the cathedral. East of
@@ -77,6 +81,21 @@ for(const [j,z] of columns.entries()){
     heights[street+1][j]=road+(floor-road)*16/39
   }
 }
+// The fountain needs a level apron and the Treasury stair is 26 m wide.
+// Keep the original profile outside Spring Street and blend to the kerb.
+function apron(x,y){
+  const i=rows.findIndex(v=>v>x)
+  const t=(x-rows[i-1])/(rows[i]-rows[i-1])
+  heights.splice(i,0,columns.map((z,j)=>{
+    const ground=heights[i-1][j]+(heights[i][j]-heights[i-1][j])*t
+    const blend=Math.min(1,Math.max(0,(-z-900)/100))
+    return ground+(y-ground)*blend
+  }))
+  rows.splice(i,0,x)
+}
+apron(-86,24)
+apron(-20,20)
+apron(10,20)
 const north={rows,columns,heights}
 const south={columns:survey.south.columns,rows:survey.south.levels.map(([x])=>x)}
 export const deckRise=5

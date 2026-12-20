@@ -1,5 +1,6 @@
 // Spring Street elevations. The survey fixes the roof heights and wing
 // positions. Front detail is drawn in a frame facing out towards the street.
+import {elevation} from './grade.js'
 import {rect,bands,edges} from '../island/landmarks/kit.js'
 import {inset,lettering,iron,brass,milk,glass,copper} from '../world/bridge/landing/relief.js'
 
@@ -140,7 +141,7 @@ function treasury(b,block){
   }
   for(const s of sides)for(let i=0;i<18;i++)b.box(s*30.05,.5+i,0,1.9,.93,.7,cream)
   b.pop()
-  for(const x of [-22,12])lamp(b,x,0,-1012)
+  for(const x of [-22,12])lamp(b,x,elevation(x,-1012)-elevation(-5,-1035),-1012)
 }
 
 // Hipped mansards with a narrow crown, raised seams and metal cresting.

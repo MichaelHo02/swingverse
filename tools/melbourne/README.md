@@ -429,6 +429,12 @@ The centres in `tramStops.js` use projected City of Melbourne Footpaths strips w
 
 Between signal crossings, through services pause three seconds at each platform. Door motion is visual only and appears at close range. The island pedestrian system supplies independent walking loops. The game does not simulate passenger boarding. Test both directions with `check.mjs` to check platform ramps, walking clearance, stop positions, doors and the 600 second signal cycle.
 
+## Spring Street grade
+
+The Vicmap historical contours put Parliament House and the Gordon Reserve fountain at about 34 m AHD and the Old Treasury approach at about 30 m. The three local terrain rows end the fountain apron at x −86 and level the Treasury stairs from −20 to 10. This preserves the full tread width and permits a downhill run past the Collins station access. The exact kerb grades are approximate. The 23 Spring Street crossings in `levels.mjs --audit` now differ by 0.222 m on average and at most 1 m (previously 0.755 and 4 m). The same adjustment reduced the means on Bourke and Collins to 0.283 and 1.118 m respectively.
+
+Check `springSteps springBasin springSlope springRise treasuryStairs` with the paint renderer. The motor runs from x −700 to 218 and back, climbs the Treasury stairs at three offsets and checks the station entrances, Parliament and Treasury swing approaches and fountain loop.
+
 ## Spring Street and Treasury Gardens
 
 Three additional City of Melbourne Footpaths polygons continue the avenues

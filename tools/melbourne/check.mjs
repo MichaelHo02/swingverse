@@ -1275,15 +1275,16 @@ console.log('Parliament Station five stair returns, excavations, treads and lift
   ctx.advance(1.3)
   assert.ok(Math.abs(pos.getY(0)-start)>.01)
   for(const [x,z,h] of [[-97.21,-1027.11,4.94],[-110.91,-1012.37,3.82],[-67.16,-1015,6.9]]){
-    assert.ok(at(x,.8+h-.1,z).some(s=>Math.abs(s.maxY-.8-h)<.01),'Gordon Reserve '+x)
+    const ground=rise(x,z)-19.2
+    assert.ok(at(x,ground+h-.1,z).some(s=>Math.abs(s.maxY-ground-h)<.01),'Gordon Reserve '+x)
   }
   const loop=Array.from({length:33},(_,i)=>[-97.65+10.74*Math.cos(i*Math.PI/16),-1027.1+10.74*Math.sin(i*Math.PI/16)])
   for(let x=-116;x<=-70;x++){
     probe.ray.origin.set(x,10,x-960)
-    assert.ok(probe.intersectObject(park).some(hit=>Math.abs(hit.point.y-.855)<.005),'Macarthur pavement '+x)
+    assert.ok(probe.intersectObject(park).some(hit=>Math.abs(hit.point.y+19.145-rise(x,x-960))<.005),'Macarthur pavement '+x)
   }
-  followPath(loop,.8,.8)
-  followPath(loop.reverse(),.8,.8)
+  followPath(loop,4.8,4.8)
+  followPath(loop.reverse(),4.8,4.8)
 }
 console.log('Gordon Reserve fountain spray, plinths and both directions of the circular path checked')
 {
@@ -1294,7 +1295,7 @@ console.log('Gordon Reserve fountain spray, plinths and both directions of the c
   const first=pos.getY(2)
   ctx.advance(1.29)
   assert.ok(Math.abs(first-pos.getY(2))>.01)
-  assert.ok(at(-358.21,4,-1092.45).some(s=>Math.abs(s.maxY-(rise(-358.21,-1092.45)-19.2+2.7))<.01))
+  assert.ok(at(-358.21,rise(-358.21,-1092.45)-17,-1092.45).some(s=>Math.abs(s.maxY-(rise(-358.21,-1092.45)-19.2+2.7))<.01))
   assert.ok(at(-408.5,rise(-408.5,-1061.4)-19,-1061.4).some(s=>s.tag==='bench'))
   ctx.camera={position:spawn}
   ctx.advance(2)
@@ -1405,7 +1406,7 @@ for(const [x,z,d] of [[15,-384,1],[-17,-382.5,-1]]){
   }
 }
 assert.ok(rise(-464,-992)>18&&rise(-464,400)>12)
-assert.ok(rise(-232,-992)>17&&rise(0,-760)>13)
+assert.ok(rise(-232,-992)===24&&rise(0,-760)>13)
 for(const [x,from,to] of [[-689,-955,858],[-689,858,-955],[-457,-955,858],[-457,858,-955],
   [-225,-949,-320],[-225,-320,-949],[-225,-43,154],[-225,154,-43],[7,-930,-309],[7,-309,-930],[-10.5,-409,-310],[-10.5,-310,-409],[239,-935,-545],[239,-545,-935]]){
   const dir=Math.sign(to-from)
@@ -1418,7 +1419,7 @@ for(const [x,from,to] of [[-689,-955,858],[-689,858,-955],[-457,-955,858],[-457,
   assert.ok(Math.abs(motor.position.z-to)<1.1,'graded street walk '+motor.position.toArray())
 }
 // Check north–south grades on the traffic lanes beside the tram grid.
-for(const [name,z,end] of [['Elizabeth',-57,-235],['Russell',-521,218]])
+for(const [name,z,end] of [['Elizabeth',-57,-235],['Russell',-521,218],['Spring',-992,218]])
 for(const [from,to] of [[-700,end],[end,-700]]){
   const dir=Math.sign(to-from)
   motor.reset([from,-19.19+rise(from,z),z])
@@ -1752,7 +1753,7 @@ console.log('Route 70 platforms, dwells and doors checked in both directions')
 console.log(boarding.length,'platform walks and',docked.length,'directional stops with door motion checked')
 console.log('Spring Street landmarks, roadway and 600 second tram cycle checked')
 
-for(const [x,z,n] of [[-236,-1024,24],[-5,-1026,23]]){
+for(const [x,z,n] of [[-236,-1024,24],[-16,-1026,23],[-5,-1026,23],[6,-1026,23]]){
   motor.reset([x,-19.19+rise(x,z+14),z+14])
   for(let i=1;i<=125&&motor.position.z>z+.4;i++)motor.step(i/60,1/60,{y:1})
   assert.ok(motor.position.z<=z+.4,'stairway blocked')
