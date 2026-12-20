@@ -293,7 +293,7 @@ const landings=[
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
   [31,-325,9.76],[31,-363.5,59.5],
   [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
-  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6]
+  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -399,6 +399,8 @@ assert.ok(rise(-696,-350)>12.7&&rise(-696,-182)<8.5)
 assert.equal(rise(-657,-216),11.5)
 assert.equal(rise(-680,-350),11.5)
 for(const route of [
+  [[-631.3,389],[-631.3,369.5]],
+  [[-660,389],[-660,369.3],[-631.3,369.3],[-603,369.3],[-603,389]],
   [[-675,424],[-658,424],[-652,424],[-658,424],[-658,418],[-652,418]],
   [[-678,-216],[-658,-216],[-646,-216]],
   [[-710,-277],[-710,-206]]
@@ -406,6 +408,12 @@ for(const route of [
   for(const path of [route,route.slice().reverse()])
     followPath(path,rise(...path[0])-19.2,rise(...path.at(-1))-19.2)
 }
+motor.reset([-631.33,6,391])
+motor.velocity.set(0,0,-20)
+for(let i=1;i<=55&&!motor.action.anchor;i++)
+  motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},0)
+assert.ok(motor.action.anchor?.z<=370,'Royal Mint swing from William Street')
+console.log('Royal Mint roof, three garden gates and William Street swing checked')
 assert.equal(rise(-696,-296),11.5)
 assert.equal(rise(-696,-64),5)
 assert.equal(rise(-696,400),19)

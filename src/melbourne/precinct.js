@@ -1,3 +1,4 @@
+import {mint} from './mint.js'
 import {flagstaff} from './flagstaff.js'
 import {southgate} from './southgate.js'
 import {centralWatch} from './central.js'
@@ -46,7 +47,8 @@ export const precinct=[
   ...flinders,
   libraryStation,
   ...southgate,
-  flagstaff
+  flagstaff,
+  mint
 ]
 export function precinctLandmarks(ctx){
   waterWall(ctx)

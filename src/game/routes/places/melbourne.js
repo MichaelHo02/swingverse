@@ -1,4 +1,5 @@
 export const places=[
+  ['Hellenic Museum',-631.33,358.8,'sight',2],
   ['Flagstaff Station',-651,424,'sight',2],
   ['Flagstaff Gardens',-740,514,'area',2],
   ['Carlton Gardens',-740,-975,'area',2],

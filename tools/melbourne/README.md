@@ -170,6 +170,10 @@ The [Town Hall Station precinct plan](https://bigbuild.vic.gov.au/__data/assets/
 
 Movement tests cover both pub doors, the footpath, alley connections, canopy and hotel landings, gate approaches and nearby swing anchors.
 
+## Former Royal Mint and Hellenic Museum
+
+The council survey fixes the administration block at 36.5 by 18.25 m with a 14.5 m roof. The guardhouses follow the separate 8.7 and 6 m survey masses. The [heritage impact statement](https://www.heritage.vic.gov.au/__data/assets/pdf_file/0026/753461/P41023-Heritage-Impact-Statement.pdf#page=3) describes the rusticated render, paired columns, attic ovals and lamps. The [conservation architect](https://www.hellenic.org.au/post/mint-condition-an-interview-with-architect-arthur-andronas) identifies the iron palisade and portico. The window spacing, shield, planting and open gate positions are interpretations. The garden is traversable, while the museum and lodges are exterior models. The eastern courtyard still uses surveyed massing.
+
 ## Flagstaff Station
 
 The William Street entrance occupies a cutout in the council courts podium. The [station access guide](https://ds12k1658w1f2.cloudfront.net/wp-content/uploads/2021/06/Flagstaff-virtual-tour-DAT-TOC-version-updated-January-21.docx.pdf#page=3) and [station photographs](https://www.vicrailstations.com/City_Loop/Flagstaff/Flagstaff.html) inform the covered approach, lift and tactile paving. The facade, barriers and machine positions are approximate. The station stops at street level. The gardens stair entrance and underground platforms remain unmodelled.
@@ -220,6 +224,6 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
-| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor and Flagstaff Station William Street entrance | Audit street gaps, refine the Royal Mint and add the Flagstaff Gardens stair entrance |
+| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor and Flagstaff Station William Street entrance, former Royal Mint | Audit street gaps, refine the eastern Mint courtyard and add the Flagstaff Gardens stair entrance |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and tram approaches |
