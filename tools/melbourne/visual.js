@@ -5,6 +5,9 @@ import {city} from '../../src/melbourne/index.js'
 
 const views={
   auroraSouth:[-659,123,-192,-732,139,-172],
+  auroraFold:[-708,82,-97,-734,95,-160],
+  auroraLobby:[-701,-9,-184,-719,-7,-164],
+  auroraEntry:[-703,-9,-193,-712,-9,-196],
   auroraCrest:[-681,287,-207,-737,222,-176],
   auroraStreet:[-693,-3,-211,-715,3,-165],
   clarendonStack:[677,101,927,755,53,828],

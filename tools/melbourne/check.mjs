@@ -669,6 +669,20 @@ for(const [x,z,h] of [[-36,730,222.5],[-37,739,217.5],[-37,722,217.5],[-16,732,4
 }
 for(const [a,c] of [[711,750],[750,711]])followPath([[-11.5,a],[-11.5,c]],-19.2,-19.2)
 console.log('568 Collins spine, both shoulders, podium and two-way footway checked')
+const auroraRoof=scene.getObjectByName('Aurora Melbourne Central')
+auroraRoof.material.side=DoubleSide
+for(const [x,z,h] of [[-735,-175,270.2],[-742,-195,270.2],[-724,-196,270.2],
+  [-743,-156,270.2],[-723,-154,270.2],[-735,-155,29.7],[-735,-197,29.7],
+  [-742,-134,29.7],[-715,-163,25.1]]){
+  const roof=rise(-735,-175)-19.2+h
+  probe.ray.origin.set(x,280,z)
+  assert.ok(Math.abs(probe.intersectObject(auroraRoof)[0].point.y-roof)<.04,'Aurora roof '+[x,z])
+  assert.ok(at(x,roof-.03,z).some(s=>s.grip),'Aurora grip '+[x,z])
+  motor.reset([x,roof+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-roof)<.08,'Aurora landing '+motor.position.toArray())
+}
+console.log('Aurora four lobes, central roof, recessed shoulders and podium landings checked')
 const bp=scene.getObjectByName('Bourke Place')
 bp.material.side=DoubleSide
 for(const [x,z,h] of [[-281,568,202.6],[-268,576,207.95],[-268,588,218.65],

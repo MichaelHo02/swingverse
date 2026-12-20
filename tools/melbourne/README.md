@@ -58,6 +58,24 @@ Park paths and street footways are projected and clipped from [Footpaths](https:
 
 This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. Terrain covers much of the Hoddle Grid, the Arts Precinct and the gardens east of St Kilda Road. The quays and western Southbank remain level. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
 
+## Aurora Melbourne Central
+
+The [owners corporation](https://www.aurora-oc.com/building-info) describes
+86 storeys including the retail base, seven parking levels and club floors.
+City of Melbourne structure 819274 has three outlines at 25.1, 29.7 and
+270.2 m. The exporter keeps one of two nearly identical upper rings. Use
+one datum at the core so the roof stays level above sloping La Trobe Street.
+The [council address points](https://data.melbourne.vic.gov.au/explore/dataset/street-addresses/)
+from 226 to 252 set the retail rhythm at 4.06 m. The lobby at the 228 bay,
+door widths, colour changes and mechanical bands are visual estimates.
+
+[La Trobe Street](https://commons.wikimedia.org/wiki/File:AUS_Melbourne,_Central_Business_District,_La_Trobe_Street_003.jpg)
+and [construction photographs](https://commons.wikimedia.org/wiki/File:Aurora_Melbourne_14_November.jpg)
+guide the curved glass and balcony recesses. The motor test samples nine
+roof, grip and landing points across all three tiers within the play bounds.
+Inspect `auroraCrest auroraSouth auroraFold auroraStreet auroraLobby auroraEntry`.
+The rooftop services, underground retail link and interiors remain unmodelled.
+
 ## Bourke Place
 
 The City of Melbourne 2025 building register identifies Bourke Place at
@@ -528,7 +546,7 @@ but only part of that platform is walkable. The motor checks the accessible
 sections in both directions, and the harness probes both ridge heights.
 Inspect `arenaGables arenaBoard arenaReturn` with visual.mjs.
 
-The custom deck replaces the solid survey strips of 817817. The extended survey includes 25,557 detailed solids and 2,815 distant envelopes before landmark substitutions.
+The custom deck replaces the solid survey strips of 817817. The extended survey includes 25,554 detailed solids and 2,815 distant envelopes before landmark substitutions.
 
 The exporter keeps the first copy of each identical rounded box, including rotation and height. Removing 273 repeat rows saved 267 active solids and 10,032 high or 8,412 low triangles across CBD shells and storefronts. Before and after JPEGs matched pixel for pixel at auroraSouth, auroraCrest, auroraStreet, clarendonStack and springMuseum during this change.
 ## William Barak Bridge and park approaches
@@ -694,6 +712,6 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
-| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
+| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
 | Western CBD | Rialto twin towers and launch, Bourke Place, 568 Collins Street, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, park bicycle racks, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
