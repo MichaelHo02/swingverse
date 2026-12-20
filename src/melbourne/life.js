@@ -62,7 +62,7 @@ export function traffic(low){
   // City Road follows the bend inland past the Southbank towers.
   add([[619,-120],[632,-16],[652,86],[671,190],[726,300],
     [774,390],[820,480],[846,531]],4)
-  add([[360,-298],[455,-298],[563,-298]],5.5)
+  add([[360,-298],[455,-298],[618,-298],[778,-298],[921,-298],[1098,-298]],6.6)
   return {cars,positions:drive(paths),parked:[]}
 }
 
@@ -109,6 +109,13 @@ export function walks(low,shapes){
       add(avenues[i-1]+19,z+12*s,avenues[i]-19,z+12*s,z===-296?6:15)
     }
   }
+  for(const s of [-1,1]){
+    for(const [a,c] of [[331,590],[640,898],[939,1090]])add(a,-298+s*11.1,c,-298+s*11.1,9)
+  }
+  add(736,-269,896,-269,6)
+  add(563,-259,624,-259,7)
+  // State Library forecourt inside the Swanston pavement.
+  add(-679,-317,-590,-317,6)
   // From the station crossing to the square, stage and atrium.
   add(250,-312,330,-367,4)
   add(279,-368,362,-371,5)

@@ -1,0 +1,66 @@
+import {ShapeUtils,Vector2} from 'three'
+import {Batch,rng} from '../world/batch.js'
+import {STREET} from '../island/landmarks/kit.js'
+import data from './gardens.json' with {type:'json'}
+
+const grass={kind:'leaf',color:0x617841},paving={kind:'stone',color:0xb39885}
+const wood={kind:'wood',color:0x68483b}
+const greens=[0x345942,0x4c6938,0x60793a,0x768344].map(color=>({kind:'leaf',color}))
+
+function palm(b,x,z,h,r,low){
+  b.rod([x,STREET,z],[x,h,z],.33,wood,6,.24)
+  const count=low?6:11
+  for(let i=0;i<count;i++){
+    b.push(x,h,z,i*Math.PI*2/count)
+    const m=i%2?.4:1.15
+    for(const s of [-1,1]){
+      b.tri([0,0,0],[s*.55,m,r*.5],[0,m+.5,r*.5],greens[1])
+      b.tri([0,m+.5,r*.5],[s*.55,m,r*.5],[0,m-1.3,r],greens[(i+1)%4])
+    }
+    b.pop()
+  }
+}
+
+export function gardens(ctx,bank){
+  const b=new Batch()
+  for(let z=-1450;z< -325;z+=5){
+    const x=Math.min(2200,bank(z,1)+9),u=Math.min(2200,bank(z+5,1)+9)
+    if(x===2200&&u===2200)continue
+    const y=STREET+.012
+    b.quad([x,y,z],[u,y,z+5],[2200,y,z+5],[2200,y,z],grass)
+  }
+  // Birrarung Marr on the opposite bank, between the rail line and river.
+  for(let z=-1020;z< -530;z+=5){
+    const edge=v=>Math.max(344,344+(-v-530)*.37)
+    const y=STREET+.012
+    b.quad([edge(z),y,z],[edge(z+5),y,z+5],[bank(z+5,0)-5,y,z+5],[bank(z,0)-5,y,z],grass)
+  }
+  for(const poly of data.paths){
+    const [outer,...holes]=poly.map(r=>{
+      const points=[]
+      for(let i=0;i<r.length;i+=2)points.push(new Vector2(r[i],r[i+1]))
+      return points
+    })
+    const faces=ShapeUtils.triangulateShape(outer,holes)
+    const points=[...outer,...holes.flat()].map(p=>[p.x,STREET+.055,p.y])
+    for(const [i,j,k] of faces)b.tri(points[k],points[j],points[i],paving)
+  }
+  b.build(ctx,{name:'Arts precinct footways'})
+  const random=rng(3181)
+  // Group the crowns by park cell so off-screen groves can be culled.
+  const cells=new Map()
+  for(const [x,z,r,isPalm] of data.trees){
+    const key=Math.floor(x/180)*100+Math.floor(z/180)
+    if(!cells.has(key))cells.set(key,new Batch())
+    const batch=cells.get(key)
+    if(isPalm){
+      palm(batch,x,z,STREET+6+random()*4,r+1,ctx.low)
+      continue
+    }
+    const y=STREET+2.9+r
+    batch.rod([x,STREET,z],[x,y,z],.22,wood,5,.13)
+    batch.sphere(x,y,z,r,1.08*r,r,greens[Math.floor(random()*3)],ctx.low?5:7,4)
+    if(!ctx.low&&r>3)batch.sphere(x-.34*r,y+.48*r,z+.3*r,.72*r,.72*r,.75*r,greens[3],5,4)
+  }
+  for(const batch of cells.values())batch.build(ctx,{name:'Yarra park trees'})
+}

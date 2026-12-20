@@ -10,6 +10,17 @@ To rebuild the committed blocks, download the [GeoJSON export](https://data.melb
 
 For the river and Southbank streets, download the [Vicmap water polygons](https://vicmap.land.vic.gov.au/agsgis/rest/services/vicmap/Vicmap_Hydro/MapServer/1/query?objectIds=267132%2C188651&outSR=4326&f=geojson&outFields=name%2Cid) and [road polygons](https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/road-segment/exports/geojson). Run `node tools/melbourne/river.mjs /path/to/yarra.geojson /path/to/roads.geojson`. The generated map stores the two banks at five-metre intervals and projected street outlines. Run `node tools/melbourne/lanes.mjs /path/to/roads.geojson` with the same council export to rebuild the 369 smaller CBD street segments. The game loads the derived data locally.
 
+After regenerating the river, run these commands with the same buildings and tree exports and the [footpath export](https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/footpaths/exports/geojson).
+
+```sh
+node tools/melbourne/gardens.mjs /path/to/footpaths.geojson /path/to/trees.json
+node tools/melbourne/surrounds.mjs /path/to/export.geojson
+node tools/melbourne/check.mjs --stats
+node tools/melbourne/check.mjs --low --stats
+```
+
+The statistics report generic building geometry within six fixed camera frustums using Three.js bounding spheres. They exclude other geometry and do not measure frame rate. The map batches nearby façades together and omits window detail buried within other buildings. The outer skyline extends beyond the playable boundary and is scenery only.
+
 ## How the map works
 
 `life.js` builds left-hand circuits for the island traffic solver and supplies the shared fleet and sidewalk renderers. Walking routes split around obstacles. `yarra.js` uses the same bank samples for the quays and swimming boundary. The island river shader reflects Melbourne building silhouettes. Bridge decks provide a solid floor over the water.
@@ -20,7 +31,7 @@ The river and roads are adapted from [Vicmap Hydro](https://discover.data.vic.go
 
 [2023 Building Footprints](https://data.melbourne.vic.gov.au/explore/dataset/2023-building-footprints/), City of Melbourne, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The derived blocks retain that attribution. The tool crops, rotates and projects footprints into local metres, flattens terrain, subtracts structure base elevations and approximates outlines with oriented rectangular solids. Small features are omitted. Each row stores x, z, width, depth, height and yaw in radians. Art direction, track positions and the course are illustrative. Code follows the repository MIT licence.
 
-Street trees are adapted from the [City of Melbourne Urban Forest](https://data.melbourne.vic.gov.au/explore/dataset/trees-with-species-and-dimensions-urban-forest/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The map keeps street locations and estimates crown radii using trunk diameters. Download the [bounded JSON extract](https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/trees-with-species-and-dimensions-urban-forest/exports/json?select=longitude%2Clatitude%2Cdiameter_breast_height%2Ccommon_name%2Clocated_in&where=longitude%3E144.94%20AND%20longitude%3C144.99%20AND%20latitude%3E%20-37.83%20AND%20latitude%3C%20-37.8) and run `node tools/melbourne/trees.mjs /path/to/trees.json`. The Hoddle Grid, station, stops and 20 articulated trams are stylised. Trams on Collins, Flinders, Bourke and La Trobe use a fictional timetable tied to the fleet signal cycle.
+Park paths are projected and clipped from [Footpaths](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/), City of Melbourne, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Park and street trees are adapted from the [City of Melbourne Urban Forest](https://data.melbourne.vic.gov.au/explore/dataset/trees-with-species-and-dimensions-urban-forest/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The map keeps street locations and estimates crown radii using trunk diameters. Download the [bounded JSON extract](https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/trees-with-species-and-dimensions-urban-forest/exports/json?select=longitude%2Clatitude%2Cdiameter_breast_height%2Ccommon_name%2Clocated_in&where=longitude%3E144.94%20AND%20longitude%3C144.99%20AND%20latitude%3E%20-37.83%20AND%20latitude%3C%20-37.8) and run `node tools/melbourne/trees.mjs /path/to/trees.json`. The Hoddle Grid, station, stops and 20 articulated trams are stylised. Trams on Collins, Flinders, Bourke and La Trobe use a fictional timetable tied to the fleet signal cycle.
 
 ## Scope
 
@@ -41,6 +52,12 @@ The [Melbourne Skydeck guide](https://media.journeybeyond.com.au/wp-content/uplo
 - [Federation Square](https://fedsquare.com/history-design) uses a five-triangle pinwheel panel, folded atrium glazing, an outdoor screen and a paved public court. The screen is an original static pattern.
 - [St Paul's Cathedral](https://cathedral.org.au/about-us/history/) uses the surveyed crossing and two entrance tower centres. Lancets, stone bands, rose tracery and roof slopes are stylised. The interior is not modelled.
 
+## Arts and library precincts
+
+`arts.js` uses the landmark kit for the [Arts Centre spire](https://www.artscentremelbourne.com.au/-/media/acm/files/learn/resources/2019/laser_beak_man_visualstory_web.ashx?hash=B088A1356353CCE284CB8EDD34C90AF1376E06E9&la=en#page=7), [Hamer Hall](https://armarchitecture.com.au/projects/hamer-hall/) and the [NGV Waterwall](https://www.ngv.vic.gov.au/exhibition/waterwall/). The spire lattice and terraces are simplified and the waterwall is static. Park lawns are illustrative. The paths and trees use council locations.
+
+`north.js` models the [State Library reading room](https://www.slv.vic.gov.au/visit/our-magnificent-spaces/la-trobe-reading-room), [Melbourne Central](https://www.melbournecentral.com.au/centre-info/our-heritage) and [RMIT Storey Hall](https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/storey-hall-thirty-years). These references inform exterior geometry only. Roof and wall collisions use simplified volumes.
+
 ## Map fidelity goal
 
 Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
@@ -48,8 +65,9 @@ Make the playable map recognisable from street level, in a swing and on the atla
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
 | Flinders and Swanston | Station, square, cathedral and platforms | Refine the heritage façades and station rail approaches |
-| Southbank and Yarra | Two custom towers, bridges, quays and cafés | Arts Centre spire, NGV, riverside terraces and wharves |
+| Southbank and Yarra | Two custom towers, bridges, quays and cafés | Riverside terraces and wharves |
+| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, gardens and Birrarung Marr | Waterwall motion, sculpture, rail approaches and paths at different elevations |
 | Central grid | Council lanes and building massing, street signs, trams and crowds | Arcades, individual shopfronts, laneway art and street gradients |
-| Northern CBD | Survey buildings and La Trobe tram corridor | State Library, Melbourne Central cone and RMIT |
+| Northern CBD | State Library, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Forecourt sculpture, finer dome details and shopfronts |
 | Eastern CBD | Survey buildings and street grid | Parliament, Princess Theatre and Treasury precinct |
 | Western CBD | Rialto start and rail crossings | Southern Cross roof, viaducts and western skyline |

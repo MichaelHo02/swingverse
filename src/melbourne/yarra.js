@@ -1,3 +1,4 @@
+import {gardens} from './gardens.js'
 import {promenade} from './promenade.js'
 import {ShapeUtils,Vector2} from 'three'
 import {Batch,STREET,WATER,crossing,steel,ashlar,granite,planks,lamp,asphalt} from '../island/water/kit.js'
@@ -7,7 +8,7 @@ import {aerial} from '../render/aerial.js'
 import data from './river.json' with {type:'json'}
 
 const {banks,roads}=data
-const half=1020, step=5
+const step=5,half=(banks.length-1)*step/2
 export function bank(z,side){
   const row=Math.min(banks.length-1,Math.max(0,(z+half)/step))
   const i=Math.min(banks.length-2,Math.floor(row))
@@ -85,9 +86,10 @@ function terrain(ctx,b){
     const z=i*step-half
     for(const side of [0,1]){
       const a=banks[i][side],c=banks[i+1][side],s=side?1:-1
-      const outer=side?1750:-840
+      const outer=side?3100:-3100
       b.quad([a,STREET,z],[c,STREET,z+step],[outer,STREET,z+step],[outer,STREET,z],land)
       b.quad([a,WATER-3,z],[c,WATER-3,z+step],[c,STREET,z+step],[a,STREET,z],granite)
+      if(Math.abs(z)>1020)continue
       const width=side?10:5
       b.quad([a,STREET+.04,z],[c,STREET+.04,z+step],[c+s*width,STREET+.04,z+step],
         [a+s*width,STREET+.04,z],side?planks:ashlar)
@@ -109,6 +111,7 @@ function terrain(ctx,b){
       }
     }
   }
+  for(const s of [-1,1])b.box(0,STREET-.5,s*(3100+half)/2,6200,1,3100-half,land)
   for(const ring of roads){
     const outline=[]
     for(let i=0;i<ring.length;i+=2)outline.push(new Vector2(ring[i],ring[i+1]))
@@ -130,6 +133,7 @@ export function waterfront(ctx,blocks){
   const b=new Batch()
   terrain(ctx,b)
   promenade(ctx,bank,bridges)
+  gardens(ctx,bank)
   b.build(ctx,{name:'Yarra and Southbank'})
   const boxes=[]
   for(const [x,z,w,d,h,yaw] of blocks){
@@ -137,5 +141,5 @@ export function waterfront(ctx,blocks){
     boxes.push(x,z,w,d,yaw*100,h)
   }
   const glass=mirror(ctx,{boxes,sites:[],towers:[]})
-  river(ctx,aerial,[200,-half,1650,half],{margin:0,cell:5,glass})
+  river(ctx,aerial,[180,-half,2050,half],{margin:0,cell:5,glass})
 }

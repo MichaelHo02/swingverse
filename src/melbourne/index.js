@@ -8,14 +8,52 @@ import {streets} from './streets.js'
 import {trams} from './trams.js'
 import {precinct,precinctLandmarks} from './precinct.js'
 import blocks from './blocks.json' with {type:'json'}
+import surrounds from './surrounds.json' with {type:'json'}
 
 const street=-19.2
 const walls=[0x626483,0x487487,0xa57064,0xd6aa86,0x875e6b,0x7a89a7]
 const glazing={kind:'glass',color:0x334366}
 const lamp={kind:'glass',color:0xffc47e}
 
-function building(ctx,b,[x,z,w,d,h,yaw]){
+// The survey splits one footprint into many abutting rectangular strips.
+// Skip windows buried in a neighbouring strip only when the entire face
+// fits inside that neighbour. Convexity makes the two ends sufficient.
+function neighbours(rows){
+  const grid=new Map(),cell=x=>Math.floor(x/24)
+  for(const [x,z,w,d,h,yaw] of rows){
+    if(h<6||wet(x,z))continue
+    const c=Math.cos(yaw),s=Math.sin(yaw)
+    const a=(Math.abs(c)*w+Math.abs(s)*d)/2,r=(Math.abs(s)*w+Math.abs(c)*d)/2
+    const box={x,z,w:w/2,d:d/2,h,c,s}
+    for(let i=cell(x-a);i<=cell(x+a);i++)for(let j=cell(z-r);j<=cell(z+r);j++){
+      const key=i*1000+j
+      if(!grid.has(key))grid.set(key,[])
+      grid.get(key).push(box)
+    }
+  }
+  return (x,z,yaw,front,a)=>{
+    const u=Math.sin(yaw),v=Math.cos(yaw)
+    const mx=x+front*u,mz=z+front*v
+    let base=0
+    const near=grid.get(cell(mx)*1000+cell(mz))
+    if(!near)return 0
+    for(const box of near){
+      if(box.h<=base)continue
+      const dx=mx-box.x,dz=mz-box.z
+      if(Math.abs(dx*box.c-dz*box.s)+a*Math.abs(v*box.c+u*box.s)>box.w)continue
+      if(Math.abs(dx*box.s+dz*box.c)+a*Math.abs(v*box.s-u*box.c)>box.d)continue
+      base=box.h
+    }
+    return base
+  }
+}
+
+function building(ctx,b,[x,z,w,d,h,yaw],hidden){
   if(wet(x,z))return
+  // The City Road underpass and Princes Bridge parapet appear as full
+  // extrusions. The road deck is at grade in the flat map.
+  if(h===11.1&&x>590&&x<640&&z> -332&&z< -221)return
+  if(h===9.5&&x>480&&x<520&&z> -316&&z< -309)return
   // The survey records the rail viaduct as a roof. Preserve the clearance
   // under it along Spencer Street instead of extruding across the roadway.
   if((h===10&&x>215&&x<290&&Math.abs(z-864)<40)||
@@ -38,23 +76,25 @@ function building(ctx,b,[x,z,w,d,h,yaw]){
     }
     b.box(0,h+.64,0,4,1.28,3,trim)
     ctx.solid(x,street+h+.64,z,4,1.28,3,{tag:'duct',yaw,grip:false})
-    for(const u of [-1,1])b.rod([u,h+1.28,0],[u,h+1.37,0],.8,glazing,8)
+    if(!ctx.low)for(const u of [-1,1])b.rod([u,h+1.28,0],[u,h+1.37,0],.8,glazing,8)
   }
   if(h>9&&(Math.abs(x)<180||Math.min(w,d)>7)){
     for(let i=0;i<4;i++){
       const a=(i%2?d:w)/2-.3,front=(i%2?w:d)/2+.03
       if(a<1.2)continue
+      const base=hidden(x,z,yaw+i*Math.PI/2,front,a)
+      if(base>=h)continue
       b.push(0,0,0,i*Math.PI/2)
       const close=(Math.abs(x)<120||x>400&&x<600)&&a>2.5
       if(close){
         // Stone piers on the older blocks, slim mullions on curtain walls.
         const metal=h>55?{kind:'iron',color:0x242940}:{kind:'stone',color:0xc19883}
-        const bays=Math.min(22,Math.ceil(a/1.9))
+        const bays=Math.min(ctx.low?10:22,Math.ceil(a/1.9))
         for(let j=0;j<=bays;j++){
           const u=a*(2*j/bays-1),r=h>55?.09:.23
-          b.quad([u-r,0,front+.06],[u+r,0,front+.06],[u+r,h,front+.06],[u-r,h,front+.06],metal)
+          b.quad([u-r,base,front+.06],[u+r,base,front+.06],[u+r,h,front+.06],[u-r,h,front+.06],metal)
         }
-        if(h<65&&a>3){
+        if(base===0&&h<65&&a>3){
           const awning={kind:'cloth',color:[0x19776a,0xa54c3a,0x38364e][seed%3]}
           b.box(0,1.85,front,2*a,3.7,.14,glazing)
           b.box(0,3.85,front+.68,2*a,.25,1.6,awning)
@@ -63,6 +103,7 @@ function building(ctx,b,[x,z,w,d,h,yaw]){
         }
       }
       for(let y=close?5:3;y<h-3;y+=4){
+        if(y+2<=base)continue
         b.quad([-a,y,front],[a,y,front],[a,y+2,front],[-a,y+2,front],
           (seed+y)%13===0?lamp:glazing)
       }
@@ -72,18 +113,49 @@ function building(ctx,b,[x,z,w,d,h,yaw]){
   b.pop()
 }
 
+// Continue the skyline outside the playable streets without feeding
+// distant objects to collision, hooks, the atlas or the street solver.
+function horizon(ctx){
+  const cells=new Map()
+  for(const [x,z,w,d,h,yaw] of surrounds){
+    if(wet(x,z)||ctx.low&&h<16)continue
+    const key=Math.floor(x/750)*100+Math.floor(z/750)
+    if(!cells.has(key))cells.set(key,new Batch())
+    const b=cells.get(key)
+    b.push(x,street,z,yaw)
+    b.box(0,h/2,0,w,h,d,{kind:h>55?'glass':'stone',color:walls[Math.abs(Math.round(x+z))%walls.length]})
+    if(h>70){
+      b.box(0,h+1.5,0,w*.72,3,d*.69,0x514e64)
+      for(let y=8;y<h;y+=12)b.box(0,y,0,w+.2,.75,d+.2,glazing)
+    }
+    b.pop()
+  }
+  for(const b of cells.values())b.build(ctx,{name:'Greater Melbourne skyline'})
+}
+
 export async function city(ctx,progress){
   choose(course)
   const {x,y,z}=course.start
   ctx.summit={position:[x,y,z],yaw:Math.atan2(x,z-course.rings[0][2])}
   ctx.edges=[['x',-745,1],['x',1100,-1],['z',-990,1],['z',990,-1]]
-  const cityBlocks=blocks.filter(row=>ordinary(row)&&!precinct.some(p=>p.contains(row[0],row[1])))
+  const cityBlocks=blocks.filter(row=>ordinary(row)&&!precinct.some(p=>p.contains(row[0],row[1],row[4])))
   waterfront(ctx,cityBlocks.concat(precinct.flatMap(p=>p.mirror),towers.map(t=>[t.x,t.z,43,25,t.top,t.yaw])))
+  horizon(ctx)
   landmarks(ctx)
-  for(let i=0;i<cityBlocks.length;i+=600){
-    const b=new Batch()
-    for(const block of cityBlocks.slice(i,i+600))building(ctx,b,block)
-    b.build(ctx,{name:'Melbourne CBD'})
+  // Group by position, not height. The camera can then cull whole blocks.
+  // Preserve survey order for collider IDs and release each finished batch.
+  const hidden=neighbours(cityBlocks),last=new Map(),tiles=new Map()
+  const tile=([x,z])=>Math.floor(x/232)*100+Math.floor(z/232)
+  cityBlocks.forEach((row,i)=>last.set(tile(row),i))
+  for(const [i,row] of cityBlocks.entries()){
+    const id=tile(row)
+    if(!tiles.has(id))tiles.set(id,new Batch())
+    const b=tiles.get(id)
+    building(ctx,b,row,hidden)
+    if(last.get(id)===i){
+      b.build(ctx,{name:'Melbourne CBD'},true)
+      tiles.delete(id)
+    }
     if(i%3000===0)await progress(i/cityBlocks.length)
   }
   streets(ctx,street)

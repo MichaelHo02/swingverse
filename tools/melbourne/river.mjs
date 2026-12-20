@@ -8,7 +8,8 @@ function project([lon,lat]){
 }
 const outline=features(process.argv[2]).find(f=>f.properties.name==='YARRA RIVER').geometry.coordinates[0].map(project)
 const banks=[]
-for(let z=-1020;z<=1020;z+=5){
+const half=1450
+for(let z=-half;z<=half;z+=5){
   const hits=[]
   for(let i=1;i<outline.length;i++){
     const [a,b]=outline[i-1],[c,d]=outline[i]
@@ -26,8 +27,8 @@ for(const {geometry:g,properties:p} of features(process.argv[3])){
   for(const polygon of g.type==='MultiPolygon'?g.coordinates:[g.coordinates]){
     const points=polygon[0].slice(0,-1).map(project)
     const [x,z]=points[0]
-    if(x>1100||Math.abs(z)>1015||x<banks[Math.round((z+1020)/5)][1])continue
-    if(points.some(([u,v])=>Math.abs(v)>1030||u>1250||u<(banks[Math.round((v+1020)/5)]?.[1]??0)-1))continue
+    if(x>1100||Math.abs(z)>1015||x<banks[Math.round((z+half)/5)][1])continue
+    if(points.some(([u,v])=>Math.abs(v)>1030||u>1250||u<(banks[Math.round((v+half)/5)]?.[1]??0)-1))continue
     roads.push(points.flatMap(pair=>pair.map(n=>+n.toFixed(1))))
   }
 }

@@ -62,6 +62,19 @@ function stop(b,z,side){
 
 export function streets(ctx,street){
   const b=new Batch()
+  // Continue Swanston Street across Princes Bridge to St Kilda Road.
+  b.push(821,street,-298,Math.PI/2)
+  b.box(0,.04,0,49,.045,598,road)
+  avenue(b,299,[-206,99],true,.10)
+  for(const s of [-1,1]){
+    b.box(s*17,.085,0,1.4,.12,598,stone)
+    b.box(s*25,.075,0,5,.1,598,stone)
+    for(let i=-281;i<=281;i+=36){
+      b.rod([s*17,0,i],[s*17,8,i],.13,iron,6)
+      b.box(s*17,7.9,i,.72,.45,.72,{kind:'light',color:0xffedaa})
+    }
+  }
+  b.pop()
   for(const z of crossings){
     b.push(-235,street,z,Math.PI/2)
     avenue(b,545,avenues.map(x=>x+235),[-296,-64,864].includes(z),.018)

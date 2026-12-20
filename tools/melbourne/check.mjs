@@ -1,3 +1,4 @@
+import {coverage} from './coverage.mjs'
 import {precinct} from '../../src/melbourne/precinct.js'
 import {towers} from '../../src/melbourne/landmarks.js'
 import {createMotor} from "../../src/game/motor.js"
@@ -14,9 +15,9 @@ globalThis.localStorage={getItem:()=> 'melbourne'}
 assert.equal(chosenMap('',''),'melbourne')
 assert.equal(cityName('melbourne'),'Melbourne CBD')
 const scene=new Scene(),shapes=[]
-const ctx={scene,shapes,u:{},material:()=>new MeshBasicMaterial(),
-  solid(x,y,z,w,h,d,{yaw=0,grip=true,tag='building'}={}){
-    shapes.push({x,y,z,w,h,d,yaw,grip,tag,player:true,camera:true,roof:true})
+const ctx={scene,shapes,low:process.argv.includes("--low"),u:{},material:()=>new MeshBasicMaterial(),
+  solid(x,y,z,w,h,d,{yaw=0,r=0,grip=true,tag='building'}={}){
+    shapes.push({x,y,z,w,h,d,yaw,r,grip,tag,player:true,camera:true,roof:true})
   },tick(fn){this.advance=fn},step(){},finish(){}}
 await city(ctx,()=>{})
 for(const t of [0,12,44,110,205]){
@@ -46,6 +47,20 @@ for(const [x,y,z] of course.rings){
   if(pick(new Vector3(x,y,z),new Vector3(0,0,-1),new Vector3(0,0,-35),null,1,false,y+19.2))grips++
 }
 assert.equal(grips,course.rings.length)
+const stats={}
+for(const {geometry:g,name} of scene.children){
+  const row=stats[name]??={triangles:0,bytes:0}
+  row.triangles+=(g.index?.count??g.attributes.position.count)/3
+  for(const attr of [...Object.values(g.attributes),g.index])row.bytes+=attr?.array.byteLength??0
+}
+const visible=coverage(scene)
+for(const count of Object.values(visible)){
+  assert.ok(count>0&&count<stats['Melbourne CBD'].triangles,'city batches must be spatially culled')
+}
+if(process.argv.includes('--stats')){
+  console.table(stats)
+  console.log('CBD views',JSON.stringify(visible))
+}
 console.log({meshes:scene.children.length,solids:shapes.length,grips,checkpoints:course.rings.length})
 
 function checkRoute(x,z){
@@ -56,7 +71,7 @@ function checkRoute(x,z){
   assert.equal(hits.length,0,'blocked route at '+[x,z])
   if(ctx.waterAt(x,z))assert.ok(at(x,-19.5,z).some(s=>s.tag==='bridge'),'unbridged route at '+[x,z])
 }
-for(const fleet of [ctx.mapTraffic,traffic(true)]){
+for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
   assert.ok(fleet.cars.length>0)
   const pos=new Float32Array(fleet.cars.length*4)
   fleet.positions(pos,0)
@@ -102,7 +117,13 @@ for(const {name,x,z,top} of towers){
 assert.equal(shapes.filter(s=>s.tag==='kiosk').length,12)
 console.log('Both Southbank rooftops and promenade kiosks checked')
 
-for(const [i,[x,z,roof]] of [[261.5,-258,39],[149.2,-336.6,93.2],[281,-399,22.5]].entries()){
+const landings=[
+  [261.5,-258,39],[149.2,-336.6,93.2],[281,-399,22.5],
+  [527,-241,18.8],[679,-228,162],[818,-222,19.5],
+  [-634.5,-402,43.5],[-633,-208,84],[-737,-329,23.9]
+]
+assert.equal(landings.length,precinct.length)
+for(const [i,[x,z,roof]] of landings.entries()){
   const name=precinct[i].name
   assert.ok(scene.getObjectByName(name),name)
   motor.reset([x,roof-15,z])
@@ -114,3 +135,16 @@ assert.equal(land(305,-361),'ground')
 assert.equal(at(305,-18.9,-361).length,0,'square remains open')
 assert.equal(at(286.5,-18,-134).length,0,'platform has clearance')
 console.log('Flinders Street precinct roofs, platform clearance and square checked')
+
+for(let x=527;x<=1070;x+=2){
+  assert.equal(at(x,-18.8,-298).length,0,'St Kilda Road blocked at '+x)
+}
+assert.equal(at(818,-18.8,-255).length,0,'NGV arch clearance')
+assert.ok(at(818,-18.8,-249).length,'NGV waterwall')
+assert.ok(at(679,105,-228).some(s=>s.grip),'spire grip')
+assert.ok(scene.getObjectByName('Yarra park trees'))
+console.log('Arts Precinct roofs, gallery entrance, spire and St Kilda Road checked')
+assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
+assert.equal(land(-634,-320),'ground','library forecourt')
+assert.equal(at(-634,-18.8,-320).length,0)
+console.log('Northern landmarks and library approach checked')

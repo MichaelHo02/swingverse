@@ -1,9 +1,11 @@
+import {north} from './north.js'
 // As in island/landmarks, suppress the survey massing only where a custom
 // model replaces it. Share projected centres with the atlas and the mirror.
 import {Batch} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
 import {station} from './station.js'
 import {cathedral} from './cathedral.js'
+import {arts} from './arts.js'
 import {square} from './square.js'
 
 export const precinct=[
@@ -17,7 +19,9 @@ export const precinct=[
     mirror:[[167,-337,81,25,26,0],[149,-337,12,12,93,0],[203,-337,9,25,53,0]]},
   {name:'Federation Square',at:[305,-361],build:square,
     contains:(x,z)=>x>=247&&x<398&&z>=-524&&z<=-311,
-    mirror:[[281,-399,57,37,23,0],[318,-476,135,49,24,-.16],[360,-343,36,27,15,0]]}
+    mirror:[[281,-399,57,37,23,0],[318,-476,135,49,24,-.16],[360,-343,36,27,15,0]]},
+  ...arts,
+  ...north
 ]
 export function precinctLandmarks(ctx){
   for(const {name,build} of precinct){
