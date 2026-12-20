@@ -169,8 +169,10 @@ function terrain(ctx,b){
       b.quad([a,WATER-3,z],[c,WATER-3,z+step],[c,STREET,z+step],[a,STREET,z],granite)
       if(Math.abs(z)>1020)continue
       const width=side?10:5
-      b.quad([a,STREET+.04,z],[c,STREET+.04,z+step],[c+s*width,STREET+.04,z+step],
-        [a+s*width,STREET+.04,z],side?planks:ashlar)
+      // Keep the quay paving on the river side of the subway ramp wall.
+      const inland=x=>!side&&z>=-90&&z< -40?Math.max(349,x-width):x+s*width
+      b.quad([a,STREET+.04,z],[c,STREET+.04,z+step],[inland(c),STREET+.04,z+step],
+        [inland(a),STREET+.04,z],side?planks:ashlar)
       if(i%5===0&&Math.abs(z)<940&&!bridges.some(r=>Math.abs(z-r[side?4:2])<r[5]/2+4)){
         b.rod([a+s,STREET,z],[a+s,STREET+4,z],.1,steel,6)
         b.sphere(a+s,STREET+4,z,.32,.5,.32,lamp,6,4)

@@ -1,3 +1,4 @@
+import {riverEntrance} from './riverEntrance.js'
 import {passage,ramps,stationGrade,platformLevel,stationLevel} from './cutting.js'
 import {stopLabel} from './platformSigns.js'
 
@@ -8,10 +9,15 @@ const light={kind:'light',color:0xffefcc},yellow={kind:'paint',color:0xffbf29}
 
 export function elizabethSubway(b,block,solid,shell){
   const y=passage
-  function sign(x,h,z,yaw,label,size,width){
+  function sign(x,h,z,yaw,label,size,width,back){
     b.push(x,h,z,yaw)
     b.box(0,0,0,width,size*1.7,.11,blue)
     stopLabel(b,label,.07,size,light)
+    if(back){
+      b.push(0,0,0,Math.PI)
+      stopLabel(b,back,.07,size,light)
+      b.pop()
+    }
     b.pop()
   }
   // Public route beside the ticketed side. Leave clear sight lines through
@@ -37,7 +43,7 @@ export function elizabethSubway(b,block,solid,shell){
   }
   wall(271,337.3,-63)
   wall(341.3,342,-63)
-  block(342,y+1.6,-66,.2,3.2,6,tile)
+  riverEntrance(b,shell,block,solid,sign)
   for(const x of [282,307,328]){
     sign(x,y+2.56,-63.15,Math.PI,'YARRA RIVER',.32,4.2)
     sign(x,y+2.56,-68.85,0,'ELIZABETH ST',.32,4.3)
@@ -87,7 +93,7 @@ export function elizabethSubway(b,block,solid,shell){
   }
   sign(339.3,3,-46,0,'ELIZABETH ST',.32,4.2)
   sign(339.3,y+2.8,-68.86,0,'TRAINS',.35,3.3)
-  sign(341.85,y+2.35,-64.55,-Math.PI/2,'EXIT',.42,2.6)
+  sign(345.82,y+2.4,-66,-Math.PI/2,'RAMP',.48,3.2)
   let edge=271
   for(const [i,x] of ramps.entries()){
     wall(edge,x-1.6,-69)

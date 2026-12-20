@@ -14,7 +14,39 @@ export const stationGrade=d=>stationLevel*Math.max(0,Math.min(1,(d-28)/122))
 // sloping deck so both levels can carry the player at the same coordinates.
 export const passage=-6.4
 export const ramps=platformCentres.slice(1)
+// River approach. Both the walk mesh and the motor use these profiles.
+// Each pair is [metres east, height]. Insert flat rests between runs.
+export const riverLanding=stationGrade(112)+platformLevel-stationLevel
+function profile(start,end,a,b,n){
+  const points=[[start,a]],rest=1.6,run=(end-start-rest*(n-1))/n
+  for(let j=1;j<=n;j++){
+    const d=start+j*run+(j-1)*rest,h=a+(b-a)*j/n
+    points.push([d,h])
+    if(j<n)points.push([d+rest,h])
+  }
+  return points
+}
+export const riverRamps=[
+  [343,346,profile(69,110,passage,riverLanding,4)],
+  [346,349,profile(45,110,0,riverLanding,7)]
+]
+export function riverAccess(x,z){
+  if(x<342||x>349||z> -41||z< -114)return
+  const d=-z
+  if(d>=110&&x>=343)return riverLanding
+  if(x>=346&&d<=45)return 0
+  if(x<346&&d>=63&&d<=69)return passage
+  for(const [left,right,points] of riverRamps){
+    if(x<left||x>right||d<points[0][0])continue
+    for(let i=1;i<points.length;i++){
+      const [a,h]=points[i-1],[b,k]=points[i]
+      if(d<=b)return h+(k-h)*(d-a)/(b-a)
+    }
+  }
+}
+
 export function subwayFloor(x,z){
+  if(x>=342)return riverAccess(x,z)
   if(x<253||x>342||z> -43||z< -100)return
   if(z>=-69&&z<=-63)return passage*Math.min(1,(x-253)/18)
   if(z> -63&&x>=337.3&&x<=341.3)return passage*Math.max(0,(-z-46)/17)

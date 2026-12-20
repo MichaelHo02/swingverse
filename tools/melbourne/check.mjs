@@ -1,6 +1,6 @@
 import {PerspectiveCamera} from 'three'
 import {createLens} from '../../src/game/camera.js'
-import {passage,ramps,stationGrade,trackCentres,platformCentres,platformLevel,stationLevel} from '../../src/melbourne/cutting.js'
+import {riverRamps,riverLanding,passage,ramps,stationGrade,trackCentres,platformCentres,platformLevel,stationLevel} from '../../src/melbourne/cutting.js'
 import {eastLines} from '../../src/melbourne/eastRail.js'
 import {barakWalk,treetopWalk,courtLink,stopAccess} from '../../src/melbourne/barak.js'
 import {pedestrianRise} from '../../src/melbourne/life.js'
@@ -422,6 +422,28 @@ for(const x of trackCentres.filter(x=>x<342)){
   followPath(route,level(56),level(76))
   followPath(route.reverse(),level(76),level(56))
 }
+const toTurn=[[365,-38],[347.5,-41.5],[347.5,-46],[347.5,-108],[347.5,-112,riverLanding],[344.5,-112,riverLanding]]
+for(const [path,end] of [
+  [[...toTurn,[344.5,-68,passage],[344.5,-64.55,passage],[331,-64.55],[272,-64.55],[243,-64.55]],-19.2],
+  [[...toTurn,[341.2,-112],[341.2,-170]],-19.2+platformLevel]
+]){
+  followPath(path,-19.2,end)
+  followPath(path.slice().reverse(),end,-19.2)
+}
+for(const [a,c,points] of riverRamps){
+  for(let i=1;i<points.length;i++){
+    const [d,y]=points[i-1],[e,h]=points[i]
+    assert.ok(Math.abs(h-y)/(e-d)<.072,'river ramp pitch')
+    for(const x of [a+.75,(a+c)/2,c-.75]){
+      const z=-(d+e)/2
+      assert.ok(Math.abs(rise(x,z)-(y+h)/2)<.001,'river ramp contact')
+      assert.equal(at(x,-19.2+(y+h)/2+.5,z).length,0,'ramp clearance')
+    }
+  }
+}
+const west=[[350,-41],[347,-36],...Array.from({length:12},(_,i)=>[bank(10*i-26,0)-2.3,10*i-26]),[334,94],[357,140]]
+for(const path of [west,west.slice().reverse()])followPath(path,-19.2,-19.2)
+console.log('Evan Walker Bridge ramp, platform 10 landing and western walk to Sandridge checked')
 const entranceRay=new Raycaster(new Vector3(243,-18.2,-64.55),new Vector3(1,0,0),0,9)
 assert.equal(entranceRay.intersectObject(scene.getObjectByName('Flinders Street Station')).length,0,'clock tower doorway')
 const subwayDetail=scene.getObjectByName('Flinders Street Station subway details')
@@ -442,7 +464,7 @@ assert.equal(rise(305,-361),stationLevel)
 // The dry station, tunnel and cutting lie below the Yarra plane.
 const eye=new PerspectiveCamera(50,1.6,.1,4000)
 const stationLens=createLens(eye,motor,ctx)
-for(const [x,z,y] of [[302,-64.55,passage],[288.3,-172,platformLevel],[310,-383,stationLevel],[302,-572,rise(302,-572)]]){
+for(const [x,z,y] of [[344.5,-80,rise(344.5,-80)],[347.5,-105,rise(347.5,-105)],[302,-64.55,passage],[288.3,-172,platformLevel],[310,-383,stationLevel],[302,-572,rise(302,-572)]]){
   motor.reset([x,-19.2+y,z])
   stationLens.reset({yaw:z===-64.55?-Math.PI/2:0,pitch:.03,zoom:5})
   for(let i=1;i<=45;i++){
@@ -453,7 +475,11 @@ for(const [x,z,y] of [[302,-64.55,passage],[288.3,-172,platformLevel],[310,-383,
   const chest=motor.position.clone()
   chest.y+=1
   assert.ok(Math.abs(chest.project(eye).y)<.6,'rail camera lost player '+[x,z,eye.position.y])
-  assert.ok(eye.position.y< -22.2,'rail camera stuck at waterline')
+  // On the upper run the player's feet are below water level while the
+  // lens is above it. The lens must follow the player through that plane.
+  assert.ok(Math.abs(eye.position.y-motor.position.y-1.506)<.06,'rail camera lost its normal height')
+  if(z===-105)assert.ok(motor.position.y< -22.2&&eye.position.y> -22.2,'ramp camera transition')
+  else assert.ok(eye.position.y< -22.2,'rail camera stuck at waterline')
 }
 console.log('Flinders Street precinct roofs, platform clearance and square checked')
 

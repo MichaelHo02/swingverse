@@ -1,4 +1,5 @@
 import {Batch,STREET,WATER,planks,steel,dark,rng} from '../island/water/kit.js'
+import {lettering} from '../world/bridge/landing/relief.js'
 import survey from './northbank.json' with {type:'json'}
 
 const grass={kind:'leaf',color:0x758b48},stone={kind:'stone',color:0xb29c87}
@@ -92,7 +93,49 @@ function wharf(ctx,b,bank){
   }
 }
 
+// Council footways 1494692 and 1494700 run together to Sandridge.
+// Keep the waterside path clear, with seats on the wider inland apron.
+function bridgeWalk(ctx,bank){
+  const b=new Batch()
+  b.push(0,STREET,0)
+  for(let z=-25;z<90;z+=5){
+    const p=(t,w)=>[bank(t,0)-w,.056,t]
+    b.quad(p(z,9),p(z+5,9),p(z+5,4.97),p(z,4.97),stone)
+    b.beam(p(z,5),p(z+5,5),.17,.024,metal)
+    b.beam(p(z,8.9),p(z+5,8.9),.22,.04,dark)
+  }
+  for(let z=-16;z<=80;z+=16){
+    const x=bank(z,0)-7.8
+    for(const s of [-1,1])b.box(x,.29,z+s*1.13,.6,.5,.14,steel)
+    for(let j=0;j<4;j++)b.box(x-.27+.18*j,.55,z,.159,.09,3,planks)
+    for(let j=0;j<3;j++)b.box(x-.32,.79+j*.17,z,.075,.14,3,planks)
+    ctx.solid(x,STREET+.31,z,.71,.62,3,{tag:'seat'})
+    const u=x+.23,v=z+4
+    b.box(u,.32,v,1.97,.61,3.5,copper)
+    b.box(u,.63,v,1.86,.05,3.36,grass)
+    ctx.solid(u,STREET+.325,v,1.97,.65,3.5,{tag:'planter'})
+    b.rod([u,.62,v],[u,4.3,v],.172,bark,7)
+    for(let j=0;j<3;j++){
+      const a=u+1.2*Math.cos(j*2+z),c=v+1.2*Math.sin(j*2+z)
+      b.rod([u,2.85,v],[a,4.5,c],.087,bark,5)
+      b.sphere(a,5.1+j*.52,c,2.34,2.13,2.24,leaves[j],7,5)
+    }
+  }
+  for(const [z,name] of [[-22,'FLINDERS WALK'],[72,'SANDRIDGE']]){
+    const x=bank(z,0)-5.4
+    b.push(x,1.27,z,Math.PI/2)
+    b.box(0,-.52,0,.19,1.48,.15,steel)
+    b.box(0,.21,0,2.96,.74,.15,copper)
+    lettering(b,name,0,.21,.086,.218,stone)
+    b.pop()
+    ctx.solid(x,STREET+.95,z,.18,1.9,.19,{tag:'pole'})
+  }
+  b.pop()
+  b.build(ctx,{name:'Flinders Walk to Sandridge'})
+}
+
 export function northbank(ctx,bank){
+  bridgeWalk(ctx,bank)
   parkFloor(ctx,bank)
   canopy(ctx,false)
   canopy(ctx,true)

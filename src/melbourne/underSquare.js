@@ -23,28 +23,34 @@ export function underSquare(ctx,b){
         const y=stationGrade(a),h=stationGrade(d)
         b.quad([l,y,-a],[r,y,-a],[r,h,-d],[l,h,-d],ballast)
       }
-      strip(28,43,left,right)
-      for(const [l,r] of [[left,337.3],[341.3,right]])strip(43,63,l,r)
-      strip(63,69,left,right)
+      strip(28,43,left,343)
+      strip(43,63,left,337.3)
+      strip(43,45,341.3,343)
+      strip(45,63,341.3,346)
+      strip(63,69,left,342)
       let start=left
       for(const x of ramps){
         strip(69,100,start,x-1.6)
         start=x+1.6
       }
-      strip(69,100,start,right)
-      strip(100,150,left,right)
+      strip(69,100,start,343)
+      strip(100,114,left,343)
+      strip(114,150,left,right)
       const a=stationGrade(63),c=stationGrade(69)
       ctx.solid(311,STREET+(a+c)/2-.2,-66,62,.4,6,{tag:'bridge',slope:(a-c)/6})
     }else b.quad([left,y0,-lo],[right,y0,-lo],[right,y1,-hi],[left,y1,-hi],ballast)
     for(const x of [left,right]){
       const edge=x===left?x-.15:x+.15
+      // Stop at the ramp. The bridge landing and the western walk join
+      // at street level above the old track, clear of the retaining wall.
+      const start=x===right&&lo===28?45:lo
       if(lo===28&&x===left){
         for(const [a,d] of [[28,63],[69,150]])box(edge,base/2,-(a+d)/2,.3,-base,d-a,brick)
         box(edge,-1.43,-66,.3,2.86,6,brick)
-      }else box(edge,base/2,-(lo+hi)/2,.3,-base,hi-lo,lo===266?concrete:brick)
+      }else box(edge,base/2,-(start+hi)/2,.3,-base,hi-start,lo===266?concrete:brick)
       if(lo===266)continue
-      for(let d=lo+2;d<hi;d+=4)b.box(edge,.53,-d,.1,1.06,.1,steel)
-      b.box(edge,1.03,-(hi+lo)/2,.09,.09,hi-lo,steel)
+      for(let d=start+2;d<hi;d+=4)b.box(edge,.53,-d,.1,1.06,.1,steel)
+      b.box(edge,1.03,-(hi+start)/2,.09,.09,hi-start,steel)
     }
   }
   for(const [x,w] of [[275,10],[351,4]])box(x,base/2,-266.2,w,-base,.4,concrete)

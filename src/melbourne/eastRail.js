@@ -12,8 +12,10 @@ const sides=[-1,1]
 
 // Interpolate in the survey plane. Insert a vertex wherever the grade
 // changes so train wheels and rails follow the same vertical profile.
-function alignment(raw,x0){
-  const line=[[x0,-28,0],[x0,-150,stationGrade(150)],[x0,-266,stationLevel]]
+function alignment(raw,x0,name){
+  // Stop the outer siding before the pedestrian connection to the river.
+  const start=name==='sandringham'?116:28
+  const line=[[x0,-start,stationGrade(start)],[x0,-150,stationGrade(150)],[x0,-266,stationLevel]]
   for(const d of [310,370,435,500]){
     const t=(d-266)/279
     line.push([x0+(raw[0][0]-x0)*t*t*(3-2*t),-d,stationLevel])
@@ -28,7 +30,7 @@ function alignment(raw,x0){
   }
   return line
 }
-export const eastLines=Object.fromEntries(Object.entries(survey).map(([name,line],i)=>[name,alignment(line,trackCentres[i])]))
+export const eastLines=Object.fromEntries(Object.entries(survey).map(([name,line],i)=>[name,alignment(line,trackCentres[i],name)]))
 
 function cutting(ctx,b){
   const point=(d,j)=>{
