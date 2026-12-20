@@ -222,6 +222,16 @@ assert.equal(land(394,4),'swim')
 assert.equal(land(405,4),'ground')
 assert.ok(Math.abs(motor.position.y+21.54)<.025)
 console.log('Evan Walker Bridge, Ponyfish stairs, island floor and adjacent water checked')
+for(const path of [
+  [[350.4,-41],[350.4,-60],...Array.from({length:11},(_,i)=>[bank(-80-i*20,0)-2.6,-80-i*20]),[386,-285],[392,-305],[396,-317]],
+  [[351,-104],[351,-126,.85],[351.8,-144,.85],[355,-155,.85],[356,-185,.85],
+    [356,-235,.85],[357,-248],[359,-262],[364,-272],[282,-272]]
+]){
+  followPath(path,-19.2,-19.2)
+  followPath(path.slice().reverse(),-19.2,-19.2)
+}
+console.log('Flinders Walk under Princes Bridge and both Arbory ramps checked')
+
 assert.equal(rise(450,-298),0)
 assert.equal(roadElevation(450,-298),5)
 assert.ok(rise(1050,-550)>15,'gardens hill')

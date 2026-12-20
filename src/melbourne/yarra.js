@@ -1,3 +1,4 @@
+import {flindersWalk} from './arbory.js'
 import {outsideRail} from './cutting.js'
 import {northbank} from './northbank.js'
 import {outsideStairs} from './stationCuts.js'
@@ -221,6 +222,7 @@ export function waterfront(ctx,blocks){
   promenade(ctx,bank,bridges)
   gardens(ctx,bank)
   northbank(ctx,bank)
+  flindersWalk(ctx,bank)
   b.build(ctx,{name:'Yarra and Southbank'})
   const boxes=[]
   for(const [x,z,w,d,h,yaw] of blocks){

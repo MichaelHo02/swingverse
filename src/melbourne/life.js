@@ -212,6 +212,7 @@ export function walks(low,shapes){
     add(x,z,a,b,8)
   }
   // Two narrow streams of people between the yellow edge and the seats.
+  for(let d=80;d<280;d+=40)file(bank(-d,0)-2.6,-d,bank(-d-40,0)-2.6,-d-40,9,.34)
   for(const {x,z,side,length} of boarding){
     const u=x-side*.43,d=length/2-3
     file(u,z-d,u,z+d,8,.12)

@@ -148,6 +148,12 @@ The data describes routes. The game draws a representative track along each sele
 
 Use `check.mjs` to compare the floor, rail heads and rolling stock with the motion model, test roof rides and check the Yarra surface against its bank samples. The water uses the shared river shader on a Melbourne-specific strip so the sunken railway stays dry. The gantries and bridge columns must clear both the railway and Route 70. The next survey pass should resolve the Clifton Hill approach, rail junctions and individual platform alignments.
 
+## Flinders Walk and Arbory
+
+The walk runs from Evan Walker Bridge past the riverside station exit and under Princes Bridge. Council footways 1532973 and 1532974 and the Vicmap bank constrain the route. The north end of bridge 817391 uses the raised bridge model so its survey slices do not wall off the lower path.
+
+The former platform has a timber deck, two serving bays and ribbed light boxes based on [Jackson Clements Burrows’ Arbory design](https://jcba.com.au/projects/arbory) and [project photographs](https://www.archdaily.com/793536/arbory-bar-and-eatery-jackson-clements-burrows). Deck heights, ramps, furniture and tree placement are approximations. The motor checks walk the promenade and the route between the station and both deck entrances in each direction. The seasonal floating venue is outside this pass.
+
 ## Flinders Street platforms and the Federation Square deck
 
 Enter through either opening marked TRAINS on the Swanston Street side or from the river end of the concourse. All five flights of stairs lead down to island platforms. The Glen Waverley and Frankston trains stop for 16 seconds. The western commuter shuttle uses a separate track. The platforms have independent pedestrian loops. The trains do not simulate boarding, real timetables or actual platform assignments.
@@ -327,7 +333,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and the western grades |
-| Southbank and Yarra | Three custom towers, Princes, Evan Walker and Sandridge bridges, Ponyfish Island, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
+| Southbank and Yarra | Three custom towers, Princes, Evan Walker and Sandridge bridges, Ponyfish Island, Flinders Walk, Arbory, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 | Arena concourses, exact stand profiles, Garden Square landscaping and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
