@@ -510,9 +510,9 @@ The [centre history](https://www.melbournecentral.com.au/centre-info/our-heritag
 
 ## CBD grades and street coverage
 
-Download the [Vicmap WFS extract](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:el_contour_1to5m&outputFormat=application/json&srsName=EPSG:4326&bbox=144.946,-37.83,144.983,-37.801,EPSG:4326) and run `node tools/melbourne/levels.mjs /path/to/contours.geojson`. The importer interpolates between contour crossings along local z and writes heights in metres AHD. The CBD grid has 18 rows of 43 samples and the southern grid adds 16 rows of 33 samples. The [original Melbourne Water surveys](https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-elevation) date to the 1970s and 1980s. They describe broad hills and valleys. Kerbs, station works and current roads need newer measurements.
+Download the [Vicmap WFS extract](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:el_contour_1to5m&outputFormat=application/json&srsName=EPSG:4326&bbox=144.946,-37.83,144.983,-37.801,EPSG:4326) and run `node tools/melbourne/levels.mjs /path/to/contours.geojson`. The importer interpolates between contour crossings along local z and writes heights in metres AHD. The CBD grid has 18 rows of 53 samples and the southern grid adds 16 rows of 33 samples. The [original Melbourne Water surveys](https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-elevation) date to the 1970s and 1980s. They describe broad hills and valleys. Kerbs, station works and current roads need newer measurements.
 
-The additional 12 columns sample contour transitions along La Trobe
+The first 12 additional columns sample contour transitions along La Trobe
 Street, including the two 15 m AHD crossings near Elizabeth and both
 29 m crossings on the William Street crest. The western edge of the
 Melbourne Central landing now transitions independently of the road.
@@ -523,6 +523,22 @@ historical source. It does not establish present-day street heights.
 The motor checks this 1,813 m stretch in both directions. Inspect
 `node tools/melbourne/visual.mjs latrobe flagstaffHill latrobeWest`.
 The former `latrobe` camera on Lonsdale is now named `lonsdale`.
+
+Ten more columns add 180 samples across the CBD. They follow Lonsdale
+Street from the eastern descent through Elizabeth Street to the western
+crest and the fall towards Spencer Street. The motor covers 1,813 m each
+way on both Lonsdale and La Trobe. Inspect `lonsdaleEast lonsdaleValley
+lonsdale lonsdaleWest`. On the same extract the Lonsdale mean absolute
+error fell from 0.119 to 0.064 m, and the maximum from 0.536 to 0.319 m.
+The La Trobe mean fell again to 0.197 m. Swanston and the library landing
+still constrain the La Trobe maximum.
+
+Run `node tools/melbourne/levels.mjs /path/to/contours.geojson --audit`
+to compare the current playable surface with historical contour crossings
+from z −955 to 858 without regenerating data. This measures interpolation
+and deliberate gameplay adjustments against the input survey. The 10 m
+floor and level entrances still affect Bourke, Collins and Flinders.
+Their maximum absolute differences are 3.52, 6.72 and 8.00 m respectively.
 
 The playable CBD grid uses a 10 m AHD floor. On La Trobe, the model descends 6.5 m from Swanston to Elizabeth and rises 14 m towards William. Two interpolated grid rows hold the library lawn and the Melbourne Central shopping floor level while the street falls about 4.3 m across the 168 m stretch past State Library Station. The station roof stays horizontal above the sloping paving. The northern passage of Melbourne Central climbs to meet the shopping floor. Elizabeth falls a further 5 m to Bourke. Flinders rises east from Federation Square. Horizontal landings protect entrances, arcade floors, railway decks and the Rialto start. Slopes are capped at 8 percent along each grid axis. Terrain, roads, tracks, traffic and movement share a triangulated surface. Run `check.mjs` to verify two-way traversals of all five avenues and Elizabeth, road and rail elevations, exposed river water and edge paving.
 

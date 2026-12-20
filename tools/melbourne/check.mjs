@@ -901,6 +901,9 @@ for(const [z,ahd] of [[-735,26],[-559,29],[-483,29],[-114,15],[-12,15],
   assert.ok(Math.abs(rise(-696,z)+10-ahd)<.06,'La Trobe contour '+z)
 assert.equal(rise(-696,-64),5)
 assert.equal(rise(-696,400),19)
+for(const [z,ahd] of [[-793,24],[-253,15],[-145,12],[-47,12],[29,16],
+  [126,21],[259,26],[289,27],[674,15],[738,13]])
+  assert.ok(Math.abs(rise(-464,z)+10-ahd)<.06,'Lonsdale contour '+z)
 assert.equal(rise(-464,-64),2)
 assert.equal(rise(-232,-64),0)
 assert.equal(rise(0,350),5)
@@ -909,7 +912,7 @@ assert.equal(rise(232,-520),0)
 assert.equal(rise(0,-296),0)
 assert.ok(rise(-464,-992)>18&&rise(-464,400)>12)
 assert.ok(rise(-232,-992)>17&&rise(0,-760)>13)
-for(const [x,from,to] of [[-689,-955,858],[-689,858,-955],[-457,-955,396],[-457,396,-955],
+for(const [x,from,to] of [[-689,-955,858],[-689,858,-955],[-457,-955,858],[-457,858,-955],
   [-225,-949,-320],[-225,-320,-949],[7,-930,-420],[7,-420,-930],[239,-935,-545],[239,-545,-935]]){
   const dir=Math.sign(to-from)
   motor.reset([x,-19.19+rise(x,from),from])

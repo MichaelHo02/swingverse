@@ -2,7 +2,7 @@
 // See README.md for the exact WFS query, vintage and attribution.
 import {readFileSync,writeFileSync} from 'node:fs'
 const rows=[-745,-696,-636,-580,-520,-464,-408,-350,-296,-232,-174,-116,-58,0,58,115,175,232]
-const columns=[-1100,-1000,-900,-830,-760,-735,-690,-620,-570,-559,-520,-483,-405,-350,-296,-240,-182,-120,-114,-64,-12,0,84,106,168,192,230,300,350,383,400,409,435,460,485,515,570,632,696,760,813,864,985]
+const columns=[-1100,-1000,-900,-830,-793,-760,-735,-690,-620,-570,-559,-520,-483,-405,-350,-296,-253,-240,-182,-145,-120,-114,-64,-47,-12,0,29,84,106,126,168,192,230,259,289,300,350,383,400,409,435,460,485,515,570,632,674,696,738,760,813,864,985]
 const southRows=[500,522,565,610,650,690,735,780,820,860,900,950,1000,1050,1100,1150]
 const southColumns=[-900,-830,-760,-700,-650,-600,-550,-500,-450,-405,-360,-330,-314,-298,-282,-265,-250,-230,-185,-145,-110,-70,0,84,168,230,300,400,515,632,760,864,985]
 const all=rows.concat(southRows)
@@ -22,6 +22,19 @@ for(const {geometry:g,properties:{altitude:h}} of features){
     }
     last=[x,z]
   }
+}
+// Compare the checked-in playable surface (including landings and slope
+// limits) with the original crossings, without rewriting the survey.
+if(process.argv.includes('--audit')){
+  const {elevation}=await import('../../src/melbourne/grade.js')
+  for(const [name,x] of [['La Trobe',-696],['Lonsdale',-464],['Bourke',-232],['Collins',0],['Flinders',232]]){
+    const crossings=cuts[rows.indexOf(x)].filter(([z])=>z>=-955&&z<=858)
+    if(!crossings.length)throw Error('Missing street contours at '+x)
+    const errors=crossings.map(([z,h])=>Math.abs(elevation(x,z)+10-h))
+    const mean=errors.reduce((a,b)=>a+b)/errors.length
+    console.log(name,errors.length,'crossings, mean absolute error',mean.toFixed(3),'m, max',Math.max(...errors).toFixed(3),'m')
+  }
+  process.exit(0)
 }
 const samples=all.map((x,i)=>{
   const axis=i<rows.length?columns:southColumns
