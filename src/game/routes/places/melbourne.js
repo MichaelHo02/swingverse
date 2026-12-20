@@ -1,4 +1,7 @@
 export const places=[
+  ['Show Court 2',861.77,-960.37,'sight',3],
+  ['Show Court 3',844.42,-1080.73,'sight',3],
+  ['Western Courts',744,-1007,'area',2],
   ['Rod Laver Arena',1000,-1060,'sight',1],
   ['Margaret Court Arena',910.62,-1013.64,'sight',2],
   ['Enterprize Park',273,482,'area',2],

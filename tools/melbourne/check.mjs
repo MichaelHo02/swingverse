@@ -1,3 +1,4 @@
+import {westernBanks,parkPoint,courtWalks,shelterLine} from '../../src/melbourne/parkWalks.js'
 import {parliamentCuts} from '../../src/melbourne/stationCuts.js'
 import {springZ,springLane} from '../../src/melbourne/spring.js'
 import northbank from '../../src/melbourne/northbank.json' with {type:'json'}
@@ -305,7 +306,8 @@ const landings=[
   [31,-325,9.76],[31,-363.5,59.5],
   [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
   [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795],
-  [1040.58,-1038.33,26.2],[910.62,-1013.64,19.25]
+  [1040.58,-1038.33,26.2],[910.62,-1013.64,19.25],
+  [...parkPoint(-144,55),.5],[...parkPoint(-72,153),.5],[...parkPoint(-182,105),.5]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -331,10 +333,23 @@ for(const yaw of [-1.6,1.6]){
   }
   assert.ok(frames>30&&peak>10&&Math.abs(motor.position.x-1000)>65,'arena exit '+[yaw,frames,peak,motor.position.x])
 }
-for(const route of [[[848.84,-1001.27],[903.21,-951.07]],[[1091.58,-1038.3],[1068.97,-995.96]]]){
+for(const route of [...courtWalks,shelterLine.slice(0,4),[[1091.58,-1038.3],[1068.97,-995.96]]]){
   followPath(route,-19.2,-19.2)
-  followPath(route.reverse(),-19.2,-19.2)
+  followPath(route.slice().reverse(),-19.2,-19.2)
 }
+for(const [u,v,side] of [[-147,55,1],[-75,153,-1]]){
+  const path=[37,25,17,7].map(d=>parkPoint(u+d*side,v))
+  followPath(path,-19.2,-18.7)
+  followPath(path.reverse(),-18.7,-19.2)
+}
+for(const [,u,v] of westernBanks){
+  const path=[15.4,8,-8,-15.4].map(d=>parkPoint(u+1.2,v+d))
+  followPath(path,-19.2,-19.2)
+  followPath(path.reverse(),-19.2,-19.2)
+  const [x,z]=parkPoint(u,v)
+  assert.ok(at(x,-18.45,z).some(s=>s.h===.94))
+}
+console.log('Both show court tunnels and ten Western Courts entrances checked')
 console.log('Melbourne Park court, two swing exits and both entrance plazas checked')
 assert.equal(land(305,-361),'ground')
 assert.equal(at(305,-18.9,-361).length,0,'square remains open')

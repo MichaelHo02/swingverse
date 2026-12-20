@@ -204,13 +204,23 @@ The council survey fixes the administration block at 36.5 by 18.25 m with a 14.5
 
 ## Melbourne Park
 
-The 2023 footprint of structure 812708 includes both arena bowls. Its upper slice sits just 14 m above the recorded structure base. A flat extrusion hides both roof profiles and cuts off the concourses. The model replaces 189 strips at five heights from 812708, 812707, 806906 and 819312. Keep the adjacent show court (900225) and bridge (805343). When updating the survey, recheck the height and position filter in `melbournePark.js`.
+The 2023 footprint of structure 812708 includes both arena bowls. Its upper slice sits just 14 m above the recorded structure base. A flat extrusion hides both roof profiles and cuts off the concourses. The model replaces 189 strips at five heights from 812708, 812707, 806906 and 819312. The adjacent show court (900225) has a separate replacement. Keep the bridge (805343). When updating the survey, recheck the height and position filter in `melbournePark.js`.
 
 The main axes come from the entry annexe and bowl. [COX](https://www.coxarchitecture.com.au/project/rod-laver-arena-redevelopment/) and [Inhabit](https://inhabitgroup.com/project/melbourne-park-rod-laver-arena/) informed the glazed entry and overhanging roof. Rod Laver Arena is in [tennis mode](https://ausopen.com/articles/news/concert-tennis-mode-transformation-rod-laver-arena) with the roof open, a blue sunken court, a net and stepped stands. The nominal 3 m court wall is scaled from the Australian Open description. The 24 m fixed roof, trusses, panel travel, seating and entrance positions are approximate. Land from above and swing back out through the central opening. Public doors are decorative.
 
 Margaret Court Arena uses [Aurecon’s roof design](https://www.aurecongroup.com/projects/property/margaret-court-arena) and [Australian Steel Institute panel dimensions](https://www.steel.org.au/what-we-do/case-studies/margaret-court-arena%2C-melbourne/). Two 57 × 32 m panels sit 1.25 m above a copper-coloured surround. The roofs are static. The west plaza and arena angle follow the shared footprint approximately.
 
-The motor checks land on both roofs and the court, swing in both directions from beside the net, then walk each forecourt both ways. The eastern annexe extends beyond the current playable boundary. The connecting decks, landscaped approaches and remaining show courts need a separate survey pass.
+The motor checks land on both roofs and the court, swing in both directions from beside the net, then walk each forecourt both ways. The eastern annexe extends beyond the current playable boundary. The connecting decks and eastern approaches need a separate survey pass.
+
+### Show courts and western walks
+
+Structure 900225 has a 65 × 50 m outer ring around an approximately 45 × 29 m opening. It matches [Show Court 3](https://mapcarta.com/37782670) within a metre. Its 42 extruded strips are replaced by stepped stands and a playable court. [Show Court 2](https://mapcarta.com/37782668) sits west of Margaret Court Arena on the shared survey site. The west plaza is narrower here so spectators can pass between the arena and the stands.
+
+The [AO26 map](https://ausopen.com/sites/default/files/2026-01/ao26_transport-map.pdf) locates the Western Courts in rows. The labels for Courts 3 and 2 lie near (483, 255) and (421, 302) in PDF points. On the local court axes anchored at Rod Laver these become (−147, 55) and (−75, 153) metres. Each PDF point down the page adds approximately 1.55 m along the court, and each point left adds 1.58 m across it. The ten court centres in `parkWalks.js` are rounded to fit this layout and the older grandstand positions. The [precinct map](https://www.melbournepark.com.au/wp-content/uploads/2025/03/MOP07-Precinct-Map-v9.pdf) guides the approaches. The gates, paths, seating, kiosks, planting and tunnels are illustrative. The ground-level walks do not yet model the raised concourse system.
+
+Council structure 806905 is classified as a tram stop. Its 12 extruded strips are replaced by an open 3 m shelter. The centreline follows the bends of the footprint. The approach connects to the western walk. [Route 70](https://transport.vic.gov.au/route/timetable/940/70-waterfront-city-docklands-wattle-park) serves the precinct. This segment still needs a track connection and service, and the shelter treatment and supports are estimates.
+
+The motion checks walk the sheltered approach, shared path network, both show court tunnels and both side openings of all ten Western Courts in each direction. A separate check confirms the nets have collision. Recheck the walks when changing the court spacing or the posts beside the gates.
 
 ## Parliament Gardens
 
@@ -286,7 +296,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, square, cathedral, platforms, Young & Jackson and two metro entrances | Refine the heritage façades and station rail approaches |
 | Southbank and Yarra | Three custom towers, Princes, Evan Walker and Sandridge bridges, Ponyfish Island, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
-| Melbourne Park | Rod Laver Arena, Margaret Court Arena, tennis court, seating, two entrance plazas | Connecting decks, show courts, landscaping and eastern boundary |
+| Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths and entrance plazas | Connecting decks, exact stand profiles, Garden Square landscaping and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, rail approaches and Hamer Hall forecourt |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |
