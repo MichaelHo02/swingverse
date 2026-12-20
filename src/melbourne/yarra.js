@@ -1,3 +1,4 @@
+import {exhibitionQuay} from './exhibitionQuay.js'
 import {spencer,spencerBridge} from './spencer.js'
 import {kings} from './kingsProfile.js'
 import {kingsBridge} from './kings.js'
@@ -232,6 +233,7 @@ export function waterfront(ctx,blocks){
   promenade(ctx,bank,bridges)
   gardens(ctx,bank)
   northbank(ctx,bank)
+  exhibitionQuay(ctx,bank)
   alleyJetty(ctx,bank)
   flindersWalk(ctx,bank)
   afloat(ctx,bank)

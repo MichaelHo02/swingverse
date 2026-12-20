@@ -1,3 +1,4 @@
+import {stage} from '../../src/melbourne/exhibitionQuay.js'
 import {fleetDial} from '../../src/melbourne/olderfleet.js'
 import {signalPosts,signalLights} from '../../src/melbourne/signals.js'
 import {avenues,crossings} from '../../src/melbourne/streets.js'
@@ -423,6 +424,20 @@ for(const route of [
 }
 console.log('North bank 29 bicycle rails, pier clearance and four aisles checked')
 // Cross the transition where the survey deck projects over game water.
+{
+  const atStage=(x,z)=>{
+    const [u,,v]=stage.world(x,0,z)
+    return [u,v]
+  }
+  const path=[atStage(5,0),atStage(0,0),atStage(0,2),atStage(0,8.4),atStage(0,32)]
+  followPath(path,-19.2,-21.54)
+  followPath(path.reverse(),-21.54,-19.2)
+  for(const z of [9,17,32]){
+    assert.equal(land(...atStage(0,z)),'ground')
+    assert.equal(land(...atStage(-4,z)),'swim')
+  }
+}
+console.log('Exhibition Centre boarding stage, stair return and adjacent water checked')
 const basinWalk=[[296,408],[301.4,408.8],[314.65,406.9],[327.2,405.1],[325.6,396],[323.4,381]]
 for(const path of [basinWalk,basinWalk.slice().reverse()])followPath(path,-19.2,-19.2)
 for(const [x,z] of [[307,409.4],[315,408.2],[325,406.4]]){

@@ -672,6 +672,14 @@ The hall is closed and still needs its curved roof and western connection.
 Check `visual.mjs --paint exhibitionEntry exhibitionBlade exhibitionRiver exhibitionWalk`.
 Movement tests cover seven landings and the walk beneath the canopies.
 
+The same river photographs guide 135 m of timber fenders, moorings
+and planted seating along the Vicmap bank. Nearby 1 m and 2 m
+contours (Vicmap UFIs 236169, 236102, 455336) do not resolve the
+retaining face or tide. The boarding stage, 13 steps, tree spacing
+and freeboard are estimates. The stage meets the existing guardrail
+opening. Tests cover walking both ways and falling into open water.
+Check `visual.mjs --paint wharfDeck wharfWall wharfLanding wharfAerial`.
+
 ## North Wharf
 
 The 2023 survey predates the new towers on the former convention centre site. The old footprint is unsuitable for filling this gap. Fit [LIV Aston](https://fkaustralia.com/project/liv-aston/) and [7 Spencer](https://fkaustralia.com/project/7-spencer-street/) between the viaduct, Spencer Street, Little Dock Road and the hotel. The [office completion notice](https://www.daibiru.co.jp/english/news/2026/0423/) confirms 21 above-ground levels. The stepped office roof, fluted corners, staggered bronze residential bays, planting and arcade are procedural interpretations. The 112 m residential model and estimated 91 m office model use approximate boundaries and setbacks. The connecting path is open in both directions. Private interiors are omitted.
