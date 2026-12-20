@@ -1,3 +1,5 @@
+import {signalPosts,signalLights} from '../../src/melbourne/signals.js'
+import {avenues,crossings} from '../../src/melbourne/streets.js'
 import {petitionPoint} from '../../src/melbourne/burston.js'
 import mallSurvey from '../../src/melbourne/mallFurniture.json' with {type:'json'}
 import {terracePoint} from '../../src/melbourne/centrepiece.js'
@@ -897,6 +899,25 @@ for(const [u,v] of [[-124,-10],[-112,-11],[-136,-9],[-123,3],[-125,-23]]){
   assert.ok(surface&&Math.abs(surface.point.y+19.131)<.001,'Garden Square grass '+[x,z])
 }
 const treeMeshes=scene.children.filter(m=>m.name==='Melbourne street trees')
+const posts=signalPosts(avenues,crossings)
+assert.equal(posts.length,140)
+const signalMesh=scene.getObjectByName('CBD signal posts')
+const faceRay=new Raycaster(new Vector3(),new Vector3())
+const codes=new Set()
+signalLights({signal(x,y,z,dx,dz,sx,sz){
+  const key=[x,z,dx,dz].join()
+  assert.ok(!codes.has(key),'duplicate signal '+key)
+  codes.add(key)
+  assert.ok(Math.abs(x-sx)>=9.7&&Math.abs(z-sz)>=9.7,'signal outside traffic')
+  faceRay.ray.direction.set(-dx,0,-dz)
+  for(const h of [-.32,0,.32]){
+    faceRay.ray.origin.set(x+.4*dx,y+h,z+.4*dz)
+    const hit=faceRay.intersectObject(signalMesh)[0]
+    assert.ok(hit&&Math.abs(hit.distance-.413)<.006,'signal lens '+[x,z,h])
+  }
+}},posts)
+assert.equal(codes.size,280)
+console.log('Hoddle Grid signal posts and 840 lens positions checked')
 assert.equal(treeMeshes.length,30,"street tree tiles")
 for(const mesh of treeMeshes){
   mesh.geometry.computeBoundingBox()

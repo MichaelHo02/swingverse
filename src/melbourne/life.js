@@ -1,3 +1,4 @@
+import {signalPosts,signals,signalLights} from './signals.js'
 import {williamStops} from './william.js'
 import {platforms,centre,elizabethStops} from './trams.js'
 import {hallLevel} from './hamerWalk.js'
@@ -338,6 +339,8 @@ export function pedestrianRise(x,z){
 }
 
 export function life(ctx){
+  const posts=signalPosts(avenues,crossings)
+  signals(ctx,posts)
   ctx.mapBlocks=walks(ctx.low,ctx.shapes)
   ctx.crowdTiers=low=>low?CROWD.low:CROWD.high
   ctx.mapTraffic=traffic(ctx.low)
@@ -349,6 +352,7 @@ export function life(ctx){
   const streets=Object.create(ctx,{elevation:{value:elevation}})
   sidewalk(Object.create(ctx,{elevation:{value:(x,z)=>elevation(x,z)+pedestrianRise(x,z)}}))
   const lights=optics()
+  signalLights(lights,posts)
   const cars=fleet(streets,[],lights)
   lights.build(ctx)
   const trams=ctx.movers

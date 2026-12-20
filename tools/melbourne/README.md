@@ -67,6 +67,20 @@ The statistics report generic building and nearby shopfront geometry within six 
 
 `life.js` builds left-hand circuits for the island traffic solver and supplies the shared fleet and sidewalk renderers. Walking routes split around obstacles. `yarra.js` uses the same bank samples for the quays and swimming boundary. The island river shader reflects Melbourne building silhouettes. Bridge decks provide a solid floor over the water.
 
+### Hoddle Grid traffic signals
+
+[The 2018 Bourke and Swanston intersection](https://commons.wikimedia.org/wiki/File:Bourke_Street_Swanston_Street_intersection_2018-04-08.jpg)
+shows black signal cases, pale borders and poles just behind the kerb.
+Use the existing council-derived game road grid and its street-name posts.
+Each of the 35 inner junctions gets four corner poles and eight heads.
+The island optics shader uses the same `phase` function as Melbourne cars
+and trams. Its 30 second cycle shows green for 10.7 s and amber until 12.9 s.
+This approximates the traffic program in the simulation. Pole positions,
+street furniture colours and cycle lengths are not a VicRoads signal survey.
+Spring and Spencer need individual treatments at their irregular approaches.
+Test all 840 lens centres and inspect the same crossing at two phases with
+`visual.mjs --paint bourkeSignal bourkeChange collinsSignal`.
+
 ## Attribution
 
 Terrain derived from [Vicmap Elevation, 1 to 5 metre contours for metropolitan Melbourne](https://discover.data.vic.gov.au/dataset/vicmap-elevation-contour-line-1-to-5-metres-covering-metropolitan-melbourne), © State of Victoria, Department of Transport and Planning, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contours have been projected, interpolated and adjusted for gameplay.
