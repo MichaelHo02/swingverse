@@ -1,3 +1,4 @@
+import {terracePoint} from '../../src/melbourne/centrepiece.js'
 import {williamStops} from '../../src/melbourne/william.js'
 import fedFurniture from '../../src/melbourne/fedFurniture.json' with {type:'json'}
 import {elizabethStops,platforms,centre as swanCentre} from '../../src/melbourne/trams.js'
@@ -603,7 +604,7 @@ const landings=[
   [31,-325,9.76],[31,-363.5,59.5],
   [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
   [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795],
-  [1040.58,-1038.33,26.2],[910.62,-1013.64,19.25],
+  [...parkPoint(-86,-80),16.1],[1040.58,-1038.33,26.2],[910.62,-1013.64,19.25],
   [...parkPoint(-144,55),.5],[...parkPoint(-72,153),.5],[...parkPoint(-182,105),.5],
   [262,190,6.124],[194.5,347.9,17.5],[-185,-161,37.7],[441.58,-607.03,11.5],[-251,-1119,8.6]
 ]
@@ -804,6 +805,25 @@ for(const [x,z] of [[304,412],[309,413],[306,400]]){
   probe.ray.origin.set(x,0,z)
   assert.equal(probe.intersectObject(road).length,0,"William Street beyond Flinders "+[x,z])
 }
+const cp=scene.getObjectByName('Centrepiece')
+for(const [u,v,h] of [[-86,-80,16.1],[-72,-86,16.1],[-116,-77,16.1],[-132,-74,7.8]]){
+  const [x,z]=parkPoint(u,v),y=h-19.2
+  probe.ray.origin.set(x,42,z)
+  const hit=probe.intersectObject(cp)[0]
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(hit&&Math.abs(hit.point.y-y)<.04,'Centrepiece roof '+[x,z])
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Centrepiece landing '+[x,z])
+}
+for(const u of [-4.4,0,4.4]){
+  const path=[-3,0,9.9,20.5,29].map(d=>terracePoint(d,u))
+  followPath(path,-19.2,-13.8)
+  followPath(path.reverse(),-13.8,-19.2)
+}
+const cpPath=[parkPoint(-99,-30),terracePoint(-2),terracePoint(10),terracePoint(38)]
+followPath(cpPath,-19.2,-13.8)
+followPath(cpPath.reverse(),-13.8,-19.2)
+console.log('Centrepiece roof and Garden Square stairs checked')
 const lawn=scene.getObjectByName('Western Courts')
 for(const [u,v] of [[-124,-10],[-112,-11],[-136,-9],[-123,3],[-125,-23]]){
   const [x,z]=parkPoint(u,v)

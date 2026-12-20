@@ -40,3 +40,8 @@ const squareWalks=[
   [[-94,6],[-87,6]]
 ].map(path=>path.map(([u,v])=>parkPoint(u,v)))
 courtWalks.push([shelterLine.at(-1),squareWalks[0][0]],...squareWalks)
+// Garden Square's upper path runs past the planted wedge on the precinct plan.
+courtWalks.push(...[
+  [[-158,-20],[-146,-45],[-119,-62],[-105,-62],[-100,-47],[-99,-30]],
+  [[-100,-47],[-97,-41],[-99,-30]]
+].map(path=>path.map(([u,v])=>parkPoint(u,v))))

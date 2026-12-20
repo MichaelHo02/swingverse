@@ -1,3 +1,4 @@
+import {centrepiece} from './centrepiece.js'
 import {westernBanks,courtWalks,shelterLine,parkPoint,parkYaw as axis} from './parkWalks.js'
 import {chamfer,edges} from '../island/landmarks/kit.js'
 import {lettering} from '../world/bridge/landing/relief.js'
@@ -233,6 +234,7 @@ function margaretCourt(b,block,solid,low){
 // Roof slices of 812708 cover both venues. Exclude just the five heights
 // in this cluster, retaining the separate bridge.
 export const arenas=[
+  centrepiece,
   {name:'Rod Laver Arena',at:[1000,-1060],build:rodLaver,
     contains:(x,z,h)=>x>830&&x<1080&&z> -1150&&z< -935&&[5,9,14,14.5,19].includes(h),
     mirror:[[1000,-1060,126,112,24,axis]]},

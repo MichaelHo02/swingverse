@@ -741,7 +741,24 @@ wraps around the grass to the arena. Both feed the spectator system. Run
 the motor along each route in both directions and across both lawn axes.
 Inspect `tennisPlan gardenCourt gardenGate gardenLawn`. Eight trees, seats
 and two signs are illustrative. The older kiosks are on the Western Courts
-promenade. The eastern stairs and event installations remain open.
+promenade. Temporary event installations remain open.
+
+### Centrepiece and the Central Terrace
+
+Council structure 900868 gives levels of 5.4, 6.2, 7.8 and 16.1 m.
+The two simplified plan outlines follow the court axes. [NH Architecture’s
+project photos](https://nharchitecture.net/blog/projects/centrepiece/)
+guide the polished concrete return, metal panels, dark glazing and stair
+rail divisions. The precinct map places the triangular planting beds and
+two spectator paths between the grass circle and the building.
+The central landing, 32 rises to the 5.4 m terrace, 14 m stair width,
+canopy and door layout are estimates. The interior, event fitout,
+Tennis HQ and connections past the eastern boundary remain open.
+
+Check `centreSteps centreSign centrePlan centreEntry` with `--paint`.
+The motor traverses all three stair lanes, reaches the entrance from the
+square and returns. Four landing checks compare the controller with the
+visible roof surface.
 
 ## Exhibition Street to Melbourne Park
 
@@ -1028,7 +1045,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, Federation Square with two surveyed riverside pavilions, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
 | Southbank and Yarra | Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
-| Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn and spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Garden Square eastern stairs and eastern boundary |
+| Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn, spectator paths and Centrepiece terrace stairs, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Tennis HQ and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane and The Causeway | Remaining south frontage outside Melbourne Walk, finer roof ornament and platform layouts |
