@@ -1526,7 +1526,7 @@ for(const [x,from,to] of [[-689,-955,858],[-689,858,-955],[-457,-955,858],[-457,
   assert.ok(Math.abs(motor.position.z-to)<1.1,'graded street walk '+motor.position.toArray())
 }
 // Check north–south grades on the traffic lanes beside the tram grid.
-for(const [name,z,end] of [['Elizabeth',-57,-235],['Russell',-521,218],['Spring',-992,218]])
+for(const [name,z,end] of [['Elizabeth',-57,-235],['Russell',-521,218],['Spring',-992,218],['William',407,215],['Queen',175,215]])
 for(const [from,to] of [[-700,end],[end,-700]]){
   const dir=Math.sign(to-from)
   motor.reset([from,-19.19+rise(from,z),z])

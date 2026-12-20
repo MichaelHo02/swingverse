@@ -963,6 +963,14 @@ fell from 1.405 to 0.319 m (maximum 0.849 m). Collins improved to 1.118 m.
 The 918 m motor route runs from x −700 to 218 and back. The historical
 contours and level crossings constrain the last metres near Flinders.
 
+Queen and William use longitudinal interpolation between historical contour
+crossings away from the major east–west intersections. The corrections taper
+across adjacent kerbs. Mean absolute error on William fell from 1.291 to
+1.189 m across 28 crossings and on Queen from 1.380 to 1.341 m across 23.
+Both retain a 7 m maximum at the low end because of the 10 m AHD floor.
+The motor traverses 915 m each way on each street. Inspect
+`williamGrade williamRise queenGrade queenClimb`.
+
 The eight Russell Road Segment bounds (20153 down to 20146) guide
 83 surveyed trees. The 32 median trunks have grates aligned with
 Russell Street, with the last tree clear of the traffic turnaround.

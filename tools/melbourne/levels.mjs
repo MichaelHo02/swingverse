@@ -61,6 +61,23 @@ const samples=all.map((x,i)=>{
   })]
 })
 const levels=samples.slice(0,rows.length)
+// Reconcile longitudinal and transverse contours on the western descent.
+// Leave major intersections on the east-west profile and fade corrections
+// across the kerbs so neighbouring blocks keep their original elevations.
+for(const [name,centre,east,west] of [['Queen',168,126,230],['William',400,350,435]]){
+  const line=crossCuts[transverse.findIndex(([street])=>street===name)].sort(([a],[b])=>a-b)
+  for(const [x,row] of levels){
+    if(x<line[0][0]||x>58||x%232===0)continue
+    const k=line.findIndex(([v])=>v>=x)
+    if(k<=0)throw Error('Missing '+name+' contours at '+x)
+    const [a,h]=line[k-1],[b,t]=line[k]
+    const delta=h+(t-h)*(x-a)/(b-a)-row[columns.indexOf(centre)]
+    for(const [j,z] of columns.entries()){
+      const weight=Math.max(0,Math.min(1,(z-east)/(centre-15-east),(west-z)/(west-centre-15)))
+      if(weight)row[j]=Math.round(10*(row[j]+weight*delta))/10
+    }
+  }
+}
 const south={columns:southColumns,levels:samples.slice(rows.length)}
 console.log(levels.length*columns.length+southRows.length*southColumns.length,'samples from',cuts.flat().length,'crossings')
 writeFileSync(new URL('../../src/melbourne/levels.json',import.meta.url),
