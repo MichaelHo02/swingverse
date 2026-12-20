@@ -135,6 +135,8 @@ export function walks(low,shapes){
   for(const s of [-1,1]){
     for(const [a,c] of [[331,590],[640,898],[939,1090]])add(a,-298+s*12.45,c,-298+s*12.45,9,.81)
   }
+  // Macarthur Street edge of Gordon Reserve.
+  add(-116,-1076,-70,-1030,10,.52)
   add(447,-80.5,535,-80.5,6,1.05)
   add(504,-168,504,-10,11,1.25)
   add(308.6,325,310.4,375,7,.65)

@@ -450,6 +450,26 @@ for(const cut of parliamentCuts){
 }
 assert.ok(at(-433.35,rise(-433.35,-1015.2)-9,-1015.2).some(s=>s.grip),'lift roof')
 console.log('Parliament Station five stair returns, excavations, treads and lift roof checked')
+{
+  const spray=scene.getObjectByName('Stanford Fountain spray')
+  const pos=spray.geometry.attributes.position
+  ctx.advance(1)
+  const start=pos.getY(0)
+  ctx.advance(1.3)
+  assert.ok(Math.abs(pos.getY(0)-start)>.01)
+  for(const [x,z,h] of [[-97.21,-1027.11,4.94],[-110.91,-1012.37,3.82],[-67.16,-1015,6.9]]){
+    assert.ok(at(x,.8+h-.1,z).some(s=>Math.abs(s.maxY-.8-h)<.01),'Gordon Reserve '+x)
+  }
+  const loop=Array.from({length:33},(_,i)=>[-97.65+10.74*Math.cos(i*Math.PI/16),-1027.1+10.74*Math.sin(i*Math.PI/16)])
+  for(let x=-116;x<=-70;x++){
+    probe.ray.origin.set(x,10,x-960)
+    assert.ok(probe.intersectObject(park).some(hit=>Math.abs(hit.point.y-.855)<.005),'Macarthur pavement '+x)
+  }
+  followPath(loop,.8,.8)
+  followPath(loop.reverse(),.8,.8)
+}
+console.log('Gordon Reserve fountain spray, plinths and both directions of the circular path checked')
+
 for(const [name,x,z,h] of [['Rodda Lane',-723,-348,.014],['West End Lane',-736,821,.014],
   ['Treasury Place',33,-1095,.035],['Albert Street',-468,-1022,.035]]){
   probe.ray.origin.set(x,50,z)

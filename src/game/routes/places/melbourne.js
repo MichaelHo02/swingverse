@@ -79,6 +79,7 @@ export const places=[
   ['Chinatown',-350,-441,'area',1],
   ['Elizabeth Street',-394,-64,'area',2],
   ['Swanston Street',-545,-296,'area',2],
+  ['Gordon Reserve',-97.21,-1027.11,'area',2],
   ['Parliament Station',-211.79,-980.81,'sight',2],
   ['Parliament House',-236,-1053,'sight',1],
   ['Tianjin Garden',-369.35,-996.32,'area',2],
