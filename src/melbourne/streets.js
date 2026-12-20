@@ -1,3 +1,4 @@
+import {lonsdaleTree,treePit} from './lonsdale.js'
 import {batmanAvenue} from './batman.js'
 import {outsideStairs} from './stationCuts.js'
 import {springBends,springZ} from './spring.js'
@@ -60,9 +61,11 @@ function canopy(ctx,street){
   // Neighbouring trees share a mesh. Distant blocks use a single crown.
   for(let k=0;k<trees.length;k+=120){
     const b=new Batch()
-    for(const [x,original,r] of trees.slice(k,k+120)){
+    for(const [originalX,original,r] of trees.slice(k,k+120)){
       // Keep trunks clear of the moving traffic and the track pair.
-      let z=original
+      const [x,along,median]=lonsdaleTree(originalX,original)??[originalX,original]
+      let z=along
+      if(median)treePit(b,x,street+.125,z,ctx.low)
       if(x> -440&&x< -268&&Math.abs(z+992)<14){
         const side=Math.sign(z-springZ(x))
         const edge=springZ(x,side*9.55)+side*.83

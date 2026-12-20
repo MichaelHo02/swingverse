@@ -1,3 +1,5 @@
+import {lonsdaleTree} from '../../src/melbourne/lonsdale.js'
+import streetTrees from '../../src/melbourne/trees.json' with {type:'json'}
 import {collectSolids} from './solids.js'
 import {treasuryWalks} from '../../src/melbourne/treasuryWalks.js'
 import {gardenWalks} from '../../src/melbourne/flagstaffWalks.js'
@@ -112,6 +114,13 @@ function checkRoute(x,z,extra=0){
   assert.equal(hits.length,0,'blocked route at '+[x,z])
   if(ctx.waterAt(x,z))assert.ok(at(x,y-.6,z).some(s=>s.tag==='bridge'),'unbridged route at '+[x,z])
 }
+const lonsdaleTrees=streetTrees.map(p=>lonsdaleTree(...p)).filter(Boolean)
+assert.equal(lonsdaleTrees.length,186)
+assert.equal(lonsdaleTrees.filter(t=>t[2]).length,47)
+for(const [x,z,median] of lonsdaleTrees){
+  assert.ok(median?x===-464:Math.abs(x+464)>=10.69)
+  if(median)assert.ok(Math.abs((z+992)%232-116)<=95,'median crossing '+z)
+}
 for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
   assert.ok(fleet.cars.length>0)
   const pos=new Float32Array(fleet.cars.length*4)
@@ -124,6 +133,12 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
     for(let i=0;i<pos.length;i+=4){
       const x=pos[i],z=pos[i+1]
       checkRoute(x,z)
+      if(Math.abs(x+464)<14&&z>=-980&&z<=852){
+        for(const [a,b,median] of lonsdaleTrees){
+          if(Math.abs(z-b)>3.8)continue
+          assert.ok(Math.abs(x-a)>(median?2:1.45),'Lonsdale tree clearance '+[x,z,a,b])
+        }
+      }
       if(x>=292&&x<=536&&Math.abs(z-862)<12)
         assert.ok(Math.abs(z-862)>7.5,"Spencer boarding island clearance "+[x,z])
       if(x> -440&&x< -268&&Math.abs(z+992)<14){
@@ -561,6 +576,15 @@ assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
 const road=scene.getObjectByName('Graded roads')
 road.material.side=DoubleSide
 const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+const treeMeshes=scene.children.filter(m=>m.name==='Melbourne street trees')
+for(const [x,z,median] of lonsdaleTrees){
+  if(!median)continue
+  const y=rise(x+.5,z)-19.2+.125
+  probe.ray.origin.set(x+.5,y+1,z)
+  const hit=probe.intersectObjects(treeMeshes)[0]
+  assert.ok(hit&&hit.point.y>y+.045&&hit.point.y<y+.135,'Lonsdale tree grate '+z)
+}
+console.log('Lonsdale median grates and both traffic settings checked')
 const premierRoof=scene.getObjectByName("Premier Tower")
 probe.ray.origin.set(-190,260,829)
 assert.ok(Math.abs(probe.intersectObject(premierRoof)[0].point.y-227)<.02,"Premier plant roof")

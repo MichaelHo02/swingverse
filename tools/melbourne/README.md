@@ -542,6 +542,15 @@ Their maximum absolute differences are 3.52, 6.72 and 8.00 m respectively.
 
 The playable CBD grid uses a 10 m AHD floor. On La Trobe, the model descends 6.5 m from Swanston to Elizabeth and rises 14 m towards William. Two interpolated grid rows hold the library lawn and the Melbourne Central shopping floor level while the street falls about 4.3 m across the 168 m stretch past State Library Station. The station roof stays horizontal above the sloping paving. The northern passage of Melbourne Central climbs to meet the shopping floor. Elizabeth falls a further 5 m to Bourke. Flinders rises east from Federation Square. Horizontal landings protect entrances, arcade floors, railway decks and the Rialto start. Slopes are capped at 8 percent along each grid axis. Terrain, roads, tracks, traffic and movement share a triangulated surface. Run `check.mjs` to verify two-way traversals of all five avenues and Elizabeth, road and rail elevations, exposed river water and edge paving.
 
+The eight Lonsdale Street Road Segment bounds locate the Urban Forest
+rows relative to the surveyed street. The local centre ranges from
+x −468.55 to −463.35. The playable road runs at x −464, so 186 trees
+follow the straightened road with the kerb rows 10.7–13 m off centre.
+The central 47 trees sit on decorative grates clear of stop lines and
+the eastern turnaround. Grate dimensions and setback distances are
+estimates. The harness checks each grate height and both fleets over
+600 simulated seconds. Inspect `median springTurn lonsdaleKerb`.
+
 Run `node tools/melbourne/lanes.mjs /path/to/road-segment.geojson` with the council Road Segment export. Keep complete outlines with a vertex inside the playable CBD, including approaches from beyond the boundary. The extended boundary includes 397 segments. Major grid roads, Southern Cross rail infrastructure and Southbank use separate geometry. A paved outline alone does not guarantee a clear route through adjacent buildings.
 
 The street footway importer adds 1,717 council outlines after removing park duplicates, river crossings and strips already covered by the main street kit. It simplifies rings within 14 cm where the area changes by less than 3 percent. The renderer keeps polygon holes, cuts back paving that crosses traffic lanes and splits triangles to follow the ground. Bluestone and concrete colours are illustrative. Kerbs are visual and share the road movement surface. Narrow storefronts follow the road polygons on Little Lonsdale, Little Bourke, Little Collins and Flinders Lane, with bespoke frontages retained through Chinatown. These bays do not identify real tenants.
