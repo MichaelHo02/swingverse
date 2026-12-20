@@ -1,3 +1,4 @@
+import {centralWatch} from './central.js'
 import {libraryStation} from './libraryStation.js'
 import {flinders} from './flinders.js'
 import {swanston} from './swanston.js'
@@ -45,6 +46,7 @@ export const precinct=[
 ]
 export function precinctLandmarks(ctx){
   waterWall(ctx)
+  centralWatch(ctx)
   for(const {name,build} of precinct){
     const b=new Batch()
     b.push(0,STREET,0)

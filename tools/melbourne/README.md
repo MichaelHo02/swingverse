@@ -56,7 +56,7 @@ The [Melbourne Skydeck guide](https://media.journeybeyond.com.au/wp-content/uplo
 
 `arts.js` uses the landmark kit for the [Arts Centre spire](https://www.artscentremelbourne.com.au/-/media/acm/files/learn/resources/2019/laser_beak_man_visualstory_web.ashx?hash=B088A1356353CCE284CB8EDD34C90AF1376E06E9&la=en#page=7), [Hamer Hall](https://armarchitecture.com.au/projects/hamer-hall/) and the [NGV Waterwall](https://www.ngv.vic.gov.au/exhibition/waterwall/). The spire lattice and terraces are simplified and the waterwall is static. Park lawns are illustrative. The paths and trees use council locations.
 
-`north.js` models the [State Library reading room](https://www.slv.vic.gov.au/visit/our-magnificent-spaces/la-trobe-reading-room), [Melbourne Central](https://www.melbournecentral.com.au/centre-info/our-heritage) and [RMIT Storey Hall](https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/storey-hall-thirty-years). These references inform exterior geometry only. Roof and wall collisions use simplified volumes.
+`north.js` models the [State Library reading room](https://www.slv.vic.gov.au/visit/our-magnificent-spaces/la-trobe-reading-room), [Melbourne Central](https://www.melbournecentral.com.au/centre-info/our-heritage) and [RMIT Storey Hall](https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/storey-hall-thirty-years). Roof and wall collisions use simplified volumes.
 
 ## Spring Street and Treasury Gardens
 
@@ -147,6 +147,10 @@ The [dome history](https://guides.slv.vic.gov.au/slvhistory/dome) describes a 11
 
 The movement checks walk both diagonal paths, cross the plaza and take the stairs to the central desk and back. They also check the desk and monument collisions, roof landing and interior visibility.
 
+## Melbourne Central
+
+The [centre history](https://www.melbournecentral.com.au/centre-info/our-heritage) gives the 50 m Shot Tower and glass cone. The two simplified ground-floor passages connect Swanston and La Trobe streets through Shot Tower Square. The first gallery has stair access. The upper galleries and individual shops are closed. The gold watch starts at Melbourne time and runs on elapsed game time, without the hourly show. The motor tests cover both approaches, a circuit around the tower, a balcony round trip and all three watch hands.
+
 ## Map fidelity goal
 
 Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
@@ -161,6 +165,6 @@ Make the playable map recognisable from street level, in a swing and on the atla
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station interiors and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Lift lobbies, fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
-| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Franklin Street beyond the boundary, gallery access, Queen’s Hall and shopfronts |
+| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall and La Trobe tram corridor | Franklin Street beyond the boundary, gallery access, Queen’s Hall and shopfronts |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto start, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and tram approaches |

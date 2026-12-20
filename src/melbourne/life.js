@@ -141,6 +141,10 @@ export function walks(low,shapes){
   // Southern Cross concourse and the Spencer Street entrance.
   add(-214,889,-20,889,5)
   add(-208,896,-26,896,7)
+  // Melbourne Central, through the two street entrances into the square.
+  add(-644,-283,-644,-208,7,.65)
+  add(-683,-217,-616,-217,8,.65)
+  add(-621,-229,-621,-187,8,.67)
   // State Library forecourt inside the Swanston pavement.
   add(-679,-317,-590,-317,6)
   for(const s of [-1,1])add(-634.5+s*41,-313,-634.5+s*15,-341,8,.48)

@@ -1,15 +1,15 @@
+import {centre} from './central.js'
 import {forecourt} from './forecourt.js'
 import {readingRoom} from './readingRoom.js'
 // Swanston Street, either side of the pedestrian crossing at the library.
 // The octagon, cone and frontages are in the same local survey frame.
-import {rect,ngon,edges,bands,outline} from '../island/landmarks/kit.js'
+import {ngon,edges,bands,outline} from '../island/landmarks/kit.js'
 import {inset,lettering,ring} from '../world/bridge/landing/relief.js'
 import {rng} from '../world/batch.js'
 
 const stone={kind:'stone',color:0xd1ae89},cream={kind:'stone',color:0xffe2b6}
 const zinc={kind:'zinc',color:0x596675},iron={kind:'iron',color:0x243643}
 const glass={kind:'glass',color:0x31566e},light={kind:'light',color:0xffdda8}
-const brick={kind:'brick',color:0x9e4836}
 const tau=Math.PI*2
 
 function library(b,block,solid,low,interior){
@@ -103,26 +103,9 @@ function library(b,block,solid,low,interior){
   for(let j=0;j<4;j++)solid(x,16.4+j*1.1,-344,26-7*j,1.1,13)
 }
 
-function central(b,block,solid){
+function central(b,block,solid,low,interior){
   const x=-633,z=-208
-  // Leave an opening in the shopping centre roof for the shot tower.
-  for(const s of [-1,1]){
-    block(x+s*35.5,16,z,23,32,146,0x896960)
-    block(x,16,z+s*48,48,32,48,0xb09275)
-  }
-  block(x,6,z,48,12,48,0x413541)
-  b.push(x,0,z)
-  b.box(0,31,0,9.5,38,9.5,brick)
-  bands(b,rect(0,0,4.75,4.75),[23,35,46,48.6],stone,{h:.42,d:.32})
-  edges(b,rect(0,0,4.75,4.75),b=>{
-    for(const h of [26,33,40,45]){
-      inset(b,0,h,.08,1.5,3,iron)
-      ring(b,0,h+1.5,.1,.75,0,iron,12)
-    }
-    for(let i=-2;i<=2;i++)b.box(i*2,50.35,4.36,1,.9,.9,brick)
-  })
-  b.pop()
-  solid(x,31,z,9.5,38,9.5)
+  centre(b,block,solid,low,interior)
   // Open lights between the ribs reveal the brickwork through the cone.
   const at=(j,i)=>{
     const a=tau*i/32,r=24*(1-j/16)
@@ -143,10 +126,15 @@ function central(b,block,solid){
   for(const s of [-1,1]){
     b.push(x+s*47,0,z,s*Math.PI/2)
     for(let j=-8;j<=8;j++){
-      for(let y=3;y<=30;y+=5)inset(b,j*8,y,.06,7.4,3.86,glass)
-      b.box(j*8-3.95,16,.28,.46,32,.72,iron)
+      for(let y=s<0&&j===-1?8:3;y<=30;y+=5)inset(b,j*8,y,.06,7.4,3.86,glass)
+      if(s<0&&(j===-1||j===0))b.box(j*8-3.95,19,.28,.46,26,.72,iron)
+      else b.box(j*8-3.95,16,.28,.46,32,.72,iron)
     }
     b.box(0,4.6,1.15,140,.34,2.6,zinc)
+    if(s<0){
+      b.box(-8,5.39,1.28,18,1.55,2.57,iron)
+      lettering(b,'MELBOURNE CENTRAL',-8,5.39,2.61,.91,light)
+    }
     b.pop()
     const u=x+s*30
     for(let h=1;h<31;h+=5)b.box(u,h,-134.9,30,3.6,.3,glass)
@@ -154,9 +142,11 @@ function central(b,block,solid){
   // Layered entrance facing the library across Swanston Street.
   b.push(x,0,-281,Math.PI)
   for(const s of [-1,1])for(let i=0;i<6;i++)
-    b.box(s*(4+i*7),16,.12,5.8,30,.35,glass)
-  b.box(0,6.3,.73,36,3,1.7,iron)
-  lettering(b,'MELBOURNE CENTRAL',0,6.24,1.62,1.22,light)
+    b.box(s*(4+i*7),19,.12,5.8,26,.35,glass)
+  for(const s of [-1,1])for(let i=0;i<4;i++)
+    b.box(9+s*(9+i*6),2.34,.12,5.78,4.68,.35,glass)
+  b.box(9,6.3,.73,36,3,1.7,iron)
+  lettering(b,'MELBOURNE CENTRAL',9,6.24,1.62,1.22,light)
   b.pop()
 }
 

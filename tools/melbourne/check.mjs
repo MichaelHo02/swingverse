@@ -272,7 +272,14 @@ assert.ok(at(258.3,-18.9,-330).length)
 assert.ok(at(-725,-18.9,-259).length,'State Library gate')
 for(const x of [-645.3,-623.7])assert.ok(at(x,-18.8,-324).length,'mounted bronze')
 assert.ok(at(-634.5,-18.8,-313.8).length,'Barry monument')
+assert.ok(at(-633,-18.8,-208).length,'shot tower base')
+assert.ok(at(-633,29,-208).length,'shot tower crown')
 const mallPaths=[
+  ['Melbourne Central Swanston entrance',-642,-285,-642,-217],
+  ['Melbourne Central La Trobe entrance',-684,-216,-614,-216],
+  ['Shot Tower east',-620,-225,-620,-187],
+  ['Shot Tower west',-646,-225,-646,-187],
+  ['Shot Tower rear',-646,-189,-620,-189],
   ['Library north lawn',-675.5,-313,-649.5,-341],
   ['Library south lawn',-593.5,-313,-619.5,-341],
   ['Library plaza',-674,-317,-594,-317],
@@ -322,6 +329,16 @@ for(const [name,x,z,u,v] of [...lanes,...mallPaths]){
   assert.ok(remaining()<=1.5,name+' obstructed')
   assert.equal(motor.action.mode,'ground',name)
 }
+// Ascend to the first gallery, walk the balcony and return to the square.
+motor.reset([-650,-19.18,-208])
+for(let i=1;i<=260&&motor.position.z< -186;i++)motor.step(i/60,1/60,{y:1},Math.PI)
+assert.ok(Math.abs(motor.position.y+19.2-6)<.09,'gallery ascent '+motor.position.toArray())
+for(let i=1;i<=280&&motor.position.x< -619;i++)motor.step(5+i/60,1/60,{y:1},-Math.PI/2)
+assert.ok(motor.position.x>=-619&&Math.abs(motor.position.y+13.2)<.1,'gallery crossing')
+for(let i=1;i<=280&&motor.position.x> -650;i++)motor.step(10+i/60,1/60,{y:1},Math.PI/2)
+for(let i=1;i<=260&&motor.position.z> -208;i++)motor.step(15+i/60,1/60,{y:1},0)
+assert.ok(motor.position.z<=-208&&motor.action.mode==='ground','gallery return '+motor.position.toArray())
+console.log('Shot Tower Square, Melbourne Central through routes and gallery return checked')
 // Enter from Swanston, climb the full stair, then descend the stalls.
 motor.reset([-74,-19.18,-280])
 for(let j=1;j<=450&&motor.position.z< -253;j++)motor.step(j/60,1/60,{y:1},Math.PI)
@@ -364,12 +381,20 @@ for(const [x,z,height] of [[-181,-131,10.25],[-45,-132,10.25],[-63,-132,12.8],[-
 ctx.camera={position:spawn}
 ctx.advance(0)
 const interiors=scene.children.filter(m=>m.name.endsWith(' interior'))
-assert.equal(interiors.length,6)
+assert.equal(interiors.length,7)
 assert.ok(interiors.every(m=>!m.visible))
-for(const [name,x,z] of [['Royal Arcade',-173,-131],['Block Arcade',-63,-132],['The Capitol',-69,-240],['Nicholas Building',135,-263],['Young & Jackson',208.5,-267],['State Library Victoria',-634.5,-400]]){
+for(const [name,x,z] of [['Royal Arcade',-173,-131],['Block Arcade',-63,-132],['The Capitol',-69,-240],['Nicholas Building',135,-263],['Young & Jackson',208.5,-267],['State Library Victoria',-634.5,-400],['Melbourne Central',-642,-220]]){
   ctx.camera.position=new Vector3(x,-17,z)
   ctx.advance(0)
   assert.ok(scene.getObjectByName(name+' interior').visible)
+}
+for(const [unit,period] of [['hour',43200],['minute',3600],['second',60]]){
+  const hand=scene.getObjectByName('Central watch '+unit)
+  ctx.advance(0)
+  assert.ok(hand.visible)
+  const angle=hand.rotation.z
+  ctx.advance(15)
+  assert.ok(Math.abs(hand.rotation.z-angle-30*Math.PI/period)<1e-8)
 }
 console.log('Royal and Block arcade passages, Block Place, vaults, dome and interior culling checked')
 motor.reset([-43.5,-10,-313])
