@@ -1,3 +1,4 @@
+import {fragment} from './fragment.js'
 import {burston} from './burston.js'
 import fedFurniture from './fedFurniture.json' with {type:'json'}
 import {redCentre} from './redCentre.js'
@@ -62,6 +63,7 @@ function palm(b,x,z,h,r,low){
 export function gardens(ctx,bank){
   gordonReserve(ctx)
   burston(ctx)
+  fragment(ctx)
   parliamentGardens(ctx)
   treasuryPond(ctx)
   victoriaLake(ctx)

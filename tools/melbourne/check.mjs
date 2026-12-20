@@ -1047,6 +1047,19 @@ for(const [x,z,h] of [[977.43,313.70,231],[1006.89,348.09,180.4],[995,318,227.6]
   assert.ok(Math.abs(motor.position.y-y)<.04,'Melbourne Square landing '+motor.position.toArray())
 }
 console.log('Melbourne Square crowns, plant decks and podium checked')
+const fragmentRoof=scene.getObjectByName('Architectural Fragment')
+for(const u of [-1.65,0,1.35]){
+  const x=-666.2+u,z=-305,y=elevation(-666.2,z)-19.2+.08+1.08-.43*u
+  probe.ray.origin.set(x,y+2,z)
+  const hit=probe.intersectObject(fragmentRoof)[0]
+  assert.ok(hit&&Math.abs(hit.point.y-y)<.025,'Fragment stone '+[u,hit?.point.y,y])
+  motor.reset([x,y+1,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.05,'Fragment landing '+motor.position.toArray())
+}
+for(const path of [[[-676,-308],[-655,-308]],[[-655,-308],[-676,-308]]])
+  followPath(path,elevation(...path[0])-19.2,elevation(...path[1])-19.2)
+console.log('Architectural Fragment sloped cornice and library pavement checked')
 const aspireRoof=scene.getObjectByName('Aspire Melbourne')
 for(const [x,z,h] of [[-600,666,213.7],[-604,666,210.2],[-612,668,206.9],
   [-600,677,206.9],[-617,664,41.2],[-606,649,34.2],[-586,665,34.2],[-587,678,30.1]]){
