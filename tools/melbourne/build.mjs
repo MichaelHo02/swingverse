@@ -9,8 +9,8 @@ function local([lon,lat]){
   const e=(lon-144.957)*88040, n=(lat+37.81835)*111000
   return [.341*e-.94*n+11,600-.94*e-.341*n]
 }
-const bourkePlace={},aurora={},grand={}
-const outlines={'819274':aurora,'900669':grand}
+const bourkePlace={},aurora={},grand={},prima={}
+const outlines={'815445':prima,'819274':aurora,'900669':grand}
 const collins568=[],westSide=[],premier=[],rialto=[],boxes=[],decks=[],southgate=[],aquarium=[]
 // Keep the actual office outlines for the landmark kit, including roof plant.
 // Retain the hotel setbacks above the retail podium and its service lane.
@@ -84,6 +84,8 @@ if(decks.length!==68)throw Error('Expected both Flinders Street viaducts')
 if(southgate.length!==19)throw Error('Missing Southgate tower outlines')
 if(Object.keys(grand).sort().join()!=='186.8,196.3,33.8,36.3,9.1')throw Error('Missing Melbourne Grand tower')
 writeFileSync(new URL('../../src/melbourne/grand.json',import.meta.url),JSON.stringify(grand)+'\n')
+if(Object.keys(prima).sort().join()!=='244.5,253.5,36.5,43.0')throw Error('Missing Prima Pearl tier')
+writeFileSync(new URL('../../src/melbourne/prima.json',import.meta.url),JSON.stringify(prima)+'\n')
 if(Object.keys(aurora).sort().join()!=='25.1,270.2,29.7')throw Error('Missing Aurora tower')
 writeFileSync(new URL('../../src/melbourne/aurora.json',import.meta.url),JSON.stringify(aurora)+'\n')
 if(Object.keys(bourkePlace).sort().join()!=='202.6,54.1')throw Error('Missing Bourke Place tower')

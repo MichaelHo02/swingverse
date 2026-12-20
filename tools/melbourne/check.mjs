@@ -784,6 +784,19 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+const primaRoof=scene.getObjectByName('Prima Pearl')
+for(const [x,z,h] of [[620,414,253.5],[615,404,244.5],[619,425,244.5],[604,412,244.5],
+    [635,422,244.5],[613,380,36.5],[588,413,36.5],[649,407,43],[654,405,36.5]]){
+  const y=h-19.2
+  probe.ray.origin.set(x,275,z)
+  assert.ok(Math.abs(probe.intersectObject(primaRoof)[0].point.y-y)<.04,'Prima Pearl roof '+[x,z])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Prima Pearl grip '+[x,z])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Prima Pearl landing '+motor.position.toArray())
+}
+for(const path of [[[597,427],[623,445]],[[623,445],[597,427]]])followPath(path,-19.2,-19.2)
+console.log('Prima Pearl plant, bronze tower, two podium levels and frontage checked')
 const artRoof=scene.getObjectByName('ArtPlay')
 const artPoint=(u,v)=>{
   const yaw=Math.PI/2-.4139,c=Math.cos(yaw),s=Math.sin(yaw)

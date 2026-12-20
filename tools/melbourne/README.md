@@ -215,6 +215,19 @@ rialtoTwin rialtoRoof rialtoNorth`.
 The [Melbourne Skydeck guide](https://media.journeybeyond.com.au/wp-content/uploads/2022/02/00133MS-Skydeck-Experience-Guide-IN-HOUSE-PRINT.pdf) and [Multiplex project description and photos](https://www.multiplex.global/au/projects/australia-108/) informed the designs. No photography is bundled. The gold façades, starburst and glass room are stylised. Kiosks along the south bank are fictional, with solid kiosk bodies and roofs. Railings, furniture and lighting are decorative.
 
 
+### Prima Pearl
+
+City structure 815445 supplies the four outlines in `prima.json` via the
+same 2023 footprint build. The 54 original strips provide roof and swing
+contacts under the 36.5 and 43 m podiums, 244.5 m residential roof and
+253.5 m screened plant. [Architecture & Design](https://www.architectureanddesign.com.au/news/second-tallest-tower-in-melbourne-by-disegno-austr)
+describes Disegno Australia’s bronze curtain wall. The [April 2015 photograph](https://commons.wikimedia.org/wiki/File:Prima_Pearl_April_2015.jpg)
+guides the grouped lower openings and sparse upper windows. The glazing
+follows the surveyed horizontal curves with a constant profile up the
+tower. Panel spacing, mechanical screens and lobby details are illustrative.
+The motor harness tests nine roof points and both frontage directions.
+Inspect `primaRiver primaGlass primaCrown primaEntry`.
+
 ## Hamer Hall forecourt
 
 [ARM Architecture’s redevelopment photographs](https://armarchitecture.com.au/projects/hamer-hall/)
@@ -910,7 +923,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
-| Southbank and Yarra | Three custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
+| Southbank and Yarra | Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn and spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Garden Square eastern stairs and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |

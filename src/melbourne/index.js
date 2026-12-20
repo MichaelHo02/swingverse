@@ -1,3 +1,4 @@
+import {prima,primaStrip} from './prima.js'
 import {rotundaStrip} from './victoriaArt.js'
 import {aurora,auroraStrip,auroraDatum} from './aurora.js'
 import {bourkePlace,bourkeStrip,bourkeDatum} from './bourkePlace.js'
@@ -106,6 +107,7 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
 }
 
 function landmarkDatum(x,z,h){
+  if(primaStrip(x,z,h))return 0
   if(westSideStrip(x,z,h))return westDatum(z)
   if(bourkeStrip(x,z,h))return bourkeDatum
   if(auroraStrip(x,z,h))return auroraDatum
@@ -222,6 +224,7 @@ export async function city(ctx,progress){
   grand(ctx)
   bourkePlace(ctx)
   aurora(ctx)
+  prima(ctx)
   southWay(ctx)
   cityMarkings(ctx)
   // Group by position, not height. The camera can then cull whole blocks.
