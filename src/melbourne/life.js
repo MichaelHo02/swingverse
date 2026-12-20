@@ -1,0 +1,138 @@
+// The island's path solver handles phase changes, cornering and queues.
+// Melbourne drives on the left. Keep the inner lanes clear for the trams.
+import {geometry} from '../game/motion/geometry.js'
+import {Sphere} from 'three'
+import {path} from '../island/traffic/routes.js'
+import {blocks,walkway,CROWD} from '../island/traffic/people.js'
+import {sidewalk} from '../world/sidewalk.js'
+import {fleet,convoys,drive,separate} from '../world/street/fleet.js'
+import {optics} from '../world/street/light.js'
+import {walkY} from '../world/street/map.js'
+import {rng} from '../world/batch.js'
+import {avenues,crossings} from './streets.js'
+import {bank,bridges,wet} from './yarra.js'
+
+// A closed run with a round turn at each end. Points on the way are the
+// junction centres. Stop bars stand back from the crossing by 21 metres.
+function circuit(nodes,lane){
+  const points=[],stops=[]
+  for(const direction of [1,-1]){
+    const ordered=direction===1?nodes:nodes.slice().reverse()
+    for(let i=0;i<ordered.length;i++){
+      const [x,z]=ordered[i]
+      const [a,b]=ordered[i+1]??ordered[i-1]
+      const length=Math.hypot(a-x,b-z)
+      const sign=i===ordered.length-1?-1:1
+      const dx=sign*(a-x)/length,dz=sign*(b-z)/length
+      const u=x+dz*lane,v=z-dx*lane
+      if(i&&i<ordered.length-1){
+        stops.push([points.length/2,nodes.indexOf(ordered[i]),Math.abs(dz)>.7])
+        points.push(u-dx*21,v-dz*21)
+      }
+      points.push(u,v)
+      if(i===ordered.length-1)for(let j=1;j<10;j++){
+        const t=Math.PI*j/10,c=Math.cos(t)*lane,s=Math.sin(t)*lane
+        points.push(x+dz*c+dx*s,z-dx*c+dz*s)
+      }
+    }
+  }
+  return path({points,stops,band:4},nodes)
+}
+
+export function traffic(low){
+  const random=rng(3000),cars=[],paths=[]
+  function add(nodes,lane,busy=false){
+    const p=circuit(nodes,lane)
+    if(!p)throw Error('No viable traffic phase for Melbourne street')
+    p.near=busy&&!low
+    convoys(random,cars,p,false,0,p.stops.length-1,!busy,low)
+    for(const {line} of p.groups)for(let i=1;i<line.length;i++)separate(line[i],line[i-1],null)
+    paths.push(p)
+  }
+  for(const x of avenues){
+    if(x===-232)continue // Bourke Street Mall is for people and trams.
+    add(crossings.map(z=>[x,z]),x===0?7.84:6,x===0||x===232)
+  }
+  for(const z of crossings.slice(1,-1)){
+    if(z===-296)continue // Swanston Street
+    add(avenues.map(x=>[x,z]),5.8)
+  }
+  // Clarendon Street via Spencer Street Bridge.
+  add([...avenues,396,552,742,945].map(x=>[x,864]),5.6)
+  // City Road follows the bend inland past the Southbank towers.
+  add([[619,-120],[632,-16],[652,86],[671,190],[726,300],
+    [774,390],[820,480],[846,531]],4)
+  add([[360,-298],[455,-298],[563,-298]],5.5)
+  return {cars,positions:drive(paths),parked:[]}
+}
+
+export function walks(low,shapes){
+  const map=blocks({blocks:[]})
+  function file(x,z,a,b,spacing){
+    const length=Math.hypot(x-a,z-b)
+    const count=Math.max(3,Math.round(length/(low?spacing*1.7:spacing)))
+    const g=walkway(x,z,(a-x)/length,(b-z)/length,length,count)
+    const sphere=new Sphere()
+    sphere.center.set(g.center[0],walkY+.907,g.center[1])
+    sphere.radius=g.sphere.radius
+    g.sphere=sphere
+    map.file(g,Math.min(x,a)-3,Math.min(z,b)-3,Math.max(x,a)+3,Math.max(z,b)+3)
+  }
+  // Split walks around encroaching buildings and the bends in the water.
+  // Only static shapes take part, before the game adds moving vehicles.
+  const geo=geometry({shapes}),near=[]
+  function clear(x,z){
+    const solids=geo.query(x-3,z-3,x+3,z+3,near,walkY-1,walkY+2)
+    let dry=!wet(x,z)
+    for(const shape of solids){
+      if(shape.tag==='bridge'&&shape.maxY<=walkY){
+        if(geo.overlap(shape,x,z,0))dry=true
+      }else if(shape.maxY>walkY&&geo.overlap(shape,x,z,2.6))return false
+    }
+    return dry
+  }
+  function add(x,z,a,b,spacing){
+    const n=Math.ceil(Math.hypot(x-a,z-b)),dx=(a-x)/n,dz=(b-z)/n
+    let start=0
+    for(let i=0;i<=n;i++){
+      if(i!==n&&clear(x+i*dx,z+i*dz))continue
+      if(i-start>21)file(x+(start+3)*dx,z+(start+3)*dz,x+(i-4)*dx,z+(i-4)*dz,spacing)
+      start=i+1
+    }
+  }
+  for(const s of [-1,1]){
+    for(const x of avenues)for(let j=1;j<crossings.length;j++){
+      const u=x+12*s
+      add(u,crossings[j-1]+19,u,crossings[j]-19,x===0||x===-232?6:14)
+    }
+    for(const z of crossings.slice(1))for(let i=1;i<avenues.length;i++){
+      add(avenues[i-1]+19,z+12*s,avenues[i]-19,z+12*s,z===-296?6:15)
+    }
+  }
+  for(let z=-400;z<800;z+=40)add(bank(z,1)+5,z,bank(z+40,1)+5,z+40,6)
+  for(const [,x,z,a,b,w] of bridges){
+    if(w>12)continue
+    add(x,z,a,b,8)
+  }
+  return map
+}
+
+export function life(ctx){
+  ctx.mapBlocks=walks(ctx.low,ctx.shapes)
+  ctx.crowdTiers=low=>low?CROWD.low:CROWD.high
+  ctx.mapTraffic=traffic(ctx.low)
+  // The headless map checks exercise routes without the canvas atlases.
+  if(!ctx.renderer)return
+  sidewalk(ctx)
+  const lights=optics()
+  const cars=fleet(ctx,[],lights)
+  lights.build(ctx)
+  const trams=ctx.movers
+  ctx.movers=(t,p)=>{
+    // Unnumbered trams occupy the first stable slots. The engine offsets
+    // the fleet's persistent IDs by that count, even when cars are culled.
+    const list=trams(t)
+    for(const vehicle of cars(t,p,100))list.push(vehicle)
+    return list
+  }
+}

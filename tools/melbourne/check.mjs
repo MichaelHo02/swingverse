@@ -1,3 +1,6 @@
+import {createMotor} from "../../src/game/motor.js"
+import {traffic} from "../../src/melbourne/life.js"
+import {bridges} from "../../src/melbourne/yarra.js"
 import assert from 'node:assert/strict'
 import {Scene,MeshBasicMaterial,Vector3} from 'three'
 import {city} from '../../src/melbourne/index.js'
@@ -9,7 +12,7 @@ globalThis.localStorage={getItem:()=> 'melbourne'}
 assert.equal(chosenMap('',''),'melbourne')
 assert.equal(cityName('melbourne'),'Melbourne CBD')
 const scene=new Scene(),shapes=[]
-const ctx={scene,shapes,material:()=>new MeshBasicMaterial(),
+const ctx={scene,shapes,u:{},material:()=>new MeshBasicMaterial(),
   solid(x,y,z,w,h,d,{yaw=0,grip=true,tag='building'}={}){
     shapes.push({x,y,z,w,h,d,yaw,grip,tag,player:true,camera:true,roof:true})
   },tick(fn){this.advance=fn},step(){},finish(){}}
@@ -18,7 +21,7 @@ for(const t of [0,12,44,110,205]){
   ctx.advance(t)
   const trams=scene.children.filter(m=>m.name==='Collins Street tram')
   assert.equal(trams.length,8)
-  for(const body of ctx.movers(t))assert.equal(body.z,trams[body.id].position.z)
+  for(const [i,body] of ctx.movers(t).entries())assert.equal(body.z,trams[i].position.z)
 }
 const spawn=new Vector3(...ctx.summit.position)
 const geo=geometry(ctx,spawn)
@@ -39,3 +42,41 @@ for(const [x,y,z] of course.rings){
 }
 assert.equal(grips,course.rings.length)
 console.log({meshes:scene.children.length,solids:shapes.length,grips,checkpoints:course.rings.length})
+
+function checkRoute(x,z){
+  assert.ok(Number.isFinite(x+z))
+  assert.equal(at(x,-18.9,z).length,0,'blocked route at '+[x,z])
+  if(ctx.waterAt(x,z))assert.ok(at(x,-19.5,z).some(s=>s.tag==='bridge'),'unbridged route at '+[x,z])
+}
+for(const fleet of [ctx.mapTraffic,traffic(true)]){
+  assert.ok(fleet.cars.length>0)
+  const pos=new Float32Array(fleet.cars.length*4)
+  fleet.positions(pos,0)
+  const initial=pos.slice()
+  for(let t=0;t<300;t+=4){
+    fleet.positions(pos,t)
+    for(let i=0;i<pos.length;i+=4)checkRoute(pos[i],pos[i+1])
+  }
+  assert.ok(pos.some((v,i)=>i%4<2&&Math.abs(v-initial[i])>1))
+  console.log(fleet.cars.length,'cars')
+}
+assert.ok(ctx.mapBlocks.list.length>0)
+for(const {S:e} of ctx.mapBlocks.list){
+  for(let i=-25;i<=25;i++){
+    const d=i*e.length/50
+    checkRoute(e.x+Math.cos(e.yaw)*d,e.z-Math.sin(e.yaw)*d)
+  }
+}
+console.log(ctx.mapBlocks.list.length,'walks')
+const motor=createMotor(ctx)
+function land(x,z){
+  motor.reset([x,2,z])
+  for(let i=1;i<=240;i++)motor.step(i/60,1/60)
+  return motor.action.mode
+}
+assert.equal(land(391,26),'swim')
+for(const [name,x,z,a,b] of bridges){
+  assert.ok(ctx.waterAt((x+a)/2,(z+b)/2),name)
+  assert.equal(land((x+a)/2,(z+b)/2),'ground',name)
+}
+console.log('Swimming and',bridges.length,'bridge decks checked')

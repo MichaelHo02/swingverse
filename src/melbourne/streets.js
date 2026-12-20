@@ -7,8 +7,8 @@ const stripe={kind:'paint',color:0xffeba6}
 const rail={kind:'iron',color:0xc3c3cd}
 const iron={kind:'iron',color:0x353347}
 const stone={kind:'stone',color:0xb29991}
-const crossings=[-992,-760,-528,-296,-64,168,400,632,864]
-const avenues=[-696,-464,-232,0,232]
+export const crossings=[-992,-760,-528,-296,-64,168,400,632,864]
+export const avenues=[-696,-464,-232,0,232]
 
 // Rotate each street into its own frame so the grid shares the same markings.
 function avenue(b,half,intersections,tracks,level){

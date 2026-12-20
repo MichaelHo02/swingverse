@@ -1,6 +1,8 @@
 import {Batch} from '../world/batch.js'
 import {choose} from '../game/routes/chosen.js'
 import * as course from './course.js'
+import {life} from './life.js'
+import {waterfront,wet} from './yarra.js'
 import {streets} from './streets.js'
 import {trams} from './trams.js'
 import {station,drum} from './station.js'
@@ -12,6 +14,14 @@ const glazing={kind:'glass',color:0x334366}
 const lamp={kind:'glass',color:0xffc47e}
 
 function building(ctx,b,[x,z,w,d,h,yaw]){
+  if(wet(x,z))return
+  // The survey records the rail viaduct as a roof. Preserve the clearance
+  // under it along Spencer Street instead of extruding across the roadway.
+  if(h===10&&x>215&&x<290&&Math.abs(z-864)<12){
+    b.box(x,street+h-1,z,w,2,d,{kind:'iron',color:0x584856},yaw)
+    ctx.solid(x,street+h-1,z,w,2,d,{yaw,tag:'bridge'})
+    return
+  }
   if(drum(x,z,h))h=23
   const seed=Math.abs(Math.round(x*7+z*11))
   const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
@@ -34,7 +44,7 @@ function building(ctx,b,[x,z,w,d,h,yaw]){
       const a=(i%2?d:w)/2-.3,front=(i%2?w:d)/2+.03
       if(a<1.2)continue
       b.push(0,0,0,i*Math.PI/2)
-      const close=Math.abs(x)<120&&a>2.5
+      const close=(Math.abs(x)<120||x>400&&x<600)&&a>2.5
       if(close){
         // Stone piers on the older blocks, slim mullions on curtain walls.
         const metal=h>55?{kind:'iron',color:0x242940}:{kind:'stone',color:0xc19883}
@@ -65,11 +75,8 @@ export async function city(ctx,progress){
   choose(course)
   const {x,y,z}=course.start
   ctx.summit={position:[x,y,z],yaw:Math.atan2(x,z-course.rings[0][2])}
-  ctx.edges=[['x',-745,1],['x',280,-1],['z',-990,1],['z',990,-1]]
-  const ground=new Batch()
-  ground.box(-235,street-1,0,1170,2,2160,{kind:'asphalt',color:0x565161})
-  ctx.solid(-235,street-1,0,1170,2,2160,{tag:'street',grip:false})
-  ground.build(ctx,{name:'Collins Street'})
+  ctx.edges=[['x',-745,1],['x',1100,-1],['z',-990,1],['z',990,-1]]
+  waterfront(ctx,blocks)
   for(let i=0;i<blocks.length;i+=600){
     const b=new Batch()
     for(const block of blocks.slice(i,i+600))building(ctx,b,block)
@@ -79,6 +86,7 @@ export async function city(ctx,progress){
   streets(ctx,street)
   station(ctx,street)
   trams(ctx,street)
+  life(ctx)
   await progress(1)
   await ctx.step('baked')
   ctx.finish()

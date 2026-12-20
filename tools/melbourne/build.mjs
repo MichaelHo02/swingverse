@@ -14,7 +14,7 @@ for(const {geometry:g,properties:p} of features){
   if(!g||!Number.isFinite(height)||height<3)continue
   for(const polygon of g.type==='Polygon'?[g.coordinates]:g.coordinates){
     const [x,z]=local(polygon[0][0])
-    if(x< -780||x>310||Math.abs(z)>1020)continue
+    if(x< -780||x>1150||Math.abs(z)>1020)continue
     const rings=polygon.map(r=>clean(r.slice(0,-1).flatMap(local)))
     if(rings[0].length<6||Math.abs(area(rings[0]))<16)continue
     const yaw=-grain(rings[0]),c=Math.cos(yaw),s=Math.sin(yaw)

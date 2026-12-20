@@ -64,8 +64,8 @@ export function trams(ctx,street){
     for(const {mesh,at} of fleet)mesh.position.z=at(t)
   })
   // Stable slots, with each end of the loop beyond the playable track.
-  ctx.movers=t=>fleet.map(({mesh,at},id)=>({
-    id,x:mesh.position.x,y:street+1.97,z:at(t),w:2.65,h:3.13,d:26.9,
+  ctx.movers=t=>fleet.map(({mesh,at})=>({
+    x:mesh.position.x,y:street+1.97,z:at(t),w:2.65,h:3.13,d:26.9,
     tag:'tram',grip:true,roof:true
   }))
 }

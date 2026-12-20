@@ -81,7 +81,7 @@ export function atlas({ host, view, race, routes=()=>race, camera, motor, low=fa
     host.querySelector('h2').textContent = cityName()
     if (mapName === 'melbourne') {
       host.querySelector('.sheet').insertAdjacentHTML('beforeend',
-        '<small class="source">Adapted from City of Melbourne · Buildings 2023 and Urban Forest · CC BY 4.0</small>')
+        '<small class="source">Adapted from City of Melbourne and State of Victoria (Vicmap Hydro) · CC BY 4.0</small>')
     }
     sheet = host.querySelector('.sheet')
     canvas = sheet.querySelector('canvas')
