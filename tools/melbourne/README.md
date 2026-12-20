@@ -963,6 +963,20 @@ The [dome history](https://guides.slv.vic.gov.au/slvhistory/dome) describes a 11
 
 The movement checks walk both diagonal paths, cross the plaza and take the stairs to the central desk and back. They also check the desk and monument collisions, roof landing and interior visibility.
 
+## Melbourne Square, Southbank
+
+Rebuild `bale.json` with build.mjs from City 2023 structure 900623.
+[COX's project and Peter Clarke photographs](https://www.coxarchitecture.com.au/project/melbourne-square/)
+show the pleated glazing, podium bands and staggered twin ellipses. Use
+survey heights above local grade (231 and 180.4 m), which differ from
+the published architectural heights (236.7 and 184.3 m). The five
+podium setbacks and four plant units use their measured outlines.
+The two outer rims enclose lower decks at 223.4 and 172.9 m. Extend the
+deck floors to the screen to close gaps. Screen thickness, pleat pitch
+and colours are estimates. Ten motor landings cover the rims, plant,
+decks and podium. Use `visual.mjs --paint squareEllipses squareCrown squareBase`.
+The adjoining park, podium planting and later stages remain incomplete.
+
 ## Abode318
 
 At 318 Russell Street, four 2023 survey outlines (805891) set the
@@ -1132,7 +1146,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, Federation Square with two surveyed riverside pavilions, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
-| Southbank and Yarra | Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
+| Southbank and Yarra | Melbourne Square twin towers, Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn, spectator paths and Centrepiece terrace stairs, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Tennis HQ and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |

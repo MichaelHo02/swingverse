@@ -1035,6 +1035,18 @@ for(const [x,z,h] of [[-639,-554,188.5],[-648,-555,185.5],[-658,-553,179.5],[-61
 for(const path of [[[-660,-541],[-618,-541]],[[-618,-541],[-660,-541]]])
   followPath(path,elevation(...path[0])-19.2,elevation(...path[1])-19.2)
 console.log('Abode318 podium, upper tiers and Russell frontage checked')
+const squareRoof=scene.getObjectByName('Melbourne Square')
+const squareY=elevation(992,333)-19.2
+for(const [x,z,h] of [[977.43,313.70,231],[1006.89,348.09,180.4],[995,318,227.6],[1015,318,223.4],[1001,361,176.9],[1016,357,177.2],[988,364,177.2],[997,369,172.9],[1005,338,31.7],[953,322,14.7]]){
+  const y=squareY+h
+  probe.ray.origin.set(x,y+3,z)
+  assert.ok(Math.abs(probe.intersectObject(squareRoof)[0].point.y-y)<.04,'Melbourne Square roof '+[x,z,h])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Melbourne Square grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Melbourne Square landing '+motor.position.toArray())
+}
+console.log('Melbourne Square crowns, plant decks and podium checked')
 const aspireRoof=scene.getObjectByName('Aspire Melbourne')
 for(const [x,z,h] of [[-600,666,213.7],[-604,666,210.2],[-612,668,206.9],
   [-600,677,206.9],[-617,664,41.2],[-606,649,34.2],[-586,665,34.2],[-587,678,30.1]]){

@@ -11,7 +11,7 @@ function local([lon,lat]){
 }
 const fedWest={},fedEast={},aspire={},bourkePlace={},aurora={},grand={},prima={},freshwater={}
 const upperWest={'818417':{},'809143':{},'813286':{},'810128':{}}
-const sapphire={},abode={}
+const sapphire={},abode={},square=[]
 const outlines={...upperWest,'805891':abode,'900672':sapphire,'816815':fedWest,'812338':fedEast,'900668':aspire,'810264':freshwater,'815445':prima,'819274':aurora,'900669':grand}
 const collins568=[],westSide=[],premier=[],rialto=[],boxes=[],decks=[],southgate=[],aquarium=[]
 // Keep the actual office outlines for the landmark kit, including roof plant.
@@ -41,6 +41,7 @@ for(const {geometry:g,properties:p} of features){
       }
       tiers[key]=rim
     }
+    if(p.structure_id==='900623')square.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==='806158')collins568.push([+height.toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==='900438'||p.structure_id==='900368')
       westSide.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
@@ -91,6 +92,8 @@ writeFileSync(new URL('../../src/melbourne/fedRoofs.json',import.meta.url),JSON.
 for(const [id,count] of [['818417',7],['809143',4],['813286',3],['810128',3]])
   if(Object.keys(upperWest[id]).length!==count)throw Error('Missing Upper West Side tier '+id)
 writeFileSync(new URL('../../src/melbourne/upperWest.json',import.meta.url),JSON.stringify(upperWest)+'\n')
+if(square.length!==13)throw Error('Missing Melbourne Square outlines')
+writeFileSync(new URL('../../src/melbourne/bale.json',import.meta.url),JSON.stringify(square.sort((a,b)=>a[0]-b[0]))+'\n')
 if(Object.keys(abode).sort().join()!=='179.5,185.5,188.5,36.5')throw Error('Missing Abode318 tiers')
 writeFileSync(new URL('../../src/melbourne/abode.json',import.meta.url),JSON.stringify(abode)+'\n')
 if(Object.keys(sapphire).length!==9)throw Error('Missing Sapphire tiers')

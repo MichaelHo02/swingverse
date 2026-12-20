@@ -1,3 +1,4 @@
+import {melbourneSquare,squareDatum,squareStrip,squareDeck} from './bale.js'
 import {abode,abodeStrip,abodeDatum} from './abode.js'
 import {sapphire,sapphireStrip,sapphireDatum,skyBase} from './sapphire.js'
 import {southMall,mallShell} from './southMall.js'
@@ -122,6 +123,7 @@ function landmarkDatum(x,z,h){
   if(upperStrip(x,z,h))return upperDatum
   if(sapphireStrip(x,z,h))return sapphireDatum
   if(abodeStrip(x,z,h))return abodeDatum
+  if(squareStrip(x,z,h))return squareDatum
   if(aspireStrip(x,z,h))return aspireDatum
   if(freshwaterStrip(x,z,h))return 0
   if(primaStrip(x,z,h))return 0
@@ -137,6 +139,7 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
   // Keep roofs level and extend the plinth to the downhill edge.
   const datum=landmarkDatum(x,z,h)
+  if(squareStrip(x,z,h))h=squareDeck(h)
   const rise=datum??elevation(x,z),base=street+rise
   const skirt=datum===undefined?Math.min(rise,Math.hypot(w,d)*.065):rise
   ctx.solid(x,base+(h-skirt)/2,z,w,h+skirt,d,{yaw})
@@ -248,6 +251,7 @@ export async function city(ctx,progress){
   aurora(ctx)
   prima(ctx)
   aspire(ctx)
+  melbourneSquare(ctx)
   abode(ctx)
   sapphire(ctx)
   upperWest(ctx)
