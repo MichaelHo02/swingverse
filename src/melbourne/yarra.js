@@ -114,7 +114,7 @@ function terrain(ctx,b){
   }
   for(const s of [-1,1])b.box(0,STREET-.5,s*(3100+half)/2,6200,1,3100-half,land)
   pave(b,[[-3100,STREET-.001,-3100],[-3100,STREET-.001,985],
-    [-450,STREET-.001,985],[-450,STREET-.001,-3100]],land)
+    [232,STREET-.001,985],[232,STREET-.001,-3100]],land)
   for(const ring of roads){
     const outline=[]
     for(let i=0;i<ring.length;i+=2)outline.push(new Vector2(ring[i],ring[i+1]))

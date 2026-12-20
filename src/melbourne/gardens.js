@@ -37,11 +37,10 @@ export function gardens(ctx,bank){
     b.quad([edge(z),y,z],[edge(z+5),y,z+5],[bank(z+5,0)-5,y,z+5],[bank(z,0)-5,y,z],grass)
   }
   // Treasury Gardens and the reserves along Spring Street.
-  for(const [a,c] of [[46,220],[-444,-286],[-177,-60]]){
-    b.box((a+c)/2,STREET+.006,-1099,c-a,.012,184,grass)
-  }
-  // Flagstaff Gardens, Carlton Gardens and the eastern triangle.
   const grassAt=points=>pave(b,points.map(([x,z])=>[x,STREET+.012,z]),grass)
+  for(const [a,c] of [[46,220],[-444,-286],[-177,-60]])
+    grassAt([[a,-1191],[a,-1007],[c,-1007],[c,-1191]])
+  // Flagstaff Gardens, Carlton Gardens and the eastern triangle.
   grassAt([[-970,415],[-970,615],[-711,615],[-711,415]])
   grassAt([[-970,-1190],[-970,-967],[-778,-775],[-711,-775],[-711,-1190]])
   grassAt([[-711,-1190],[-711,-1007],[-450,-1007],[-450,-1041]])

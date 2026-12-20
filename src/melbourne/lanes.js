@@ -29,16 +29,16 @@ export function lanes(ctx,avenues,crossings){
   const pavement=new Batch()
   pavement.push(0,STREET,0)
   b.push(0,STREET,0)
-  for(const [little,,points] of segments){
+  for(const [road,,points] of segments){
     const path=[]
     for(let i=0;i<points.length;i+=2)path.push(new Vector2(points[i],points[i+1]))
-    const v=path.map(p=>[p.x,little?.021:.014,p.y])
-    for(const [a,c,d] of ShapeUtils.triangulateShape(path,[]))pave(pavement,[v[d],v[c],v[a]],little?asphalt:stone)
+    const v=path.map(p=>[p.x,road?.035:.014,p.y])
+    for(const [a,c,d] of ShapeUtils.triangulateShape(path,[]))pave(pavement,[v[d],v[c],v[a]],road?asphalt:stone)
     for(let i=0;i<v.length;i++){
       const p=v[i],q=v[(i+1)%v.length]
       const length=Math.hypot(q[0]-p[0],q[2]-p[2])
       if(length>3){
-        const n=Math.min(p[0],q[0])< -450?Math.ceil(length/5):1
+        const n=Math.min(p[0],q[0])<232?Math.ceil(length/5):1
         const at=t=>p.map((x,i)=>x+(q[i]-x)*t/n)
         for(let j=0;j<n;j++)b.rod(at(j),at(j+1),.095,rim,4)
       }

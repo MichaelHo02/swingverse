@@ -1,23 +1,40 @@
-// Relative relief, in metres. Each row is local z, median structure base
-// (AHD), sample count. Tie in to the existing flat grid at Lonsdale.
-// Keep the two public entrances and steps on a common Swanston landing.
-import levels from './levels.json' with {type:'json'}
-const datum=14,limit=-450,fall=.08
-const profile=levels.map(([z,h])=>[z,Math.max(0,h-datum)])
-const landing=profile.find(([z])=>z===-296)[1]
-profile.splice(6,2,[-350,landing],[-182,landing])
-const cap=x=>Math.max(0,(limit-x)*fall)
-export function elevation(x,z){
-  if(x>=limit||z>=profile.at(-1)[0])return 0
-  if(z<=profile[0][0])return Math.min(cap(x),profile[0][1])
-  let a=0,b=profile.length-1
+// Local metres. Rows run north to south and columns east to west.
+// Use the same triangular facets for road paving and physical support.
+import survey from './levels.json' with {type:'json'}
+const {columns,levels}=survey
+const rows=levels.map(([x])=>x).concat(232)
+const datum=14
+const heights=levels.map(([x,samples])=>samples.map(([h],j)=>{
+  const z=columns[j]
+  // Keep Swanston's library approaches, Bourke Street Mall and the
+  // two Spring Street stair landings level. Blend out before the
+  // Spencer Street train hall, river, viaduct and Collins launch.
+  if(x<=-580&&z>=-350&&z<=-182)return 8
+  if(x>=-350&&z>=-405&&z<=0)return 0
+  if(x>=-350&&x<=0&&z<=-900)return 18
+  if(z===985||x>=-350&&z>=760||x>=0&&z>=0||x===115&&z>=-520)return 0
+  return Math.max(0,h-datum)
+}))
+heights.push(columns.map(()=>0))
+
+function interval(axis,p){
+  let a=0,b=axis.length-1
   while(b-a>1){
     const i=(a+b)>>1
-    if(z<profile[i][0])b=i
+    if(p<axis[i])b=i
     else a=i
   }
-  const [u,h]=profile[a],[v,k]=profile[b]
-  return Math.min(cap(x),h+(k-h)*(z-u)/(v-u))
+  return a
+}
+
+export function elevation(x,z){
+  if(x>=232||z>=985)return 0
+  const i=interval(rows,x),j=interval(columns,z)
+  const u=Math.max(0,(x-rows[i])/(rows[i+1]-rows[i]))
+  const v=Math.max(0,(z-columns[j])/(columns[j+1]-columns[j]))
+  const a=heights[i][j],b=heights[i+1][j+1]
+  return u>=v?a*(1-u)+heights[i+1][j]*(u-v)+b*v:
+    a*(1-v)+heights[i][j+1]*(v-u)+b*u
 }
 
 // Clip long road faces at every change of slope. Interpolating just the
@@ -46,19 +63,29 @@ export function pave(b,points,style){
     const v=poly.map(([x,y,z])=>[x,y+elevation(x,z),z])
     for(let i=2;i<v.length;i++)b.tri(v[0],v[i-1],v[i],style)
   }
-  if(points.every(p=>p[0]>=limit))return face(points)
-  let [rest,flat]=split(points,p=>p[0]-limit)
-  face(flat)
-  for(let i=0;i<profile.length&&rest.length>=3;i++){
-    const [z,h]=profile[i],[u,k]=profile[i-1]??[z-1,h]
-    const [panel,tail]=split(rest,p=>p[2]-z)
-    rest=tail
-    if(panel.length<3)continue
-    const [top,ramp]=split(panel,p=>h+(k-h)*(z-p[2])/(z-u)-cap(p[0]))
-    face(top)
-    face(ramp)
+  if(points.every(p=>p[0]>=232)||points.every(p=>p[2]>=985))return face(points)
+  // Split only at the grid lines crossed by this polygon. Outside the
+  // survey rectangle elevation is constant along the outlying axis.
+  function strips(poly,axis,k,emit){
+    let lo=Infinity,hi=-Infinity
+    for(const p of poly){lo=Math.min(lo,p[k]);hi=Math.max(hi,p[k])}
+    if(hi<=axis[0]||lo>=axis.at(-1))return emit(poly,-1)
+    let i=lo<axis[0]?-1:interval(axis,lo)
+    while(i+1<axis.length&&axis[i+1]<hi){
+      const [piece,next]=split(poly,p=>p[k]-axis[i+1])
+      if(piece.length>=3)emit(piece,i)
+      poly=next
+      i++
+    }
+    if(poly.length>=3)emit(poly,i===axis.length-1?-1:i)
   }
-  face(rest)
+  strips(points,rows,0,(band,i)=>strips(band,columns,2,(cell,j)=>{
+    if(i<0||j<0)return face(cell)
+    const dx=rows[i+1]-rows[i],dz=columns[j+1]-columns[j]
+    const diagonal=p=>(p[0]-rows[i])*dz-(p[2]-columns[j])*dx
+    if(cell.every(p=>diagonal(p)>=0)||cell.every(p=>diagonal(p)<=0))return face(cell)
+    for(const triangle of split(cell,diagonal))face(triangle)
+  }))
 }
 
 // Short pieces (street signs, tram shelters, kerbs and tree trunks).

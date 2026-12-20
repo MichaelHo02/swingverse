@@ -71,7 +71,8 @@ function canopy(ctx,street){
       // Keep the surveyed tree beside the Block Arcade door but lift
       // its canopy above the approach and the third-person camera.
       const entrance=Math.hypot(x+10.3,z+130.2)<.5||Math.hypot(x+644.4,z+305.4)<.5
-      const y=street+(entrance?5.7:2.5)+r
+      // Keep the chase camera clear of the lower foliage on sloping roads.
+      const y=street+(entrance?5.7:4.4)+r*1.12
       b.rod([x,street,z],[x,y,z],.21,{kind:'wood',color:0x5a4142},5,.12)
       const shade=rand()
       b.sphere(x,y,z,r,r*1.12,r,{kind:'leaf',color:shade<.45?0x466450:0x707d43},6,4)
@@ -148,7 +149,7 @@ export function streets(ctx,street){
       b.box(0,7,z,19.4,.045,.045,iron)
     }
     for(const x of [-1.9,1.9]){
-      if(line!==-696)b.box(x,6.96,(end-965)/2,.05,.05,end+965,iron)
+      if(line===232)b.box(x,6.96,(end-965)/2,.05,.05,end+965,iron)
       else for(let v=-965;v<end;v+=5)b.box(x,6.96,v+2.5,.05,.05,5,iron)
     }
     b.pop()

@@ -69,7 +69,7 @@ function building(ctx,b,[x,z,w,d,h,yaw],hidden){
   const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
   // Keep roofs level and extend the plinth to the downhill edge.
   const rise=elevation(x,z),base=street+rise
-  const skirt=x< -440?Math.min(rise,Math.hypot(w,d)*.045):0
+  const skirt=Math.min(rise,Math.hypot(w,d)*.065)
   ctx.solid(x,base+(h-skirt)/2,z,w,h+skirt,d,{yaw})
   b.push(x,base,z,yaw)
   b.box(0,(h-skirt)/2,0,w,h+skirt,d,style)
@@ -91,9 +91,9 @@ function building(ctx,b,[x,z,w,d,h,yaw],hidden){
       const base=hidden(x,z,yaw+i*Math.PI/2,front,a)
       if(base>=h)continue
       b.push(0,0,0,i*Math.PI/2)
-      const laTrobe=Math.abs(x+696)<68&&Math.cos(yaw+i*Math.PI/2)**2<.15&&
-        (x+696)*Math.sin(yaw+i*Math.PI/2)<0
-      const close=(laTrobe||Math.abs(x)<120||x>400&&x<600)&&a>2.5
+      const avenueFront=(Math.abs(x+696)<68||Math.abs(x+464)<58)&&Math.cos(yaw+i*Math.PI/2)**2<.15&&
+        (x+(x< -580?696:464))*Math.sin(yaw+i*Math.PI/2)<0
+      const close=(avenueFront||Math.abs(x)<120||x>400&&x<600)&&a>2.5
       if(close){
         // Stone piers on the older blocks, slim mullions on curtain walls.
         const metal=h>55?{kind:'iron',color:0x242940}:{kind:'stone',color:0xc19883}

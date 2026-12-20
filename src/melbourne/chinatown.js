@@ -1,5 +1,6 @@
 // Little Bourke's street gateways and the separate Facing Heaven arch in
 // Cohen Place. Heights and ornament are interpretations in local metres.
+import {drape,elevation} from './grade.js'
 import {Batch} from '../world/batch.js'
 import {rect,bands,STREET} from '../island/landmarks/kit.js'
 import {brass,gold,milk,slate,slash,lettering,inset,ring} from '../world/bridge/landing/relief.js'
@@ -64,7 +65,7 @@ function eaves(b,y,w,depth,roof,low){
 
 function gateway(ctx,b,[x,z,yaw]){
   const plaza=yaw!==0,w=plaza?2.23:3.88,y=plaza?4.5:5.4
-  const solid=(u,v,width,h,d)=>ctx.solid(x+u*Math.cos(yaw),STREET+v,z-u*Math.sin(yaw),width,h,d,{yaw})
+  const solid=(u,v,width,h,d)=>ctx.solid(x+u*Math.cos(yaw),STREET+elevation(x+u*Math.cos(yaw),z-u*Math.sin(yaw))+v,z-u*Math.sin(yaw),width,h,d,{yaw})
   b.push(x,0,z,yaw)
   for(const s of sides){
     const u=s*w
@@ -114,13 +115,13 @@ export function chinatown(ctx){
       b.box(-366,.025,-691,19,.04,14,slate)
       for(const x of [-373,-362]){
         b.box(x,.32,-694,4,.64,2,porcelain)
-        ctx.solid(x,STREET+.32,-694,4,.64,2)
+        ctx.solid(x,STREET+elevation(x,-694)+.32,-694,4,.64,2)
         for(let i=-1;i<=1;i++)b.sphere(x+i,.79,-694,.73,.59,.75,{kind:'leaf',color:0x49744a},6,4)
         b.box(x,.51,-692.55,4,.16,.81,{kind:'wood',color:0xae7148})
       }
       for(let i=0;i<3;i++)b.sphere(-367+i*.94,.59,-697,.85,1.6-i*.35,.8,slate,5,3)
     }
     b.pop()
-    b.build(ctx,{name:site[2]?'Facing Heaven Archway':'Little Bourke Street gateway'})
+    drape(b.build(ctx,{name:site[2]?'Facing Heaven Archway':'Little Bourke Street gateway'}))
   }
 }

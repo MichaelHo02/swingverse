@@ -1,5 +1,6 @@
 // Centre lines measured from the Road Segment polygons in lanes.json.
 // Keep separate runs at intersections and the return bends in Rutledge.
+import {drape,elevation} from './grade.js'
 import {Batch,rng} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
 import {geometry} from '../game/motion/geometry.js'
@@ -235,7 +236,10 @@ function run(ctx,geo,[name,x,z,u,v,kind],index){
   const b=new Batch(),length=Math.hypot(u-x,v-z),dx=(u-x)/length,dz=(v-z)/length
   const yaw=Math.atan2(-dz,dx),art=kind==='paint',east=kind==='china'
   const half=east?4.96:kind==='coffee'||kind==='frames'?1.62:art?2.54:3.23
-  const point=(d,h,r)=>({x:x+d*dx-r*dz,y:STREET+h,z:z+d*dz+r*dx})
+  const point=(d,h,r)=>{
+    const a=x+d*dx-r*dz,c=z+d*dz+r*dx
+    return {x:a,y:STREET+elevation(a,c)+h,z:c}
+  }
   const wall=(d,s,h)=>geo.cast(point(d,h,0),point(d,h,s*9),.015)
   b.push(x,STREET,z,yaw)
   // Centre Place and the side lanes keep their narrower survey paving.
@@ -315,12 +319,13 @@ function run(ctx,geo,[name,x,z,u,v,kind],index){
   }
   b.pop()
   const mesh=b.build(ctx,{name:name+' shopfronts'})
+  drape(mesh)
   const reach=ctx.low?130:235
   ctx.tick(()=>{
     if(!ctx.camera)return
     const p=ctx.camera.position
     const t=Math.max(0,Math.min(length,(p.x-x)*dx+(p.z-z)*dz))
-    mesh.visible=(x+t*dx-p.x)**2+(z+t*dz-p.z)**2+(p.y-STREET-4)**2<reach*reach
+    mesh.visible=(x+t*dx-p.x)**2+(z+t*dz-p.z)**2+(p.y-STREET-elevation(x+t*dx,z+t*dz)-4)**2<reach*reach
   })
 }
 

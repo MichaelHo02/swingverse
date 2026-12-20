@@ -35,7 +35,7 @@ Park paths are projected and clipped from [Footpaths](https://data.melbourne.vic
 
 ## Scope
 
-This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. The first terrain pass covers La Trobe and its approaches. Other streets remain flat. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
+This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. Terrain covers much of the Hoddle Grid. The riverfront and Southbank remain level. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
 
 ## Southbank landmarks
 
@@ -83,9 +83,9 @@ The [Chinatown district history](https://chinatownmelbourne.com.au/about-chinato
 
 The City of Melbourne’s [laneways walk](https://whatson.melbourne.vic.gov.au/things-to-do/walks/arcades-and-lanes) and [street art walk](https://whatson.melbourne.vic.gov.au/things-to-do/walks/street-art) informed the cafés, dining terraces and painted walls. All shop signs are fictional. Hosier and Rutledge use original generated artwork. Hardware Lane preserves the council tree positions with estimated crown heights.
 
-The twelve segments in `shops.js` follow the projected road polygons in `lanes.json`. Five wall probes per shop bay reject large gaps or intersecting side lanes. Recheck those lines and the gate positions after changing the projection. Decorative detail draws within 235 m on high and 130 m on low. The five gateways, counter façades and café seating have simplified collision. Lights, poles, signs and trees are decorative. Pedestrians use narrower versions of the existing island walks where space allows. Centre Place is left clear for the player.
+The 18 segments in `shops.js` follow the projected road polygons in `lanes.json`. Five wall probes per shop bay reject large gaps or intersecting side lanes. Recheck those lines and the gate positions after changing the projection. Decorative detail draws within 235 m on high and 130 m on low. The five gateways, counter façades and café seating have simplified collision. Lights, poles, signs and trees are decorative. Pedestrians use narrower versions of the existing island walks where space allows. Centre Place is left clear for the player.
 
-The headless check traverses all twelve runs on foot, lands on each gate and checks swing acquisition on its approach. A grip may attach to a taller adjacent building. The check also exercises near and distant camera visibility.
+The headless check traverses all 18 runs on foot, lands on each gate and checks swing acquisition on its approach. A grip may attach to a taller adjacent building. The check also exercises near and distant camera visibility.
 
 ## Bourke Street Mall
 
@@ -151,11 +151,15 @@ The movement checks walk both diagonal paths, cross the plaza and take the stair
 
 The [centre history](https://www.melbournecentral.com.au/centre-info/our-heritage) gives the 50 m Shot Tower and glass cone. The two simplified ground-floor passages connect Swanston and La Trobe streets through Shot Tower Square. The first gallery has stair access. The upper galleries and individual shops are closed. The gold watch starts at Melbourne time and runs on elapsed game time, without the hourly show. The motor tests cover both approaches, a circuit around the tower, a balcony round trip and all three watch hands.
 
-## La Trobe Street and northern coverage
+## CBD grades and street coverage
 
-Run `node tools/melbourne/levels.mjs /path/to/export.geojson` with the same 2023 building survey used for blocks. Each row in `levels.json` gives projected z, median structure base elevation in metres AHD and number of distinct structures. The estimator uses nearby properties within 90 m of the street centreline and 75 m of each station along it. These are building datums. They approximate the relief at block scale and cannot establish exact road, kerb or doorway levels.
+Run `node tools/melbourne/levels.mjs /path/to/export.geojson` with the 2023 building survey used for blocks. The 8 × 19 grid in `levels.json` stores a projected x per row and a z per column. Each cell gives the median building base in metres AHD and the distinct structure count within 90 m along x and 75 m along z. Building datums approximate block-scale relief. The next accuracy check needs surveyed road levels, especially at kerbs and entrances.
 
-The reference is 14 m AHD at Elizabeth. The profile descends 8 m from Swanston, then rises 15.2 m towards William. A level section serves the library and shopping centre. The ties into Lonsdale are provisional, capped at an 8 percent gradient. The grade does not extend across the remaining CBD yet. Street slabs and rails are split at slope transitions. Movement, vehicles, pedestrians and the camera use the same height function. Building roofs remain level with downhill plinths. Validate with the two-way run and road and rail raycasts in `check.mjs`.
+The model uses 14 m AHD as its floor. La Trobe descends 8 m from Swanston to Elizabeth and rises 15.2 m towards William. Lonsdale, Bourke and Collins now have separate profiles. The library approaches, Bourke Street Mall, central heritage passages and Spring Street landings use level sections. Grades taper toward the railway and river. The mesh splits paving and rails along the same triangles that support movement, traffic and the camera. Level roofs have downhill plinths. Run `check.mjs` for two-way hill runs, road and rail raycasts and edge paving checks.
+
+Run `node tools/melbourne/lanes.mjs /path/to/road-segment.geojson` with the council Road Segment export. Keep complete outlines with a vertex inside the playable CBD, including approaches from beyond the boundary. This restores 24 segments for a total of 393. Major grid roads, Southern Cross rail infrastructure and Southbank use separate geometry. A paved outline alone does not guarantee a clear route through adjacent buildings.
+
+Regenerate both `build.mjs` and `surrounds.mjs` from the same footprint snapshot. Both use `bounds.mjs` to move 24 more building sections into detailed geometry when a vertex reaches the playable area. The original boundary check missed these sections when the starting vertex was outside the survey margin. Three bridge outlines require separate underpass geometry and two Southern Cross roof sections already have a custom model.
 
 The park conversion now includes the edges of Flagstaff and Carlton gardens with a buffer beyond the playable boundary. The lawn outlines are approximations, the tree and path positions come from the council exports above.
 
@@ -168,11 +172,11 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Flinders and Swanston | Flinders Street Station, square, cathedral, platforms, Young & Jackson and two metro entrances | Refine the heritage façades and station rail approaches |
 | Southbank and Yarra | Two custom towers, bridges, quays and cafés | Riverside terraces and wharves |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, gardens and Birrarung Marr | Waterwall motion, sculpture, rail approaches and paths at different elevations |
-| Central grid | Council street outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and street gradients |
+| Central grid | Council street outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |
-| Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station interiors and finer façade details |
-| Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Lift lobbies, fine glazing, Manchester Unity through route and rear shopfronts |
+| Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
+| Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
-| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall and La Trobe tram corridor | Continue the La Trobe grades south, audit street gaps and refine the Royal Mint and Flagstaff approaches |
+| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall and La Trobe tram corridor | Audit street gaps and refine the Royal Mint and Flagstaff approaches |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto start, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and tram approaches |

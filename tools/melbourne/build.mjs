@@ -1,4 +1,5 @@
 // City of Melbourne 2023 Building Footprints. See README.md for attribution.
+import {detailed} from './bounds.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {area,clean,grain,rectangles} from '../../src/island/polygon.js'
 
@@ -13,8 +14,7 @@ for(const {geometry:g,properties:p} of features){
   const height=p.footprint_max_elevation-p.structure_min_elevation
   if(!g||!Number.isFinite(height)||height<3)continue
   for(const polygon of g.type==='Polygon'?[g.coordinates]:g.coordinates){
-    const [x,z]=local(polygon[0][0])
-    if(x< -780||x>1150||z< -1150||z>1020)continue
+    if(!detailed(polygon[0].map(local),p))continue
     const rings=polygon.map(r=>clean(r.slice(0,-1).flatMap(local)))
     if(rings[0].length<6||Math.abs(area(rings[0]))<16)continue
     // Resolve the two separate deck centrelines before converting the

@@ -1,5 +1,6 @@
 // One inexpensive envelope per outlying structure, derived from the same
 // City of Melbourne footprint export. No collision outside the play limits.
+import {detailed} from './bounds.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {area,grain} from '../../src/island/polygon.js'
 const groups=new Map()
@@ -13,7 +14,7 @@ for(const {geometry:g,properties:p} of JSON.parse(readFileSync(process.argv[2]))
       return [.341*e-.94*n+11,600-.94*e-.341*n]
     })
     const [x,z]=points[0]
-    if(x>=-780&&x<=1150&&z>=-1150&&z<=1020)continue
+    if(detailed(points,p))continue
     if(Math.hypot(x,z)>2550||points.length<3)continue
     const ring=points.flat(),size=Math.abs(area(ring))
     if(size<100)continue

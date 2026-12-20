@@ -167,29 +167,45 @@ assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
 const road=scene.getObjectByName('Graded roads')
 road.material.side=DoubleSide
 const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
-for(let z=-945;z<920;z+=7.5){
-  probe.ray.origin.set(-696,50,z)
+for(const x of [-696,-464,-232,0,232])for(let z=-945;z<920;z+=7.5){
+  probe.ray.origin.set(x,50,z)
   const hit=probe.intersectObject(road)[0]
-  assert.ok(hit&&Math.abs(hit.point.y-(-19.2+.125+rise(-696,z)))<.005,'La Trobe mesh '+z)
-  probe.ray.origin.x=-694.8
+  assert.ok(hit&&Math.abs(hit.point.y-(-19.2+.125+rise(x,z)))<.005,'road mesh '+[x,z])
+  if(x===-464||x===-232&&z>838)continue
+  probe.ray.origin.x=x+1.2
   const rail=probe.intersectObject(road)[0]
-  assert.ok(rail&&Math.abs(rail.point.y-(-19.2+.225+rise(-694.8,z)))<.005,'rail mesh '+z)
+  assert.ok(rail&&Math.abs(rail.point.y-(-19.2+.225+rise(x+1.2,z)))<.005,'rail mesh '+[x,z])
+}
+// These outlines used to disappear if just one vertex crossed the import bounds.
+const paving=scene.getObjectByName('Lane paving')
+paving.material.side=DoubleSide
+for(const [name,x,z,h] of [['Rodda Lane',-723,-348,.014],['West End Lane',-736,821,.014],
+  ['Treasury Place',33,-1095,.035],['Albert Street',-468,-1022,.035]]){
+  probe.ray.origin.set(x,50,z)
+  const hit=probe.intersectObject(paving)[0]
+  assert.ok(hit&&Math.abs(hit.point.y+19.2-h-rise(x,z))<.005,name+' paving')
+}
+for(const [x,z,h] of [[-730,-571,22.1],[876,1017,100.6]]){
+  assert.ok(at(x,-19.2+rise(x,z)+h-1,z).length,'boundary building '+[x,z])
 }
 assert.equal(rise(-696,-296),8)
 assert.equal(rise(-696,-64),0)
 assert.ok(rise(-696,400)>15)
 assert.equal(rise(0,-296),0)
-for(const [from,to] of [[-295,397],[397,-295]]){
-  const x=-689,dir=Math.sign(to-from)
+assert.ok(rise(-464,-992)>18&&rise(-464,400)>12)
+assert.ok(rise(-232,-992)>17&&rise(0,-760)>13)
+for(const [x,from,to] of [[-689,-295,397],[-689,397,-295],[-457,-955,396],[-457,396,-955],
+  [-225,-949,-320],[-225,-320,-949],[7,-930,-420],[7,-420,-930]]){
+  const dir=Math.sign(to-from)
   motor.reset([x,-19.19+rise(x,from),from])
-  for(let i=1;i<6200&&dir*(to-motor.position.z)>1;i++){
+  for(let i=1;i<14000&&dir*(to-motor.position.z)>1;i++){
     motor.step(i/60,1/60,{y:1},dir===1?Math.PI:0)
     const p=motor.position
     assert.ok(Math.abs(p.y+19.2-rise(p.x,p.z))<.04,'grade contact '+p.toArray())
   }
-  assert.ok(Math.abs(motor.position.z-to)<1.1,'La Trobe walk '+motor.position.toArray())
+  assert.ok(Math.abs(motor.position.z-to)<1.1,'graded street walk '+motor.position.toArray())
 }
-console.log('La Trobe ground, rails, tram pitch and two-way hill run checked')
+console.log('Hoddle Grid road and rail elevations, tram pitch and two-way hill runs checked')
 const swanston=rise(-634,-320)
 assert.equal(land(-634,-320),'ground','library forecourt')
 assert.equal(at(-634,-18.8+swanston,-320).length,0)
@@ -205,7 +221,7 @@ assert.equal(motor.action.mode,'ground')
 console.log('Northern landmarks and reading room round trip checked')
 
 assert.ok(ctx.edges.some(([axis,n])=>axis==='z'&&n<=-1120))
-for(let x=-430;x<220;x++)assert.equal(at(x,-18.8,-992).length,0,'Spring St '+x)
+for(let x=-430;x<220;x++)assert.equal(at(x,-18.8+rise(x,-992),-992).length,0,'Spring St '+x)
 for(let t=0;t<600;t+=.25){
   const trams=ctx.movers(t).slice(0,20)
   for(const [i,a] of trams.entries()){
@@ -220,17 +236,17 @@ for(let t=0;t<600;t+=.25){
 console.log('Spring Street landmarks, roadway and 600 second tram cycle checked')
 
 for(const [x,z,n] of [[-236,-1024,24],[-5,-1026,23]]){
-  motor.reset([x,-19.19,z+14])
+  motor.reset([x,-19.19+rise(x,z+14),z+14])
   for(let i=1;i<=125&&motor.position.z>z+.4;i++)motor.step(i/60,1/60,{y:1})
   assert.ok(motor.position.z<=z+.4,'stairway blocked')
   assert.equal(motor.action.mode,'ground')
-  assert.ok(Math.abs(motor.position.y+19.2-.18*n)<.1,'top tread')
+  assert.ok(Math.abs(motor.position.y+19.2-rise(x,z)-.18*n)<.1,'top tread')
 }
 // Approach the steps from Bourke and Collins in free flight.
 // The taller Collins corner wins from further back. Check both that
 // natural anchor and the Treasury roof once the player crosses the road.
 for(const [x,z,target] of [[-236,-982,-1024],[-5,-982,-977],[-5,-998,-1026]]){
-  motor.reset([x,-9,z])
+  motor.reset([x,-9+rise(x,z),z])
   motor.velocity.z=-22
   let hooked=false
   for(let i=1;i<=60;i++){
@@ -483,12 +499,13 @@ console.log('GPO colonnade, mall walks, canopies and swing approaches checked')
 assert.equal(scene.children.filter(m=>m.name==='Little Bourke Street gateway').length,4)
 assert.ok(scene.getObjectByName('Facing Heaven Archway'))
 for(const [x,z,yaw] of gates){
-  assert.equal(at(x,-18.8,z).length,0,'gate passage')
-  motor.reset([x,-6,z])
+  const h=rise(x,z)
+  assert.equal(at(x,-18.8+h,z).length,0,'gate passage')
+  motor.reset([x,-6+h,z])
   for(let i=1;i<=95;i++)motor.step(i/60,1/60)
   assert.equal(motor.action.mode,'ground')
-  assert.ok(Math.abs(motor.position.y+19.2-(yaw?8.215:7.75))<.05,'gateway landing')
-  motor.reset([x+11*Math.sin(yaw),-16,z+11*Math.cos(yaw)])
+  assert.ok(Math.abs(motor.position.y+19.2-h-(yaw?8.215:7.75))<.05,'gateway landing')
+  motor.reset([x+11*Math.sin(yaw),-16+h,z+11*Math.cos(yaw)])
   motor.velocity.set(-20*Math.sin(yaw),0,-20*Math.cos(yaw))
   for(let i=1;i<=55&&!motor.action.anchor;i++)motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},yaw)
   assert.ok(motor.action.anchor,'swing approach at '+[x,z])

@@ -121,7 +121,8 @@ function parliament(b,block,solid){
 }
 
 function treasury(b,block){
-  block(-5,10,-1034.5,62,20,17,sandstone)
+  // Carry the south end down to Treasury Place.
+  block(-5,9.25,-1034.5,62,21.5,17,sandstone)
   wings(b,-5,-1034.5,62,17,20,3,1)
   bands(b,rect(-5,-1034.5,31,8.5),[.6,4.14,11.6,18.65,19.45],cream,{d:.53,h:.38})
   steps(block,-5,-1026,26,23)
