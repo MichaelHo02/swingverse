@@ -4,6 +4,12 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  collinsHill:[-7,-4,-532,-1,-16,-316],
+  collinsClimb:[6,-16,-314,1,-9,-499],
+  regentStreet:[-7,-13.5,-362,15,-13,-383],
+  athenaeumHill:[5,-13,-403,-18,-14,-380],
+  townEast:[-8,-15,-335,-16,-14,-375],
+  westinHill:[5,-15,-350,15,-14,-372],
   auroraSouth:[-659,123,-192,-732,139,-172],
   auroraFold:[-708,82,-97,-734,95,-160],
   auroraLobby:[-701,-9,-184,-719,-7,-164],

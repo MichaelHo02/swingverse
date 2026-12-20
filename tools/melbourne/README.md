@@ -692,12 +692,21 @@ the 56 La Trobe crossings is now 0.108 m, with the maximum still 1.53 m
 at the library approach. Lonsdale averages 0.056 m with a 0.277 m maximum.
 Inspect `centralGrade centralSill libraryGrade latrobe`.
 
+Narrowing the Collins Street landing from z −405 to −350 restores the
+climb beyond Swanston while preserving the Town Hall portico and station
+entry. Mean absolute error across 44 Collins crossings fell from 2.133 to
+1.156 m. Between the Regent and Athenaeum the incline is capped at 7.8%.
+Each theatre meets the pavement at its own doorway height. The Westin
+remains anchored on City Square and its end windows step with the hill.
+Inspect `collinsHill collinsClimb regentStreet athenaeumHill townEast
+westinHill`. The lower reaches of the Elizabeth valley remain flattened.
+
 Run `node tools/melbourne/levels.mjs /path/to/contours.geojson --audit`
 to compare the current playable surface with historical contour crossings
 from z −955 to 858 without regenerating data. This measures interpolation
 and deliberate gameplay adjustments against the input survey. The 10 m
 floor and level entrances still affect Bourke, Collins and Flinders.
-Their maximum absolute differences are 3.52, 6.72 and 8.00 m respectively.
+Their maximum absolute differences are 3.52, 3.00 and 8.00 m respectively.
 
 The playable CBD grid uses a 10 m AHD floor. On La Trobe, the model descends 6.5 m from Swanston to Elizabeth and rises 14 m towards William. Two interpolated grid rows hold the library lawn and the Melbourne Central shopping floor level while the street falls about 4.3 m across the 168 m stretch past State Library Station. The station roof stays horizontal above the sloping paving. The northern passage of Melbourne Central climbs to meet the shopping floor. Elizabeth falls a further 5 m to Bourke. Flinders rises east from Federation Square. Horizontal landings protect entrances, arcade floors, railway decks and the Rialto start. Slopes are capped at 8 percent along each grid axis. Terrain, roads, tracks, traffic and movement share a triangulated surface. Run `check.mjs` to verify two-way traversals of all five avenues and Elizabeth, road and rail elevations, exposed river water and edge paving.
 

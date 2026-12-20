@@ -1,3 +1,4 @@
+import {elevation} from './grade.js'
 // Collins Street elevations face each other across the tram line. The
 // survey gives the main roof levels but misses the upper Gothic lantern.
 import {bands,rect,edges} from '../island/landmarks/kit.js'
@@ -100,23 +101,26 @@ function marquee(b,w,label,ink,low){
 function theatre(b,block,solid,low,regent){
   const x=regent?15:-17,z=regent?-384:-382.5,dir=regent?-1:1
   const w=regent?18:21,h=regent?21.5:20.6
+  // Hold the eaves level and run the masonry below the low corner.
+  const level=elevation(x,z)
   if(regent){
-    block(62.5,10.75,-384,95,21.5,18,stone)
+    block(62.5,10.1,-384,95,22.8,18,stone)
     block(73.5,10.75,-401.5,47,21.5,17,stone)
     block(103.75,17.75,-392.5,13.5,35.5,35,stone)
     block(103.75,38.25,-393,13.5,5.5,12,roof)
     block(46.5,24.5,-384,7,6,18,roof)
   }else{
-    block(-45,10.3,z,56,h,w,pale)
+    block(-45,9.65,z,56,h+1.3,w,pale)
     block(-23,21.7,z,6,2.2,18,stone)
   }
   b.push(x,0,z,dir*turn)
   for(let i=-2;i<=2;i++){
     const u=i*w/5
-    inset(b,u,2,.04,w/5-.24,4,oak)
+    const sill=elevation(x,z-dir*u)-level
+    inset(b,u,2+sill/2,.04,w/5-.24,4-sill,oak)
     for(const s of both){
-      inset(b,u+s*.69,2.14,.1,1.23,2.97,glass)
-      inset(b,u+s*.13,1.63,.13,.07,.85,brass)
+      inset(b,u+s*.69,2.14+sill/2,.1,1.23,2.97-sill,glass)
+      inset(b,u+s*.13,1.63+sill,.13,.07,.85,brass)
     }
     if(!regent||i===-2||i===2){
       arch(b,u,6.12,2.27,4.6)

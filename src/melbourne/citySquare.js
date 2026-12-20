@@ -1,3 +1,4 @@
+import {elevation} from './grade.js'
 // The council footprint stops at the Westin. Use the post-construction
 // station layout on the open block between Collins and Flinders Lane.
 import {Batch,rng} from '../world/batch.js'
@@ -44,9 +45,11 @@ function hotel(b,block,solid,low){
   for(const s of both){
     b.push(62.5+s*47.5,0,-359.5,s*turn)
     for(let i=-3;i<=3;i++)for(let j=0;j<12;j++){
-      const u=i*3.75,y=2.55+j*4.28
-      inset(b,u,y,.06,3.23,3.4,blue)
-      inset(b,u,y,.1,.09,3.4,steel)
+      const u=i*3.75
+      const sill=j===0?elevation(62.5+s*47.5,-359.5-s*u):0
+      const y=2.55+j*4.28+sill/2
+      inset(b,u,y,.06,3.23,3.4-sill,blue)
+      inset(b,u,y,.1,.09,3.4-sill,steel)
     }
     b.pop()
   }
@@ -184,7 +187,7 @@ export function waterWall(ctx){
 export const citySquare=[
   {name:'City Square',at:[68,-327],build:square,contains:()=>false,
     mirror:[[31,-325,25,23,9.76,0]]},
-  {name:'The Westin Melbourne',at:[62.5,-359],build:hotel,
+  {name:'The Westin Melbourne',at:[62.5,-359],entry:[62.5,-344],build:hotel,
     contains:(x,z)=>x>14&&x<111&&z< -344&&z> -375.35,
     mirror:[[62.5,-359.5,95,31,53,0],[31,-363.5,20,23,59.5,0],[95,-363.5,20,23,59.5,0]]}
 ]

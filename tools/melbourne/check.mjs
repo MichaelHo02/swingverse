@@ -1125,10 +1125,20 @@ assert.equal(rise(0,350),5)
 assert.ok(rise(232,-950)>8&&rise(232,-760)>4)
 assert.equal(rise(232,-520),0)
 assert.equal(rise(0,-296),0)
+// Preserve the level square but recover the hill past both theatres.
+assert.equal(rise(62.5,-344),0)
+for(const [z,h] of [[-514,24],[-484,22],[-455,20],[-427,18],[-409,17],[-380,15],[-364,14]])
+  assert.ok(Math.abs(rise(0,z)+10-h)<3,'Collins Street contour '+z)
+for(const [x,z,d] of [[15,-384,1],[-17,-382.5,-1]]){
+  for(const u of [-8,0,8]){
+    const y=rise(x,z+u)-19.2
+    assert.ok(at(x+d*.2,y+.05,z+u).length,'theatre wall meets grade '+[x,z+u])
+  }
+}
 assert.ok(rise(-464,-992)>18&&rise(-464,400)>12)
 assert.ok(rise(-232,-992)>17&&rise(0,-760)>13)
 for(const [x,from,to] of [[-689,-955,858],[-689,858,-955],[-457,-955,858],[-457,858,-955],
-  [-225,-949,-320],[-225,-320,-949],[7,-930,-420],[7,-420,-930],[239,-935,-545],[239,-545,-935]]){
+  [-225,-949,-320],[-225,-320,-949],[7,-930,-309],[7,-309,-930],[-10.5,-409,-310],[-10.5,-310,-409],[239,-935,-545],[239,-545,-935]]){
   const dir=Math.sign(to-from)
   motor.reset([x,-19.19+rise(x,from),from])
   for(let i=1;i<Math.ceil(Math.abs(to-from)*10+100)&&dir*(to-motor.position.z)>1;i++){
