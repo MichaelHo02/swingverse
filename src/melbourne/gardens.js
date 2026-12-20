@@ -1,3 +1,5 @@
+import fedFurniture from './fedFurniture.json' with {type:'json'}
+import {redCentre} from './redCentre.js'
 import birrarung from './birrarung.json' with {type:'json'}
 import {federationBells} from './federationBells.js'
 import {victoriaMemorial} from './victoriaMemorial.js'
@@ -13,7 +15,7 @@ import {beneathWalk} from './barak.js'
 import {parliamentGardens} from './parliamentGardens.js'
 import {gordonReserve} from './gordon.js'
 import {outsideStairs} from './stationCuts.js'
-import {elevation} from './grade.js'
+import {elevation,roadElevation} from './grade.js'
 import {ShapeUtils,Vector2} from 'three'
 import {Batch,rng} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
@@ -91,6 +93,11 @@ export function gardens(ctx,bank){
   // Narrow strip between the surveyed Spring Street entrance polygons.
   const edging=[[112.3,-1014],[118.55,-1028.9],[119,-1028.7],[112.75,-1013.8]]
   outsideStairs(b,edging.map(([x,z])=>[x,STREET+.045,z]),{kind:'stone',color:0x736f69})
+  redCentre(ctx)
+  // Security posts stand on the climbing footway. The racks beside the
+  // retaining wall remain at plaza level.
+  gardenFurniture(ctx,fedFurniture,'Federation Square furniture',
+    (x,z)=>roadElevation(x,z)+(x>=310&&z>=-312.5?.08:0))
   gardenFurniture(ctx,birrarung,'Birrarung Marr furniture')
   gardenFurniture(ctx,flagstaff,'Flagstaff Gardens furniture')
   gardenFurniture(ctx,treasury,'Treasury Gardens furniture')

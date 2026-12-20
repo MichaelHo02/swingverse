@@ -1,3 +1,4 @@
+import fedFurniture from '../../src/melbourne/fedFurniture.json' with {type:'json'}
 import {elizabethStops,platforms,centre as swanCentre} from '../../src/melbourne/trams.js'
 import {bourkeTree,kerbTree,russellTree,crossStreetTree} from '../../src/melbourne/avenueTrees.js'
 import bikeRails from '../../src/melbourne/bicycleRails.json' with {type:'json'}
@@ -831,6 +832,33 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+{
+  const sculpture=scene.getObjectByName('Red Centre rods'),p=sculpture.geometry.attributes.position
+  assert.ok(scene.getObjectByName('Federation Square furniture'))
+  for(const [type,n] of [['security',55],['hoop',9],['recycle',1],['bin',2]])
+    assert.equal(fedFurniture.items.filter(r=>r[2]===type).length,n)
+  const fixtures=scene.getObjectByName('Federation Square furniture')
+  fixtures.material.side=DoubleSide
+  for(const [x,z,type] of fedFurniture.items)if(type==='security'){
+    probe.ray.origin.set(x,0,z)
+    const hit=probe.intersectObject(fixtures)[0]
+    assert.ok(hit&&Math.abs(hit.point.y+19.2-roadElevation(x,z)-1.1)<.06,'Ramp bollard '+[x,z])
+  }
+  ctx.advance(0)
+  const start=p.array.slice()
+  ctx.advance(.76)
+  assert.ok(p.array.some((v,i)=>Math.abs(v-start[i])>.08),'Red Centre wind')
+  for(let i=0;i<p.count;i++)if(p.getY(i)<.3)assert.ok(Math.abs(p.getX(i)-start[3*i])<.001)
+  assert.ok(at(384.8,-13,-361.7).some(s=>s.tag==='Red Centre'&&s.grip))
+  for(const route of [[[377,-358],[382,-358],[389,-358],[389,-366],[378,-366]],
+    [[351,-315],[363,-315]]])
+    for(const path of [route,route.slice().reverse()])followPath(path,-19.2,-19.2)
+  const aisle=[[306,-309.4],[344,-309.4],[373,-309.4]]
+  const top=roadElevation(...aisle.at(-1))-19.2
+  followPath(aisle,-19.2,top)
+  followPath(aisle.reverse(),top,-19.2)
+}
+console.log('Red Centre wind, terrace walks and Swanston bollard and bike aisles checked')
 const riverPavilions=scene.getObjectByName('Federation Square')
 for(const [x,z,h] of [[358.5,-346,18.3],[363.25,-334,14.3],[371.75,-355.5,11.6],
   [354,-354.25,7.9],[349,-325.5,5.4],[368.5,-429.75,25.9],[363.75,-411.75,20.4],[373.5,-403.25,16]]){

@@ -8,10 +8,10 @@ const steel={kind:'zinc',color:0x999e99},yellow={kind:'paint',color:0xe2b734}
 const dark={kind:'iron',color:0x222b2b}
 
 // Small scenery stays permeable like the surrounding garden trees.
-export function gardenFurniture(ctx,survey,name){
+export function gardenFurniture(ctx,survey,name,level=elevation){
   const b=new Batch()
   for(const [x,z,type,yaw] of survey.items){
-    b.push(x,STREET+elevation(x,z)+.04,z,yaw)
+    b.push(x,STREET+level(x,z)+.04,z,yaw)
     if(type==='seat'){
       for(const side of [-.72,.72]){
         b.box(side,.19,0,.08,.54,.41,iron)

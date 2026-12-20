@@ -567,6 +567,12 @@ The adjacent pontoon follows the [69 m length reported by Broadsheet](https://ww
 
 The checks traverse the gangway and stairs both ways and test water on either side of the hull. Seasonal changes, including pool configurations from earlier years, are not simulated.
 
+## River Terrace and Swanston Street edge
+
+[Konstantin Dimopoulos’s Red Centre](https://kondimopoulos.com/sculptures/red-centre/) is at the City of Melbourne Outdoor Artworks point 1560994, (384.8, −361.7). The game represents the sculpture with a flexible field of red rods, uplights and radial paving. The bundle and wind response are approximations. The motor uses one central grip and a low base, keeping the terrace open on both sides. Check `fedRods fedTerrace`.
+
+Run `node tools/melbourne/fedFurniture.mjs /path/to/furniture.geojson` with the City street furniture export linked under Flagstaff Gardens. The subset contains 55 security posts including two on Princes Bridge, nine bike hoops and three bins. The surveyed gate is represented by a single post. The bridge approach follows the raised footway with the outer posts shifted inward by up to 0.6 m for railing clearance. Racks and bins remain at street level. Three additional hoops, a seat in the building envelope and a tree guard are omitted. `check.mjs` probes every post and walks both levels. Check `fedPosts fedBikes`.
+
 ## Federation Square riverside pavilions
 
 The two southern pavilions share the [Fed Square pinwheel treatment](https://fedsquare.com/history-design) with the rest of the civic buildings. The City of Melbourne building footprints fix their setbacks. `build.mjs` exports the five profiles of 816815 (5.4, 7.9, 11.6, 14.3 and 18.3 m) and three of 812338 (16, 20.4 and 25.9 m) in `fedRoofs.json`. Duplicate 25.9 m records are merged. The motor checks each roof against the rendered surface and walks the deck between them in both directions. Check `fedSouth fedWest fedCrest fedLane`. The cladding divisions, storefronts and horizontal plaza grade remain estimates. The northern pavilions and atrium still use simplified envelopes.
