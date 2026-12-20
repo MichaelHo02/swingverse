@@ -130,7 +130,9 @@ const landings=[
   [-634.5,-402,43.5],[-633,-208,84],[-737,-329,23.9],
   [-236,-1036,25.1],[-5,-1035,20],[-324,-972,21.5],[-165,-974,37.1],[-117,900,17.6],
   [-252,-86,53.1],[-321,-150.5,44],[-296,-201,29],
-  [-212,-131,14],[-25,-130,29],[-20,-320,32.5]
+  [-212,-131,14],[-25,-130,29],[-20,-320,32.5],
+  [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
+  [31,-325,9.76],[31,-363.5,59.5]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -264,6 +266,11 @@ const mallPaths=[
   ['Block Elizabeth exit',-63,-132,-63,-76],
   ['Block Place',-116,-122.35,-63,-122.35],
   ['Town Hall portico',-57,-313,-30,-313],
+  ['Collins east footpath',10.6,-311,10.6,-410],
+  ['Station entry',12,-320,33,-320],
+  ['Station canopy crossing',30,-312,30,-336],
+  ['City Square',45,-325,110,-325],
+  ['Square to Flinders Lane',45,-332,110,-332],
   ['North mall',-243,-275,-243,-85],
   ['South mall',-221,-275,-221,-85]
 ]
@@ -306,6 +313,33 @@ for(let i=1;i<=45&&!motor.action.anchor;i++)
   motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},0)
 assert.ok(motor.action.anchor?.z<=-309,'Town Hall swing approach')
 console.log('Town Hall tower, balcony, portico and swing approach checked')
+// Check the wall in motion, at the same timestamp from two camera
+// positions and again from outside the square's update radius.
+const wall=scene.getObjectByName('City Square digital wall')
+const samples=()=>wall.geometry.attributes.position.array.slice()
+ctx.camera.position.set(13,-17,-330)
+ctx.advance(2)
+const initialWave=samples()
+ctx.advance(3)
+assert.notDeepEqual(initialWave,samples())
+ctx.camera.position.set(42,-17,-330)
+ctx.advance(2)
+assert.notDeepEqual(initialWave,samples())
+const still=samples()
+ctx.camera.position.copy(spawn)
+ctx.advance(6)
+assert.ok(!wall.visible)
+assert.deepEqual(still,samples())
+assert.ok(at(16,-18,-330).length,'digital wall')
+assert.ok(at(36,-19,-325).length,'ticket line')
+for(const [x,z,yaw] of [[7,-321,-Math.PI/2],[6,-278,Math.PI/2],[-6,-384,-Math.PI/2],[6,-382,Math.PI/2]]){
+  motor.reset([x,-12,z])
+  motor.velocity.set(-22*Math.sin(yaw),0,0)
+  for(let i=1;i<=45&&!motor.action.anchor;i++)
+    motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},yaw)
+  assert.ok(motor.action.anchor,'Collins approach '+[x,z])
+}
+console.log('City Square routes, station canopy, animated wall and Collins swing approaches checked')
 for(const z of [-86,-150,-201]){
   motor.reset([-223,-10,z])
   motor.velocity.set(-21,0,0)

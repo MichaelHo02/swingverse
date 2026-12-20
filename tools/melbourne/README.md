@@ -107,6 +107,14 @@ Royal Arcade, Block Arcade and Block Place follow the council Road Segment polyg
 
 The movement checks exercise the five arcade routes, both vaulted roof ridges, dome, Town Hall tower, balcony clearance and a swing approach from Swanston. Four additional pedestrian loops use the same island traffic solver as the other Melbourne walks.
 
+## Collins and Swanston
+
+The [Manchester Unity Building](https://manchesterunitybuilding.com.au/history/) uses the 40 m main roof of structure 809639. The building history gives a further 24 m including the flagpole. The stepped lantern replaces the short corner strips from the survey. The flagpole is decorative. The Regent and Athenaeum face each other across Collins. The [Regent](https://vhdstaging.heritagecouncil.vic.gov.au/places/64603/download-report#page=1) uses structure 805367 for its entrance, theatre and fly tower. The [Athenaeum](https://vhdstaging.heritagecouncil.vic.gov.au/places/726) uses structure 806385, with its parapet niche and canopy. The curved marquees have rectangular collision bounds.
+
+City Square was under construction during the 2023 survey. The new surface entrance follows the [CBD South development plan](https://bigbuild.vic.gov.au/__data/assets/pdf_file/0003/729255/MT-TH-CBD-South-Development-Plan-2025.pdf) and [station architects’ description](https://rshp.com/news/town-hall-station-in-melbourne-recognised-on-prix-versailles-list-of-worlds-most-beautiful-stations/). The pavilion, louvres and service structures are approximate. The ticket line represents the limit of the surface map. There is no underground station or train service here. The animated wall facing Collins uses an original wave pattern responding to camera distance. Three planting beds follow the council tree clusters, with extra trees on the hotel side. The [Westin](https://www.marriott.com/en-us/hotels/melwi-the-westin-melbourne/photos/) uses structure 804903 and its stepped roof levels.
+
+Tests cover the forecourt, station approach, routes toward Flinders Lane, five landings, the wall animation and proximity effect, and swing approaches on both sides of Collins.
+
 ## Map fidelity goal
 
 Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
@@ -116,8 +124,9 @@ Make the playable map recognisable from street level, in a swing and on the atla
 | Flinders and Swanston | Station, square, cathedral and platforms | Refine the heritage façades and station rail approaches |
 | Southbank and Yarra | Two custom towers, bridges, quays and cafés | Riverside terraces and wharves |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, gardens and Birrarung Marr | Waterwall motion, sculpture, rail approaches and paths at different elevations |
-| Central grid | Council street outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts, City Square and street gradients |
+| Central grid | Council street outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and street gradients |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |
+| Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Capitol, Nicholas Building, Cathedral Arcade, other station entrances and finer façade details |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
 | Northern CBD | State Library, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Forecourt sculpture, finer dome details and shopfronts |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |

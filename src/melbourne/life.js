@@ -129,6 +129,11 @@ export function walks(low,shapes){
   add(-173,-126,-173,-80,11,.52)
   add(-59,-132,-15,-132,9,.66)
   add(-63,-128,-63,-80,9,.66)
+  // City Square, station approach, and Westin frontage.
+  add(20,-312,94,-312,6,.91)
+  add(44,-325,108,-325,6,1.38)
+  add(44,-332,108,-332,7,.88)
+  add(37,-340,91,-340,7,.78)
   // Southern Cross concourse and the Spencer Street entrance.
   add(-214,889,-20,889,5)
   add(-208,896,-26,896,7)

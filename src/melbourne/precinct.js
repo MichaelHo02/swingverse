@@ -1,3 +1,5 @@
+import {citySquare,waterWall} from './citySquare.js'
+import {collins} from './collins.js'
 import {civic} from './townHall.js'
 import {arcades} from './arcades.js'
 import {mall} from './mall.js'
@@ -31,9 +33,12 @@ export const precinct=[
   southernCross,
   ...mall,
   ...arcades,
-  civic
+  civic,
+  ...collins,
+  ...citySquare
 ]
 export function precinctLandmarks(ctx){
+  waterWall(ctx)
   for(const {name,build} of precinct){
     const b=new Batch()
     b.push(0,STREET,0)
