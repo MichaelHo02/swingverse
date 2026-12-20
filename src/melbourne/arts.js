@@ -1,5 +1,6 @@
 // Roy Grounds' three buildings on St Kilda Road. Survey structures
 // 813491, 810427 and 802766 in the City of Melbourne 2023 extract.
+import {hallWalk} from './hamerWalk.js'
 import {STREET,edges,ngon,outline,rect,bands} from '../island/landmarks/kit.js'
 import {inset,lettering} from '../world/bridge/landing/relief.js'
 import {Batch,rng} from '../world/batch.js'
@@ -14,24 +15,38 @@ function drum(b,solid,x,z,r,lo,hi,style){
   solid(x,(hi+lo)/2,z,2*r,hi-lo,2*r,0,r)
 }
 
-function hamer(b,block,solid){
+function hamer(b,block,solid,low){
+  hallWalk(b,block,solid,low)
   const x=527,z=-241
   drum(b,solid,x,z,34,0,5.8,glass)
   drum(b,solid,x,z,31,5.8,15.7,concrete)
   drum(b,solid,x,z,24.7,15.7,18.8,0x786557)
   const ring=ngon(x,z,34,48)
-  bands(b,ring,[5.6,6.1],concrete,{h:.45,d:.45})
-  outline(b,ring,6.85,iron,.076)
+  bands(b,ring,[5.55],concrete,{h:.45,d:.45})
   edges(b,ring,(b,len,i)=>{
-    b.box(0,3,.1,.23,6,.31,iron)
-    b.box(0,6.55,.22,.08,.76,.09,iron)
+    b.box(0,2.85,.1,.23,5.7,.31,iron)
+    if(i<24||i>39){
+      b.box(0,6.55,.22,.08,.76,.09,iron)
+      b.box(0,6.85,.22,len+.04,.13,.13,iron)
+    }
     if(i%4===0)b.box(0,5,.1,len,.1,.2,light)
   })
   // Glazed upper terrace with concrete blades and openings to the river.
   const rim=ngon(x,z,31,48)
   edges(b,rim,(b,len,i)=>{
     b.box(0,11,.05,.18,9.3,.28,0x887364)
-    if(i%12<9){
+    if(i>=18&&i<=31){
+      // Two narrow recessed tiers above the new riverside foyer.
+      for(const [h,d] of [[14.16,1.48],[11.69,.93],[10.08,.72]]){
+        if(h<13&&i%4<2)continue
+        inset(b,0,h,.15,len-.23,d,glass)
+        b.box(0,h+d/2,.26,len,.16,.5,concrete)
+        b.box(0,h-d/2,.18,len,.12,.38,bronze)
+      }
+      inset(b,0,7.33,.14,len-.11,2.97,glass)
+      b.box(0,8.97,1.02,len+.29,.37,2.32,concrete)
+      b.box(0,8.73,1.89,len,.069,.13,light)
+    }else if(i%12<9){
       inset(b,0,9.1,.13,len,4.6,glass)
       b.box(0,9.1,.23,.16,4.6,.18,iron)
       b.box(0,11.6,.42,len+.06,.4,.91,concrete)
@@ -47,7 +62,6 @@ function hamer(b,block,solid){
     block(490.2,h/2,-226-i*.43,5,h,.44,concrete)
   }
   b.push(x,0,z,Math.PI)
-  b.box(0,5.7,34.75,19,.4,4,bronze)
   lettering(b,'HAMER HALL',0,13.65,31.13,1.55,iron)
   b.pop()
 }

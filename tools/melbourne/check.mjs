@@ -373,6 +373,18 @@ for(const dir of [1,-1]){
   followPath(visit.reverse(),-21.54,-19.2)
 }
 // Return from Hamer Hall's stairs along the elevated Southgate gallery.
+const hallTerrace=[[484,-241,5.8],[486,-249,5.8],[490,-259,5.8],[497,-271,5.8],
+  [504,-278],[528,-278],[528,-287]]
+const hallLower=[[479,-236],[479,-248],[484,-258],[491,-267],[497,-276],[497,-301]]
+for(const [route,a,c] of [[hallTerrace,5.8,5],[hallLower,0,0]]){
+  followPath(route,a-19.2,c-19.2)
+  followPath(route.slice().reverse(),c-19.2,a-19.2)
+}
+console.log('Hamer Hall terrace connection and lower river walk checked')
+for(const [x,z,h] of [[527,-274,10.725],[492,-256,5.8],[513,-278,5.8-3*.8/7]]){
+  assert.equal(land(x,z),'ground')
+  assert.ok(Math.abs(motor.position.y+19.2-h)<.04,'Hamer Hall landing '+motor.position.toArray())
+}
 const galleryWalk=[[490.2,-222],[490.2,-241],[484,-241],[484,-207],[490,-201],
   [490,-166],[474,-166],[474,-126],[463,-126],[463,-53],[460.2,-51],[460.2,-45],[457.7,-43],
   [457.7,-23],[453.5,-22],[453.5,-3]].map(([x,z],i,path)=>[x,z,i>0&&i<path.length-1?5.8:0])

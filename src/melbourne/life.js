@@ -1,3 +1,4 @@
+import {hallLevel} from './hamerWalk.js'
 import {rampTraffic} from './rampTraffic.js'
 import {victoriaWalks} from './victoriaWalks.js'
 import {treasuryWalks} from './treasuryWalks.js'
@@ -195,6 +196,8 @@ export function walks(low,shapes){
     const wide=kind==='china'||kind==='hill'
     add(x,z,a,b,wide?7:9,wide?2.08:1.05)
   }
+  file(502,-278.1,538,-278.1,7,.63)
+  file(490,-246,496,-272,8,.57)
   file(-422.69,-349.72,-422.69,-340.68,3,.46)
   add(-340,-83.94,-251,-83.94,8,.61)
   for(const s of [-1,1])add(-232+s*7.55,-274,-232+s*7.55,-85,6,.64)
@@ -286,6 +289,7 @@ const arenaWalks=[...parkStops,[755]].flatMap(([d])=>[-1,1].map(side=>{
 }))
 
 export function pedestrianRise(x,z){
+  if(x>=487&&x<541&&z< -244&&z> -281)return hallLevel(z)-elevation(x,z)-.15
   if(Math.abs(Math.abs(z-862)-4.7)<1&&spencerStops.some(([d])=>Math.abs(x-d)<15))return .19
   if(x>255&&x<470&&z>267&&z<366){
     for(const [d] of qStops){

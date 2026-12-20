@@ -5,6 +5,11 @@ import {city} from '../../src/melbourne/index.js'
 
 const views={
   // Stationary landscape game lens, with no player model.
+  hamerPlan:[500,80,-265,511,-15,-257],
+  hamerFront:[528,-12,-288,527,-9,-270,12,44],
+  hamerRiver:[445,-10,-249,509,-8,-240,12,44],
+  hamerWalk:[485,-11.8,-248,522,-11,-279,12,44],
+  hamerBridge:[496,-12,-286,516,-10,-267,12,44],
   victoriaMemorial:[822,-12,-542,840,-8.8,-548.9,12,44],
   victoriaPlinth:[831,-12,-549,840,-10,-549,12,44],
   victoriaDome:[720,-15.6,-428,726,-15.5,-430,12,44],

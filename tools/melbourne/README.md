@@ -215,6 +215,20 @@ rialtoTwin rialtoRoof rialtoNorth`.
 The [Melbourne Skydeck guide](https://media.journeybeyond.com.au/wp-content/uploads/2022/02/00133MS-Skydeck-Experience-Guide-IN-HOUSE-PRINT.pdf) and [Multiplex project description and photos](https://www.multiplex.global/au/projects/australia-108/) informed the designs. No photography is bundled. The gold façades, starburst and glass room are stylised. Kiosks along the south bank are fictional, with solid kiosk bodies and roofs. Railings, furniture and lighting are decorative.
 
 
+## Hamer Hall forecourt
+
+[ARM Architecture’s redevelopment photographs](https://armarchitecture.com.au/projects/hamer-hall/)
+show the glazed riverside foyer, angled supports and bronze entrance canopy.
+Structure 813491 in the 2023 survey has roof sections at 5.8, 15.7 and 18.8 m.
+`hamerWalk.js` connects the 5.8 m Southgate gallery to the 5 m Princes
+Bridge approach. A seven-metre transition and a taper along the river
+retain clearance for the quay below. Two pedestrian routes use the deck
+height independently of the player. Both routes between the gallery and
+St Kilda Road and beneath the terrace have two-way motor checks. Inspect
+`hamerBridge hamerFront hamerWalk hamerRiver hamerPlan`. The outer edge,
+grade change, stone seats, supports and foyer glazing are estimates.
+The doors remain closed and the escalators are omitted.
+
 ## Southgate and the Hamer Hall walkway
 
 Run `build.mjs` with the same building export to regenerate both `blocks.json` and `southgate.json`. The latter stores 19 roof outlines in ascending height order for HWT Centre (804609), IBM Tower (812639) and The Langham (809212). Follow their surveyed setbacks and keep Southgate Avenue clear below the hotel. The retail podium replaces 804083 and the lower part of 809212. Bridge 816305 is now an elevated connection with a separate public path beneath. The [complex description and photographs](https://links.sgx.com/FileOpen/Suntec%20REIT%20Annual%20Report%202024.ashx?App=Announcement&FileID=837292#page=46), [tower finishes](https://suntecreit.listedcompany.com/newsroom/20180425_074244_T82U_IFN68NOEG2ZZ79V9.4.pdf#page=22), [three retail levels](https://www.southgatemelbourne.com.au/about/directory/) and [approach from Hamer Hall](https://www.southgatemelbourne.com.au/about/location-parking/) informed this model.
@@ -864,7 +878,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
 | Southbank and Yarra | Three custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn and spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Garden Square eastern stairs and eastern boundary |
-| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
+| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr | Sculpture, railway landscaping, exact terrace outline and escalators |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane and The Causeway | Remaining south frontage outside Melbourne Walk, bell strikers, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
