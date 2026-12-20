@@ -153,7 +153,7 @@ function central(b,block,solid,low,interior){
 // Ochre historic frontage beside the green, tessellated Swanston annex.
 function storey(b,block){
   const random=rng(1887)
-  block(-737,11.95,-329,48,23.9,32,stone)
+  block(-737,11.45,-329,48,24.9,32,stone)
   block(-751.5,26.5,-329,20,5.2,31,0x51743d)
   b.push(-737,0,-313)
   for(const y of [1,7,14,21,23.6])b.box(11,y,.35,26,.5,.9,cream)

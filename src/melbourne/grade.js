@@ -39,6 +39,22 @@ function limit(axis,read,write){
 for(const row of heights)limit(columns,j=>row[j],(j,y)=>row[j]=y)
 for(const j of columns.keys())limit(rows,i=>heights[i][j],(i,y)=>heights[i][j]=y)
 
+// Insert the Library lawn edge and the Central concourse threshold.
+// The two decks stay level while La Trobe falls beneath the station roof.
+const street=rows.indexOf(-696)
+function between(x){
+  const t=(x-rows[street])/(rows[street+1]-rows[street])
+  return heights[street].map((h,j)=>h+t*(heights[street+1][j]-h))
+}
+heights.splice(street+1,0,between(-680),between(-657))
+rows.splice(street+1,0,-680,-657)
+for(const [j,z] of columns.entries()){
+  if(z< -350||z> -182)continue
+  const measured=levels[street][1][j]-datum
+  const road=z===-296?11.5:Math.min(11.5+.078*16,Math.max(11.5-.078*39,measured))
+  heights[street-1][j]=heights[street][j]=road
+  if(z> -296)heights[street+1][j]=road+(11.5-road)*16/39
+}
 const north={rows,columns,heights}
 const south={columns:survey.south.columns,rows:survey.south.levels.map(([x])=>x)}
 export const deckRise=5

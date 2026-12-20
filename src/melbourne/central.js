@@ -1,3 +1,4 @@
+import {elevation,pave} from './grade.js'
 // Ground-level cross passages and Shot Tower Square. As in the arcades,
 // only the ornament disappears at distance. The full structure stays solid.
 import {Batch} from '../world/batch.js'
@@ -80,13 +81,22 @@ function shopping(b,low){
   for(let i=0;i<16;i++)for(let j=0;j<16;j++)
     b.box(x-22.5+3*i,.082,z-22.5+3*j,2.99,.11,2.99,(i+j)%2?0x998882:0x80737b)
   for(const [u,v,yaw,len,n] of [[-642,-256.5,0,49,7],[-668.5,-216,turn,23,4]]){
+    if(yaw){
+      // The north passage rises from La Trobe to the level shopping floor.
+      const strip=(z,w,h,style)=>{
+        const y=h-elevation(x,z)
+        pave(b,[[-680,y,z-w],[-680,y,z+w],[-657,y,z+w],[-657,y,z-w]],style)
+      }
+      strip(v,6,.138,slate)
+      for(const s of both)strip(v+s*4.75,.095,.154,brass)
+    }
     b.push(u,0,v,yaw)
-    b.box(0,.083,0,12,.11,len,slate)
+    if(!yaw)b.box(0,.083,0,12,.11,len,slate)
     for(const s of both){
-      b.box(s*4.75,.144,0,.19,.02,len,brass)
+      if(!yaw)b.box(s*4.75,.144,0,.19,.02,len,brass)
       for(let i=0;i<n;i++){
         const t=len*((i+.5)/n-.5)
-        b.push(s*6,0,t,-s*turn)
+        b.push(s*6,yaw?elevation(u+t,v-s*6)-elevation(x,z):0,t,-s*turn)
         storefront(b,len/n,i+(s+1)*2,low)
         b.pop()
         b.box(s*3,5.47,t,.29,.12,len/n-.58,milk)
@@ -166,14 +176,17 @@ export function centre(b,block,solid,low,interior){
   // Split the existing mass at street level. The Swanston entrance is
   // offset to clear the 55 m survey strips on its southern side.
   // Continue the western plinth down to the descending Elizabeth approach.
-  block(x,-1.66,-158.5,94,3.32,47,slate)
+  block(x,-2.25,-158.5,94,4.5,47,slate)
   for(const s of both){
     block(x+s*35.5,18.75,z,23,26.5,146,0x896960)
     block(x,18.75,z+s*48.5,48,26.5,49,0xb09275)
   }
   for(const [a,c,l,r] of [[-680,-657,-281,-222],[-680,-657,-210,-135],
     [-609,-586,-281,-135],[-657,-609,-184,-135],[-657,-648,-281,-232],[-636,-609,-281,-232]])
-    block((a+c)/2,2.75,(l+r)/2,c-a,5.5,r-l,slate)
+    {
+      const base=a===-680?-2.1:0
+      block((a+c)/2,(5.5+base)/2,(l+r)/2,c-a,5.5-base,r-l,slate)
+    }
   for(const h of [6,12,18,24]){
     for(const s of both){
       block(x+22*s,h-.25,z,4,.5,48,cream)

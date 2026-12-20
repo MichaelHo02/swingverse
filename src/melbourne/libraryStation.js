@@ -1,3 +1,4 @@
+import {elevation,pave} from './grade.js'
 // State Library Station, La Trobe Street headhouse. Keep the adjacent
 // survey tower and the open lane behind the glazed elevation.
 import {stationBlade} from './citySquare.js'
@@ -40,8 +41,14 @@ function build(b,block,solid,low){
   // +X faces La Trobe, -Z faces Swanston. Two street approaches share
   // a single clear corner and a bank of barriers facing Swanston.
   block(-724,13,-245,24,2,72,shell)
-  block(-725.5,6,-233,21,12,44,glass)
-  block(-735.5,6,-267,.9,12,24,blue)
+  const datum=elevation(-724,-270),foot=z=>elevation(-724,z)-datum
+  function tile(x,z,w,style){
+    const y=.138-datum
+    pave(b,[[x-w,y,z-w],[x-w,y,z+w],[x+w,y,z+w],[x+w,y,z-w]],style)
+  }
+  const bottom=foot(-211)-.1
+  block(-725.5,(12+bottom)/2,-233,21,12-bottom,44,glass)
+  block(-735.5,5.8,-267,.9,12.4,24,blue)
   block(-725,14.55,-230,19,1.1,33,edge)
   for(const x of [-731,-725,-719]){
     b.box(x,15.16,-230,4.6,.18,28,iron)
@@ -50,11 +57,12 @@ function build(b,block,solid,low){
   glazing(b,low)
   for(const z of [-279,-263,-247,-231,-215]){
     for(const x of z===-279?[-734,-714]:[-714]){
-      block(x,6,z,1.56,12,1.56,shell)
-      b.box(x,.48,z,1.71,.96,1.71,edge)
+      const floor=foot(z)-.05,h=12-floor
+      block(x,12-h/2,z,1.56,h,1.56,shell)
+      b.box(x,floor+.48,z,1.71,.96,1.71,edge)
       for(const s of both){
-        b.box(x+s*.77,6,z,.085,12,.78,clay)
-        b.box(x,6,z+s*.77,.78,12,.085,clay)
+        b.box(x+s*.77,12-h/2,z,.085,h,.78,clay)
+        b.box(x,12-h/2,z+s*.77,.78,h,.085,clay)
       }
       b.box(x,11.62,z,2.09,.76,2.09,shell)
     }
@@ -81,27 +89,27 @@ function build(b,block,solid,low){
   b.pop()
   for(let i=-4;i<=4;i++){
     const x=-725+i*1.76
-    block(x,.54,-259,.43,1.08,2.66,edge)
-    b.box(x,1.11,-259.76,.34,.11,.76,pitch)
-    b.box(x,1.18,-259.88,.23,.03,.24,{kind:'light',color:0x62f99e})
+    block(x,foot(-259)+.54,-259,.43,1.08,2.66,edge)
+    b.box(x,foot(-259)+1.11,-259.76,.34,.11,.76,pitch)
+    b.box(x,foot(-259)+1.18,-259.88,.23,.03,.24,{kind:'light',color:0x62f99e})
   }
-  for(const z of [-261,-276])b.box(-725,.16,z,16,.04,.48,0xffc55c)
+  for(const z of [-261,-276])b.box(-725,foot(z)+.16,z,16,.04,.48,0xffc55c)
   // Continue the paved colonnade around the west end towards the lane.
   for(let j=0;j<19;j++)for(let i=0;i<7;i++)
-    b.box(-734+4*i,.086,-279+4*j,3.97,.103,3.97,(i+j)%3?0x92858a:0x817980)
+    tile(-734+4*i,-279+4*j,1.985,(i+j)%3?0x92858a:0x817980)
   for(const z of [-252,-239,-223]){
-    block(-713.8,.48,z,1.82,.96,4.8,edge)
-    b.box(-713.8,1.09,z,1.71,.35,4.7,{kind:'leaf',color:0x57724c})
+    block(-713.8,foot(z)+.38,z,1.82,1.16,4.8,edge)
+    b.box(-713.8,foot(z)+1.09,z,1.71,.35,4.7,{kind:'leaf',color:0x57724c})
     for(let i=0;i<5;i++)
-      b.sphere(-713.8,1.27,z+2-i,.69,.32+.17*(i%2),.58,0x628252,7,4)
-    block(-712.58,.49,z,.63,.24,4.79,brass)
+      b.sphere(-713.8,foot(z)+1.27,z+2-i,.69,.32+.17*(i%2),.58,0x628252,7,4)
+    block(-712.58,foot(z)+.49,z,.63,.24,4.79,brass)
   }
-  b.push(-713.19,0,-215,turn)
+  b.push(-713.19,foot(-215),-215,turn)
   b.box(0,3.4,.1,6,.78,.23,iron)
   lettering(b,'LITERATURE LANE',0,3.4,.26,.41,milk)
   b.pop()
   // Rear service elevation and lighting for the bicycle parking.
-  b.push(-725.5,0,-211)
+  b.push(-725.5,foot(-211),-211)
   for(let j=-3;j<=3;j++){
     const u=3*j
     b.box(u,6,.08,2.94,11.94,.16,j%2?edge:shell)
@@ -115,8 +123,9 @@ function build(b,block,solid,low){
   lettering(b,'LITERATURE LANE',0,5.64,.62,.84,milk)
   b.pop()
   for(let i=0;i<10;i++)for(let j=0;j<5;j++)
-    b.box(-734.5+2*i,.089,-210+2*j,1.99,.105,1.99,(i+j)%2?0x675e69:0x786d76)
+    tile(-734.5+2*i,-210+2*j,.995,(i+j)%2?0x675e69:0x786d76)
   // Bike hoops at the lane end, outside the walking route.
+  b.push(0,foot(-209.5),0)
   for(let j=0;j<8;j++){
     const x=-732+j*1.62
     for(const z of [-210,-209])b.rod([x,.11,z],[x,1.04,z],.055,iron,6)
@@ -139,7 +148,8 @@ function build(b,block,solid,low){
     b.box(.32,1.21,0,.062,.066,.56,iron)
     b.pop()
   }
-  solid(-726.33,.52,-209.5,11.55,1.04,1.11)
+  b.pop()
+  solid(-726.33,foot(-209.5)+.52,-209.5,11.55,1.04,1.11)
 }
 
 export const libraryStation={name:'State Library Station',at:[-724,-270],build,

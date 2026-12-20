@@ -293,7 +293,7 @@ const landings=[
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
   [31,-325,9.76],[31,-363.5,59.5],
   [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
-  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5]
+  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -388,6 +388,23 @@ for(const [name,x,z,h] of [['Rodda Lane',-723,-348,.014],['West End Lane',-736,8
 }
 for(const [x,z,h] of [[-730,-571,22.1],[876,1017,100.6]]){
   assert.ok(at(x,-19.2+rise(x,z)+h-1,z).length,'boundary building '+[x,z])
+}
+// The former 168 m level concourse must not extend into the road.
+// The south side meets the flat forecourt near Swanston.
+for(const [x,start] of [[-703,-350],[-696,-350],[-689,-320]]){
+  for(let z=start;z< -120;z++)
+    assert.ok(rise(x,z)>rise(x,z+1),'La Trobe descent '+[x,z])
+}
+assert.ok(rise(-696,-350)>12.7&&rise(-696,-182)<8.5)
+assert.equal(rise(-657,-216),11.5)
+assert.equal(rise(-680,-350),11.5)
+for(const route of [
+  [[-675,424],[-658,424],[-652,424],[-658,424],[-658,418],[-652,418]],
+  [[-678,-216],[-658,-216],[-646,-216]],
+  [[-710,-277],[-710,-206]]
+]){
+  for(const path of [route,route.slice().reverse()])
+    followPath(path,rise(...path[0])-19.2,rise(...path.at(-1))-19.2)
 }
 assert.equal(rise(-696,-296),11.5)
 assert.equal(rise(-696,-64),5)
