@@ -1,3 +1,4 @@
+import {rail} from './bicycleRails.js'
 import {Batch} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
 import {elevation} from './grade.js'
@@ -25,6 +26,18 @@ export function gardenFurniture(ctx,survey,name){
         b.box(0,.44,(i+.5)*.5/n-.25,1.94,.062,.5/n-.012,timber)
         b.box(0,.52+(i+.5)*.4/n,-.18,1.94,.4/n-.012,.06,timber)
       }
+    }else if(type==='platform'){
+      for(const side of [-.66,.66])b.box(side,.2,0,.22,.5,1.08,iron)
+      const n=ctx.low?4:11
+      for(let i=0;i<n;i++)b.box(0,.45,1.22*((i+.5)/n-.5),1.85,.09,1.22/n-.012,timber)
+    }else if(type==='woodPost'){
+      b.box(0,.41,0,.17,1,.17,timber)
+      b.box(0,.76,0,.18,.051,.18,steel)
+    }else if(type==='security'){
+      b.rod([0,-.04,0],[0,1.02,0],.14,steel,8)
+      b.rod([0,.84,0],[0,.91,0],.145,yellow,8)
+    }else if(type==='hoop'){
+      rail(b,true,steel,ctx.low)
     }else if(type==='timber'){
       b.box(0,.44,0,.31,1.02,.31,timber)
       b.box(0,.91,0,.33,.1,.33,iron)

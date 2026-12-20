@@ -36,23 +36,28 @@ function cycle(b,index,low){
   b.box(-.24,.98,0,.26,.065,.14,rubber)
 }
 
+export function rail(b,hoop,m,low){
+  const w=hoop?.39:.48,r=hoop?.22:.08,h=hoop?.84:.76
+  const tube=(a,c)=>b.rod(a,c,.036,m,low?5:8,.036,false)
+  for(const s of [-1,1]){
+    tube([s*w,0,0],[s*w,h-r,0])
+    const n=hoop?(low?3:5):2
+    const p=j=>[s*(w-r+r*Math.cos(j*Math.PI/(2*n))),h-r+r*Math.sin(j*Math.PI/(2*n)),0]
+    for(let j=0;j<n;j++)tube(p(j),p(j+1))
+    if(!low)b.rod([s*w,0,0],[s*w,.06,0],.09,m,7)
+  }
+  tube([r-w,h,0],[w-r,h,0])
+  if(!hoop)tube([-w,.33,0],[w,.33,0])
+  return {w,h}
+}
+
 export function bicycleRails(ctx){
   const b=new Batch()
   for(const [i,[x,z,type]] of rails.entries()){
     const hoop=type==='hoop',m=hoop?chrome:zinc
     const yaw=z<550?-1.46:z<720?Math.PI/2+.14:Math.PI/2-.27
-    const w=hoop?.39:.48,r=hoop?.22:.08,h=hoop?.84:.76
-    const tube=(a,c)=>b.rod(a,c,.036,m,ctx.low?5:8,.036,false)
     b.push(x,STREET,z,yaw)
-    for(const s of [-1,1]){
-      tube([s*w,0,0],[s*w,h-r,0])
-      const n=hoop?(ctx.low?3:5):2
-      const p=j=>[s*(w-r+r*Math.cos(j*Math.PI/(2*n))),h-r+r*Math.sin(j*Math.PI/(2*n)),0]
-      for(let j=0;j<n;j++)tube(p(j),p(j+1))
-      if(!ctx.low)b.rod([s*w,0,0],[s*w,.06,0],.09,m,7)
-    }
-    tube([r-w,h,0],[w-r,h,0])
-    if(!hoop)tube([-w,.33,0],[w,.33,0])
+    const {w,h}=rail(b,hoop,m,ctx.low)
     if(parked.has(i)){
       b.push(0,.018,.16,i%2?Math.PI:0)
       cycle(b,i,ctx.low)

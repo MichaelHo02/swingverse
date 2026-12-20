@@ -17,7 +17,7 @@ import {kPoint,kLevel,upper,lower,wayPoint,way} from '../../src/melbourne/kingsP
 import {qPoint,qLevel,qStops} from '../../src/melbourne/queensProfile.js'
 import {PerspectiveCamera} from 'three'
 import {createLens} from '../../src/game/camera.js'
-import {riverRamps,riverLanding,passage,ramps,stationGrade,trackCentres,platformCentres,platformLevel,stationLevel} from '../../src/melbourne/cutting.js'
+import {railFloor,riverRamps,riverLanding,passage,ramps,stationGrade,trackCentres,platformCentres,platformLevel,stationLevel} from '../../src/melbourne/cutting.js'
 import {eastLines} from '../../src/melbourne/eastRail.js'
 import {bells} from "../../src/melbourne/federationBells.js"
 import {beneathWalk,barakWalk,treetopWalk,courtLink,stopAccess} from '../../src/melbourne/barak.js'
@@ -26,6 +26,7 @@ import {parkTrack,parkStops,parkCar} from '../../src/melbourne/batman.js'
 import {westernBanks,parkPoint,courtWalks,shelterLine} from '../../src/melbourne/parkWalks.js'
 import {parliamentCuts} from '../../src/melbourne/stationCuts.js'
 import {springZ,springLane} from '../../src/melbourne/spring.js'
+import marr from '../../src/melbourne/birrarung.json' with {type:'json'}
 import northbank from '../../src/melbourne/northbank.json' with {type:'json'}
 import {boarding,platformRise} from '../../src/melbourne/tramStops.js'
 import {stopLabel} from '../../src/melbourne/platformSigns.js'
@@ -324,6 +325,16 @@ function followPath(route,initial,final){
     assert.ok(distance()<.45,'walk to '+[u,v]+' blocked at '+p.toArray())
   }
   assert.ok(Math.abs(motor.position.y-final)<.05,'deck level '+motor.position.toArray())
+}
+assert.equal(marr.items.length,247)
+assert.ok(scene.getObjectByName('Birrarung Marr furniture'))
+for(const [kind,n] of [['seat',59],['platform',6],['woodPost',112],['security',15],
+  ['post',10],['hoop',10],['grill',2],['table',3],['bin',17],['recycle',9],['water',4]])
+  assert.equal(marr.items.filter(row=>row[2]===kind).length,n,kind)
+for(const [x,z,type,yaw] of marr.items){
+  assert.ok(Number.isFinite(yaw)&&x<=bank(z,0)-1.3&&railFloor(x,z)===undefined)
+  const w=type==='seat'||type==='platform'||type==='table'||type==='grill'?1:.4
+  for(const u of [-w,w])assert.ok(x+u*Math.cos(yaw)<bank(z-u*Math.sin(yaw),0))
 }
 assert.equal(bells.length,39)
 assert.ok(scene.getObjectByName('Federation Bells'))

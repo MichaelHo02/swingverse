@@ -1,3 +1,4 @@
+import birrarung from './birrarung.json' with {type:'json'}
 import {federationBells} from './federationBells.js'
 import {victoriaMemorial} from './victoriaMemorial.js'
 import {victoriaArt} from './victoriaArt.js'
@@ -90,6 +91,7 @@ export function gardens(ctx,bank){
   // Narrow strip between the surveyed Spring Street entrance polygons.
   const edging=[[112.3,-1014],[118.55,-1028.9],[119,-1028.7],[112.75,-1013.8]]
   outsideStairs(b,edging.map(([x,z])=>[x,STREET+.045,z]),{kind:'stone',color:0x736f69})
+  gardenFurniture(ctx,birrarung,'Birrarung Marr furniture')
   gardenFurniture(ctx,flagstaff,'Flagstaff Gardens furniture')
   gardenFurniture(ctx,treasury,'Treasury Gardens furniture')
   for(const poly of [...data.paths,...flagstaff.paths,...treasury.paths]){

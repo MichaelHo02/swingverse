@@ -701,6 +701,16 @@ Two pedestrian routes cross the installation. Check the paths in both
 directions and all 39 landings with the motor harness. Inspect
 `bellsWalk bellsDeck bellsCup bellsPlan` in the visual tool.
 
+The [City street furniture inventory](https://data.melbourne.vic.gov.au/explore/dataset/street-furniture-including-bollards-bicycle-rails-bins-drinking-fountains-horse-/)
+(CC BY 4.0) supplies 247 Birrarung Marr fixtures, including 59 seats, six
+platform benches, ten bicycle hoops and four refill fountains. Regenerate
+with `node tools/melbourne/birrarung.mjs /path/to/furniture.geojson`.
+The extractor omits the rail cutting, sites within 1.3 m of the game bank,
+the historic fountain and bike maintenance station. Two grills and one
+recycling bin shift to clear adjacent furniture. Directions follow nearby
+paving. As in the gardens, small props allow passage. Inspect
+`marrSeats marrGate marrRacks marrPicnic`.
+
 ## William Barak Bridge and park approaches
 
 The [engineering description](https://trid.trb.org/View/1152233) locates a pedestrian plaza above a tram stop between the Batman Avenue and rail crossings. [JAC Surveyors](https://www.jacsurveyors.com/william_barak_bridge_victoria) describes two steel truss spans of 46 m and 54.3 m. The [City of Melbourne access guide](https://whatson.melbourne.vic.gov.au/article/melbournes-best-accessible-aboriginal-experiences) describes the slope, treetop connection, seating and sound installation.
