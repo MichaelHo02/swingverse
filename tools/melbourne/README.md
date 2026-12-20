@@ -165,6 +165,19 @@ uses the 4.4 m width measured from the roof plan. The underside at 44.5 m,
 Four motor landings check the visible surfaces, grip coverage and roof
 heights. Both footway directions and the opening below the wing are tested.
 
+## 120 Collins Street
+
+The 2023 council structure 814763 has 14 footprints up to 217.1 m.
+Use the [tower profile](https://en.wikipedia.org/wiki/120_Collins_Street)
+and [street photograph](https://commons.wikimedia.org/wiki/File:120CollinsSt.jpg)
+for the granite grid, recessed central windows, stepped crown and mast.
+A 2.9 m equipment base and 45 m aerial reach 265 m. The mast core and
+three service platforms take collision. Diagonal bracing and the tip light
+are decorative. The small detached 15.5 m podium volume extends to grade
+as in the existing collision strips. Verify eleven levels with the motor,
+including the beacon tip, and use `collinsMast collinsGranite collinsSummit`.
+Entrance details and exact radio equipment remain approximate.
+
 ## 568 Collins Street
 
 Council structure 806158 has seven existing collision strips. The footprint
@@ -1173,5 +1186,5 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
-| Eastern CBD | Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
+| Eastern CBD | 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
 | Western CBD | Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

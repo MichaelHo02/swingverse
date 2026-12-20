@@ -1060,6 +1060,18 @@ for(const u of [-1.65,0,1.35]){
 for(const path of [[[-676,-308],[-655,-308]],[[-655,-308],[-676,-308]]])
   followPath(path,elevation(...path[0])-19.2,elevation(...path[1])-19.2)
 console.log('Architectural Fragment sloped cornice and library pavement checked')
+const roof120=scene.getObjectByName('120 Collins Street')
+const base120=elevation(-83,-606)-19.2
+for(const [x,z,h] of [[-83.45,-605.75,265],[-81,-604,220],[-90,-605,217.1],[-72,-596,209.4],[-66,-606,202.9],[-102,-620,196.8],[-59,-622,88.4],[-58,-604,81.9],[-85,-583,64.8],[-108,-602,45.2],[-22,-606,15.7]]){
+  const y=base120+h
+  probe.ray.origin.set(x,y+3,z)
+  assert.ok(Math.abs(probe.intersectObject(roof120)[0].point.y-y)<.04,'120 Collins roof '+[x,z,h])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'120 Collins grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'120 Collins landing '+motor.position.toArray())
+}
+console.log('120 Collins setbacks, mast, plant and entrance roof checked')
 const aspireRoof=scene.getObjectByName('Aspire Melbourne')
 for(const [x,z,h] of [[-600,666,213.7],[-604,666,210.2],[-612,668,206.9],
   [-600,677,206.9],[-617,664,41.2],[-606,649,34.2],[-586,665,34.2],[-587,678,30.1]]){

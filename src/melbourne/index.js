@@ -1,3 +1,4 @@
+import {collins120,datum120,strip120} from './collins120.js'
 import {melbourneSquare,squareDatum,squareStrip,squareDeck} from './bale.js'
 import {abode,abodeStrip,abodeDatum} from './abode.js'
 import {sapphire,sapphireStrip,sapphireDatum,skyBase} from './sapphire.js'
@@ -124,6 +125,7 @@ function landmarkDatum(x,z,h){
   if(sapphireStrip(x,z,h))return sapphireDatum
   if(abodeStrip(x,z,h))return abodeDatum
   if(squareStrip(x,z,h))return squareDatum
+  if(strip120(x,z,h))return datum120
   if(aspireStrip(x,z,h))return aspireDatum
   if(freshwaterStrip(x,z,h))return 0
   if(primaStrip(x,z,h))return 0
@@ -251,6 +253,7 @@ export async function city(ctx,progress){
   aurora(ctx)
   prima(ctx)
   aspire(ctx)
+  collins120(ctx)
   melbourneSquare(ctx)
   abode(ctx)
   sapphire(ctx)
