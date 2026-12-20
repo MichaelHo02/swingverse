@@ -1,3 +1,4 @@
+import {treasuryPond,inPond} from './treasuryPond.js'
 import treasury from './treasuryGardens.json' with {type:'json'}
 import {gardenFurniture} from './gardenFurniture.js'
 import flagstaff from './flagstaff.json' with {type:'json'}
@@ -52,6 +53,7 @@ function palm(b,x,z,h,r,low){
 export function gardens(ctx,bank){
   gordonReserve(ctx)
   parliamentGardens(ctx)
+  treasuryPond(ctx)
   const b=new Batch()
   for(let z=-1450;z< -325;z+=5){
     const x=Math.min(2200,bank(z,1)+9),u=Math.min(2200,bank(z+5,1)+9)
@@ -70,7 +72,7 @@ export function gardens(ctx,bank){
   // Treasury Gardens and the reserves along Spring Street.
   const grassAt=points=>outsideStairs(b,points.map(([x,z])=>[x,STREET+.012,z]),grass)
   for(const [a,c] of [[46,220],[-444,-286],[-177,-60]])
-    grassAt([[a,-1191],[a,-1007],[c,-1007],[c,-1191]])
+    grassAt([[a,a===46?-1240:-1191],[a,-1007],[c,-1007],[c,a===46?-1240:-1191]])
   // Flagstaff Gardens, Carlton Gardens and the eastern triangle.
   outsideStairs(b,[[-970,415],[-970,615],[-711,615],[-711,415]].map(([x,z])=>[x,STREET+.012,z]),grass)
   grassAt([[-970,-1190],[-970,-967],[-778,-775],[-711,-775],[-711,-1190]])
@@ -104,6 +106,7 @@ export function gardens(ctx,bank){
       palm(batch,x,z,level+6+random()*4,r+1,ctx.low)
       continue
     }
+    if(inPond(x,z)){random();continue}
     const y=level+2.9+r
     batch.rod([x,level,z],[x,y,z],.22,wood,5,.13)
     batch.sphere(x,y,z,r,1.08*r,r,greens[Math.floor(random()*3)],ctx.low?5:7,4)

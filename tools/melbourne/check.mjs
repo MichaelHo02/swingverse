@@ -721,6 +721,23 @@ probe.ray.origin.set(115,50,-1020.3)
 assert.ok(Math.abs(probe.intersectObject(park)[0].point.y+19.2-rise(115,-1020.3)-.045)<.003)
 // The northern backdrop has foot traffic but the player stops at x -745.
 assert.ok(scene.getObjectByName('Treasury Gardens furniture'))
+const pondMesh=scene.getObjectByName('Treasury Gardens lake')
+const pondLevel=rise(111,-1150)-19.2
+for(const [x,z] of [[111,-1150],[120,-1186],[97,-1174],[105,-1148]]){
+  probe.ray.origin.set(x,40,z)
+  assert.ok(probe.intersectObject(pondMesh).some(hit=>Math.abs(hit.point.y-pondLevel-.04)<.003),'level pond '+[x,z])
+  assert.ok(Math.abs(rise(x,z)-19.2-pondLevel)<.003)
+}
+for(const [x,z] of [[71,-1160],[142,-1170],[105,-1118],[120,-1127]]){
+  probe.ray.origin.set(x,40,z)
+  const y=probe.intersectObject(park)[0].point.y
+  assert.ok(Math.abs(y+19.2-rise(x,z))<.06,'graded lake bank '+[x,z])
+}
+const pondWalk=[[137,-1171],[128,-1171],[119,-1168],[109,-1172],[104,-1175]]
+for(const route of [pondWalk,pondWalk.slice().reverse()])
+  followPath(route,rise(...route[0])-19.2,rise(...route.at(-1))-19.2)
+assert.ok(at(102.7,pondLevel+1,-1179.3).some(s=>s.tag==='monument'))
+console.log('Treasury lake plane, graded banks and both memorial approaches checked')
 for(const route of [...gardenWalks,...treasuryWalks]){
   for(let i=1;i<route.length;i++){
     const [x,z]=route[i-1],[u,v]=route[i]

@@ -118,10 +118,22 @@ function interval(axis,p){
   return a
 }
 
+// Beyond the easternmost survey column, join the level pond to the
+// original north grid along three edges. The fourth is outside play.
+const lakeRows=[58,92,115,131,175]
+function shore(x){
+  const i=interval(rows,x),t=(x-rows[i])/(rows[i+1]-rows[i])
+  return heights[i][0]*(1-t)+heights[i+1][0]*t
+}
+const lake={rows:lakeRows,columns:[-1200,-1135,-1100],heights:lakeRows.map(x=>{
+  const y=shore(x),bed=x===58||x===175?y:shore(111)
+  return [bed,bed,y]
+})}
+
 export function elevation(x,z){
   if(z>=985)return 0
   if(x>=southEdge&&(x<=south.rows[0]||z<=south.columns[0]))return 0
-  const {rows,columns,heights}=x>=southEdge?south:north
+  const {rows,columns,heights}=x>=southEdge?south:z< -1100&&x>=58&&x<=175?lake:north
   x=Math.min(x,rows.at(-1))
   const i=interval(rows,x),j=interval(columns,z)
   const u=Math.max(0,(x-rows[i])/(rows[i+1]-rows[i]))
@@ -194,6 +206,8 @@ function surface(b,points,style,grid){
     if(poly.length>=3)emit(poly,i===axis.length-1?-1:i)
   }
   strips(points,rows,0,(band,i)=>strips(band,columns,2,(cell,j)=>{
+    if(grid===north&&j<0&&i>=0&&rows[i]>=58&&rows[i]<175&&cell.every(p=>p[2]<=-1100))
+      return surface(b,cell,style,lake)
     if(i<0||j<0)return face(cell)
     const dx=rows[i+1]-rows[i],dz=columns[j+1]-columns[j]
     const diagonal=p=>(p[0]-rows[i])*dz-(p[2]-columns[j])*dx
