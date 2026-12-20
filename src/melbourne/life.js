@@ -169,6 +169,9 @@ export function walks(low,shapes){
   add(249.6,151,255.6,255,9,.4)
   add(320.6,154,313.6,253,9,.41)
   for(const z of [190,196])file(258,z,312,z,11,.32)
+  // Short chords keep walkers between the surveyed seats and pier posts.
+  for(const [l,r] of [[328,388],[422,507],[657,707],[707,732],[732,757],[757,797],[799,834]])
+    add(bank(l,0)-2.33,l,bank(r,0)-2.33,r,8,.21)
   add(308.6,325,310.4,375,7,.65)
   add(283.6,423,293,505,8,.62)
   add(343,700,337,792,9,.64)

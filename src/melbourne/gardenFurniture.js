@@ -25,6 +25,14 @@ export function gardenFurniture(ctx,survey,name){
         b.box(0,.44,(i+.5)*.5/n-.25,1.94,.062,.5/n-.012,timber)
         b.box(0,.52+(i+.5)*.4/n,-.18,1.94,.4/n-.012,.06,timber)
       }
+    }else if(type==='timber'){
+      b.box(0,.44,0,.31,1.02,.31,timber)
+      b.box(0,.91,0,.33,.1,.33,iron)
+      b.rod([-.28,.67,0],[.28,.67,0],.06,steel,7)
+    }else if(type==='mooring'){
+      b.rod([0,0,0],[0,.13,0],.31,iron,8)
+      b.rod([0,.13,0],[0,.52,0],.155,iron,8,.18)
+      b.rod([0,.52,0],[0,.63,0],.28,steel,8)
     }else if(type==='post'){
       b.rod([0,-.09,0],[0,.86,0],.08,iron,8)
       b.rod([0,.72,0],[0,.79,0],.084,steel,8)

@@ -1,3 +1,4 @@
+import quay from '../../src/melbourne/quay.json' with {type:'json'}
 import {rampPeriod} from '../../src/melbourne/rampTraffic.js'
 import {lonsdaleTree} from '../../src/melbourne/lonsdale.js'
 import streetTrees from '../../src/melbourne/trees.json' with {type:'json'}
@@ -79,6 +80,21 @@ for(const mesh of scene.children){
   assert.ok(Number.isFinite(mesh.geometry.boundingSphere.radius))
 }
 const at=(x,y,z)=>geo.query(x-1,z-1,x+1,z+1,[],y,y+1).filter(s=>geo.overlap(s,x,z,.45)&&s.maxY>=y&&s.minY<=y+1)
+assert.equal(quay.length,100)
+const inventory=scene.getObjectByName('North bank park furniture')
+const coords=inventory.geometry.attributes.position
+for(let i=0;i<coords.count;i++){
+  const x=coords.getX(i),z=coords.getZ(i)
+  assert.ok(!ctx.waterAt(x,z),'quay fixture over water '+[x,z])
+}
+for(const [x,z,type] of quay){
+  const pier=type==='timber'||type==='mooring'
+  const gap=bank(z,0)-x
+  assert.ok(pier?gap<1:gap>4.1,'promenade clearance '+[x,z])
+  if(type==='seat'||type==='table'||type==='grill')
+    assert.ok(at(x,-18.65,z).some(s=>s.tag===(type==='seat'?'bench':'table')),'north bank furniture '+[x,z])
+}
+console.log('North bank inventory, waterline, seating and barbecue collision checked')
 const rampMeshes=scene.children.filter(m=>m.name==='Crown ramp car')
 assert.equal(rampMeshes.length,ctx.low?6:12)
 let lastRamp
@@ -1475,6 +1491,8 @@ for(const route of [
   [[277,448],[275,474],[277,490]],
   [[343,700],[343,736],[337,792]],
   [[377,690],[385,730],[396,785]],
+  [328,348,368,388].map(z=>[bank(z,0)-2.33,z]),
+  [422,442,462,482,507].map(z=>[bank(z,0)-2.33,z]),
   [655,675,695,715,735,755,775,795,815,825].map(z=>[bank(z,0)-2.4,z]),
   [[244,580],[247,605],[252,605],[247,615],[303,618]],
   [540,550,560,570,580,585,590,595,600,605,610].map(z=>[bank(z,0)-2.4,z])

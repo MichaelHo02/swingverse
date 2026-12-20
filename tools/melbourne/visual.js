@@ -4,6 +4,10 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  batmanGrill:[370,-15,697,378,-18,708],
+  batmanBench:[391,-16.8,718,382,-18.3,701],
+  enterprizeLunch:[291,-15,438,284,-18,433],
+  enterprizePier:[324,-17,380,318,-18,352],
   parkingIn:[756,-14,679,728,-16,683,54],
   parkingOut:[755,-14,641,728,-16,651,2],
   crownAccess:[741,-13,673,718,-18,663,0],

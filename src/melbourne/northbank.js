@@ -1,5 +1,7 @@
 import {Batch,STREET,WATER,planks,steel,dark,rng} from '../island/water/kit.js'
 import {lettering} from '../world/bridge/landing/relief.js'
+import {gardenFurniture} from './gardenFurniture.js'
+import quay from './quay.json' with {type:'json'}
 import survey from './northbank.json' with {type:'json'}
 
 const grass={kind:'leaf',color:0x758b48},stone={kind:'stone',color:0xb29c87}
@@ -143,14 +145,12 @@ export function northbank(ctx,bank){
   b.push(0,STREET,0,0)
   poles(ctx,b)
   wharf(ctx,b,bank)
-  for(const [x,z] of [[304,337],[305,372],[280,454],[279,478],[365,688],[373,745],[378,792],[349,806]]){
-    for(const t of [-1,1])b.box(x,.25,z+t*.86,.54,.5,.13,steel)
-    for(let i=-1;i<=1;i++){
-      b.box(x+.19*i,.49,z,.17,.1,2.32,planks)
-      b.box(x-.27,.82+.16*i,z,.12,.14,2.32,planks)
-    }
-    ctx.solid(x,STREET+.5,z,.62,1,2.32,{tag:'bench'})
+  gardenFurniture(ctx,{items:quay},'North bank park furniture')
+  for(const [x,z,type,yaw] of quay){
+    if(type==='seat')ctx.solid(x,STREET+.48,z,1.94,.94,.53,{yaw,tag:'bench'})
+    if(type==='table'||type==='grill')
+      ctx.solid(x,STREET+.44,z,2,.86,type==='grill'?.83:1.66,{yaw,tag:'table'})
   }
   b.pop()
-  b.build(ctx,{name:'Enterprize Wharf and park seating'})
+  b.build(ctx,{name:'Enterprize Wharf'})
 }

@@ -289,6 +289,17 @@ Run `node tools/melbourne/northbank.mjs /path/to/art.json /path/to/trees.json /p
 
 [Enterprize Park](https://whatson.melbourne.vic.gov.au/things-to-do/enterprize-park) includes simplified silhouettes of the five [Constellation figureheads by Geoffrey Bartlett and Bruce Armstrong](https://citycollection.melbourne.vic.gov.au/constellation/) and the registered poles of [Scar – A Stolen Vision](https://citycollection.melbourne.vic.gov.au/scar-a-stolen-vision/) by Kimba Thompson, Ray Thomas, Glenn Romanis, Treahna Hamm, Ricardo Idagi, Maree Clarke, Karen Casey, Craig Charles and Lou Bennett. The collection describes 30 original poles. The open register locates 27. Only those positions are used, with plain timber and recessed shapes in place of the artists' painted imagery. [Batman Park](https://whatson.melbourne.vic.gov.au/things-to-do/batman-park) continues the riverside path west of Kings Bridge, with open lawn between the two rows of gum trees.
 
+Run `node tools/melbourne/quay.mjs /path/to/furniture.geojson` after the
+north bank build, using the City of Melbourne street furniture inventory
+linked under Flagstaff Gardens. The 100 retained fixtures include 13
+seats, four picnic tables, two double barbecues, four drinking fountains,
+22 pier posts and moorings, 34 other bollards and 21 bins. Nearby duplicates
+and locations conflicting with trees or artworks are omitted. The simplified
+bank determines setback and orientation. Seven walking segments run
+between the fixtures and the river. Inspect `batmanGrill batmanBench
+enterprizeLunch enterprizePier`. Bicycle racks and exact pier heights
+remain open.
+
 ## Melbourne Aquarium
 
 The footprint build splits six surveyed roof outlines into `aquarium.json`. Structure 812243 includes both the railway and the halls, so the generator extracts the ten-metre rail deck first. Structure 812244 supplies the smaller [Flinders and King Street entrance](https://www.visitsealife.com/melbourne/plan-your-day/before-you-visit/directions-parking/). The landmark kit follows the original curves with glass bays, roof bands and a separate collision surface for each tier. The river walk follows the north bank past the rounded end.
@@ -638,4 +649,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Rialto twin towers and launch, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto twin towers and launch, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, park bicycle racks, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
