@@ -352,7 +352,8 @@ const landings=[
   [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
   [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795],
   [1040.58,-1038.33,26.2],[910.62,-1013.64,19.25],
-  [...parkPoint(-144,55),.5],[...parkPoint(-72,153),.5],[...parkPoint(-182,105),.5]
+  [...parkPoint(-144,55),.5],[...parkPoint(-72,153),.5],[...parkPoint(-182,105),.5],
+  [262,190,6.124]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -444,8 +445,40 @@ for(const [a,c,points] of riverRamps){
 const west=[[350,-41],[347,-36],...Array.from({length:12},(_,i)=>[bank(10*i-26,0)-2.3,10*i-26]),[334,94],[357,140]]
 for(const path of [west,west.slice().reverse()])followPath(path,-19.2,-19.2)
 console.log('Evan Walker Bridge ramp, platform 10 landing and western walk to Sandridge checked')
+for(const path of [
+  [[244,190],[320,190]],[[244,196],[320,196]],
+  [[244,190],[267.5,190],[267.5,196],[285.5,196],[285.5,190],[303.5,190],[303.5,196],[320,196]],
+  [[249.6,151],[255.6,255]],[[320.6,154],[313.6,253]],
+  [[334,94],[330,122],[325.3,152],[320.7,209],[316,260],[312,295]]
+]){
+  followPath(path,-19.2,-19.2)
+  followPath(path.slice().reverse(),-19.2,-19.2)
+}
+const bananaDock=[[318,256],[322,256],[329.9,256.34],[330.9,238.4],[331.8,230.3],[332.2,227],[335.4,166]]
+const bananaSpur=[[317,261.2],[321,261.2],[329,261.54],[327.4,273.9]]
+for(const way of [bananaDock,bananaSpur]){
+  followPath(way,-19.2,-21.34)
+  followPath(way.slice().reverse(),-21.34,-19.2)
+}
+for(let i=0;i<7;i++){
+  const z=170+10*i,x=335.5-(z-165)*.067
+  const way=[[x,z],[x+9.7,z+.57]]
+  followPath(way,-21.34,-21.34)
+  followPath(way.reverse(),-21.34,-21.34)
+  if(i<6)assert.equal(land(x+6,z+5),'swim')
+}
+console.log('Banana Alley vaults, both jetty gangways, seven finger piers and open water checked')
 const entranceRay=new Raycaster(new Vector3(243,-18.2,-64.55),new Vector3(1,0,0),0,9)
 assert.equal(entranceRay.intersectObject(scene.getObjectByName('Flinders Street Station')).length,0,'clock tower doorway')
+const vaultDetail=scene.getObjectByName('Banana Alley Vaults vault details')
+for(const [x,y,z,visible] of [[242,-17,193,true],[341,-20,180,true],[90,230,558,false]]){
+  const saved=ctx.camera
+  ctx.camera=new PerspectiveCamera()
+  ctx.camera.position.set(x,y,z)
+  ctx.advance(0)
+  assert.equal(vaultDetail.visible,visible,'Banana Alley detail range')
+  ctx.camera=saved
+}
 const subwayDetail=scene.getObjectByName('Flinders Street Station subway details')
 for(const [position,visible] of [[[302,-24,-65],true],[[92,211,552],false]]){
   const saved=ctx.camera

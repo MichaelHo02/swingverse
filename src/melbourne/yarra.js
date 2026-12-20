@@ -1,3 +1,4 @@
+import {alleyJetty} from './alleyJetty.js'
 import {afloat} from './afloat.js'
 import {flindersWalk} from './arbory.js'
 import {outsideRail} from './cutting.js'
@@ -225,6 +226,7 @@ export function waterfront(ctx,blocks){
   promenade(ctx,bank,bridges)
   gardens(ctx,bank)
   northbank(ctx,bank)
+  alleyJetty(ctx,bank)
   flindersWalk(ctx,bank)
   afloat(ctx,bank)
   b.build(ctx,{name:'Yarra and Southbank'})

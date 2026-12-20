@@ -148,6 +148,14 @@ The data describes routes. The game draws a representative track along each sele
 
 Use `check.mjs` to compare the floor, rail heads and rolling stock with the motion model, test roof rides and check the Yarra surface against its bank samples. The water uses the shared river shader on a Melbourne-specific strip so the sunken railway stays dry. The gantries and bridge columns must clear both the railway and Route 70. The next survey pass should resolve the Clifton Hill approach, rail junctions and individual platform alignments.
 
+## Banana Alley and the north bank jetty
+
+The [City of Melbourne building register](https://data.melbourne.vic.gov.au/explore/assets/buildings-with-name-age-size-accessibility-and-bicycle-facilities/view/?refine=census_year%3A2023) lists units 1–19 at 363–397 Flinders Street. The model uses 19 regular bays between the kerb line of footway 1386851 and the rear walls of structures 804516 and 804517. These structures are replaced by the landmark. The stone bases and brick arch faces follow the [Northbank Heritage Trail](https://mmhn.org.au/heritage-trails/northbank/stop6/) and [railway history](https://tomelbourne.com/banana-alley-melbournes-railway-vaults-and-riverside-markets/).
+
+[Platform One](https://platformone.com.au/wp-content/uploads/2024/09/PlatformOne_FunctionPackage-compressed.pdf) describes paired vaulted rooms at 7 and 8. These two halls are traversable from Flinders Street to the river. The other bays have exterior treatments only. The game takes liberties with the opening hours, cross passages, exact bay widths, signs, lighting and interior layout. The ceiling details are culled at a distance. The independent railway decks and train timings are unchanged.
+
+Structure 800762 supplies the approximate two-tier jetty outline. Both shore ramps lead to an upper deck. A sloping gangway reaches seven finger piers. Heights are fixed relative to the game's river. The motor checks both halls, their three connecting passages, both frontages, the Sandridge–Queens Bridge walk, the jetty approaches, pier returns and swimming between adjacent piers.
+
 ## Flinders Walk and Arbory
 
 The walk runs from Evan Walker Bridge past the riverside station exit and under Princes Bridge. Council footways 1532973 and 1532974 and the Vicmap bank constrain the route. The north end of bridge 817391 uses the raised bridge model so its survey slices do not wall off the lower path.
@@ -360,4 +368,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and part of Treasury Gardens | Nicholls memorial paving, Treasury Gardens monuments, rear chambers and detailed rooflines |
-| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Melbourne Aquarium, Enterprize Wharf and Batman Park | Turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Melbourne Aquarium, Enterprize Wharf and Batman Park | Turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

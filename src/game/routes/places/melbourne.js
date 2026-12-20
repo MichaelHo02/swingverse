@@ -49,6 +49,7 @@ export const places=[
   ['Ponyfish Island',407,1,'sight',3],
   ['Southern Cross Station',-117,954,'sight',1],
   ['Flinders Street Viaduct',277,353,'sight',3],
+  ['Banana Alley Vaults',252,193,'sight',3],
   ['Spencer Street',-421,864,'area',2],
   ['Rialto Towers',90,558,'sight',1],
   ['Elizabeth Street Subway',247,-66,'sight',3],
