@@ -1,3 +1,4 @@
+import {rampPeriod} from '../../src/melbourne/rampTraffic.js'
 import {lonsdaleTree} from '../../src/melbourne/lonsdale.js'
 import streetTrees from '../../src/melbourne/trees.json' with {type:'json'}
 import {collectSolids} from './solids.js'
@@ -56,8 +57,8 @@ for(const t of [0,12,44,110,192,205,222,247,311]){
   assert.equal(trams.length,tramCount)
   for(const name of trainNames)assert.equal(coaches.filter(m=>m.name===name).length,3)
   trams.push(...coaches)
-  assert.equal(ctx.movers(t).length,trams.length)
-  for(const [i,body] of ctx.movers(t).entries()){
+  assert.equal(ctx.movers(t).length,trams.length+(ctx.low?12:24))
+  for(const [i,body] of ctx.movers(t).slice(0,trams.length).entries()){
     assert.equal(body.x,trams[i].position.x)
     assert.equal(body.z,trams[i].position.z)
     if(i<tramCount){
@@ -78,6 +79,37 @@ for(const mesh of scene.children){
   assert.ok(Number.isFinite(mesh.geometry.boundingSphere.radius))
 }
 const at=(x,y,z)=>geo.query(x-1,z-1,x+1,z+1,[],y,y+1).filter(s=>geo.overlap(s,x,z,.45)&&s.maxY>=y&&s.minY<=y+1)
+const rampMeshes=scene.children.filter(m=>m.name==='Crown ramp car')
+assert.equal(rampMeshes.length,ctx.low?6:12)
+let lastRamp
+for(let j=0;j<=2400;j++){
+  const t=rampPeriod*j/2400
+  const cars=ctx.movers(t).filter(s=>s.tag==='car')
+  const hood=cars[0],cab=cars[1],{x,z,yaw,slope}=hood
+  const y=hood.y-hood.h/2,dx=Math.sin(yaw),dz=Math.cos(yaw)
+  if(lastRamp)assert.ok(Math.hypot(x-lastRamp[0],z-lastRamp[1])<.4,'continuous ramp loop')
+  lastRamp=[x,z]
+  for(const [i,mesh] of rampMeshes.entries()){
+    const body=cars[2*i]
+    assert.equal(mesh.position.x,body.x)
+    assert.equal(mesh.position.z,body.z)
+    assert.equal(mesh.rotation.y,body.yaw)
+    assert.ok(Math.abs(mesh.position.y+body.h/2-body.y)<1e-5)
+  }
+  assert.ok(Math.abs(cab.y+cab.h/2-y-slope*cab.offset-1.503)<.001)
+  for(const d of [-2.3,0,2.3])for(const u of [-.94,.94]){
+    const a=x+d*dx+u*dz,c=z+d*dz-u*dx,h=y+slope*d
+    let supported=Math.abs(h+19.2-rise(a,c))<.15
+    for(const s of geo.query(a-1,c-1,a+1,c+1,[],h-.3,h+1.65)){
+      if(s.dynamic||!geo.overlap(s,a,c,.01))continue
+      const top=geo.top(s,a,c)
+      if(Math.abs(top-h)<.15)supported=true
+      assert.ok(top<h+.15||geo.bottom(s,a,c,.01)>h+1.65,'ramp car obstruction '+[t,a,c,s.tag,top,h])
+    }
+    assert.ok(supported,'ramp wheel off deck '+[t,a,c,h])
+  }
+}
+console.log('Crown ramp traffic full loop, steering, body clearance and wheel heights checked')
 assert.equal(at(spawn.x,spawn.y,spawn.z).length,0)
 assert.ok(at(spawn.x,spawn.y-.1,spawn.z).length)
 let grips=0
@@ -192,6 +224,15 @@ console.log(ctx.mapBlocks.list.length,'walks')
   console.log('Both Kings Bridge crowds stay on the outer footways')
 }
 const motor=createMotor(ctx)
+for(const start of [8,23,73,89]){
+  const cab=t=>ctx.movers(t).find(s=>s.id===260001)
+  const a=cab(start)
+  motor.reset([a.x,a.y+a.h/2,a.z],0,start)
+  for(let j=1;j<=180;j++)motor.step(start+j/60,1/60)
+  const c=cab(start+3),p=motor.position
+  assert.ok(Math.hypot(c.x-p.x,c.z-p.z,c.y+c.h/2-p.y)<.2,'Crown ramp roof ride '+[start,...p.toArray(),c.x,c.y,c.z])
+}
+console.log('Crown car roofs on the ascent, bridge and descent checked')
 function land(x,z){
   motor.reset([x,2,z])
   for(let i=1;i<=240;i++)motor.step(i/60,1/60)
@@ -1404,7 +1445,7 @@ console.log('Richmond tracks, cutting levels and east train roof rides checked')
 // including platform edges, on the full outbound and return journey.
 for(let t=0;t<180;t+=.25){
   ctx.advance(t)
-  for(const [i,car] of ctx.movers(t).slice(tramCount).entries()){
+  for(const [i,car] of ctx.movers(t).slice(tramCount,tramCount+coaches.length).entries()){
     const mesh=coaches[i]
     assert.equal(mesh.position.y,car.y)
     assert.equal(mesh.rotation.y,car.yaw)

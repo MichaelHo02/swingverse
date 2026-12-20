@@ -1,3 +1,4 @@
+import {rampTraffic} from './rampTraffic.js'
 import {treasuryWalks} from './treasuryWalks.js'
 import {gardenWalks} from './flagstaffWalks.js'
 import {spencerStops} from './spencer.js'
@@ -302,6 +303,7 @@ export function life(ctx){
   ctx.mapBlocks=walks(ctx.low,ctx.shapes)
   ctx.crowdTiers=low=>low?CROWD.low:CROWD.high
   ctx.mapTraffic=traffic(ctx.low)
+  rampTraffic(ctx)
   // The headless map checks exercise routes without the canvas atlases.
   if(!ctx.renderer)return
   // People and vehicles cross the deck. Ground physics stays independent

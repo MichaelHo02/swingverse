@@ -176,9 +176,16 @@ the underpass towards Clarendon Street. Four sections carry illustrative
 lane lines, crossings, lamps and footways. Check both ramp climbs and
 descents, elevated traffic lanes and the road below with the motor. Inspect
 `node tools/melbourne/visual.mjs cityRoad cityUnder crownSouth rampMerge`.
-Still open are the carpark portals, as-built grades and clearances,
-exact pedestrian exits, ramp traffic, signal phasing and detailed junctions.
-Cars turn back near Whiteman Street. The motor checks both high lanes
+The street fleet turns back near Whiteman Street. An independent circuit
+uses the same sedan and wagon models with 12 cars (6 on low). They climb
+the east ramp, turn beyond the southern play boundary and return down the
+west ramp at 8 m/s. The grades under the wheels and rideable roofs follow
+the access profiles independently of the City Road traffic below.
+The parking turn under the flyover, overhead gates, directions and
+speeds are illustrative. Inspect `parkingIn parkingOut crownAccess rampCar rampExit`.
+Still open are the actual garage portals and interior, as-built grades
+and clearances, exact pedestrian exits, signal phasing and junctions.
+The motor checks both high lanes
 onto the existing viaduct, both side roads and footways into Crown, and
 both river walks in each direction. For visual inspection run
 `node tools/melbourne/visual.mjs crownRamp lowRamp crownWalk kingsWay whiteman`.
@@ -631,4 +638,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Rialto twin towers and launch, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown carpark portals, Kings Way ramp traffic, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto twin towers and launch, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

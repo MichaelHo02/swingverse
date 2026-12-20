@@ -1,6 +1,7 @@
 // 806142. Along the straight part of the viaduct the survey strips
 // run at yaw .3209. Local d increases south, u increases east.
 import {Batch,STREET,asphalt,steel,lamp} from '../island/water/kit.js'
+import {lettering} from '../world/bridge/landing/relief.js'
 import {kLevel} from './kingsProfile.js'
 
 const yaw=Math.PI/2+.3209,c=Math.cos(yaw),s=Math.sin(yaw)
@@ -28,7 +29,7 @@ export function southWay(ctx){
         const edge=t+side*(w/2-.15)
         line(edge,-.35,.3,.96,stone)
         line(edge-side*.3,.072,.15,.025,paint)
-        if(ramp?side===sign||a<59:side!==sign||e<=-176||a>=110){
+        if(ramp?side===sign||a<59:(side!==sign&&a<216)||e<=-176||side===sign&&a>=110){
           line(edge,.49,.3,.95,stone,'rail')
           line(edge,1,.31,.08,steel)
         }
@@ -42,6 +43,24 @@ export function southWay(ctx){
         [t,kLevel(d+3,profile)+.08,d+3],.16,.025,paint)
     }
   }
+  // The carpark circulation below the fan is schematic. Keep the
+  // independent street surface clear of the overhead deck colliders.
+  const bay=t=>[-15+30*t*t*(3-2*t),-186+10*t*t*(3-2*t)-60*t*(1-t)]
+  for(let j=0;j<48;j++){
+    const [u,d]=bay(j/48),[v,e]=bay((j+1)/48)
+    b.beam([u,.017,d],[v,.017,e],5.7,.05,asphalt)
+    for(const sign of [-1,1]){
+      const offset=t=>{
+        const [x,z]=bay(t),[a,c]=bay(t-.001),[g,h]=bay(t+.001)
+        const r=sign*2.47/Math.hypot(g-a,h-c)
+        return [x+(h-c)*r,.054,z-(g-a)*r]
+      }
+      b.beam(offset(j/48),offset((j+1)/48),.13,.02,paint)
+    }
+  }
+  // Join the two lanes for the return beyond the play limit.
+  b.box(0,12.62,227,3.7,.84,22,asphalt)
+  body(0,12.62,227,3.7,.84,22,"bridge")
   // Fan out from the single Crown opening before separating the decks.
   b.box(0,12.57,-205,24.7,.94,54,asphalt)
   body(0,12.57,-205,24.7,.94,54,'bridge')
@@ -50,9 +69,26 @@ export function southWay(ctx){
     const road=side*7.1,ramp=side*17.1
     b.box(12.2*side,13.49,-205,.3,.98,54,stone)
     body(12.2*side,13.49,-205,.3,.98,54,"rail")
-    deck(road,10.5,[[-178,13],[-176,13],[110,13],[238,13]],false)
+    deck(road,10.5,[[-178,13],[-176,13],[110,13],[216,13],[238,13]],false)
     const grades=access(side)
     deck(ramp,9.5,[...grades,[90,13]],true)
+    const gate=grades[0][0]+5
+    for(const u of [ramp-4.36,ramp+4.36]){
+      b.box(u,2.43,gate,.5,4.86,.57,stone)
+      body(u,2.43,gate,.5,4.86,.57,'pier')
+      for(const h of [.66,1.08,1.5])b.box(u,h,gate,.53,.19,.61,0xe9b54c)
+    }
+    const enamel={kind:'iron',color:0x1c4147}
+    b.box(ramp,4.96,gate,9.54,1.22,.56,enamel)
+    body(ramp,4.96,gate,9.54,1.22,.56,'bridge')
+    b.box(ramp,4.37,gate,9.54,.1,.59,lamp)
+    b.push(ramp,4.99,gate,side>0?Math.PI:0)
+    lettering(b,side>0?'KINGS WAY':'CROWN PARKING',0,0,.29,.52,paint)
+    b.push(0,0,0,Math.PI)
+    b.box(0,0,.298,5.3,.94,.04,{kind:'paint',color:0x9f3027})
+    lettering(b,'NO ENTRY',0,0,.33,.54,paint)
+    b.pop()
+    b.pop()
     // The merge tapers into the main carriageway after the ramp crest.
     const u=side*12.35,v=side*21.85
     b.beam([v,13.5,90],[u,13.5,110],.32,1,stone)
@@ -65,7 +101,7 @@ export function southWay(ctx){
       const width=9.5*(1-j/10)
       body(u+side*width/2,12.62,91+2*j,width,.84,2,'bridge')
     }
-    for(const d of [-146,-110,-75,-37.25,37.25,75,110,149,188,227]){
+    for(const d of [-146,-110,-75,-37.25,37.25,75,110,149,188,211]){
       const top=13-2.1
       b.box(road,top/2,d,2.3,top,2.2,stone)
       body(road,top/2,d,2.3,top,2.2,'pier')
