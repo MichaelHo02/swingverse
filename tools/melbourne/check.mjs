@@ -1705,6 +1705,16 @@ const mallPaths=[
   ['Melbourne Walk',-222,-175,-117,-175],
   ['South mall',-221,-275,-221,-85]
 ]
+// Through the courtyard gate, around the pallet seating and back to the lane.
+const yardRoute=[[-423,-353.56],[-423,-348],[-422.65,-341],[-426.5,-341],[-426.5,-346],[-423,-348],[-423,-353.56]]
+const yardStart=rise(...yardRoute[0])-19.2
+followPath(yardRoute,yardStart,yardStart)
+followPath([...yardRoute].reverse(),yardStart,yardStart)
+for(const [x,z] of [[-424,-337.75],[-419.72,-344.13]]){
+  assert.equal(land(x,z),'ground')
+  assert.ok(Math.abs(motor.position.y+19.2-rise(x,z)-3)<.04,'Section 8 container roof')
+}
+console.log('Section 8 courtyard in both directions and both container roofs checked')
 const chinaSides=lanes.filter(row=>row[5]==='market'||row[5]==='back')
 assert.equal(chinaSides.length,8)
 for(const [name,x,z,u,v] of chinaSides){

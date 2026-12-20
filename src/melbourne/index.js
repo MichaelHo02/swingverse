@@ -15,6 +15,7 @@ import {stationGround} from './stationCuts.js'
 import {facesStreet,storefront} from './frontage.js'
 import {elevation} from './grade.js'
 import {shops} from './shops.js'
+import {section8,yardStrip} from './section8.js'
 import {viaduct} from './viaduct.js'
 import {ordinary,landmarks,towers} from './landmarks.js'
 import {Batch} from '../world/batch.js'
@@ -196,7 +197,7 @@ export async function city(ctx,progress){
   const {x,y,z}=course.start
   ctx.summit={position:[x,y,z],yaw:Math.atan2(x,z-course.rings[0][2])}
   ctx.edges=[['x',-745,1],['x',1100,-1],['z',-1190,1],['z',1020,-1]]
-  const cityBlocks=blocks.filter(row=>ordinary(row)&&!liftTower(row[0],row[1],row[4])&&!precinct.some(p=>p.contains(row[0],row[1],row[4])))
+  const cityBlocks=blocks.filter(row=>ordinary(row)&&!yardStrip(row[0],row[1],row[4])&&!liftTower(row[0],row[1],row[4])&&!precinct.some(p=>p.contains(row[0],row[1],row[4])))
   waterfront(ctx,cityBlocks.concat(precinct.flatMap(p=>p.mirror),towers.map(t=>[t.x,t.z,t.w??43,t.d??25,t.top,t.yaw])))
   horizon(ctx)
   landmarks(ctx)
@@ -237,6 +238,7 @@ export async function city(ctx,progress){
   precinctLandmarks(ctx)
   parliamentStation(ctx)
   shops(ctx)
+  section8(ctx)
   trams(ctx,street)
   viaduct(ctx)
   life(ctx)

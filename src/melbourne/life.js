@@ -194,6 +194,7 @@ export function walks(low,shapes){
     const wide=kind==='china'||kind==='hill'
     add(x,z,a,b,wide?7:9,wide?2.08:1.05)
   }
+  file(-422.69,-349.72,-422.69,-340.68,3,.46)
   add(-340,-83.94,-251,-83.94,8,.61)
   for(const s of [-1,1])add(-232+s*7.55,-274,-232+s*7.55,-85,6,.64)
   add(-217,-175,-122,-175,8,.88)

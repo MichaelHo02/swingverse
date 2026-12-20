@@ -50,7 +50,7 @@ const paints=colours.map(color=>({kind:'paint',color}))
 
 // Original layered wall paintings, with the same brush primitives used
 // for the Manhattan waterfront reliefs. No photographed artwork is bundled.
-function mural(b,w,h,id,low){
+export function mural(b,w,h,id,low){
   const rand=rng(324+id),ink=paints[id%6],pop=paints[(id+2)%6],mid=paints[(id+4)%6]
   const mode=Math.floor(rand()*6)
   const y=h*(.41+rand()*.25),r=Math.min(w*(.23+rand()*.102),h*.31)
