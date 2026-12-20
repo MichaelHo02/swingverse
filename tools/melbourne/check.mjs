@@ -231,6 +231,23 @@ for(const path of [
   followPath(path.slice().reverse(),-19.2,-19.2)
 }
 console.log('Flinders Walk under Princes Bridge and both Arbory ramps checked')
+{
+  const point=(x,z)=>[382+(x-.19*z)/Math.hypot(1,.19),-163+(z+.19*x)/Math.hypot(1,.19)]
+  const path=[point(-20.4,0),point(-6,0),point(0,0),point(0,16.5),point(4.85,16.5),
+    point(4.85,5),point(0,4.6),point(0,-12)]
+  followPath(path,-19.2,-17.64)
+  followPath(path.slice().reverse(),-17.64,-19.2)
+  for(const x of [-4.5,4.5]){
+    const aisle=[point(0,-33),point(0,-15),point(x,-15),point(x,0),point(0,0),point(0,33)]
+    followPath(aisle,-21.34,-21.34)
+  }
+  assert.equal(land(...point(10,0)),'swim')
+  assert.equal(land(...point(-12,8)),'swim')
+  assert.equal(land(...point(0,-6)),'ground')
+  assert.ok(Math.abs(motor.position.y+17.64)<.025)
+}
+console.log('Afloat gangway, terrace stairs, lower aisles and adjacent water checked')
+
 
 assert.equal(rise(450,-298),0)
 assert.equal(roadElevation(450,-298),5)

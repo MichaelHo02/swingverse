@@ -53,6 +53,7 @@ export const places=[
   ['Rialto Towers',90,558,'sight',1],
   ['Flinders Street Station',261.5,-258,'sight',1],
   ['Arbory Bar and Eatery',356,-188,'sight',3],
+  ['Afloat',382,-163,'sight',3],
   ["St Paul's Cathedral",149.2,-336.6,'sight',1],
   ['Federation Square',305,-361,'sight',1],
   ['Melbourne GPO',-252,-86,'sight',2],
