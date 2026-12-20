@@ -7,7 +7,7 @@ const granite={kind:'stone',color:0xa69284},rock={kind:'stone',color:0x8f8074}
 const bronze={kind:'iron',color:0x436157},dark={kind:'iron',color:0x314743}
 
 // Low-poly sculptural forms. The stair courses and scale are estimates.
-function shoulders(b,y,m,r){
+export function shoulders(b,y,m,r){
   b.sphere(0,y,0,.42*r,.27*r,.22*r,m,10,6)
   b.rod([0,y,0],[0,y+.34*r,0],.14*r,m,8,.11*r)
   b.sphere(0,y+.43*r,.04*r,.18*r,.235*r,.18*r,m,10,8)

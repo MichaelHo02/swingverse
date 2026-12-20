@@ -950,6 +950,19 @@ probe.ray.origin.set(115,50,-1020.3)
 assert.ok(Math.abs(probe.intersectObject(park)[0].point.y+19.2-rise(115,-1020.3)-.045)<.003)
 // The northern backdrop has foot traffic but the player stops at x -745.
 assert.ok(scene.getObjectByName('Treasury Gardens furniture'))
+const victoriaCircle=Array.from({length:25},(_,i)=>[840+9*Math.cos(i*Math.PI/12),-548.9+9*Math.sin(i*Math.PI/12)])
+const circleLevel=rise(...victoriaCircle[0])-19.2
+for(const [x,z] of victoriaCircle){
+  probe.ray.origin.set(x,50,z)
+  assert.ok(Math.abs(probe.intersectObject(park)[0].point.y+19.2-rise(x,z)-.055)<.003,'Victoria circle paving')
+}
+followPath(victoriaCircle,circleLevel,circleLevel)
+followPath(victoriaCircle.slice().reverse(),circleLevel,circleLevel)
+for(const [x,z,h] of [[840,-548.9,11],[726,-430.1,2.95]]){
+  assert.equal(land(x,z),'ground')
+  assert.ok(Math.abs(motor.position.y+19.2-rise(x,z)-h)<.04,'Victoria memorial landing')
+}
+console.log('Queen Victoria Memorial circuit and both sculpture landings checked')
 const fallsSpray=scene.getObjectByName('Victoria cascade spray')
 const streamPos=fallsSpray.geometry.attributes.position
 ctx.camera={position:new Vector3(835,-14,-481)}

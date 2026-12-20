@@ -355,6 +355,14 @@ The waterfall at (845.5, −484.3) has a stepped crest, moving spray and
 a short channel to the shore. The culvert under the footpath is inferred.
 The path stays level across it.
 
+The same inventory locates the Queen Victoria Memorial (1086736) and
+domed drinking fountain (1091170). The former has three granite steps,
+red columns, bronze capitals, four emblematic figures and a marble
+globe. The latter uses carved granite with ornamental taps. Heights
+of 11 m and 2.95 m, sculptural details and compass orientation are estimates.
+The motor follows the 9 m radius paved circuit around the memorial
+in both directions and lands on both monuments.
+
 ## Princes Bridge and the Arts Precinct
 
 The Arts Precinct terrain uses a local 3 m AHD floor. The Yarra bank masks out cells over water. Bridge, gallery and theatre levels are gameplay approximations. St Kilda Road rises 5 m above the quay at Princes Bridge, reaches 6 m near the Arts Centre and drops to 5 m at the NGV. The surrounding park slopes use the contour grid, with a flat strip along the water. Recheck paths, steps and access around Hamer Hall against current surveys. The [NGV Waterwall](https://www.ngv.vic.gov.au/exhibition/waterwall/) uses a continuously moving curtain of highlights, culled beyond the forecourt.
@@ -856,7 +864,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
 | Southbank and Yarra | Three custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn and spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Garden Square eastern stairs and eastern boundary |
-| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall and Lady Clarke rotunda, Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
+| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane and The Causeway | Remaining south frontage outside Melbourne Walk, bell strikers, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |

@@ -1,3 +1,4 @@
+import {victoriaMemorial} from './victoriaMemorial.js'
 import {victoriaArt} from './victoriaArt.js'
 import {victoriaLake} from './victoriaLake.js'
 import {treasuryArt} from './treasuryArt.js'
@@ -59,6 +60,7 @@ export function gardens(ctx,bank){
   treasuryPond(ctx)
   victoriaLake(ctx)
   victoriaArt(ctx)
+  victoriaMemorial(ctx)
   treasuryArt(ctx)
   const b=new Batch()
   for(let z=-1450;z< -325;z+=5){
