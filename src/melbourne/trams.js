@@ -176,6 +176,37 @@ function swanston(side){
 export const centre=x=>-296-2*Math.min(1,Math.max(0,(x-310)/67))
 const slope=(x,z,across)=>across?(elevation(x+13,z)-elevation(x-13,z))/26:
   (elevation(x,z+13)-elevation(x,z-13))/26
+// Department of Transport and Planning parent stops, projected onto the
+// Elizabeth Street alignment. Stop 1 uses the midpoint of the two berths.
+export const elizabethStops=[
+  [-633.6,'5  MELBOURNE CENTRAL',43,302718],[-291.9,'3  BOURKE ST MALL',77,302720],
+  [-51.4,'2  COLLINS ST',110,302721],[180,'1  FLINDERS ST',150,17850]
+]
+function elizabethSchedule(){
+  const keys=[[0,-805,0],[300,-805,0]]
+  for(const side of [1,-1]){
+    for(const [t,x] of [[30,-696],[60,-464],[90,-232],[120,0]])
+      keys.push([(side>0?t:300-t)+6-phase(x,-64,false),x,side*10])
+    for(const [x,,mid] of elizabethStops){
+      if(mid===150&&side<0)continue
+      const t=side>0?mid:300-mid,d=mid===150?5:2
+      keys.push([t-d,x,0],[t+d,x,0])
+    }
+  }
+  return interpolate(keys.sort((a,b)=>a[0]-b[0]))
+}
+const elizabethX=elizabethSchedule()
+export function elizabethCar(t){
+  const time=(t%300+300)%300,x=elizabethX(time)
+  const dir=time<150?1:-1
+  // Depart the station on the arrival track and cross over before Collins.
+  const change=Math.max(0,Math.min(1,(148-x)/48))
+  const north=Math.max(0,Math.min(1,(-750-x)/55))
+  const offset=dir===1?-1.9+1.9*north:-1.9+3.8*change-1.9*north
+  const yaw=Math.PI/2+(dir<0&&x>100&&x<148?Math.atan(3.8/48):0)
+  const z=-64+offset
+  return [x,z,elevation(x,z),yaw,slope(x,z,true)]
+}
 export function trams(ctx,street){
   const fleet=[]
   for(const [x,name,count] of lines){
@@ -241,6 +272,22 @@ export function trams(ctx,street){
     const mesh=car(ctx,'Spencer Street tram',96),move=doors(ctx,mesh)
     const at=t=>spencerTram(t,side)
     fleet.push({mesh,at,board:t=>move(side,at(t)[5])})
+  }
+  for(const [i,route] of [19,57,59].entries()){
+    const mesh=car(ctx,'Elizabeth Street tram',route),move=doors(ctx,mesh)
+    const offset=i*90
+    const at=t=>elizabethCar(t+offset)
+    function board(t){
+      const local=((t+offset)%300+300)%300,time=Math.min(local,300-local)
+      const near=!ctx.camera||ctx.camera.position.distanceTo(mesh.position)<(ctx.low?55:115)
+      let open=0
+      if(near)for(const [,,mid] of elizabethStops){
+        const remain=(mid===150?5:2)-Math.abs(time-mid)
+        if(remain>0)open=Math.min(1,remain/.65)
+      }
+      move(local<155?1:-1,open)
+    }
+    fleet.push({mesh,at,across:true,board})
   }
   function update(t){
     for(const {mesh,at,across,board} of fleet){

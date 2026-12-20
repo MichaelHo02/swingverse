@@ -1,4 +1,4 @@
-import {platforms,centre as swanCentre} from '../../src/melbourne/trams.js'
+import {elizabethStops,platforms,centre as swanCentre} from '../../src/melbourne/trams.js'
 import {bourkeTree,kerbTree,russellTree,crossStreetTree} from '../../src/melbourne/avenueTrees.js'
 import bikeRails from '../../src/melbourne/bicycleRails.json' with {type:'json'}
 import buildingStrips from '../../src/melbourne/blocks.json' with {type:'json'}
@@ -55,7 +55,7 @@ assert.equal(new Set(buildingStrips.map(row=>row.join())).size,buildingStrips.le
 const scene=new Scene(),shapes=[]
 const ctx={scene,shapes,low:process.argv.includes("--low"),u:{},material:()=>new MeshBasicMaterial(),
   solid:collectSolids(shapes),ticks:[],tick(fn){this.ticks.push(fn)},advance(t){for(const tick of this.ticks)tick(t)},step(){},finish(){}}
-const tramCount=29
+const tramCount=32
 const trainNames=['Western commuter train','Glen Waverley train','Frankston train']
 await city(ctx,()=>{})
 const coaches=scene.children.filter(m=>trainNames.includes(m.name))
@@ -235,6 +235,7 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
   for(let t=0;t<600;t+=.25){
     geo.update(t,spawn)
     fleet.positions(pos,t)
+    const elizabeth=ctx.movers(t).slice(29,32)
     const northSouth=ctx.movers(t).filter(s=>s.tag==='tram'&&s.yaw)
     for(let i=0;i<pos.length;i+=4){
       const x=pos[i],z=pos[i+1]
@@ -273,6 +274,9 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
         assert.ok(Math.abs(z-springLane(x,side))<.002,'Spring Street lane '+[x,z])
         if(x> -400&&x< -348)springSides.add(side)
       }
+      if((Math.abs(x+669)<13||Math.abs(x-72)<13)&&Math.abs(z+64)<9)
+        for(const car of elizabeth)
+          assert.ok(Math.abs(x-car.x)>=16||Math.abs(z-car.z)>=2.8,'Elizabeth turnaround '+[t,x,z])
       // Check extra clearance at both car turnarounds on St Kilda Road.
       if((Math.abs(x-400)<15||Math.abs(x-1135)<15)&&Math.abs(z+298)<9){
         for(const car of northSouth){
@@ -1539,6 +1543,27 @@ for(let t=0;t<600;t+=.25){
 for(const [k,[,,east,west]] of through.entries())for(const [i,expected] of [east,west].entries())
   assert.deepEqual([...visited[k][i]].sort((a,b)=>a-b),expected)
 const streetTrams=scene.children.filter(m=>m.name.endsWith(' Street tram'))
+for(const [x,,mid] of elizabethStops)for(const side of mid===150?[1]:[1,-1]){
+  const time=side>0?mid:300-mid
+  ctx.advance(time)
+  const door=streetTrams[29].getObjectByName('Tram door 1')
+  assert.ok(door.visible&&door.scale.x===side&&door.position.z<-.6,'Elizabeth boarding '+x)
+  ctx.advance(time+6)
+  assert.ok(!door.visible)
+  const z=-64-side*4.15,path=[-22,-15,0,15,22].map(d=>[x+d,z])
+  const start=-19.2+roadElevation(x-22,z),end=-19.2+roadElevation(x+22,z)
+  followPath(path,start,end)
+  followPath(path.reverse(),end,start)
+}
+for(const start of [23,57,91,137,161,173,217]){
+  const car=ctx.movers(start)[29]
+  motor.reset([car.x,car.y+car.h/2,car.z],0,start)
+  for(let j=1;j<=120;j++)motor.step(start+j/60,1/60)
+  const p=motor.position,q=ctx.movers(start+2)[29]
+  assert.equal(motor.action.mode,'ground')
+  assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.15,'Elizabeth roof ride '+start)
+}
+console.log('Elizabeth Street boarding, seven platform walks and moving roof rides checked')
 for(const [x,,mid] of platforms)for(const side of [-1,1]){
   const time=side===1?mid:600-mid
   ctx.advance(time)

@@ -10,7 +10,7 @@ import {number,stopLabel} from './platformSigns.js'
 import {drape,roadElevation} from './grade.js'
 import {Batch,rng} from '../world/batch.js'
 import {lanes} from './lanes.js'
-import {lines,junctions,platforms,centre} from './trams.js'
+import {lines,junctions,platforms,centre,elizabethStops} from './trams.js'
 import trees from './trees.json' with {type:'json'}
 
 const road={kind:'asphalt',color:0x383748}
@@ -170,11 +170,12 @@ function stop(ctx,b,paving,street,line,route,z,side,name,length){
 }
 
 // Narrow island platforms leave the outer lanes clear for traffic.
-function swanston(ctx,b,street){
+function trackPlatforms(ctx,b,street,stops,centre,end){
   const green={kind:'paint',color:0x087252}
   const amber={kind:'paint',color:0xfbb648}
   const milk={kind:'light',color:0xffefce}
-  for(const [x,name] of platforms)for(const side of [-1,1]){
+  for(const [x,name] of stops)for(const side of [-1,1]){
+    if(stops===elizabethStops&&x===180&&side===1)continue
     const z=u=>centre(u)+4.28*side
     const y=u=>street+roadElevation(u,z(u))
     // Shear the shelter to the grade. Posts stay vertical on the
@@ -221,12 +222,12 @@ function swanston(ctx,b,street){
   // Wires cross above Princes Bridge and follow the ramp independently
   // of the ground beneath. Do not run support poles through tram crossings.
   for(const side of [-1,1]){
-    for(let x=-780;x<1120;x+=5){
+    for(let x=-780;x<end;x+=5){
       const point=v=>[v,street+6.96+roadElevation(v,centre(v)),centre(v)+side*1.9]
       b.rod(point(x),point(x+5),.034,iron,4)
     }
   }
-  for(let x=-760;x<1110;x+=40){
+  for(let x=-760;x<end-10;x+=40){
     if(avenues.some(v=>Math.abs(x-v)<16))continue
     const z=centre(x),y=street+roadElevation(x,z)
     const w=x>310&&x<522?13.9:9.75
@@ -271,7 +272,7 @@ export function streets(ctx,street){
     // William terminates at Flinders. Extending this strip through
     // Enterprize Park put the west footway over the turning basin.
     const end=z===400?485:z===-760?500:z===-64?480:545
-    avenue(b,end,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018,-545,-545,z===864?500:545,strip(-235,z,true),z===-992)
+    avenue(b,end,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018,-545,-545,z===864?500:z===-64?435:545,strip(-235,z,true),z===-992)
     b.pop()
   }
   for(const x of avenues){
@@ -310,7 +311,18 @@ export function streets(ctx,street){
   lanes(ctx,avenues,crossings)
   footways(ctx)
   const transit=new Batch()
-  swanston(ctx,transit,street)
+  trackPlatforms(ctx,transit,street,platforms,centre,1120)
+  const elizabeth=new Batch()
+  trackPlatforms(ctx,elizabeth,street,elizabethStops,()=>-64,200)
+  // A northbound car leaves the terminal on the arrival track and
+  // takes this crossover on the flat approach to Collins Street.
+  for(const side of [-1,1]){
+    elizabeth.rod([100,street+.11,-62.1+side*.7],[148,street+.11,-65.9+side*.7],.066,rail,5)
+    elizabeth.box(200,street+.53,-64+side*1.9,.24,1.05,2.64,iron)
+    elizabeth.box(199.8,street+.9,-64+side*1.9,.19,.24,2.61,stripe)
+  }
+  elizabeth.rod([100,street+6.96,-62.1],[148,street+6.96,-65.9],.034,iron,4)
+  elizabeth.build(ctx,{name:'Elizabeth Street tram platforms and wires'})
   batmanAvenue(ctx)
   transit.build(ctx,{name:'Swanston tram platforms and wires'})
   paving.build(ctx,{name:'Graded roads'})
