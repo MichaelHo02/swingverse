@@ -1,5 +1,5 @@
 import {Batch,STREET,ashlar,asphalt,lamp} from '../island/water/kit.js'
-import {kPoint,kYaw,kLevel,upper,lower} from './kingsProfile.js'
+import {kPoint,kYaw,kLevel,upper,lower,way,wayPoint,passageWidth} from './kingsProfile.js'
 
 const girder={kind:'iron',color:0x385361},steel={kind:'zinc',color:0x89969c}
 const concrete={kind:'stone',color:0xb4ada0},paint={kind:'paint',color:0xfff5d8}
@@ -62,9 +62,64 @@ export function kingsBridge(ctx){
       }
     }
   }
-  deck(0,19,upper,0)
+  deck(0,19,upper.filter(([d])=>d<=152),0)
+  // Cross-sections share endpoints on bends. Orient the solid along
+  // each chord and overlap the ends to cover the outside of each turn.
+  for(let i=1;i<way.length;i++){
+    const [a,u]=way[i-1],[c,v]=way[i]
+    const h=kLevel(a,upper),k=kLevel(c,upper)
+    const len=Math.hypot(c-a,v-u),angle=Math.atan2(v-u,c-a)
+    const [x,z]=wayPoint((a+c)/2)
+    function span(t,y,width,height,style,tag){
+      const l=t-width/2,r=t+width/2
+      const start=(off,rise)=>[u+off,h+y+rise,a]
+      const end=(off,rise)=>[v+off,k+y+rise,c]
+      const top=height/2
+      b.quad(start(l,top),end(l,top),end(r,top),start(r,top),style)
+      if(!height)return
+      b.quad(start(r,-top),end(r,-top),end(l,-top),start(l,-top),style)
+      b.quad(start(l,-top),end(l,-top),end(l,top),start(l,top),style)
+      b.quad(start(r,top),end(r,top),end(r,-top),start(r,-top),style)
+      if(tag)ctx.solid(x+t*Math.cos(kYaw),STREET+(h+k)/2+y,z-t*Math.sin(kYaw),
+        width*Math.cos(angle),height,len+.6,{tag,yaw:kYaw+angle,slope:(k-h)/len})
+    }
+    span(0,-.38,19,.84,concrete,'bridge')
+    span(0,.072,19,0,asphalt)
+    span(0,.104,.32,0,paint)
+    for(const s of sides){
+      span(9.3*s,.58,.4,1.16,concrete,'rail')
+      span(9.3*s,1.18,.45,.08,steel)
+      span(8.7*s,-1,.46,.65,girder)
+      for(let d=a+1;d<c-3;d+=7){
+        const point=j=>[u+(v-u)*(j-a)/(c-a)+s*4.75,kLevel(j,upper)+.1,j]
+        b.beam(point(d),point(d+3),.13,.018,paint)
+      }
+      // Lit portal walls follow the corridor underneath the podium.
+      if(a>=183&&c<=290){
+        const edge=d=>s*(passageWidth(d)-.2)
+        const l=u+edge(a),r=v+edge(c)
+        b.beam([l,9,a],[r,9,c],.45,18,concrete)
+        const [wx,wz]=kPoint((a+c)/2,(l+r)/2)
+        ctx.solid(wx,STREET+9,wz,.45,18,Math.hypot(r-l,c-a),
+          {tag:'building',yaw:kYaw+Math.atan2(r-l,c-a)})
+        for(const y of [5,15.8])b.beam([l-s*.3,y,a],[r-s*.3,y,c],.24,.2,lamp)
+        b.box(u+8*s,17.6,a,1,.2,5,lamp)
+      }
+    }
+  }
   for(const s of sides){
-    deck(s*14.75,10.5,lower(s),s)
+    const approach=lower(s)
+    deck(s*14.75,10.5,approach,s)
+    // Return the low roads to the surface below the viaduct. Taper
+    // into the council road polygon before the terrain begins to rise.
+    const foot=approach.at(-1)[0]
+    const [join,offset]=way[3]
+    for(const [l,r,y,style] of [[9.5,16,.08,asphalt],[16,20,.1,ashlar]]){
+      const at=(t,d)=>[d===foot?s*t:offset+s*(t-7),y,d]
+      const corners=[at(l,foot),at(l,join),at(r,join),at(r,foot)]
+      b.quad(...(s>0?corners:corners.reverse()),style)
+    }
+    for(const t of [9.7,16])b.beam([s*t,.125,foot],[offset+s*(t-7),.125,join],.14,.02,paint)
     for(let d=-19;d<=131;d+=25){
       const y=kLevel(d,upper)
       b.rod([s*8.9,y,d],[s*8.9,y+7.5,d],.13,steel,7,.086)
@@ -85,6 +140,12 @@ export function kingsBridge(ctx){
         solid(t,(y+base)/2,d,1.75,y-base,1.8,'pier')
       }
     }
+  }
+  for(const [d,u] of way.slice(1,7)){
+    const top=kLevel(d,upper)-1.1
+    b.box(u,top,d,17,.68,1.4,concrete)
+    b.box(u,top/2,d,1.6,top,1.4,concrete)
+    solid(u,top/2,d,1.6,top,1.4,'pier')
   }
   for(const d of [-5,125]){
     for(let i=-3;i<=3;i++){

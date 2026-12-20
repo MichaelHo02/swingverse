@@ -146,7 +146,7 @@ export function split(vertices,f){
 // The player can also pass underneath, so only road traffic and walkers
 // use the deck height directly. The motor uses the actual deck colliders.
 export function roadElevation(x,z){
-  if(x>300&&x<520&&z>600&&z<700)return kingsGround(x,z)
+  if(x>300&&x<690&&z>600&&z<720)return kingsGround(x,z)??elevation(x,z)
   if(x>=313&&x<=416&&z>285&&z<350)return queensGround(x,z)
   if(x>=310&&x<=522&&Math.abs(z+298)<=14.5)
     return deckRise*Math.min(1,(x-310)/67)

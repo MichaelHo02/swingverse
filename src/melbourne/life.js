@@ -1,4 +1,4 @@
-import {kPoint} from './kingsProfile.js'
+import {kPoint,wayPoint} from './kingsProfile.js'
 import {qx,qz,qPoint,qStops} from './queensProfile.js'
 import {afloatRise,terraceWalks} from './afloat.js'
 import {riverAccess,passage,platformCentres,platformLevel} from './cutting.js'
@@ -85,7 +85,7 @@ export function traffic(low){
   add([[330,-298],[455,-298],[618,-298],[778,-298],[921,-298],[1130,-298]],6.6)
   // Outside the two tram islands, with turns beyond the terminal cars.
   add([-65,-19,48,115,169].map(d=>qPoint(d)),8.5,true)
-  add([-48,45,142].map(d=>kPoint(d)),5.8,true)
+  add([-48,45,152,207,258,308].map(d=>wayPoint(d)),4.6,true)
   return {cars,positions:drive(paths),parked:[]}
 }
 

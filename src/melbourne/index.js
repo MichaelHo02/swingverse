@@ -1,3 +1,4 @@
+import {crownPassage} from './crownPassage.js'
 import {railFloor,subwayFloor} from './cutting.js'
 import {barakBridge} from './barak.js'
 import {parliamentStation,liftTower} from './parliamentStation.js'
@@ -59,6 +60,8 @@ function neighbours(rows){
 
 function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   if(wet(x,z))return
+  if(crownPassage(ctx,b,street,x,z,w,d,h,yaw,
+    row=>facade(ctx,b,detail,row,hidden)))return
   // Replace the solid Exhibition Street extension with a graded deck.
   if(h===9.5&&yaw===.3311&&x>300&&x<420)return
   // 815626, 810458 and 810459 have walkable spans above the park.
@@ -70,14 +73,18 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   // extrusions. The road deck is at grade in the flat map.
   if(h===11.1&&x>590&&x<640&&z> -332&&z< -221)return
   if(h===9.5&&x>480&&x<520&&z> -316&&z< -309)return
-  // The survey records the rail viaduct as a roof. Preserve the clearance
-  // under it along Spencer Street instead of extruding across the roadway.
-  if((h===10&&x>215&&x<290&&Math.abs(z-864)<40)||
+  // Keep the Kings Way viaduct (806142) and rail crossings open below.
+  if((h===13&&yaw===.3209&&x>640&&z>520&&z<740)||
+     (h===10&&x>215&&x<290&&Math.abs(z-864)<40)||
      (h===8&&Math.abs(x+696)<18&&z>970)){
     b.box(x,street+h-1,z,w,2,d,{kind:'iron',color:0x584856},yaw)
     ctx.solid(x,street+h-1,z,w,2,d,{yaw,tag:'bridge'})
     return
   }
+  facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden)
+}
+
+function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   const seed=Math.abs(Math.round(x*7+z*11))
   const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
   // Keep roofs level and extend the plinth to the downhill edge.

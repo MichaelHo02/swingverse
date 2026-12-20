@@ -82,12 +82,31 @@ Council structure 800617 gives the alignment across the Yarra and separate
 the water. The [Southbank heritage statement](https://planning-schemes.app.planning.vic.gov.au/static/incorporateddocs/legacy/Melbourne/402131/C305melb-Southbank-Statements-of-Significance-Dec-2020.pdf#page=33)
 describes steel girders beneath a concrete deck, with side lanes splitting
 away from the central road. The river crossing uses that arrangement, with
-approximate grades, pier spacing and shortened side approaches.
+approximate grades and pier spacing.
 
-The central car circuit turns back before Crown. The two outer paths
-connect the aquarium side with the promenade. Test the three decks and
-both paths below in both directions. The [Crown access ramps](https://www.infrabuild.com/wp-content/uploads/sites/8/2022/02/Crown20Casino20Carpark20Melbourne-2.pdf#page=2)
-and elevated continuation over City Road remain outside this crossing.
+### Crown and Kings Way
+
+Project the City of Melbourne [Road Segment](https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/road-segment/exports/geojson)
+polygons with the same transform as `river.mjs`. In bridge coordinates,
+`d` runs inland from (365, 634) and positive `u` points east. The Kings Way
+reserve edges are near −12.1 and +13.1 m at the river end. At 260 m they
+are near −4.4 and +23.2 m. The centreline in `kingsProfile.js` samples
+this bend and interpolates across Whiteman Street to meet the existing
+viaduct. The high road rises from the 11 m bridge to the 13 m extrusion
+of 806142. The 2023 footprint strips of Crown (811161) cross the road.
+Keep the roof over the opening and trim the solid podium below. The
+17.8 m soffit, wall offsets, piers and surface tapers are gameplay estimates.
+The side decks stay high across the Vicmap bank and Yarra Promenade
+before descending to the surface road beneath the central span.
+
+The [Crown engineering account](https://www.infrabuild.com/wp-content/uploads/sites/8/2022/02/Crown20Casino20Carpark20Melbourne-2.pdf#page=2)
+distinguishes the low bridge access from the 245 m and 235 m southern
+carpark ramps. Those separate ramps, as-built clearances, exact pedestrian
+exits, southern viaduct surfacing and City Road connections still need work.
+Cars turn back near Whiteman Street. The motor checks both high lanes
+onto the existing viaduct, both side roads and footways into Crown, and
+both river walks in each direction. For visual inspection run
+`node tools/melbourne/visual.mjs crownRamp lowRamp crownWalk kingsWay whiteman`.
 
 ## Queens Bridge and Route 58
 
@@ -416,4 +435,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and part of Treasury Gardens | Nicholls memorial paving, Treasury Gardens monuments, rear chambers and detailed rooflines |
-| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Kings Bridge, Melbourne Aquarium, Enterprize Wharf and Batman Park | Kings Way continuation, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Southern Kings Way ramps, Spencer Street Bridge profiles, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

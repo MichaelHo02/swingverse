@@ -1,5 +1,5 @@
 import {routes as footTraffic} from '../../src/world/sidewalk/routes.js'
-import {kPoint,kLevel,upper,lower} from '../../src/melbourne/kingsProfile.js'
+import {kPoint,kLevel,upper,lower,wayPoint,way} from '../../src/melbourne/kingsProfile.js'
 import {qPoint,qLevel,qStops} from '../../src/melbourne/queensProfile.js'
 import {PerspectiveCamera} from 'three'
 import {createLens} from '../../src/game/camera.js'
@@ -561,18 +561,31 @@ const kingsMesh=scene.getObjectByName('Kings Bridge split decks')
 kingsMesh.material.side=DoubleSide
 for(const s of [-1,0,1]){
   const spans=s?lower(s):upper
-  const route=spans.map(([d])=>kPoint(d,18*s))
+  const route=s?spans.map(([d])=>kPoint(d,18*s)):
+    [...upper.filter(([d])=>d<152),...way].map(([d])=>wayPoint(d))
   route.unshift(kPoint(spans[0][0]-2,18*s))
-  if(s)route.push(kPoint(spans.at(-1)[0]+2,18*s))
-  const end=s?-19.2:-8.2
+  if(s)route.push(wayPoint(225,11*s),wayPoint(240,11*s))
+  const end=s?-19.2:-6.2
   followPath(route,-19.2,end)
   followPath(route.reverse(),end,-19.2)
-  for(let d=-24;d<=134;d+=4){
-    const [x,z]=kPoint(d,18*s)
+  for(let d=-24;d<spans.at(-1)[0];d+=4){
+    const [x,z]=s?kPoint(d,18*s):wayPoint(d)
     probe.ray.origin.set(x,20,z)
     const hit=probe.intersectObject(kingsMesh)[0]
     assert.ok(hit&&Math.abs(hit.point.y+19.2-kLevel(d,spans)-(s?.12:.104))<.02,'Kings deck '+[d,s])
   }
+}
+// Follow both traffic lanes through the covered bend, and both
+// descending carriageways into the surface road under the high deck.
+for(const s of [-1,1]){
+  const high=way.map(([d])=>wayPoint(d,s*4.6))
+  high.push(kPoint(340,41+s*4.6))
+  followPath(high,-8.2,-6.2)
+  followPath(high.reverse(),-6.2,-8.2)
+  const low=lower(s).slice(3).map(([d])=>kPoint(d,13*s))
+  low.push(wayPoint(225,6*s),wayPoint(240,6*s))
+  followPath(low,-14.2,-19.2)
+  followPath(low.reverse(),-19.2,-14.2)
 }
 for(const side of [0,1]){
   const route=[]
@@ -580,7 +593,7 @@ for(const side of [0,1]){
   followPath(route,-19.2,-19.2)
   followPath(route.reverse(),-19.2,-19.2)
 }
-console.log('Kings Bridge upper road, two side decks and both underpasses checked')
+console.log('Kings Way through Crown, both low ramps, footways and river underpasses checked')
 
 // Test rendered paving at triangle centres, including the split at each
 // change of grade. A mesh with heights only at the original polygon corners
