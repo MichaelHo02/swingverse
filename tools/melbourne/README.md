@@ -635,7 +635,17 @@ Eight Chinatown approaches use council Road Segment polygons for Market Lane (20
 
 The 28 segments in `shops.js` follow the projected road polygons in `lanes.json`. Five wall probes per shop bay reject large gaps or intersecting side lanes. Recheck those lines and the gate positions after changing the projection. Decorative detail draws within 235 m on high and 130 m on low. The five gateways, counter façades and café seating have simplified collision. Lights, poles, signs and trees are decorative. Pedestrians use narrower versions of the existing island walks where space allows. Centre Place is left clear for the player.
 
-The headless check traverses all 20 runs on foot, lands on each gate and checks swing acquisition on its approach. A grip may attach to a taller adjacent building. The check also exercises near and distant camera visibility.
+Use the City [CLUE café and restaurant seating records](https://data.melbourne.vic.gov.au/explore/dataset/cafes-and-restaurants-with-seating-capacity/)
+for census year 2025. `dining.js` groups 39 abbreviated fascia names by
+the street numbers of businesses on Degraves Street, Centre Place and
+both runs of Hardware Lane. Multiple tenancies share a property centroid.
+Bay positions, colours and typography are approximate. Outdoor counts
+select one or two representative settings per eligible wide frontage
+(two from 30 seats). The 32 table groups leave a central path. They
+do not reproduce every licensed chair. Check `degravesCoffee centreCafe
+hardwareNorth hardwareSouth` with `visual.mjs --paint`.
+
+The headless check traverses all 28 runs on foot, lands on each gate and checks swing acquisition on its approach. A grip may attach to a taller adjacent building. The check also exercises near and distant camera visibility.
 
 ## Bourke Street Mall
 
@@ -1157,7 +1167,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Southbank and Yarra | Melbourne Square twin towers, Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn, spectator paths and Centrepiece terrace stairs, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Tennis HQ and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
-| Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
+| Central grid | Council street and footway outlines, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane, The Causeway and the Elizabeth Street corner | Current Centrepoint redevelopment, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |

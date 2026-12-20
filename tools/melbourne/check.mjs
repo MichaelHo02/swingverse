@@ -2251,6 +2251,14 @@ for(const [name,x,z,u,v] of chinaSides){
   followPath([[u,v],[x,z]],rise(u,v)-19.2,rise(x,z)-19.2)
 }
 console.log('Eight Chinatown side lanes checked on the return approach')
+for(const [index,[name,x,z,u,v]] of lanes.slice(0,4).entries()){
+  const tables=shapes.filter(s=>s.tag==='prop'&&s.x>x&&s.x<u&&Math.abs(s.z-z)<7&&Math.abs(s.w-2.07)<.01)
+  assert.equal(tables.length,[9,0,14,9][index],name+' outdoor settings '+x)
+  for(const table of tables){
+    assert.ok(!table.grip&&Math.abs(table.z-z-(v-z)*(table.x-x)/(u-x))>2,'clear dining lane '+name)
+  }
+  followPath([[u,v],[x,z]],elevation(u,v)-19.2,elevation(x,z)-19.2)
+}
 for(const [name,x,z,u,v] of [...lanes,...mallPaths]){
   const length=Math.hypot(u-x,v-z),yaw=Math.atan2(x-u,z-v)
   motor.reset([x,-19.18+rise(x,z),z])

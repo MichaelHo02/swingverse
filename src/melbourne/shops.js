@@ -1,3 +1,4 @@
+import {diningBay} from './dining.js'
 // Centre lines measured from the Road Segment polygons in lanes.json.
 // Keep separate runs at intersections and the return bends in Rutledge.
 import {drape,elevation} from './grade.js'
@@ -165,7 +166,7 @@ function counter(b,w,kind,id,low,tenant){
   const east=kind==='china',dine=kind==='dining',small=kind==='coffee'
   const signs=east?china:dine?dining:cafes
   const label=tenant??signs[id%signs.length]
-  const paint={kind:'paint',color:tenant==='FLOWER DRUM'?0x9c1e28:tenant?0x30252a:(east?reds:cloth)[id%5]}
+  const paint={kind:'paint',color:tenant==='FLOWER DRUM'?0x9c1e28:tenant&&east?0x30252a:(east?reds:cloth)[id%5]}
   const light=east&&id%3===1?{kind:'light',color:0xff8d66}:milk
   const h=small?3.18:3.55+.115*(id%4)
   inset(b,0,h/2,0,w,h,paint)
@@ -315,6 +316,7 @@ function run(ctx,geo,[name,x,z,u,v,kind,laneHalf],index){
     const width=step-.1
     const high=wall(d,s,7.8)<near+.8
     const h=art&&high?7.7:high?7.4:3.95
+    const venue=diningBay(name,x,s,i)
     const r=near-.18
     b.push(d,0,s*r,s===1?Math.PI:0)
     b.box(0,h/2,-(far-r)/2,width,h,far-r,art?pitch:{kind:'brick',color:id%2?0x805353:0xa67867})
@@ -331,16 +333,21 @@ function run(ctx,geo,[name,x,z,u,v,kind,laneHalf],index){
       }
       const tenant=kind==='market'&&Math.abs(x+d+294)<3?(s===1?'FLOWER DRUM':'HUTONG'):undefined
       if(kind==='back'&&laneHalf<1.7)loadingBay(b,width,id,ctx.low)
-      else counter(b,width,kind==='market'?'china':kind==='back'?'coffee':kind,id,ctx.low,tenant)
+      else counter(b,width,kind==='market'?'china':kind==='back'?'coffee':kind,id,ctx.low,venue?.[1]??tenant)
     }
     b.pop()
     const p=point(d,h/2,s*(far+r)/2)
     ctx.solid(p.x,p.y,p.z,width,h,far-r,{yaw})
-    if((kind==='cafe'||kind==='dining')&&r>3&&i%2===0){
+    // Represent larger pavement licences by pairs of settings. Keep
+    // the centre route, side-street openings and narrow coffee lane free.
+    const seats=venue?.[2]??0
+    if((kind==='cafe'||kind==='dining')&&r>3&&seats){
       const side=s*(r-.87)
-      terrace(b,d,side,0,id,ctx.low)
-      const table=point(d,.41,side)
-      ctx.solid(table.x,table.y,table.z,2.07,.82,.96,{yaw,grip:false,tag:'prop'})
+      for(const offset of seats>=30?[-1.36,1.36]:[0]){
+        terrace(b,d+offset,side,0,id+(offset>0?1:0),ctx.low)
+        const table=point(d+offset,.41,side)
+        ctx.solid(table.x,table.y,table.z,2.07,.82,.96,{yaw,grip:false,tag:'prop'})
+      }
     }
   }
   // Strings spanning the actual wall separation, clear of side streets.
