@@ -1072,6 +1072,18 @@ for(const [x,z,h] of [[-83.45,-605.75,265],[-81,-604,220],[-90,-605,217.1],[-72,
   assert.ok(Math.abs(motor.position.y-y)<.04,'120 Collins landing '+motor.position.toArray())
 }
 console.log('120 Collins setbacks, mast, plant and entrance roof checked')
+const roof101=scene.getObjectByName('101 Collins Street')
+const base101=elevation(64,-660)-19.2
+for(const [x,z,h] of [[60.7,-659.9,260],[63.3,-659.9,248],[65.9,-659.9,254],[63.3,-657,224.235],[67.4,-656,200],[55,-660,194],[50,-660,186.5],[44,-660,183],[40,-660,170],[37,-660,131],[63,-630,124],[31,-660,35.5],[85,-703,30.5],[22,-666,19.5]]){
+  const y=base101+h
+  probe.ray.origin.set(x,y+3,z)
+  assert.ok(Math.abs(probe.intersectObject(roof101)[0].point.y-y)<.04,'101 Collins roof '+[x,z,h])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'101 Collins grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'101 Collins landing '+motor.position.toArray())
+}
+console.log('101 Collins setbacks, mast, plant and entrance roof checked')
 const aspireRoof=scene.getObjectByName('Aspire Melbourne')
 for(const [x,z,h] of [[-600,666,213.7],[-604,666,210.2],[-612,668,206.9],
   [-600,677,206.9],[-617,664,41.2],[-606,649,34.2],[-586,665,34.2],[-587,678,30.1]]){
