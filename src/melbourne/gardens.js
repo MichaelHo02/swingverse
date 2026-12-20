@@ -1,3 +1,4 @@
+import {treasuryArt} from './treasuryArt.js'
 import {treasuryPond,inPond} from './treasuryPond.js'
 import treasury from './treasuryGardens.json' with {type:'json'}
 import {gardenFurniture} from './gardenFurniture.js'
@@ -54,6 +55,7 @@ export function gardens(ctx,bank){
   gordonReserve(ctx)
   parliamentGardens(ctx)
   treasuryPond(ctx)
+  treasuryArt(ctx)
   const b=new Batch()
   for(let z=-1450;z< -325;z+=5){
     const x=Math.min(2200,bank(z,1)+9),u=Math.min(2200,bank(z+5,1)+9)

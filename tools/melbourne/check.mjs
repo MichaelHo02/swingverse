@@ -738,6 +738,21 @@ for(const route of [pondWalk,pondWalk.slice().reverse()])
   followPath(route,rise(...route[0])-19.2,rise(...route.at(-1))-19.2)
 assert.ok(at(102.7,pondLevel+1,-1179.3).some(s=>s.tag==='monument'))
 console.log('Treasury lake plane, graded banks and both memorial approaches checked')
+const gardenArt=scene.getObjectByName('Spring Street garden memorials')
+for(const [x,z,h] of [[43.7,-1012.5,5.2],[128.1,-1017,5.2],[202.9,-1009.6,1.24]]){
+  const base=rise(x,z)-19.2
+  probe.ray.origin.set(x,30,z)
+  assert.ok(Math.abs(probe.intersectObject(gardenArt)[0].point.y-base-h)<.08,'Spring Street monument '+x)
+  if(h<2)continue
+  motor.reset([x,base+h+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-base-h)<.035,'monument landing '+x)
+  for(const dir of [-1,1]){
+    const a=x-dir*5,c=x+dir*5
+    followPath([[a,z+3],[c,z+3]],rise(a,z+3)-19.2,rise(c,z+3)-19.2)
+  }
+}
+console.log('Spring Street monuments, landings and two-way frontage checked')
 for(const route of [...gardenWalks,...treasuryWalks]){
   for(let i=1;i<route.length;i++){
     const [x,z]=route[i-1],[u,v]=route[i]

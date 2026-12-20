@@ -4,6 +4,9 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  clarke:[47,2.3,-1005,43.7,1.95,-1012.5],
+  burns:[125,-2.1,-1009.5,128.1,-2.8,-1017],
+  hitch:[205,-7.8,-1006,202.9,-8.55,-1009.6],
   pondPlan:[111,56,-1167,111,-8,-1166],
   pondBank:[130,-5,-1153,108,-7,-1155],
   pondStone:[109,-6.1,-1176,102.7,-7,-1179.3],
