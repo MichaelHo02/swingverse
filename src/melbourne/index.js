@@ -1,3 +1,4 @@
+import {exhibition} from './exhibition.js'
 import {overTrack,trackBuilding} from './collinsDeck.js'
 import {fleetStrip,fleetDatum} from './olderfleet.js'
 import {collins80,strip80,datum80,soffit80} from './collins80.js'
@@ -97,13 +98,6 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
     return
   }
   if(wet(x,z)||houseStrip(x,z,h)||rotundaStrip(x,z,h))return
-  // Square off the two overlapping podium corners beside the west footway.
-  if((x===534.15&&z===885.04)||(x===537.14&&z===884.18)){
-    const cut=(878.4-z+w*Math.sin(yaw)/2)/Math.cos(yaw)+d/2
-    x+=Math.sin(yaw)*cut/2
-    z+=Math.cos(yaw)*cut/2
-    d-=cut
-  }
   if(crownPassage(ctx,b,street,x,z,w,d,h,yaw,
     row=>facade(ctx,b,detail,row,hidden)))return
   // Replace the solid Exhibition Street extension with a graded deck.
@@ -267,6 +261,7 @@ export async function city(ctx,progress){
   collins120(ctx)
   collinsPlace(ctx)
   collins80(ctx)
+  exhibition(ctx)
   melbourneSquare(ctx)
   abode(ctx)
   sapphire(ctx)

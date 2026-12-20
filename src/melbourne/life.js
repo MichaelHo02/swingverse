@@ -260,6 +260,10 @@ export function walks(low,shapes){
   add(219,-315,219,-377,5)
   for(let z=-400;z<800;z+=40)add(bank(z,1)+5,z,bank(z+40,1)+5,z+40,6)
   for(const [a,c] of cityWalks)for(const t of [-13,13])add(...cityPoint(a,t),...cityPoint(c,t),9,.38)
+  // Exhibition forecourt and the parallel public walk beside the veranda.
+  add(532,892,558,892,5,.38)
+  add(546,904,580.8,1014,7,.41)
+  add(536,911,534,1009,12,.52)
   for(const [d] of spencerStops)for(const z of [857.3,866.7])file(d-13,z,d+13,z,7,.24)
   for(const z of [848,876])file(352,z,581,z,14,.29)
   for(const bridge of bridges){

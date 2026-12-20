@@ -1127,6 +1127,22 @@ console.log('Architectural Fragment sloped cornice and library pavement checked'
   probe.ray.direction.set(0,-1,0)
 }
 console.log('Bourke Street window cap, coping, roof deck and plant grille checked')
+const exhibitionMesh=scene.getObjectByName('Melbourne Exhibition Centre')
+for(const [x,z,h] of [[548.5,889.58,18.945],[570,950,10.34],[544,905,10.46],[568,916,12.1],[603,918,24.4],[585,941,29.4],[645,994,21.7]]){
+  const y=h-19.2
+  probe.ray.origin.set(x,y+2,z)
+  const hit=probe.intersectObject(exhibitionMesh)[0]
+  assert.ok(hit&&Math.abs(hit.point.y-y)<.05,'Exhibition Centre roof '+[x,z,h,hit?.point.y])
+  assert.ok(at(x,y-.08,z).some(s=>s.grip),'Exhibition Centre grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.055,'Exhibition Centre landing '+motor.position.toArray())
+}
+for(const route of [[[532,890],[543,890],[547,901],[557,918],[582,997]]]){
+  followPath(route,-19.2,-19.2)
+  followPath(route.reverse(),-19.2,-19.2)
+}
+console.log('Exhibition Centre blade, verandah, hall and riverside walk checked')
 const fleetRoof=scene.getObjectByName('Olderfleet')
 const fleetY=elevation(16,474)-19.2
 for(const [x,z,h] of [[62,480,167.7],[54,468,163.3],[40,485,158],[89,472,150.1],[104,473,129.9],[21,489,38.5],[21,478,32],[19,458,28.9],[20.6,463.4,43.6]]){

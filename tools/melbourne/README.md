@@ -400,7 +400,7 @@ Council structure 806853 gives a 32 m deck centred at z 861.84, with a
 describe three steel spans, two concrete piers and 3.7 m footways.
 The raised crossing leaves both Vicmap banks open. Its grades, pier
 positions, parapets and overhead fittings are approximate. The western
-landing trims two overlapping podium corners. Traffic uses the existing
+landing keeps the Exhibition Centre canopy clear of the footway. Traffic uses the existing
 Clarendon Street circuit. Both footways carry pedestrians. Two trams shuttle between
 Batman Park (124) and Casino/MCEC (124A) on a fictional 100 s cycle.
 [Route 96](https://en.wikipedia.org/wiki/Melbourne_tram_route_96)
@@ -656,6 +656,21 @@ resolve individual steps or tide-dependent levels.
 The footprint build splits six surveyed roof outlines into `aquarium.json`. Structure 812243 includes both the railway and the halls, so the generator extracts the ten-metre rail deck first. Structure 812244 supplies the smaller [Flinders and King Street entrance](https://www.visitsealife.com/melbourne/plan-your-day/before-you-visit/directions-parking/). The landmark kit follows the original curves with glass bays, roof bands and a separate collision surface for each tier. The river walk follows the north bank past the rounded end.
 
 The ship silhouette and white sails follow [Peddle Thorp’s project photographs](https://static1.squarespace.com/static/64a79e73c95881241396b8bb/t/64ab552653861f516b8054b8/1688950077195/Credentials-Aquariums-2019.pdf#page=11). The masts, portholes and wave motif draw on [Jane Cameron’s architectural account](https://janecameronarchitects.com/blog/an-extract-from-the-melbourne-magazine-may-2012). Their dimensions and placement, the sign, entrance canopy and link under the tracks are approximations. This is an exterior landmark. Players can walk the perimeter, land on the roof and swing from the mast. The exhibit halls and tanks are closed.
+
+## Melbourne Exhibition Centre
+
+The 2023 footprint export contains ten overlapping levels across
+805197 and 815363. The old solid footprint filled the open entrance
+and river veranda. Use the [Denton Corker Marshall photographs and sketch](https://dentoncorkermarshall.com/projects/melbourne-exhibition-centre/)
+for the steel blade, two yellow props, sign and angled colonnade.
+The glazing sits behind the approximately 450 m veranda. The 30.8 m
+upper survey extent sets the taller support tip. The entry pitch,
+lower awning, sloping poles, pavement joints, screen walls and pedestrian
+routes are estimates. The information pillar at (528.5, 895) comes from
+the City street furniture inventory. Only the eastern end is in play.
+The hall is closed and still needs its curved roof and western connection.
+Check `visual.mjs --paint exhibitionEntry exhibitionBlade exhibitionRiver exhibitionWalk`.
+Movement tests cover seven landings and the walk beneath the canopies.
 
 ## North Wharf
 
@@ -1315,4 +1330,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and Spencer Street tram turns |
