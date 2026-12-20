@@ -18,7 +18,13 @@ export const lanes=[
   ['Chinatown',-349,-312,-350,-513,'china'],
   ['Chinatown',-350.5,-544,-351.7,-745,'china'],
   ['Little Bourke Street',-351.9,-776,-353.4,-975,'hill'],
-  ['Cohen Place',-424,-684.5,-356,-684.5,'china']
+  ['Cohen Place',-424,-684.5,-356,-684.5,'china'],
+  ['Manchester Lane',14,-224,111,-224,'coffee'],
+  ['Scott Alley',121,-232,147,-232,'coffee'],
+  ['Cocker Alley',121,-244,147,-244,'coffee'],
+  ['Howey Place',-110,-211,-55.5,-211,'coffee'],
+  ['Howey Place',-55.5,-211,-55.5,-254,'coffee'],
+  ['Presgrave Place',-81,-211,-81,-251,'frames']
 ]
 const sides=[-1,1]
 const wood={kind:'wood',color:0x804738},cream={kind:'paint',color:0xffe0ac}
@@ -100,6 +106,25 @@ function mural(b,w,h,id,low){
     const left=(rand()-.5)*w*.67
     slash(b,left,.22,left+.53,.89,.19,.13,pop,.015)
     slash(b,left+.53,.89,left-.19,.66,.2,.13,cream,.015)
+  }
+}
+
+// Presgrave's small framed works are individual reliefs on the brickwork.
+function pictures(b,w,id,low){
+  const rand=rng(id+702)
+  for(let i=0;i<(low?6:10);i++){
+    const x=(i%5-2)*w*.18,y=1.28+Math.floor(i/5)*1.46+rand()*.53
+    const a=.55+rand()*.37,h=.64+rand()*.41
+    const ink=paints[(id+i)%6],paper=paints[(id+i+2)%6]
+    b.box(x,y,.059,a,h,.118,[cream,brass,wood,iron][i%4])
+    inset(b,x,y,.124,a-.11,h-.11,pitch)
+    inset(b,x,y,.132,a-.2,h-.2,paper)
+    if(i%3===0)heron(b,x,y,.146,.21,1,cream,ink)
+    else if(i%3===1){
+      ring(b,x,y,.14,.155,0,cream,10)
+      ring(b,x+.04,y+.03,.145,.094,0,ink,8)
+    }else for(const k of [-1,0,1])
+      slash(b,x-.13,y+k*.11-.08,x+.13,y+k*.11+.08,.145,.064,k?ink:pitch)
   }
 }
 
@@ -209,7 +234,7 @@ function terrace(b,x,z,yaw,id,low){
 function run(ctx,geo,[name,x,z,u,v,kind],index){
   const b=new Batch(),length=Math.hypot(u-x,v-z),dx=(u-x)/length,dz=(v-z)/length
   const yaw=Math.atan2(-dz,dx),art=kind==='paint',east=kind==='china'
-  const half=east?4.96:kind==='coffee'?1.62:art?2.54:3.23
+  const half=east?4.96:kind==='coffee'||kind==='frames'?1.62:art?2.54:3.23
   const point=(d,h,r)=>({x:x+d*dx-r*dz,y:STREET+h,z:z+d*dz+r*dx})
   const wall=(d,s,h)=>geo.cast(point(d,h,0),point(d,h,s*9),.015)
   b.push(x,STREET,z,yaw)
@@ -239,7 +264,7 @@ function run(ctx,geo,[name,x,z,u,v,kind],index){
       b.pop()
     }
   }
-  const n=Math.max(2,Math.round(length/(art?5.2:6.9))),step=length/n
+  const n=Math.max(2,Math.round(length/(art||kind==='frames'?5.2:6.9))),step=length/n
   for(const s of sides)for(let i=0;i<n;i++){
     const d=step*(i+.5),id=i+17*index+(s===1?4:0)
     // Sample both ends and the middle of each bay. An open cross lane
@@ -253,7 +278,8 @@ function run(ctx,geo,[name,x,z,u,v,kind],index){
     const r=near-.18
     b.push(d,0,s*r,s===1?Math.PI:0)
     b.box(0,h/2,-(far-r)/2,width,h,far-r,art?pitch:{kind:'brick',color:id%2?0x805353:0xa67867})
-    if(art)mural(b,width,h,id,ctx.low)
+    if(kind==='frames')pictures(b,width,id,ctx.low)
+    else if(art)mural(b,width,h,id,ctx.low)
     else{
       if(high)for(const j of [-1,0,1]){
         const a=j*width*.29

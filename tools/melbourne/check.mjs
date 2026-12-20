@@ -132,7 +132,8 @@ const landings=[
   [-252,-86,53.1],[-321,-150.5,44],[-296,-201,29],
   [-212,-131,14],[-25,-130,29],[-20,-320,32.5],
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
-  [31,-325,9.76],[31,-363.5,59.5]
+  [31,-325,9.76],[31,-363.5,59.5],
+  [-55,-267,43],[135.5,-271,49.5]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -271,6 +272,12 @@ const mallPaths=[
   ['Station canopy crossing',30,-312,30,-336],
   ['City Square',45,-325,110,-325],
   ['Square to Flinders Lane',45,-332,110,-332],
+  ['Cathedral Arcade Swanston',135.5,-286,135.5,-263],
+  ['Cathedral Arcade Flinders Lane',135.5,-263,117,-263],
+  ['Capitol Arcade front',-65.5,-286,-65.5,-249],
+  ['Capitol Arcade rear',-69.5,-249,-69.5,-211],
+  ['Presgrave to Howey',-81,-249,-55.5,-249],
+  ['Presgrave elbow',-81,-251,-98,-251],
   ['North mall',-243,-275,-243,-85],
   ['South mall',-221,-275,-221,-85]
 ]
@@ -283,9 +290,34 @@ for(const [name,x,z,u,v] of [...lanes,...mallPaths]){
   assert.ok(remaining()<=1.5,name+' obstructed')
   assert.equal(motor.action.mode,'ground',name)
 }
+// Enter from Swanston, climb the full stair, then descend the stalls.
+motor.reset([-74,-19.18,-280])
+for(let j=1;j<=450&&motor.position.z< -253;j++)motor.step(j/60,1/60,{y:1},Math.PI)
+assert.ok(motor.position.z>=-253,'Capitol stair '+motor.position.toArray())
+assert.ok(Math.abs(motor.position.y+19.2-9.36)<.1,'theatre landing')
+for(let j=1;j<=160&&motor.position.x< -69.2;j++)motor.step(8+j/60,1/60,{y:1},-Math.PI/2)
+assert.ok(Math.abs(motor.position.x+69)<.55,'centre aisle approach')
+for(let j=1;j<=360&&motor.position.z< -223;j++)motor.step(11+j/60,1/60,{y:1},Math.PI)
+assert.ok(motor.position.z>=-223,'Capitol centre aisle '+motor.position.toArray())
+// Walk out through the same stair with no reset at the stage.
+for(let j=1;j<=400&&motor.position.z> -252;j++)motor.step(18+j/60,1/60,{y:1},0)
+assert.ok(motor.position.z<=-252,'return up stalls '+motor.position.toArray())
+for(let j=1;j<=160&&motor.position.x> -73.9;j++)motor.step(25+j/60,1/60,{y:1},Math.PI/2)
+assert.ok(Math.abs(motor.position.x+74)<.55,'return stair approach')
+for(let j=1;j<=450&&motor.position.z> -284;j++)motor.step(28+j/60,1/60,{y:1},0)
+assert.ok(motor.position.z<=-284,'theatre exit '+motor.position.toArray())
+assert.equal(motor.action.mode,'ground')
+for(const x of [-65.5,135.5]){
+  motor.reset([x,-10,-304])
+  motor.velocity.set(0,0,21)
+  for(let j=1;j<=55&&!motor.action.anchor;j++)
+    motor.step(j/60,1/60,{y:1,grip:true,gripDown:j===1},Math.PI)
+  assert.ok(motor.action.anchor,'Swanston approach '+x)
+}
+console.log('Cathedral Arcade, Capitol cross passages, return theatre trip and swing approaches checked')
 // Drop directly onto the curved glass roofs, then inspect the interior
 // culling from outside the district and from both pedestrian junctions.
-for(const [x,z,height] of [[-181,-131,10.25],[-45,-132,10.25],[-63,-132,12.8]]){
+for(const [x,z,height] of [[-181,-131,10.25],[-45,-132,10.25],[-63,-132,12.8],[-97,-211,7.4]]){
   motor.reset([x,height-15,z])
   for(let i=1;i<=120;i++)motor.step(i/60,1/60)
   assert.equal(motor.action.mode,'ground','arcade roof '+x)
@@ -293,10 +325,10 @@ for(const [x,z,height] of [[-181,-131,10.25],[-45,-132,10.25],[-63,-132,12.8]]){
 }
 ctx.camera={position:spawn}
 ctx.advance(0)
-const interiors=scene.children.filter(m=>m.name.endsWith(' Arcade interior'))
-assert.equal(interiors.length,2)
+const interiors=scene.children.filter(m=>m.name.endsWith(' interior'))
+assert.equal(interiors.length,4)
 assert.ok(interiors.every(m=>!m.visible))
-for(const [name,x,z] of [['Royal Arcade',-173,-131],['Block Arcade',-63,-132]]){
+for(const [name,x,z] of [['Royal Arcade',-173,-131],['Block Arcade',-63,-132],['The Capitol',-69,-240],['Nicholas Building',135,-263]]){
   ctx.camera.position=new Vector3(x,-17,z)
   ctx.advance(0)
   assert.ok(scene.getObjectByName(name+' interior').visible)
