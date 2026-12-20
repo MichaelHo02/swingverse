@@ -1,4 +1,6 @@
 export const places=[
+  ['Enterprize Park',273,482,'area',2],
+  ['Batman Park',366,760,'area',2],
   ['Melbourne Aquarium',326.4,580.9,'sight',2],
   ['Hellenic Museum',-631.33,358.8,'sight',2],
   ['Flagstaff Station',-651,424,'sight',2],

@@ -1,3 +1,4 @@
+import {northbank} from './northbank.js'
 import {outsideStairs} from './flagstaffSteps.js'
 import {evanWalker,walker} from './walker.js'
 import {sandridge,redStair} from './sandridge.js'
@@ -214,6 +215,7 @@ export function waterfront(ctx,blocks){
   redStair(ctx)
   promenade(ctx,bank,bridges)
   gardens(ctx,bank)
+  northbank(ctx,bank)
   b.build(ctx,{name:'Yarra and Southbank'})
   const boxes=[]
   for(const [x,z,w,d,h,yaw] of blocks){

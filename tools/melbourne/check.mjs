@@ -1,3 +1,4 @@
+import northbank from '../../src/melbourne/northbank.json' with {type:'json'}
 import {boarding,platformRise} from '../../src/melbourne/tramStops.js'
 import {stopLabel} from '../../src/melbourne/platformSigns.js'
 import {walk} from '../../src/melbourne/walker.js'
@@ -349,6 +350,20 @@ for(const {geometry:g} of footways){
 }
 assert.ok(northPaths>5000&&southPaths>1000&&slopedPaths>20,'footway counts '+[northPaths,southPaths,slopedPaths])
 console.log('Street footway triangles checked',northPaths,southPaths,slopedPaths)
+const northFloor=scene.getObjectByName('Enterprize and Batman park paths').geometry
+const vertices=northFloor.attributes.position
+for(let i=0;i<vertices.count;i++){
+  const x=vertices.getX(i),z=vertices.getZ(i)
+  assert.ok(!ctx.waterAt(x,z),'north bank paving over water '+[x,z])
+}
+assert.equal(northbank.scar.length,27)
+assert.equal(northbank.wharf.length,5)
+for(const [x,z] of [...northbank.scar,...northbank.wharf])
+  assert.ok(at(x,-17,z).some(s=>s.tag==='pole'),'wharf timber '+[x,z])
+for(const [x,z] of northbank.trees){
+  assert.ok(x<bank(z,0)-5,'river path clear of trunks')
+  assert.ok(at(x,-18,z).some(s=>s.tag==='tree'),'park tree '+[x,z])
+}
 const terrain=scene.getObjectByName('Yarra and Southbank')
 terrain.material.side=DoubleSide
 const park=scene.getObjectByName('Melbourne park footways')
@@ -656,6 +671,12 @@ for(const start of [0,16,45,82,115]){
   assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'train roof ride')
 }
 for(const route of [
+  [[308.6,325],[310.4,375],[307,383],[302,390]],
+  [[283.6,423],[288,458],[292,500]],
+  [[277,448],[275,474],[277,490]],
+  [[343,700],[343,736],[337,792]],
+  [[377,690],[385,730],[396,785]],
+  [655,675,695,715,735,755,775,795,815,825].map(z=>[bank(z,0)-2.4,z]),
   [[244,580],[247,605],[252,605],[247,615],[303,618]],
   [540,550,560,570,580,585,590,595,600,605,610].map(z=>[bank(z,0)-2.4,z])
 ]){
@@ -668,7 +689,7 @@ for(let i=1;i<=55&&!motor.action.anchor;i++)
   motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},2.32)
 const mast=motor.action.anchor
 assert.ok(mast&&Math.hypot(mast.x-322,mast.z-557)<.4&&mast.y>4,'Aquarium mast swing from Yarra')
-console.log('Aquarium entrance, riverside walk and mast swing checked')
+console.log('Enterprize Wharf, Scar grove, Batman Park, Aquarium entrance, riverside walk and mast swing checked')
 console.log('Western commuter clearance, mesh alignment and roof rides checked')
 
 // Test the same pedestrian corridors with the actual movement controller.
