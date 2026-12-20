@@ -1,3 +1,4 @@
+import {precinct} from '../../src/melbourne/precinct.js'
 import {towers} from '../../src/melbourne/landmarks.js'
 import {createMotor} from "../../src/game/motor.js"
 import {traffic} from "../../src/melbourne/life.js"
@@ -20,9 +21,12 @@ const ctx={scene,shapes,u:{},material:()=>new MeshBasicMaterial(),
 await city(ctx,()=>{})
 for(const t of [0,12,44,110,205]){
   ctx.advance(t)
-  const trams=scene.children.filter(m=>m.name==='Collins Street tram')
-  assert.equal(trams.length,8)
-  for(const [i,body] of ctx.movers(t).entries())assert.equal(body.z,trams[i].position.z)
+  const trams=scene.children.filter(m=>m.name.endsWith(' Street tram'))
+  assert.equal(trams.length,20)
+  for(const [i,body] of ctx.movers(t).entries()){
+    assert.equal(body.x,trams[i].position.x)
+    assert.equal(body.z,trams[i].position.z)
+  }
 }
 const spawn=new Vector3(...ctx.summit.position)
 const geo=geometry(ctx,spawn)
@@ -46,7 +50,10 @@ console.log({meshes:scene.children.length,solids:shapes.length,grips,checkpoints
 
 function checkRoute(x,z){
   assert.ok(Number.isFinite(x+z))
-  assert.equal(at(x,-18.9,z).length,0,'blocked route at '+[x,z])
+  // Car and tram loops turn beyond the map edges. Check fixed obstacles
+  // everywhere and moving conflicts throughout the playable area.
+  const hits=at(x,-18.9,z).filter(s=>!s.dynamic||Math.abs(z)<=990)
+  assert.equal(hits.length,0,'blocked route at '+[x,z])
   if(ctx.waterAt(x,z))assert.ok(at(x,-19.5,z).some(s=>s.tag==='bridge'),'unbridged route at '+[x,z])
 }
 for(const fleet of [ctx.mapTraffic,traffic(true)]){
@@ -54,7 +61,8 @@ for(const fleet of [ctx.mapTraffic,traffic(true)]){
   const pos=new Float32Array(fleet.cars.length*4)
   fleet.positions(pos,0)
   const initial=pos.slice()
-  for(let t=0;t<300;t+=4){
+  for(let t=0;t<300;t+=.25){
+    geo.update(t,spawn)
     fleet.positions(pos,t)
     for(let i=0;i<pos.length;i+=4)checkRoute(pos[i],pos[i+1])
   }
@@ -93,3 +101,16 @@ for(const {name,x,z,top} of towers){
 }
 assert.equal(shapes.filter(s=>s.tag==='kiosk').length,12)
 console.log('Both Southbank rooftops and promenade kiosks checked')
+
+for(const [i,[x,z,roof]] of [[261.5,-258,39],[149.2,-336.6,93.2],[281,-399,22.5]].entries()){
+  const name=precinct[i].name
+  assert.ok(scene.getObjectByName(name),name)
+  motor.reset([x,roof-15,z])
+  for(let j=1;j<=120;j++)motor.step(j/60,1/60)
+  assert.equal(motor.action.mode,'ground',name)
+  assert.ok(Math.abs(motor.position.y-(roof-19.2))<.1,name)
+}
+assert.equal(land(305,-361),'ground')
+assert.equal(at(305,-18.9,-361).length,0,'square remains open')
+assert.equal(at(286.5,-18,-134).length,0,'platform has clearance')
+console.log('Flinders Street precinct roofs, platform clearance and square checked')

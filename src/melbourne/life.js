@@ -51,14 +51,14 @@ export function traffic(low){
   }
   for(const x of avenues){
     if(x===-232)continue // Bourke Street Mall is for people and trams.
-    add(crossings.map(z=>[x,z]),x===0?7.84:6,x===0||x===232)
+    add([-1025,...crossings.slice(1,-1),x===-464?864:1030].map(z=>[x,z]),x===-464?6:7.84,x===0||x===232)
   }
   for(const z of crossings.slice(1,-1)){
     if(z===-296)continue // Swanston Street
-    add(avenues.map(x=>[x,z]),5.8)
+    add([-669,...avenues.slice(1,-1),205].map(x=>[x,z]),5.8)
   }
   // Clarendon Street via Spencer Street Bridge.
-  add([...avenues,396,552,742,945].map(x=>[x,864]),5.6)
+  add([-669,...avenues.slice(1),396,552,742,945].map(x=>[x,864]),5.6)
   // City Road follows the bend inland past the Southbank towers.
   add([[619,-120],[632,-16],[652,86],[671,190],[726,300],
     [774,390],[820,480],[846,531]],4)
@@ -109,6 +109,12 @@ export function walks(low,shapes){
       add(avenues[i-1]+19,z+12*s,avenues[i]-19,z+12*s,z===-296?6:15)
     }
   }
+  // From the station crossing to the square, stage and atrium.
+  add(250,-312,330,-367,4)
+  add(279,-368,362,-371,5)
+  add(309,-322,327,-409,5)
+  add(330,-318,331,-367,6)
+  add(219,-315,219,-377,5)
   for(let z=-400;z<800;z+=40)add(bank(z,1)+5,z,bank(z+40,1)+5,z+40,6)
   for(const [,x,z,a,b,w] of bridges){
     if(w>12)continue

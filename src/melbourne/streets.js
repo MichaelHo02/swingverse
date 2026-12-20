@@ -1,5 +1,6 @@
 import {Batch,rng} from '../world/batch.js'
-import {stops} from './trams.js'
+import {lanes} from './lanes.js'
+import {stops,lines,junctions} from './trams.js'
 import trees from './trees.json' with {type:'json'}
 
 const road={kind:'asphalt',color:0x383748}
@@ -7,7 +8,7 @@ const stripe={kind:'paint',color:0xffeba6}
 const rail={kind:'iron',color:0xc3c3cd}
 const iron={kind:'iron',color:0x353347}
 const stone={kind:'stone',color:0xb29991}
-export const crossings=[-992,-760,-528,-296,-64,168,400,632,864]
+export const crossings=junctions
 export const avenues=[-696,-464,-232,0,232]
 
 // Rotate each street into its own frame so the grid shares the same markings.
@@ -71,19 +72,22 @@ export function streets(ctx,street){
     avenue(b,1020,crossings,x!==-464,.115)
     b.pop()
   }
-  b.push(0,street,0)
-  for(const z of stops)for(const s of [-1,1])stop(b,z+s*19,s)
-  for(let z=-920;z<920;z+=46){
-    if(crossings.some(v=>Math.abs(v-z)<15))continue
-    for(const x of [-9.7,9.7]){
-      b.rod([x,0,z],[x,8,z],.125,iron,6,.075)
-      b.box(x*.92,6.5,z,1.68,.1,.14,iron)
-      b.box(x*.85,6.39,z,.79,.18,.37,{kind:'light',color:0xffcd75})
+  for(const [line] of lines){
+    b.push(line,street,0)
+    for(const z of stops)for(const s of [-1,1])stop(b,z-s*57,s)
+    for(let z=-920;z<920;z+=46){
+      if(crossings.some(v=>Math.abs(v-z)<15))continue
+      for(const x of [-9.7,9.7]){
+        b.rod([x,0,z],[x,8,z],.125,iron,6,.075)
+        b.box(x*.92,6.5,z,1.68,.1,.14,iron)
+        b.box(x*.85,6.39,z,.79,.18,.37,{kind:'light',color:0xffcd75})
+      }
+      b.box(0,7,z,19.4,.045,.045,iron)
     }
-    b.box(0,7,z,19.4,.045,.045,iron)
+    for(const x of [-1.9,1.9])b.box(x,6.96,0,.05,.05,1930,iron)
+    b.pop()
   }
-  for(const x of [-1.9,1.9])b.box(x,6.96,0,.05,.05,1930,iron)
-  b.pop()
+  lanes(ctx,avenues,crossings)
   b.build(ctx,{name:'Hoddle Grid'})
   canopy(ctx,street)
 }

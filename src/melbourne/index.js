@@ -6,7 +6,7 @@ import {life} from './life.js'
 import {waterfront,wet} from './yarra.js'
 import {streets} from './streets.js'
 import {trams} from './trams.js'
-import {station,drum} from './station.js'
+import {precinct,precinctLandmarks} from './precinct.js'
 import blocks from './blocks.json' with {type:'json'}
 
 const street=-19.2
@@ -18,12 +18,12 @@ function building(ctx,b,[x,z,w,d,h,yaw]){
   if(wet(x,z))return
   // The survey records the rail viaduct as a roof. Preserve the clearance
   // under it along Spencer Street instead of extruding across the roadway.
-  if(h===10&&x>215&&x<290&&Math.abs(z-864)<12){
+  if((h===10&&x>215&&x<290&&Math.abs(z-864)<40)||
+     (h===8&&Math.abs(x+696)<18&&z>970)){
     b.box(x,street+h-1,z,w,2,d,{kind:'iron',color:0x584856},yaw)
     ctx.solid(x,street+h-1,z,w,2,d,{yaw,tag:'bridge'})
     return
   }
-  if(drum(x,z,h))h=23
   const seed=Math.abs(Math.round(x*7+z*11))
   const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
   ctx.solid(x,street+h/2,z,w,h,d,{yaw})
@@ -77,8 +77,8 @@ export async function city(ctx,progress){
   const {x,y,z}=course.start
   ctx.summit={position:[x,y,z],yaw:Math.atan2(x,z-course.rings[0][2])}
   ctx.edges=[['x',-745,1],['x',1100,-1],['z',-990,1],['z',990,-1]]
-  const cityBlocks=blocks.filter(ordinary)
-  waterfront(ctx,cityBlocks.concat(towers.map(t=>[t.x,t.z,43,25,t.top,t.yaw])))
+  const cityBlocks=blocks.filter(row=>ordinary(row)&&!precinct.some(p=>p.contains(row[0],row[1])))
+  waterfront(ctx,cityBlocks.concat(precinct.flatMap(p=>p.mirror),towers.map(t=>[t.x,t.z,43,25,t.top,t.yaw])))
   landmarks(ctx)
   for(let i=0;i<cityBlocks.length;i+=600){
     const b=new Batch()
@@ -87,7 +87,7 @@ export async function city(ctx,progress){
     if(i%3000===0)await progress(i/cityBlocks.length)
   }
   streets(ctx,street)
-  station(ctx,street)
+  precinctLandmarks(ctx)
   trams(ctx,street)
   life(ctx)
   await progress(1)

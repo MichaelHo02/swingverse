@@ -1,0 +1,37 @@
+// As in island/landmarks, suppress the survey massing only where a custom
+// model replaces it. Share projected centres with the atlas and the mirror.
+import {Batch} from '../world/batch.js'
+import {STREET} from '../island/landmarks/kit.js'
+import {station} from './station.js'
+import {cathedral} from './cathedral.js'
+import {square} from './square.js'
+
+export const precinct=[
+  {name:'Flinders Street Station',at:[261.5,-258],build:station,
+    contains:(x,z)=>(x>=244&&x<285&&z>=-278&&z< -11)||
+      (x>=280&&x<381&&z>=-284&&z< -36)||
+      (x>231&&x<237&&z> -262&&z< -214),
+    mirror:[[258,-135,21,245,22,0],[261,-258,17,17,40,0],[252,-66,9,9,31,0]]},
+  {name:"St Paul's Cathedral",at:[149.2,-336.6],build:cathedral,
+    contains:(x,z)=>x>=123&&x<212&&z>=-355&&z<=-320,
+    mirror:[[167,-337,81,25,26,0],[149,-337,12,12,93,0],[203,-337,9,25,53,0]]},
+  {name:'Federation Square',at:[305,-361],build:square,
+    contains:(x,z)=>x>=247&&x<398&&z>=-524&&z<=-311,
+    mirror:[[281,-399,57,37,23,0],[318,-476,135,49,24,-.16],[360,-343,36,27,15,0]]}
+]
+export function precinctLandmarks(ctx){
+  for(const {name,build} of precinct){
+    const b=new Batch()
+    b.push(0,STREET,0)
+    function solid(x,y,z,w,h,d,yaw=0,r=0){
+      ctx.solid(x,STREET+y,z,w,h,d,{yaw,r})
+    }
+    function block(x,y,z,w,h,d,style,yaw=0){
+      b.box(x,y,z,w,h,d,style,yaw)
+      solid(x,y,z,w,h,d,yaw)
+    }
+    build(b,block,solid)
+    b.pop()
+    b.build(ctx,{name})
+  }
+}

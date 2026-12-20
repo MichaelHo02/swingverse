@@ -1,51 +1,137 @@
-import {Batch} from '../world/batch.js'
+import {bands,rect,edges} from '../island/landmarks/kit.js'
+import {inset,ring,slash,lettering} from '../world/bridge/landing/relief.js'
 
-// Flinders and Swanston. The survey models the dome as a flat 39.8 m
-// extrusion. Keep its footprint as a drum and give the copper roof its arc.
-export const drum=(x,z,h)=>h===39.8&&Math.abs(x-261.5)<2&&Math.abs(z+258)<10
+const copper={kind:'zinc',color:0x388477},ochre={kind:'stone',color:0xe7a33e}
+const cream={kind:'stone',color:0xffdf9e},ink={kind:'iron',color:0x262635}
+const brick={kind:'brick',color:0x963c27},glass={kind:'glass',color:0x244355}
+const ivory={kind:'light',color:0xffefcc}
 
-export function station(ctx,street){
-  const b=new Batch()
-  const copper={kind:'zinc',color:0x398478},gold={kind:'stone',color:0xe7ae4f}
-  const cream={kind:'stone',color:0xffe1ad},dark={kind:'iron',color:0x353346}
-  const red={kind:'brick',color:0xa44f3c}
-  b.push(261.5,street,-258)
-  b.rod([0,19,0],[0,28,0],9.4,gold,24,8.8)
-  b.rod([0,27,0],[0,28,0],9.6,cream,24)
-  b.sphere(0,28,0,9.25,9.8,9.25,copper,24,14)
+function clock(b,x,y,z,r,i){
+  ring(b,x,y,z,r,0,ink)
+  ring(b,x,y,z+.02,.84*r,0,ivory)
+  for(let j=0;j<12;j++){
+    const a=j*Math.PI/6,s=r*Math.sin(a),c=r*Math.cos(a)
+    slash(b,x+.66*s,y+.66*c,x+.81*s,y+.81*c,z+.04,.045*r,ink)
+  }
+  for(const [a,l] of [[i*.53,.49],[i*2.1,.73]])
+    slash(b,x,y,x+l*r*Math.sin(a),y+l*r*Math.cos(a),z+.05,r*.085,ink)
+}
+
+function dome(b,solid){
+  b.push(261.5,0,-258)
+  b.rod([0,20,0],[0,27,0],9.4,ochre,32,8.8)
+  b.rod([0,26.5,0],[0,27.3,0],9.6,cream,32)
+  b.sphere(0,27,0,9.28,10,9.28,copper,32,18)
   for(let i=0;i<16;i++){
     b.push(0,0,0,i*Math.PI/8)
     const arc=[]
-    for(let j=0;j<=8;j++){
-      const t=j*Math.PI/16
-      arc.push([0,28+9.9*Math.sin(t),9.34*Math.cos(t)])
+    for(let j=0;j<=10;j++){
+      const t=j*Math.PI/20
+      arc.push([0,27+10.1*Math.sin(t),9.37*Math.cos(t)])
     }
-    b.line(arc,.105,cream,5)
-    b.box(0,24,9.05,1.64,3.7,.25,dark)
+    b.line(arc,.13,0x80b49a,5)
+    b.box(0,24,9.1,1.56,3.5,.28,glass)
+    b.box(1.31,24,9, .42,4.8,.55,cream)
     b.pop()
   }
-  b.rod([0,37,0],[0,40,0],1.5,gold,10,1.2)
-  b.rod([0,40,0],[0,43,0],1.9,copper,10,.06)
-  for(const [y,r,h] of [[23.5,9,9],[30,8.8,4],[34,6.8,4],[37,4,2],[39,1.5,2]]){
-    ctx.solid(261.5,street+y,-258,r*2,h,r*2,{r})
+  b.rod([0,36.7,0],[0,39,0],1.45,ochre,12,1.25)
+  b.rod([0,39,0],[0,40.9,0],1.9,copper,12,.1)
+  b.rod([0,40,0],[0,43,0],.12,cream,6)
+  for(const [y,r,h] of [[24,9,6],[29,8.8,4],[33,7,4],[36,4,2],[38,1.5,2]])
+    solid(261.5,y,-258,2*r,h,2*r,0,r)
+  b.pop()
+}
+
+function entrance(b,block){
+  // The diagonal Swanston Street entrance looks northwest across the junction.
+  const yaw=-3*Math.PI/4
+  block(257,10.6,-262.5,24,21.2,13,ochre,yaw)
+  b.push(257,0,-262.5,yaw)
+  inset(b,0,4,6.53,17,8,ink)
+  for(let i=-3;i<=3;i++){
+    b.box(i*2.6,3.35,6.7,.22,6.7,.46,cream)
+    inset(b,i*2.6,5.6,6.96,1.6,.24,ivory)
+  }
+  for(let i=0;i<6;i++)b.box(0,.09+i*.18,9.4-i*.46,19,.18, .48,0x96867d)
+  b.box(0,6.27,7.9,19.3,.38,3.4,copper)
+  b.box(0,7.35,6.7,18.2,1.8,.42,brick)
+  for(let i=-6;i<=6;i++)clock(b,i*1.34,7.36,6.95,.62,i+9)
+  b.box(0,9,6.66,18.4,1.46,.48,cream)
+  lettering(b,'FLINDERS STREET STATION',0,9,6.93,.95,ink,.79)
+  // Fanlight, radiating glazing bars and a two-colour archivolt.
+  const pt=(i,r,z)=>[r*Math.cos(i*Math.PI/24),10+r*Math.sin(i*Math.PI/24),z]
+  for(let i=0;i<24;i++){
+    b.tri([0,10,6.57],pt(i,7.9,6.57),pt(i+1,7.9,6.57),glass)
+    b.quad(pt(i,7.9,6.6),pt(i,9.3,6.6),pt(i+1,9.3,6.6),pt(i+1,7.9,6.6),i%2?cream:brick)
+    if(i%2===0)b.rod([0,10,6.69],pt(i,8,6.69),.1,cream,5)
+    for(const r of [4,7.9,9.4])b.rod(pt(i,r,6.72),pt(i+1,r,6.72),.14,ochre,5)
+  }
+  for(const s of [-1,1]){
+    b.box(s*10.45,10,6.9,2.45,20,1.2,brick)
+    for(let j=0;j<9;j++)b.box(s*10.45,1+j*2.32,7,2.7,.58,1.4,cream)
+    b.rod([s*10.45,20,6.9],[s*10.45,25.1,6.9],1.83,copper,8,.1)
   }
   b.pop()
-  // Repeating red-brick bays and arched windows along Flinders Street.
-  b.push(247,street,-243,-Math.PI/2)
-  for(let i=0;i<28;i++){
-    const x=i*7.35
-    b.box(x,10,0,7.35,20,1,gold)
-    b.box(x-3.42,10,.62,.62,20,.6,red)
-    for(const y of [3.4,10.2,16.1]){
-      b.box(x,y,.55,3.45,4,.24,dark)
-      b.rod([x,y+2,.51],[x,y+2,.79],1.75,dark,12)
-      b.box(x,y,.72,.21,4.2,.17,cream)
-      b.box(x,y-2,.75,4.5,.3,.56,cream)
+}
+
+export function station(b,block,solid){
+  block(258,10,-133,20,20,238,ochre)
+  block(272,10,-258,13,20,27,brick)
+  block(274,5.5,-132,12,11,236,brick)
+  bands(b,rect(258,-133,10,119),[1,6,13.3,19.8],cream,{h:.48,d:.65})
+  b.push(248,0,-247,-Math.PI/2)
+  for(let i=0;i<32;i++){
+    const x=3.6+i*7.31
+    b.box(x-3.4,10,.32,.7,20,.7,brick)
+    for(const y of [3.4,9.8,15.7]){
+      inset(b,x,y,.08,3.6,4,glass)
+      ring(b,x,y+2,.1,1.8,0,glass,16)
+      for(const s of [-1,1])b.box(x+s*1.98,y,.23,.36,4.4,.46,brick)
+      b.box(x,y+.8,.23,.18,5.5,.18,cream)
+      b.box(x,y-2,.33,4.6,.3,.66,cream)
+      b.box(x,y+1.8,.26,3.6,.2,.25,cream)
     }
   }
-  b.box(99,20.4,0,206,1.2,1.9,cream)
-  b.box(99,5.8,2,206,.39,5,copper)
+  b.box(117,5.8,2,234,.39,4,copper)
+  for(let x=0;x<234;x+=7.31)b.rod([x,5.72,3.7],[x,8,.2],.065,ink,4)
   b.pop()
-  ctx.solid(247,street+10,-144,1,20,206,{})
-  b.build(ctx,{name:'Flinders Street Station'})
+  for(const z of [-246.7,-177.6,-156.3,-87.5,-44.4,-19]){
+    block(252.5,21.5,z,9,4,8,ochre)
+    b.rod([252.5,23,z],[252.5,29,z],6.1,copper,4,1.7)
+    solid(252.5,25,z,5,4,5)
+  }
+  block(252,14,-65.8,9.5,28,9.6,ochre)
+  const tower=rect(252,-65.8,4.75,4.8)
+  bands(b,tower,[20.4,21.1,27.7],cream,{h:.45,d:.46})
+  edges(b,tower,b=>clock(b,0,24.4,.08,2.68,5))
+  b.rod([252,28,-65.8],[252,32,-65.8],6.6,copper,8,1)
+  solid(252,29,-65.8,6,2,6)
+  // Swanston Street concourse, brick arcades and platform canopies.
+  block(316,6.6,-273,90,13.2,14,ochre)
+  b.push(316,0,-280,Math.PI)
+  for(let i=-7;i<=7;i++){
+    const x=i*5.85
+    inset(b,x,4.1,.06,4.5,8,glass)
+    ring(b,x,8,.07,2.25,0,glass,16)
+    b.box(x,5,.18,.17,10,.21,cream)
+    b.box(x+2.68,6,.26,.8,12,.6,brick)
+    b.box(x,11.8,.3,5.85,.6,.65,cream)
+  }
+  b.pop()
+  for(let i=0;i<5;i++){
+    const x=286.5+i*13.2,end=i===4?-84:-28,len=266+end,z=-266+len/2
+    block(x,.27,z,7.4,.54,len,0x89878b)
+    block(x,6.13,z,8,.32,len,0x798793)
+    for(const s of [-1,1]){
+      b.box(x+3.46*s,.56,z,.26,.04,len,0xffc942)
+      b.box(x+3.99*s,6.12,z,.15,.49,len,cream)
+      for(const track of [5.22,6.65])b.box(x+track*s,.1,z,.14,.2,len,ink)
+    }
+    for(let j=-259;j<end;j+=11){
+      b.box(x,3.2,j,.28,5.7,.28,copper)
+      for(const s of [-1,1])b.rod([x,4.45,j],[x+s*3.6,6,j],.09,copper,4)
+    }
+  }
+  entrance(b,block)
+  dome(b,solid)
 }
