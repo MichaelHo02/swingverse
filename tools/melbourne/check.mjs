@@ -1,3 +1,4 @@
+import bikeRails from '../../src/melbourne/bicycleRails.json' with {type:'json'}
 import buildingStrips from '../../src/melbourne/blocks.json' with {type:'json'}
 import quay from '../../src/melbourne/quay.json' with {type:'json'}
 import {rampPeriod} from '../../src/melbourne/rampTraffic.js'
@@ -282,6 +283,24 @@ function followPath(route,initial,final){
   }
   assert.ok(Math.abs(motor.position.y-final)<.05,'deck level '+motor.position.toArray())
 }
+assert.equal(bikeRails.length,29)
+assert.equal(bikeRails.filter(a=>a[2]==='hoop').length,15)
+assert.ok(scene.getObjectByName('North bank bicycle parking'))
+for(const [x,z] of bikeRails){
+  const nearby=at(x,-18.9,z).filter(s=>!s.dynamic)
+  assert.ok(nearby.some(s=>s.tag==='rack'&&!s.grip),'bicycle rack '+[x,z])
+  assert.ok(nearby.every(s=>s.tag==='rack'),'rail obstruction '+[x,z])
+}
+for(const route of [
+  [[298,783],[306,785]],
+  [[301,696],[313,694.5]],
+  [[301,691.5],[313,689.9]],
+  [[289,440],[289,450]]
+]){
+  followPath(route,-19.2,-19.2)
+  followPath(route.slice().reverse(),-19.2,-19.2)
+}
+console.log('North bank 29 bicycle rails, pier clearance and four aisles checked')
 for(const dir of [1,-1]){
   const anchor=pick(new Vector3(390,-17,-26-dir*25),new Vector3(0,.3,dir),
     new Vector3(0,0,20*dir),null,1,false,4)

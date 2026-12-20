@@ -1,3 +1,4 @@
+import {bicycleRails} from './bicycleRails.js'
 import {Batch,STREET,WATER,planks,steel,dark,rng} from '../island/water/kit.js'
 import {lettering} from '../world/bridge/landing/relief.js'
 import {gardenFurniture} from './gardenFurniture.js'
@@ -146,6 +147,7 @@ export function northbank(ctx,bank){
   poles(ctx,b)
   wharf(ctx,b,bank)
   gardenFurniture(ctx,{items:quay},'North bank park furniture')
+  bicycleRails(ctx)
   for(const [x,z,type,yaw] of quay){
     if(type==='seat')ctx.solid(x,STREET+.48,z,1.94,.94,.53,{yaw,tag:'bench'})
     if(type==='table'||type==='grill')

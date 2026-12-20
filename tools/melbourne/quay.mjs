@@ -3,8 +3,8 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {bank} from '../../src/melbourne/yarra.js'
 import survey from '../../src/melbourne/northbank.json' with {type:'json'}
-const items=[]
-for(const {geometry:g,properties:p} of JSON.parse(readFileSync(process.argv[2])).features){
+const items=[],{features}=JSON.parse(readFileSync(process.argv[2]))
+for(const {geometry:g,properties:p} of features){
   if(!g)continue
   const [lon,lat]=g.coordinates,e=(lon-144.957)*88040,n=(lat+37.81835)*111000
   const x=.341*e-.94*n+11,z=600-.94*e-.341*n
@@ -28,3 +28,18 @@ items.sort((a,b)=>a[1]-b[1])
 if(!items.length)throw Error('Missing quayside furniture')
 console.log(items.length,Object.fromEntries(Object.entries(Object.groupBy(items,p=>p[2])).map(([key,rows])=>[key,rows.length])))
 writeFileSync(new URL('../../src/melbourne/quay.json',import.meta.url),'[\n'+items.map(a=>JSON.stringify(a)).join(',\n')+']\n')
+
+// Separate from the river edge furniture. These sit under the railway
+// and must retain their survey positions even beyond the lawn boundary.
+const racks=[]
+for(const {geometry:g,properties:p} of features){
+  if(!g||!p.description?.startsWith('Bicycle Rails'))continue
+  const [lon,lat]=g.coordinates,e=(lon-144.957)*88040,n=(lat+37.81835)*111000
+  const x=.341*e-.94*n+11,z=600-.94*e-.341*n
+  if(!(x>260&&x<387&&z>319&&z<531||x>260&&x<430&&z>649&&z<846))continue
+  racks.push([+x.toFixed(2),+z.toFixed(2),p.description.includes('Hoop')?'hoop':'rail'])
+}
+racks.sort((a,b)=>a[1]-b[1])
+if(racks.length!==29)throw Error('Review bicycle rail survey')
+writeFileSync(new URL('../../src/melbourne/bicycleRails.json',import.meta.url),
+  '[\n'+racks.map(a=>JSON.stringify(a)).join(',\n')+'\n]\n')
