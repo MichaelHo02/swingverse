@@ -59,6 +59,14 @@ Use the council Footpaths outlines and building structure 802351 for the two lan
 
 Follow the western stair at the Southbank end down 13 steps to [Ponyfish Island](https://www.yarrariver.melbourne/listings/35/ponyfish-island). The lower deck, [eight canopies](https://taitform.com.au/our-work/case-study-ponyfish-island/) and [arched bar and seating](https://www.broadsheet.com.au/melbourne/food-and-drink/article/now-open-new-look-ponyfish-island-slice-palm-springs-smack-bang-middle-yarra) are stylised. The deck sits 66 cm above the simulated water. Its supports and stair placement allow for the player and camera. No water mask is filled. The tests cover both approaches, the return ascent, the lower landing and open water.
 
+## Queens Bridge and Route 58
+
+Council structure 809752 and footways 1389575 and 1387960 locate the two kerbs and the skew crossing. The [Southbank heritage review](https://hdp-au-prod-app-com-participate-files.s3.ap-southeast-2.amazonaws.com/2515/0820/8606/Part_3_Citations_for_Southbank_heritage_places_subject_to_Amendment_C305.pdf#page=86) describes five spans, wrought iron plate girders and ornamental iron balustrades. Ten inclined deck sections approximate the shallow arch. The 30 m width, 1.65 m crown above the quays, lamp spacing, pier details and nearby viaduct transfer girder are model choices.
+
+The [Route 58 stop list](https://transport.vic.gov.au/route/11529/58-west-coburg-toorak?routeId=11529) identifies Flinders Street (1) and Casino/Southbank (115). Two cars shuttle between these stops. One uses each track and opens its platform-side doors during a six-second stop. Platforms, timetable and turnarounds are simplified. This segment omits the rest of the route. Cars use the outer lanes and turn beyond the boarding islands.
+
+The movement checks traverse both footpaths, both ends of each island and ride both tram roofs over the crest. The mesh and collision tests sample the same longitudinal profile used by traffic. To see the crossing, head west along the north bank from Banana Alley or walk from the Red Stair towards Crown.
+
 ## Western Southbank and Queensbridge Square
 
 Use a local 1 m AHD floor on the western floodplain. Cap contour samples at 3 m AHD to suppress elevated road decks and keep the quay and bridge approaches level. These are approximate grades. The road importer keeps eight additional boundary outlines and handles the two Queensbridge Square polygons as pedestrian paving. The [Red Stair](https://whatson.melbourne.vic.gov.au/things-to-do/queensbridge-square) has a walkable central aisle.
@@ -358,7 +366,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
-| Southbank and Yarra | Three custom towers, Princes, Evan Walker and Sandridge bridges, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
+| Southbank and Yarra | Three custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 | Arena concourses, exact stand profiles, Garden Square landscaping and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |

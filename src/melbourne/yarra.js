@@ -1,4 +1,5 @@
 import {alleyJetty} from './alleyJetty.js'
+import {queensBridge} from './queens.js'
 import {afloat} from './afloat.js'
 import {flindersWalk} from './arbory.js'
 import {outsideRail} from './cutting.js'
@@ -31,7 +32,7 @@ export const bridges=[
   ['Princes Bridge',377,-298,522,-298,29],
   walker,
   ['Sandridge Bridge',334,94,426,278,9],
-  ['Queens Bridge',302,301,433,332,22],
+  ['Queens Bridge',319,302,410,333,30],
   ['Kings Bridge',347,613,508,691,30],
   ['Spencer Street Bridge',394,864,548,864,30]
 ]
@@ -213,8 +214,9 @@ function terrain(ctx,b){
   approach(b,310,632,347,613,27)
   approach(b,433,332,506,349,22)
   approach(b,548,864,607,864,28)
-  for(const r of bridges)if(r!==walker)bridge(ctx,b,r)
+  for(const r of bridges)if(r!==walker&&r[0]!=='Queens Bridge')bridge(ctx,b,r)
   evanWalker(ctx)
+  queensBridge(ctx)
 }
 
 export function waterfront(ctx,blocks){

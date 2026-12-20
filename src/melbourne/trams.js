@@ -1,3 +1,4 @@
+import {queensTram} from './queensProfile.js'
 import {parkCar,parkLength,parkStops} from './batman.js'
 import {routes} from './tramStops.js'
 import {number} from './platformSigns.js'
@@ -213,6 +214,13 @@ export function trams(ctx,street){
       return [x,centre(x)+(down?-1.9:1.9)]
     }
     fleet.push({mesh,at,across:true})
+  }
+  // Model the local bridge segment only. One car shuttles on each
+  // track and opens the platform-side doors during the six-second dwell.
+  for(const side of [-1,1]){
+    const mesh=car(ctx,'Queens Bridge Street tram',58),move=doors(ctx,mesh)
+    const at=t=>queensTram(t,side)
+    fleet.push({mesh,at,board:t=>move(side,at(t)[5])})
   }
   function update(t){
     for(const {mesh,at,across,board} of fleet){

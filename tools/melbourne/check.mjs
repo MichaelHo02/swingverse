@@ -1,3 +1,4 @@
+import {qPoint,qLevel,qStops} from '../../src/melbourne/queensProfile.js'
 import {PerspectiveCamera} from 'three'
 import {createLens} from '../../src/game/camera.js'
 import {riverRamps,riverLanding,passage,ramps,stationGrade,trackCentres,platformCentres,platformLevel,stationLevel} from '../../src/melbourne/cutting.js'
@@ -37,7 +38,7 @@ const ctx={scene,shapes,low:process.argv.includes("--low"),u:{},material:()=>new
   solid(x,y,z,w,h,d,{yaw=0,r=0,slope=0,grip=true,tag='building'}={}){
     shapes.push({x,y,z,w,h,d,yaw,r,slope,grip,tag,player:true,camera:true,roof:true})
   },ticks:[],tick(fn){this.ticks.push(fn)},advance(t){for(const tick of this.ticks)tick(t)},step(){},finish(){}}
-const tramCount=25
+const tramCount=27
 const trainNames=['Western commuter train','Glen Waverley train','Frankston train']
 await city(ctx,()=>{})
 const coaches=scene.children.filter(m=>trainNames.includes(m.name))
@@ -921,6 +922,41 @@ for(let t=0;t<600;t+=.25){
 for(const [k,[,,east,west]] of through.entries())for(const [i,expected] of [east,west].entries())
   assert.deepEqual([...visited[k][i]].sort((a,b)=>a-b),expected)
 const streetTrams=scene.children.filter(m=>m.name.endsWith(' Street tram'))
+const queensMesh=scene.getObjectByName('Queens Bridge and Route 58')
+queensMesh.material.side=DoubleSide
+for(const [i,s] of [-1,1].entries()){
+  const index=25+i
+  const path=[-55,0,24,48,72,96,154].map(d=>[...qPoint(d,s*12.64),qLevel(d)+.04])
+  followPath(path,-19.16,-19.16)
+  followPath(path.slice().reverse(),-19.16,-19.16)
+  for(let d=1;d<96;d+=2){
+    const [x,z]=qPoint(d,s*12.64)
+    probe.ray.origin.set(x,30,z)
+    assert.ok(probe.intersectObject(queensMesh).some(hit=>Math.abs(hit.point.y+19.2-qLevel(d)-.122)<.01),'Queens footway '+d)
+    assert.ok(at(x,-19.4+qLevel(d),z).some(p=>p.tag==='bridge'&&Math.abs(geo.top(p,x,z)+19.16-qLevel(d))<.01),'Queens support')
+  }
+  for(const [stop,[d,label]] of qStops.entries()){
+    const way=[d-23,d-16,d+16,d+23].map(t=>qPoint(t,s*4.62))
+    followPath(way,-19.16,-19.16)
+    followPath(way.reverse(),-19.16,-19.16)
+    const t=3+40*(s<0?1-stop:stop),[x,z]=qPoint(d,s*1.9)
+    ctx.advance(t)
+    const body=ctx.movers(t)[index],door=streetTrams[index].getObjectByName('Tram door 1')
+    assert.ok(Math.hypot(body.x-x,body.z-z)<.01,label+' tram position')
+    assert.ok(door.visible&&door.scale.x===s&&door.position.z<-.6,label+' boarding side')
+    ctx.advance(t+4)
+    assert.ok(!door.visible,label+' door closed')
+  }
+  for(const start of [16,21,27,56,61,67]){
+    const car=ctx.movers(start)[index]
+    motor.reset([car.x,car.y+car.h/2,car.z],0,start)
+    for(let j=1;j<=120;j++)motor.step(start+j/60,1/60)
+    const p=motor.position,q=ctx.movers(start+2)[index]
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'Queens tram roof ride '+start)
+  }
+}
+console.log('Queens Bridge deck contact, both walks, four Route 58 platforms and roof rides checked')
 for(const [i,time,side,z] of docked){
   const tram=streetTrams[i],door=tram.getObjectByName('Tram door 1')
   ctx.advance(time)

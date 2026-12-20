@@ -1,3 +1,4 @@
+import {qx,qz,qPoint,qStops} from './queensProfile.js'
 import {afloatRise,terraceWalks} from './afloat.js'
 import {riverAccess,passage,platformCentres,platformLevel} from './cutting.js'
 import {barakWalk} from './barak.js'
@@ -81,6 +82,8 @@ export function traffic(low){
     [774,390],[820,480],[846,531]],4)
   // The turnarounds clear the rail pair between tram passes.
   add([[330,-298],[455,-298],[618,-298],[778,-298],[921,-298],[1130,-298]],6.6)
+  // Outside the two tram islands, with turns beyond the terminal cars.
+  add([-65,-19,48,115,169].map(d=>qPoint(d)),8.5,true)
   return {cars,positions:drive(paths),parked:[]}
 }
 
@@ -228,6 +231,10 @@ export function walks(low,shapes){
   for(let z=100;z<260;z+=40)add(bank(z,0)-2.45,z,bank(z+40,0)-2.45,z+40,9,.26)
   for(let z=-28;z<62;z+=30)file(bank(z,0)-2.3,z,bank(z+30,0)-2.3,z+30,10,.22)
   file(347.5,-49,347.5,-105,12,.25)
+  for(const side of [-1,1]){
+    file(...qPoint(-54,side*12.64),...qPoint(154,side*12.64),12,.49)
+    for(const [d] of qStops)file(...qPoint(d-16,side*4.62),...qPoint(d+16,side*4.62),8,.15)
+  }
   for(const z of [-64.55,-67.45])file(277,z,334,z,9,.27)
   file(282,-273,359,-273,7,.55)
   for(const x of platformCentres)for(const s of [-1,1])
@@ -248,6 +255,12 @@ const arenaWalks=parkStops.flatMap(([d])=>[-1,1].map(side=>{
 }))
 
 export function pedestrianRise(x,z){
+  if(x>255&&x<470&&z>267&&z<366){
+    for(const [d] of qStops){
+      const [a,b]=qPoint(d)
+      if(Math.abs((x-a)*qx+(z-b)*qz)<18.5&&Math.abs(Math.abs((x-a)*qz-(z-b)*qx)-4.62)<.85)return .19
+    }
+  }
   if(x>346&&x<349&&z> -110&&z< -45)return riverAccess(x,z)-.15
   if(x>275&&x<336&&z< -63&&z> -69)return passage-.15
   if(x>371&&x<393&&z> -199&&z< -127)return afloatRise(x,z)

@@ -40,7 +40,7 @@ function rails(ctx,which){
         if(!ctx.low)b.box(s*2.5,slope*d+.014,d,3.5,.09,.29,concrete)
       }
     }
-    if(i%3===0&&h>=5&&[168,316,400,613,632,864].every(t=>Math.abs(z-t)>19)&&x>65){
+    if(i%3===0&&h>=5&&z!==280&&[168,316,400,613,632,864].every(t=>Math.abs(z-t)>19)&&x>65){
       b.box(0,-2,0,half*1.82,1.42,1.9,concrete)
       b.rod([0,-h,0],[0,-2,0],1.21,concrete,10,.96)
       ctx.solid(x,STREET+(h-1)/2,z,2.4,h-1,2.4,{r:1.2,tag:'pier'})
@@ -105,6 +105,14 @@ function timetable(line,stop=72){
 }
 
 export function viaduct(ctx){
+  // Transfer the old central support clear of the Queens Bridge tracks.
+  const girder=new Batch()
+  girder.box(266,STREET+7.76,282,11,.97,39,steel,.2)
+  for(const [x,z] of [[269.6,264],[262.4,300]]){
+    girder.rod([x,STREET,z],[x,STREET+7.4,z],1.04,concrete,9,.86)
+    ctx.solid(x,STREET+3.7,z,2.08,7.4,2.08,{tag:'pier',r:1.04})
+  }
+  girder.build(ctx,{name:'Market Street rail support'})
   rails(ctx,1)
   commuter(ctx,track(rails(ctx,2)),'Western commuter train',0)
   eastRail(ctx)
