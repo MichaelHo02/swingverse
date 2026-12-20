@@ -215,6 +215,17 @@ Between signal crossings, through services pause three seconds at each platform.
 
 ## Spring Street and Treasury Gardens
 
+Three additional City of Melbourne Footpaths polygons continue the avenues
+across the north end and towards the eastern boundary. The street furniture
+inventory supplies 45 locations, including 19 seats. Both council sources
+and their licences are linked under Flagstaff Gardens and data sources.
+Use `node tools/melbourne/flagstaff.mjs /path/to/footpaths.geojson /path/to/furniture.geojson treasury`
+with the citywide export or footpaths within 500 m of 144.975, -37.814.
+Five pedestrian routes trace the paths. The narrow stone edging at the
+Spring Street entrance, fixture designs and seat orientations are estimates.
+Inspect `treasuryGate treasuryPath treasuryPlan` with visual.mjs.
+The ornamental lake and monuments remain open.
+
 The eastern boundary extends to z = −1190 to include both platforms at Rod Laver Arena. The detailed building selection includes structures with a vertex inside this boundary. The original street tree survey stops at −1150. Gardens use projected council footways and park trees. Fine stonework, metalwork, flags, roof profiles and stair counts are interpretations. The roof and stair checks in `check.mjs` use the game motor.
 
 - [Parliament House](https://www.parliament.vic.gov.au/visit/architecture-tour/) uses survey structure 812895 for the wings and forecourt, with stepped approaches, lamp standards and a recessed colonnade.
@@ -519,5 +530,5 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
-| Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and part of Treasury Gardens | Nicholls memorial paving, Treasury Gardens monuments, rear chambers and detailed rooflines |
+| Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and Treasury Gardens paths, furniture and walkers | Nicholls memorial paving, Treasury Gardens lake and monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto twin towers and launch, Premier Tower, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown carpark portals, Kings Way ramp traffic, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

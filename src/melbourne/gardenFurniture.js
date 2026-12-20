@@ -1,14 +1,13 @@
 import {Batch} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
 import {elevation} from './grade.js'
-import survey from './flagstaff.json' with {type:'json'}
 
 const timber={kind:'wood',color:0xa66a43},iron={kind:'iron',color:0x284539}
 const steel={kind:'zinc',color:0x999e99},yellow={kind:'paint',color:0xe2b734}
 const dark={kind:'iron',color:0x222b2b}
 
 // Small scenery stays permeable like the surrounding garden trees.
-export function gardenFurniture(ctx){
+export function gardenFurniture(ctx,survey,name){
   const b=new Batch()
   for(const [x,z,type,yaw] of survey.items){
     b.push(x,STREET+elevation(x,z)+.04,z,yaw)
@@ -56,5 +55,5 @@ export function gardenFurniture(ctx){
     }
     b.pop()
   }
-  b.build(ctx,{name:'Flagstaff Gardens furniture'})
+  b.build(ctx,{name})
 }

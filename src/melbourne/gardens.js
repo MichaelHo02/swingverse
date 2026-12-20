@@ -1,3 +1,4 @@
+import treasury from './treasuryGardens.json' with {type:'json'}
 import {gardenFurniture} from './gardenFurniture.js'
 import flagstaff from './flagstaff.json' with {type:'json'}
 import {outsideRail,railFloor} from './cutting.js'
@@ -74,8 +75,12 @@ export function gardens(ctx,bank){
   outsideStairs(b,[[-970,415],[-970,615],[-711,615],[-711,415]].map(([x,z])=>[x,STREET+.012,z]),grass)
   grassAt([[-970,-1190],[-970,-967],[-778,-775],[-711,-775],[-711,-1190]])
   grassAt([[-711,-1190],[-711,-1007],[-450,-1007],[-450,-1041]])
-  gardenFurniture(ctx)
-  for(const poly of [...data.paths,...flagstaff.paths]){
+  // Narrow strip between the surveyed Spring Street entrance polygons.
+  const edging=[[112.3,-1014],[118.55,-1028.9],[119,-1028.7],[112.75,-1013.8]]
+  outsideStairs(b,edging.map(([x,z])=>[x,STREET+.045,z]),{kind:'stone',color:0x736f69})
+  gardenFurniture(ctx,flagstaff,'Flagstaff Gardens furniture')
+  gardenFurniture(ctx,treasury,'Treasury Gardens furniture')
+  for(const poly of [...data.paths,...flagstaff.paths,...treasury.paths]){
     const [outer,...holes]=poly.map(r=>{
       const points=[]
       for(let i=0;i<r.length;i+=2)points.push(new Vector2(r[i],r[i+1]))

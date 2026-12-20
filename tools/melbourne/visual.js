@@ -3,6 +3,9 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  treasuryPath:[153,-4,-1122,165,-9,-1125],
+  treasuryGate:[110,-1,-1015,125,-7,-1037],
+  treasuryPlan:[135,165,-1097,135,-8,-1096],
   gardenFork:[-742,0,479,-755,-3,492],
   gardenSeat:[-741,-1,586,-746,-3,589],
   gardenPlan:[-835,247,512,-835,-4,513],

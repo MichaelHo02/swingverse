@@ -1,3 +1,4 @@
+import {treasuryWalks} from '../../src/melbourne/treasuryWalks.js'
 import {gardenWalks} from '../../src/melbourne/flagstaffWalks.js'
 import {cityRoad} from '../../src/melbourne/cityRoad.js'
 import {southPoint,access} from "../../src/melbourne/southWay.js"
@@ -680,26 +681,31 @@ terrain.material.side=DoubleSide
 const park=scene.getObjectByName('Melbourne park footways')
 assert.ok(scene.getObjectByName('Flagstaff Gardens furniture'))
 park.material.side=DoubleSide
+probe.ray.origin.set(115,50,-1020.3)
+assert.ok(Math.abs(probe.intersectObject(park)[0].point.y+19.2-rise(115,-1020.3)-.045)<.003)
 // The northern backdrop has foot traffic but the player stops at x -745.
-for(const route of gardenWalks){
+assert.ok(scene.getObjectByName('Treasury Gardens furniture'))
+for(const route of [...gardenWalks,...treasuryWalks]){
   for(let i=1;i<route.length;i++){
     const [x,z]=route[i-1],[u,v]=route[i]
     for(let j=0;j<=10;j++){
       const a=x+(u-x)*j/10,b=z+(v-z)*j/10
       probe.ray.origin.set(a,50,b)
       const hit=probe.intersectObject(park)[0]
-      assert.ok(hit&&Math.abs(hit.point.y+19.2-rise(a,b)-.055)<.003,'Flagstaff paving '+[a,b])
+      assert.ok(hit&&Math.abs(hit.point.y+19.2-rise(a,b)-.055)<.003,'Garden paving '+[a,b])
     }
   }
   const path=route.filter(([x])=>x>=-745)
   if(!path.length)continue
-  const [x,z]=path.at(-1),[u,v]=route[path.length]
-  path.push([-744,z+(v-z)*(-744-x)/(u-x)])
+  if(path.length<route.length){
+    const [x,z]=path.at(-1),[u,v]=route[path.length]
+    path.push([-744,z+(v-z)*(-744-x)/(u-x)])
+  }
   const a=rise(...path[0])-19.2,b=rise(...path.at(-1))-19.2
   followPath(path,a,b)
   followPath(path.slice().reverse(),b,a)
 }
-console.log('Flagstaff footways, furniture and both playable approaches checked')
+console.log('Flagstaff and Treasury Gardens footways, furniture and playable approaches checked')
 const steps=scene.getObjectByName('Flagstaff Station')
 steps.material.side=DoubleSide
 for(let i=0;i<=22;i++){
