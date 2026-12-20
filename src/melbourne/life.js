@@ -1,3 +1,4 @@
+import {parliamentCuts} from './stationCuts.js'
 import {springBends,springLane} from './spring.js'
 import {boarding,platformRise} from './tramStops.js'
 import {walk,walker} from './walker.js'
@@ -95,6 +96,8 @@ export function walks(low,shapes){
   // Only static shapes take part, before the game adds moving vehicles.
   const geo=geometry({shapes}),near=[]
   function clear(x,z,radius){
+    if(z< -950&&parliamentCuts.some(({bounds:[a,c,l,h]})=>
+      x>a-radius&&x<c+radius&&z>l-radius&&z<h+radius))return false
     const y=walkY+elevation(x,z)
     const solids=geo.query(x-3,z-3,x+3,z+3,near,y-1,y+2)
     let dry=!wet(x,z)

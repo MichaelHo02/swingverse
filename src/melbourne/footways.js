@@ -1,7 +1,8 @@
+import {outsideStairs} from './stationCuts.js'
 import {ShapeUtils,Vector2} from 'three'
 import {Batch} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
-import {pave,split} from './grade.js'
+import {split} from './grade.js'
 import {junctions} from './trams.js'
 import paths from './footways.json' with {type:'json'}
 
@@ -16,15 +17,15 @@ function face(batch,poly,style){
     for(const z of junctions){
       if(hi<=z-9.6||lo>=z+9.6)continue
       const [north,south]=split(poly,p=>p[0]-310)
-      if(south.length>=3)pave(batch,south,style)
+      if(south.length>=3)outsideStairs(batch,south,style)
       const [left,rest]=split(north,p=>p[2]-z+9.6)
-      if(left.length>=3)pave(batch,left,style)
+      if(left.length>=3)outsideStairs(batch,left,style)
       if(rest.length<3)return
       poly=split(rest,p=>p[2]-z-9.6)[1]
       if(poly.length<3)return
     }
   }
-  pave(batch,poly,style)
+  outsideStairs(batch,poly,style)
 }
 
 export function footways(ctx){

@@ -1,5 +1,5 @@
 import {northbank} from './northbank.js'
-import {outsideStairs} from './flagstaffSteps.js'
+import {outsideStairs} from './stationCuts.js'
 import {evanWalker,walker} from './walker.js'
 import {sandridge,redStair} from './sandridge.js'
 import {pave,southEdge,southTerrain,deckRise} from './grade.js'

@@ -1,4 +1,5 @@
-import {pave,drape,southEdge} from './grade.js'
+import {outsideStairs} from './stationCuts.js'
+import {drape,southEdge} from './grade.js'
 import {ShapeUtils,Vector2} from 'three'
 import {Batch} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
@@ -33,7 +34,7 @@ export function lanes(ctx,avenues,crossings){
     const path=[]
     for(let i=0;i<points.length;i+=2)path.push(new Vector2(points[i],points[i+1]))
     const v=path.map(p=>[p.x,road?.035:.014,p.y])
-    for(const [a,c,d] of ShapeUtils.triangulateShape(path,[]))pave(pavement,[v[d],v[c],v[a]],road?asphalt:stone)
+    for(const [a,c,d] of ShapeUtils.triangulateShape(path,[]))outsideStairs(pavement,[v[d],v[c],v[a]],road?asphalt:stone)
     for(let i=0;i<v.length;i++){
       const p=v[i],q=v[(i+1)%v.length]
       const length=Math.hypot(q[0]-p[0],q[2]-p[2])

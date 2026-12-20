@@ -1,33 +1,17 @@
 // The council station point (-715.74,418.90) meets footway 1467856.
 // Keep the survey grade for the surrounding park and the tram corridor.
 // Only the player's floor and the two ground meshes need this excavation.
-import {elevation,pave,split} from './grade.js'
+import {flagstaffCut} from './stationCuts.js'
+import {elevation,pave} from './grade.js'
 import {both,iron,brass,lettering,milk,pitch} from '../world/bridge/landing/relief.js'
 
-const x=-716,start=420,end=432,r=2.8
-const top=elevation(x,start),count=22,tread=.34,drop=.165,bottom=top-count*drop
+const {x,z:start,r,top,floor:bottom,steps,length}=flagstaffCut
+const end=start+length
 const concrete={kind:'stone',color:0xaaa49f},blue={kind:'paint',color:0x145db2}
 const metal={kind:'zinc',color:0xb2aca3},amber={kind:'paint',color:0xffbb32}
 
-export function stationGround(u,v){
-  if(v<=start||v>=end||Math.abs(u-x)>=r)return elevation(u,v)
-  return Math.max(bottom,top-Math.ceil((v-start)/tread)*drop)
-}
-
-// The grass and underlying city slab both span the stairwell. Clip each
-// rectangle before tessellating it against the regular survey grid.
-export function outsideStairs(b,points,style){
-  if(points.every(p=>p[2]<start))return pave(b,points,style)
-  for(const edge of [p=>p[0]-x+r,p=>x+r-p[0],p=>p[2]-start,p=>end-p[2]]){
-    const [out,inside]=split(points,edge)
-    if(out.length>=3)pave(b,out,style)
-    if(inside.length<3)return
-    points=inside
-  }
-}
-
 export function gardenSteps(b,block,solid,datum,low){
-  const y=top-datum,floor=bottom-datum,last=start+count*tread
+  const y=top-datum,floor=bottom-datum,last=start+steps.at(-1).start
   function pad(a,c,l,h,offset,color){
     const u=offset-datum
     pave(b,[[a,u,l],[a,u,h],[c,u,h],[c,u,l]],color)
@@ -36,10 +20,10 @@ export function gardenSteps(b,block,solid,datum,low){
   pad(-713.2,-710.6,420,435,.092,concrete)
   pad(-719,-713.2,432,435,.092,concrete)
   pad(-718.45,-713.55,419.22,419.82,.116,amber)
-  for(let i=0;i<count;i++){
-    const z=start+i*tread,h=y-(i+1)*drop
+  for(const step of steps.slice(0,-1)){
+    const z=start+step.start,h=step.floor-datum,tread=step.depth
     b.box(x,h-.12,z+tread/2,2*r,.24,tread,concrete)
-    b.box(x,h+.005,z+.04,2*r,.014,.07,i===0||i===count-1?amber:pitch)
+    b.box(x,h+.005,z+.04,2*r,.014,.07,step.edge?amber:pitch)
   }
   b.box(x,floor-.12,(last+end)/2,2*r,.24,end-last,concrete)
   b.box(x,floor+.01,last+.4,4.8,.02,.57,amber)
@@ -66,7 +50,7 @@ export function gardenSteps(b,block,solid,datum,low){
     }
     const rail=x+s*2.4
     b.rod([rail,y+.96,start],[rail,floor+.96,last],.055,metal,8)
-    for(let i=0;i<=count;i+=2)b.box(rail,y+.37-i*drop,start+i*tread,.06,1.18,.06,metal)
+    for(let i=0;i<steps.length;i+=2)b.box(rail,(steps[i-1]?.floor??top)-datum+.37,start+steps[i].start,.06,1.18,.06,metal)
     block(u,y+1.95,start,.21,4.14,.21,iron)
   }
   block(x,y+3.56,start,5.88,.93,.23,blue)

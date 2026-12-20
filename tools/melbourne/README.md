@@ -202,6 +202,22 @@ Movement tests cover both pub doors, the footpath, alley connections, canopy and
 
 The council survey fixes the administration block at 36.5 by 18.25 m with a 14.5 m roof. The guardhouses follow the separate 8.7 and 6 m survey masses. The [heritage impact statement](https://www.heritage.vic.gov.au/__data/assets/pdf_file/0026/753461/P41023-Heritage-Impact-Statement.pdf#page=3) describes the rusticated render, paired columns, attic ovals and lamps. The [conservation architect](https://www.hellenic.org.au/post/mint-condition-an-interview-with-architect-arthur-andronas) identifies the iron palisade and portico. The window spacing, shield, planting and open gate positions are interpretations. The garden is traversable, while the museum and lodges are exterior models. The [Garden Pavilion](https://www.hellenic.org.au/visit/venue-hire) follows the six perimeter columns, arched entry and flared roof in the [2025 design report](https://www.heritage.vic.gov.au/__data/assets/pdf_file/0026/753461/P41023-Heritage-Impact-Statement.pdf#page=14). It replaces the earlier pavilion survey strips. The slab dimensions, glass panels, open passage, furniture and landscaped edges are approximate. The [open-air car park](https://workingheritage.com.au/parking-at-the-mint) uses the existing parked vehicle models fitted to the slope. Bay markings, drives, barrier positions and occupancy are illustrative.
 
+## Parliament Station
+
+The [station access guide, pages 5–6](https://ds12k1658w1f2.cloudfront.net/wp-content/uploads/2021/06/Parliament-Station-virtual-tour-DAT-TOC-version-updated-Jan-21.docx.pdf#page=5) describes five public stairways, with lift access at the Lonsdale end. The model uses three flights for Lonsdale, Nicholson and Macarthur and two for Bourke and Collins. The four council Parliament Railway Station points anchor the search areas. The offsets fit the street model and leave traffic lanes clear.
+
+| Approach | Local survey reference |
+| --- | --- |
+| Lonsdale | Station point (−444.22, −1000.78) beside footway 1386944. Stairs sit on the pavement east of the simulated traffic lane. |
+| Nicholson | Estimated opening on footway 1467380 near the lift. The council places export has no separate Nicholson point. |
+| Bourke | Station point (−211.79, −980.81) on footway 1387887 beside the Windsor. |
+| Collins | Station point (−78.67, −971.53) in the open space beside Ulster Lane. |
+| Macarthur | Station point (−132.53, −1019.93) and the rounded end of footway 1578687. |
+
+The lift exterior uses the three roof levels of structure 902060. The identification of the structure, the entrance orientations, widths, depths, detailing and signs are interpretations. The stairs are playable down to closed gates. The lift is static. Neither underground concourse nor the rail platforms are modelled.
+
+`stationCuts.js` shares the excavation and player floor between Parliament and Flagstaff. The check casts rays at every Parliament tread and landing to catch uncut terrain, grass, roads and footway meshes. It walks each flight down and back with the game movement controller and tests the lift roof. Surface pedestrians avoid the openings.
+
 ## Flagstaff Station
 
 The William Street entrance occupies a cutout in the council courts podium. The [station access guide](https://ds12k1658w1f2.cloudfront.net/wp-content/uploads/2021/06/Flagstaff-virtual-tour-DAT-TOC-version-updated-January-21.docx.pdf#page=3) and [station photographs](https://www.vicrailstations.com/City_Loop/Flagstaff/Flagstaff.html) inform the covered approach, lift and tactile paving. The facade, barriers and machine positions are approximate. The opposite La Trobe Street entrance follows the projected Flagstaff Railway Station point in the City of Melbourne [Landmarks and places of interest](https://data.melbourne.vic.gov.au/explore/dataset/landmarks-and-places-of-interest-including-schools-theatres-health-services-spor/) export and Footpaths asset 1467856. The stairwell cuts both the terrain and grass. Its 22 treads, direction, depth and railings are estimates. Play ends at a grille on the lower landing. There is no underground concourse or platform connection.
@@ -255,5 +271,5 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
-| Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
+| Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances and part of Treasury Gardens | Gordon Reserve, garden monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Melbourne Aquarium, Enterprize Wharf and Batman Park | Turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

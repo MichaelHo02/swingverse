@@ -1,5 +1,5 @@
-import {outsideStairs} from './flagstaffSteps.js'
-import {pave,elevation} from './grade.js'
+import {outsideStairs} from './stationCuts.js'
+import {elevation} from './grade.js'
 import {ShapeUtils,Vector2} from 'three'
 import {Batch,rng} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
@@ -29,7 +29,7 @@ export function gardens(ctx,bank){
     const x=Math.min(2200,bank(z,1)+9),u=Math.min(2200,bank(z+5,1)+9)
     if(x===2200&&u===2200)continue
     const y=STREET+.012
-    pave(b,[[x,y,z],[u,y,z+5],[2200,y,z+5],[2200,y,z]],grass)
+    outsideStairs(b,[[x,y,z],[u,y,z+5],[2200,y,z+5],[2200,y,z]],grass)
   }
   // Birrarung Marr on the opposite bank, between the rail line and river.
   for(let z=-1020;z< -530;z+=5){
@@ -38,7 +38,7 @@ export function gardens(ctx,bank){
     b.quad([edge(z),y,z],[edge(z+5),y,z+5],[bank(z+5,0)-5,y,z+5],[bank(z,0)-5,y,z],grass)
   }
   // Treasury Gardens and the reserves along Spring Street.
-  const grassAt=points=>pave(b,points.map(([x,z])=>[x,STREET+.012,z]),grass)
+  const grassAt=points=>outsideStairs(b,points.map(([x,z])=>[x,STREET+.012,z]),grass)
   for(const [a,c] of [[46,220],[-444,-286],[-177,-60]])
     grassAt([[a,-1191],[a,-1007],[c,-1007],[c,-1191]])
   // Flagstaff Gardens, Carlton Gardens and the eastern triangle.
@@ -53,7 +53,7 @@ export function gardens(ctx,bank){
     })
     const faces=ShapeUtils.triangulateShape(outer,holes)
     const points=[...outer,...holes.flat()].map(p=>[p.x,STREET+.055,p.y])
-    for(const [i,j,k] of faces)pave(b,[points[k],points[j],points[i]],paving)
+    for(const [i,j,k] of faces)outsideStairs(b,[points[k],points[j],points[i]],paving)
   }
   b.build(ctx,{name:'Melbourne park footways'})
   const random=rng(3181)

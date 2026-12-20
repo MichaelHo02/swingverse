@@ -1,8 +1,9 @@
+import {outsideStairs} from './stationCuts.js'
 import {springBends,springZ} from './spring.js'
 import {routes,islands} from './tramStops.js'
 import {footways} from './footways.js'
 import {number,stopLabel} from './platformSigns.js'
-import {pave,drape,roadElevation} from './grade.js'
+import {drape,roadElevation} from './grade.js'
 import {Batch,rng} from '../world/batch.js'
 import {lanes} from './lanes.js'
 import {lines,junctions,platforms,centre} from './trams.js'
@@ -106,7 +107,7 @@ function stop(ctx,b,paving,street,line,route,z,side,name,length){
   // Split the surface and safety stripe at every change of grade.
   function top(u,w,h,style){
     const a=x+side*u-w/2,c=a+w,l=z-length/2,r=z+length/2,y=street+h
-    pave(paving,[[a,y,l],[a,y,r],[c,y,r],[c,y,l]],style)
+    outsideStairs(paving,[[a,y,l],[a,y,r],[c,y,r],[c,y,l]],style)
   }
   top(0,2.9,.3,stone)
   top(-1.34,.19,.32,stripe)
@@ -213,11 +214,11 @@ export function streets(ctx,street){
       const at=(q,u)=>[q,street+y+h/2,springZ(q,-u)]
       for(let j=1;j<cuts.length;j++){
         const a=cuts[j-1],c=cuts[j]
-        pave(paving,[at(a,l),at(c,l),at(c,r),at(a,r)],style)
+        outsideStairs(paving,[at(a,l),at(c,l),at(c,r),at(a,r)],style)
       }
       return
     }
-    pave(paving,[point(l,m),point(l,n),point(r,n),point(r,m)],style)
+    outsideStairs(paving,[point(l,m),point(l,n),point(r,n),point(r,m)],style)
   }
   // Continue Swanston Street across Princes Bridge to St Kilda Road.
   b.push(821,street,-298,Math.PI/2)

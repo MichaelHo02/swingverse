@@ -1,3 +1,4 @@
+import {parliamentCuts} from '../../src/melbourne/stationCuts.js'
 import {springZ,springLane} from '../../src/melbourne/spring.js'
 import northbank from '../../src/melbourne/northbank.json' with {type:'json'}
 import {boarding,platformRise} from '../../src/melbourne/tramStops.js'
@@ -418,6 +419,37 @@ for(const x of [-696,-464,-232,0,232])for(let z=-945;z<920;z+=7.5){
 // These outlines used to disappear if just one vertex crossed the import bounds.
 const paving=scene.getObjectByName('Lane paving')
 paving.material.side=DoubleSide
+assert.deepEqual(parliamentCuts.map(c=>c.name),['Lonsdale','Nicholson','Bourke','Collins','Macarthur'])
+const layers=[terrain,road,park,paving,...footways]
+for(const mesh of layers)mesh.material.side=DoubleSide
+for(const cut of parliamentCuts){
+  const {name,pos,length,steps,top,floor}=cut
+  const mesh=scene.getObjectByName('Parliament Station '+name)
+  mesh.material.side=DoubleSide
+  const flights=['Bourke','Collins'].includes(name)?2:3
+  assert.equal(steps.filter(s=>s.depth>1).length,flights,name+' landings')
+  assert.ok(Math.abs(top-floor-(flights===2?3.3:3.96))<.001)
+  for(const step of steps){
+    const [x,z]=pos(step.start+step.depth/2)
+    const y=step.floor-19.2
+    assert.ok(Math.abs(rise(x,z)-step.floor)<.001,name+' movement floor')
+    probe.ray.origin.set(x,50,z)
+    assert.ok(probe.intersectObjects(layers,false).every(hit=>hit.point.y<y-.02),name+' pavement over stair '+[x,z])
+    const hit=probe.intersectObject(mesh)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-y)<.025,name+' rendered tread '+[x,z,hit?.point.y,y])
+  }
+  if(name==='Macarthur')for(let i=1;i<=7;i++){
+    const [x,z]=pos(-i)
+    probe.ray.origin.set(x,50,z)
+    const path=probe.intersectObject(mesh)[0]
+    assert.ok(path&&Math.abs(path.point.y-rise(x,z)+19.2-.083)<.005,'Macarthur approach '+i)
+  }
+  const route=[pos(name==='Macarthur'?-9:-1.6),pos(length-1.1)]
+  for(const path of [route,route.slice().reverse()])
+    followPath(path,rise(...path[0])-19.2,rise(...path.at(-1))-19.2)
+}
+assert.ok(at(-433.35,rise(-433.35,-1015.2)-9,-1015.2).some(s=>s.grip),'lift roof')
+console.log('Parliament Station five stair returns, excavations, treads and lift roof checked')
 for(const [name,x,z,h] of [['Rodda Lane',-723,-348,.014],['West End Lane',-736,821,.014],
   ['Treasury Place',33,-1095,.035],['Albert Street',-468,-1022,.035]]){
   probe.ray.origin.set(x,50,z)
