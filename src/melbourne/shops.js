@@ -271,6 +271,8 @@ function run(ctx,geo,[name,x,z,u,v,kind],index){
   const n=Math.max(2,Math.round(length/(art||kind==='frames'?5.2:6.9))),step=length/n
   for(const s of sides)for(let i=0;i<n;i++){
     const d=step*(i+.5),id=i+17*index+(s===1?4:0)
+    // The museum has its own recessed entrance and display boards.
+    if(name==='Cohen Place'&&s===-1&&x+d-step/2< -408)continue
     // Sample both ends and the middle of each bay. An open cross lane
     // must stay open even if a long façade is present on either side.
     const samples=[-.46,-.23,0,.23,.46].map(k=>wall(d+k*step,s,2))

@@ -74,6 +74,7 @@ export const places=[
   ['Hosier Lane',163,-474,'area',3],
   ['Centre Place',82,-172,'area',3],
   ['Rutledge Lane',168,-455,'area',3],
+  ['Chinese Museum',-412.76,-699.41,'sight',2],
   ['Facing Heaven Archway',-363,-684.5,'sight',2],
   ['Chinatown',-350,-441,'area',1],
   ['Elizabeth Street',-394,-64,'area',2],

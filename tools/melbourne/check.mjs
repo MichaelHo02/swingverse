@@ -296,7 +296,7 @@ const landings=[
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
   [31,-325,9.76],[31,-363.5,59.5],
   [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
-  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15]
+  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -906,10 +906,28 @@ for(const [x,z,yaw] of gates){
   for(let i=1;i<=55&&!motor.action.anchor;i++)motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},yaw)
   assert.ok(motor.action.anchor,'swing approach at '+[x,z])
 }
+const cohen=[[-355,-684.5],[-365,-684.5],[-415.9,-684.5],[-416.1,-688.25]]
+for(const route of [cohen,cohen.slice().reverse()])
+  followPath(route,rise(...route[0])-19.2,rise(...route.at(-1))-19.2)
+for(const [x,z] of [[-418.08,-686.83],[-414.12,-686.83],[-358.73,-690.47],[-358.73,-682.85]])
+  assert.ok(at(x,rise(x,z)-18.66,z).some(s=>s.d===1.02),'guardian '+[x,z])
+assert.ok(at(-416.1,rise(-416.1,-689.32)-18.64,-689.32).length,'warehouse doors')
+const signs=scene.getObjectByName('Chinese Museum guardians and signs')
+ctx.camera.position.set(-416,-6,-684)
+ctx.advance(0)
+assert.ok(signs.visible,'museum entrance detail')
+motor.reset([-396,0,-683])
+motor.velocity.set(-18,0,-5)
+for(let i=1;i<=50&&!motor.action.anchor;i++)
+  motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},1.28)
+assert.ok(motor.action.mode==='swing'&&motor.action.anchor,'Cohen Place swing')
+assert.ok(at(-416.1,7,-687.75).some(s=>s.grip),'museum upper brickwork grip')
+console.log('Museum threshold return, four guardians, detail culling and Cohen Place swing checked')
 const shops=scene.children.filter(m=>m.name.endsWith(' shopfronts'))
 assert.equal(shops.length,lanes.length)
 ctx.camera={position:spawn}
 ctx.advance(0)
+assert.ok(!signs.visible,'distant museum detail')
 assert.ok(shops.every(m=>!m.visible),'distant lane decorations')
 const fronts=scene.children.filter(m=>m.name==='Grid storefronts')
 assert.ok(fronts.length>10&&fronts.every(m=>!m.visible),'hide street detail at launch')
