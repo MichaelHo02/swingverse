@@ -139,6 +139,14 @@ The La Trobe and Swanston street corner uses the open space between the 2023 sur
 
 Both street approaches lead to surface barriers. The underground interchange, over-station development and Franklin Street entrance are omitted. Franklin Street lies beyond the current northern gameplay boundary. Checks cover the lane, both approaches, a swing from Swanston and the roof landing.
 
+## State Library Victoria forecourt and La Trobe Reading Room
+
+The [library's sculpture history](https://guides.slv.vic.gov.au/slvhistory/statuesmurals) records the 2.97 m figure of Sir Redmond Barry and its 2.58 m pedestal. The three static bronze studies use the approach in Manhattan's Madison Square. Their positions, the mounted figures, the trees and diagonal walks are approximations.
+
+The [dome history](https://guides.slv.vic.gov.au/slvhistory/dome) describes a 114 ft span, first-floor reading room and four galleries. The [reading room](https://www.slv.vic.gov.au/visit/our-magnificent-spaces/la-trobe-reading-room) has radiating desks and green glass lamps. The model keeps the existing roof height and opens the octagonal shell around a 34.75 m internal span. A simplified straight stair connects the portico to the reading floor. The model has fewer seats, a stylised skylight and closed galleries, side rooms and lifts. The furniture and inner lining use the same distance culling as the arcades.
+
+The movement checks walk both diagonal paths, cross the plaza and take the stairs to the central desk and back. They also check the desk and monument collisions, roof landing and interior visibility.
+
 ## Map fidelity goal
 
 Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
@@ -153,6 +161,6 @@ Make the playable map recognisable from street level, in a swing and on the atla
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station interiors and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Lift lobbies, fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
-| Northern CBD | State Library, State Library Station, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Franklin Street beyond the boundary, forecourt sculpture, finer dome details and shopfronts |
+| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Franklin Street beyond the boundary, gallery access, Queen’s Hall and shopfronts |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto start, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and tram approaches |

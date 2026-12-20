@@ -160,7 +160,16 @@ console.log('Arts Precinct roofs, gallery entrance, spire and St Kilda Road chec
 assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
 assert.equal(land(-634,-320),'ground','library forecourt')
 assert.equal(at(-634,-18.8,-320).length,0)
-console.log('Northern landmarks and library approach checked')
+motor.reset([-634.5,-19.18,-318])
+for(let j=1;j<=720&&motor.position.z> -397;j++)motor.step(j/60,1/60,{y:1},0)
+assert.ok(motor.position.z<=-397,'library ascent '+motor.position.toArray())
+assert.ok(Math.abs(motor.position.y+19.2-8.7)<.08,'reading room floor')
+assert.ok(at(-634.5,-10,-402).length,'central desk')
+assert.ok(at(-630.86,-10,-393.22).length,'radial desk')
+for(let j=1;j<=720&&motor.position.z< -319;j++)motor.step(12+j/60,1/60,{y:1},Math.PI)
+assert.ok(motor.position.z>=-319,'library exit '+motor.position.toArray())
+assert.equal(motor.action.mode,'ground')
+console.log('Northern landmarks and reading room round trip checked')
 
 assert.ok(ctx.edges.some(([axis,n])=>axis==='z'&&n<=-1120))
 for(let x=-430;x<220;x++)assert.equal(at(x,-18.8,-992).length,0,'Spring St '+x)
@@ -261,7 +270,13 @@ console.log('Western commuter clearance, mesh alignment and roof rides checked')
 assert.ok(at(170,-18.9,-273.7).length)
 assert.ok(at(258.3,-18.9,-330).length)
 assert.ok(at(-725,-18.9,-259).length,'State Library gate')
+for(const x of [-645.3,-623.7])assert.ok(at(x,-18.8,-324).length,'mounted bronze')
+assert.ok(at(-634.5,-18.8,-313.8).length,'Barry monument')
 const mallPaths=[
+  ['Library north lawn',-675.5,-313,-649.5,-341],
+  ['Library south lawn',-593.5,-313,-619.5,-341],
+  ['Library plaza',-674,-317,-594,-317],
+  ['Library approach',-638,-307,-638,-327],
   ['La Trobe colonnade',-711,-280,-711,-202],
   ['Literature Lane',-709,-204,-742,-204],
   ['Library station Swanston',-725,-286,-725,-262],
@@ -349,9 +364,9 @@ for(const [x,z,height] of [[-181,-131,10.25],[-45,-132,10.25],[-63,-132,12.8],[-
 ctx.camera={position:spawn}
 ctx.advance(0)
 const interiors=scene.children.filter(m=>m.name.endsWith(' interior'))
-assert.equal(interiors.length,5)
+assert.equal(interiors.length,6)
 assert.ok(interiors.every(m=>!m.visible))
-for(const [name,x,z] of [['Royal Arcade',-173,-131],['Block Arcade',-63,-132],['The Capitol',-69,-240],['Nicholas Building',135,-263],['Young & Jackson',208.5,-267]]){
+for(const [name,x,z] of [['Royal Arcade',-173,-131],['Block Arcade',-63,-132],['The Capitol',-69,-240],['Nicholas Building',135,-263],['Young & Jackson',208.5,-267],['State Library Victoria',-634.5,-400]]){
   ctx.camera.position=new Vector3(x,-17,z)
   ctx.advance(0)
   assert.ok(scene.getObjectByName(name+' interior').visible)

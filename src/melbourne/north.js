@@ -1,3 +1,5 @@
+import {forecourt} from './forecourt.js'
+import {readingRoom} from './readingRoom.js'
 // Swanston Street, either side of the pedestrian crossing at the library.
 // The octagon, cone and frontages are in the same local survey frame.
 import {rect,ngon,edges,bands,outline} from '../island/landmarks/kit.js'
@@ -10,7 +12,7 @@ const glass={kind:'glass',color:0x31566e},light={kind:'light',color:0xffdda8}
 const brick={kind:'brick',color:0x9e4836}
 const tau=Math.PI*2
 
-function library(b,block,solid){
+function library(b,block,solid,low,interior){
   const x=-634.5,z=-402
   block(x,10,-462,92,20,60,stone)
   block(x,11.9,-502,93,23.8,20,stone)
@@ -18,11 +20,9 @@ function library(b,block,solid){
     block(x+s*36,10.65,z,20,21.3,64,stone)
     block(x+s*34,7.6,-358,21,15.2,24,stone)
   }
-  block(x,7.6,-361,48,15.2,24,stone)
+  readingRoom(b,block,solid,low,interior)
   // Octagonal La Trobe Reading Room, with stepped glazing and lantern.
   const oct=ngon(x,z,27.05,8,Math.PI/8)
-  b.rod([x,0,z],[x,29.5,z],27.05,stone,8)
-  solid(x,14.75,z,50,29.5,50,0,25)
   bands(b,oct,[21,22,28.8,29.5],cream,{d:.54,h:.5})
   edges(b,oct,(b,len)=>{
     for(let j=-3;j<=3;j++)inset(b,j*len/7,25.5,.14,1.96,4.8,glass)
@@ -42,12 +42,14 @@ function library(b,block,solid){
     solid(x,(lo+hi)/2,z,1.9*u,hi-lo,1.9*u,0,u*.95)
   }
   b.rod([x,43.45,z],[x,43.65,z],4.25,zinc,8)
+  forecourt(b,solid,x)
   // Swanston portico and the two lawns either side of the steps.
   b.push(x,0,0)
   for(const s of [-1,1]){
-    b.box(s*28,.035,-327,32,.06,31,{kind:'leaf',color:0x52763c})
-    b.box(s*28,.08,-327,3.4,.05,31,stone,s*.77)
+    b.box(s*28,.082,-327,32,.09,31,{kind:'leaf',color:0x52763c})
+    b.box(s*28,.146,-327,3.4,.05,40,stone,s*.77)
     for(const u of [s*15,s*40]){
+      solid(x+u,2.3,-326,.19,4.6,.19)
       b.rod([u,0,-326],[u,4.6,-326],.092,iron,7)
       for(const side of [-1,1]){
         b.rod([u,3.9,-326],[u+side*.61,4.53,-326],.06,iron,6)
@@ -64,11 +66,12 @@ function library(b,block,solid){
     for(const y of [2.5,14.2,15.2])b.box(s*29,y,-345.7,33,.5,.8,cream)
     for(let i=0;i<5;i++){
       const u=s*(16+i*6)
+      solid(x+u,.47,-310.9,4.5,.94,.9)
       b.box(u,.42,-310.9,4.5,.84,.9,stone)
       b.box(u,.87,-310.9,4.64,.15,1,cream)
     }
   }
-  for(let i=-1;i<=1;i++){
+  for(const i of [-1,1]){
     inset(b,6*i,6,-348.88,3.9,7,iron)
     b.box(6*i,10,-348.65,4.6,.52,.66,cream)
   }
