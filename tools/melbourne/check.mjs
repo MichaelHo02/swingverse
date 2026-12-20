@@ -1108,6 +1108,21 @@ for(const u of [-1.65,0,1.35]){
 for(const path of [[[-676,-308],[-655,-308]],[[-655,-308],[-676,-308]]])
   followPath(path,elevation(...path[0])-19.2,elevation(...path[1])-19.2)
 console.log('Architectural Fragment sloped cornice and library pavement checked')
+const roof80=scene.getObjectByName('80 Collins')
+const ground80=elevation(-18,-720)-19.2
+for(const [x,z,h] of [[-48,-720,189.1],[-30,-721,167],[-91,-718,183.6],[-82,-720,180.1],[-94,-728,175.7],[-72,-719,171.9],[-69,-704,10.2],[-29,-705,17],[-30,-718,13.8],[-31,-730,12.7]]){
+  const y=ground80+h
+  probe.ray.origin.set(x,y+2,z)
+  const hit=probe.intersectObject(roof80)[0]
+  assert.ok(hit&&Math.abs(hit.point.y-y)<.04,'80 Collins roof '+[x,z,h])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'80 Collins grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'80 Collins landing '+motor.position.toArray())
+}
+assert.equal(at(-29,ground80+27,-705).length,0)
+assert.ok(at(-29,ground80+29.5,-705).some(s=>s.grip))
+console.log('80 Collins lantern clearance, octagon and all ten roof levels checked')
 const placeRoof=scene.getObjectByName('Collins Place')
 const placeGround=elevation(11,-837)-19.2
 for(const [x,z,h] of [[45,-870,184.5],[27,-870,180.5],[36,-801,160.5],[20,-801,157],[78,-846,23.5],[21,-836,12.5]]){

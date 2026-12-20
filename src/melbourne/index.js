@@ -1,3 +1,4 @@
+import {collins80,strip80,datum80,soffit80} from './collins80.js'
 import {collinsPlace,placeStrip,placeDatum} from './collinsPlace.js'
 import {collins101,datum101,strip101} from './collins101.js'
 import {collins120,datum120,strip120} from './collins120.js'
@@ -84,6 +85,10 @@ function neighbours(rows){
 }
 
 function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
+  if(h===167&&strip80(x,z,h)){
+    ctx.solid(x,street+datum80+(h+soffit80)/2,z,w,h-soffit80,d,{yaw})
+    return
+  }
   if(h===169.6&&sapphireStrip(x,z,h)){
     ctx.solid(x,street+sapphireDatum+(h+skyBase)/2,z,w,h-skyBase,d,{yaw})
     return
@@ -127,6 +132,7 @@ function landmarkDatum(x,z,h){
   if(sapphireStrip(x,z,h))return sapphireDatum
   if(abodeStrip(x,z,h))return abodeDatum
   if(squareStrip(x,z,h))return squareDatum
+  if(strip80(x,z,h))return datum80
   if(placeStrip(x,z,h))return placeDatum
   if(strip120(x,z,h))return datum120
   if(strip101(x,z,h))return datum101
@@ -260,6 +266,7 @@ export async function city(ctx,progress){
   collins101(ctx)
   collins120(ctx)
   collinsPlace(ctx)
+  collins80(ctx)
   melbourneSquare(ctx)
   abode(ctx)
   sapphire(ctx)
