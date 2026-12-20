@@ -1952,6 +1952,27 @@ for(const {name,dial} of precinct){
     })
   }
 }
+{
+  const pair=[-1,1].map(s=>scene.getObjectByName('Gaunt hammer '+s))
+  ctx.advance(0)
+  const epoch=Math.round(scene.getObjectByName('Central watch hour').rotation.z*43200/(2*Math.PI))
+  const noon=Math.ceil((epoch+1)/43200)*43200-epoch
+  ctx.camera.position.set(1000,1000,1000)
+  ctx.advance(noon)
+  assert.ok(pair.every(m=>!m.visible))
+  ctx.camera.position.copy(pair[0].position)
+  for(const [delay,count] of [[0,12],[3600,1],[7200,2]]){
+    for(let i=0;i<=count;i++){
+      ctx.advance(noon+delay+1.5*i+.6)
+      pair.forEach((m,k)=>{
+        const target=i<count&&i%2===k?(k?-1:1)*.23:0
+        assert.ok(m.visible&&Math.abs(m.rotation.z-target)<1e-6,'Gaunt strike '+[delay,i,k])
+      })
+      ctx.advance(noon+delay+1.5*i+1.45)
+      assert.ok(pair.every(m=>m.rotation.z===0))
+    }
+  }
+}
 console.log('Thirteen civic clock faces synchronised with Central, near and far visibility checked')
 console.log('Royal and Block arcade passages, Block Place, vaults, dome and interior culling checked')
 motor.reset([-43.5,-10,-313])

@@ -1,3 +1,4 @@
+import {Batch} from '../world/batch.js'
 // Council Road Segment centre lines, straightened between entrances.
 // Local +X runs along each gallery. Keep the shop walls, glazed roofs and
 // upper floors separate so the street solver can see through the arcade.
@@ -144,22 +145,60 @@ function front(b,x,z,yaw,w,h,name,half,offset=0){
 // Gaunt's clock and the two carved bell strikers over Little Collins.
 function gaunt(b){
   b.push(-128.1,0,-131,-turn)
-  ring(b,0,7,.22,1.71,1.58,gold)
+  ring(b,0,7,.22,1.36,1.23,gold)
   for(const s of both){
-    const u=s*2.23
+    const u=s*1.88
+    // Bells hang outboard of the guards, inside the gallery walls.
+    const q=s*2.72
+    b.rod([q,7.82,.18],[q,7.82,.93],.045,iron,8)
+    b.rod([q,7.82,.93],[q,7.59,.93],.035,iron,8)
+    b.rod([q,7.24,.93],[q,7.33,.93],.23,brass,12,.16)
+    b.rod([q,7.33,.93],[q,7.58,.93],.16,brass,12,.11)
+    b.sphere(q,7.58,.93,.11,.07,.11,gold,8,5)
+    b.sphere(q,7.22,.93,.05,.07,.05,iron,8,5)
     b.box(u,5.38,.34,1.04,.2,.85,cream)
     for(const t of both){
       b.rod([u+t*.21,5.47,.43],[u+t*.13,6.28,.41],.105,oak,7,.14)
-      b.rod([u+t*.28,7.01,.45],[u+t*.42,6.55,.62],.094,oak,7)
+      b.rod([u+t*.28,7.01,.45],[u+t*.31,6.63,.68],.103,oak,8)
     }
     b.rod([u,6.1,.42],[u,6.56,.42],.42,red,8,.23)
     b.rod([u,6.55,.42],[u,7.13,.42],.23,oak,8,.38)
     b.sphere(u,7.36,.44,.21,.27,.22,oak,8,5)
     b.rod([u,7.5,.44],[u,7.84,.44],.28,gold,8,.04)
-    b.rod([u,6.39,.65],[u-s*.54,7.5,.82],.048,brass,6)
-    b.box(u-s*.54,7.5,.82,.46,.23,.25,iron)
+    b.rod([u,6.46,.42],[u,6.54,.42],.28,gold,10)
+    b.rod([u,7.03,.55],[u,7.34,.53],.065,cream,8,.17)
+    b.rod([u-s*.31,6.63,.68],[u-s*.27,6.46,.89],.09,oak,7)
+    b.rod([u-s*.27,6.34,.9],[u-s*.27,6.34,.99],.34,iron,12)
+    b.rod([u-s*.27,6.34,1],[u-s*.27,6.34,1.06],.14,gold,10)
   }
   b.pop()
+}
+
+// The two figures share the dial epoch. Derive each swing directly
+// from time so entering the arcade mid-strike needs no event replay.
+function strikers(ctx,level,start){
+  for(const s of both){
+    const arm=new Batch()
+    arm.rod([0,0,0],[-.14*s,.13,.25],.095,oak,8)
+    arm.sphere(-.14*s,.13,.25,.115,.115,.115,oak,8,5)
+    arm.rod([-.2*s,-.1,.25],[0,.73,.25],.048,brass,8)
+    arm.box(0,.73,.25,.29,.22,.25,iron)
+    for(const t of both)arm.box(t*.1,.73,.25,.033,.24,.27,gold)
+    const mesh=arm.build(ctx,{name:'Gaunt hammer '+s,dynamic:true})
+    mesh.position.set(-128.78,level+6.63,-131+s*2.19)
+    mesh.rotation.order='YXZ'
+    mesh.rotation.y=-turn
+    ctx.tick(t=>{
+      mesh.visible=!ctx.camera||ctx.camera.position.distanceToSquared(mesh.position)<75*75
+      if(!mesh.visible)return
+      const seconds=start+t,hour=Math.floor(seconds/3600)
+      const elapsed=seconds-hour*3600,index=Math.floor(elapsed/1.5)
+      const active=index<(hour%12||12)&&s===(index%2?1:-1)
+      const phase=elapsed-index*1.5
+      const swing=phase<.6?phase/.6:(1.4-phase)/.8
+      mesh.rotation.z=active&&swing>0?-s*.115*(1-Math.cos(Math.PI*swing)):0
+    })
+  }
 }
 
 function royal(b,block,solid,low,interior){
@@ -252,8 +291,8 @@ function blockArcade(b,block,solid,low,interior){
 }
 
 export const arcades=[
-  {name:'Royal Arcade',at:[-173,-131],build:royal,
-    dial:[-128.1,7,-131,1.58,[null,null,null,.14]],
+  {name:'Royal Arcade',at:[-173,-131],build:royal,animate:strikers,
+    dial:[-128.1,7,-131,1.23,[null,null,null,.14]],
     contains:(x,z)=>x> -218&&x< -121&&z> -141&&z< -120||
       x> -177.5&&x< -168&&z>=-120&&z< -79,
     mirror:[[-169,-131,96,20,12,0],[-173,-100,9,40,12,0]]},

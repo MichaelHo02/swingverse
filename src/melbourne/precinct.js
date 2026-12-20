@@ -71,9 +71,9 @@ export const precinct=[
 export function precinctLandmarks(ctx){
   waterWall(ctx)
   galleryWaterwall(ctx)
-  const start=melbourneTime()
+  const start=ctx.clockStart??melbourneTime()
   centralWatch(ctx,start)
-  for(const {name,build,at,entry=at,dial} of precinct){
+  for(const {name,build,at,entry=at,dial,animate} of precinct){
     const level=STREET+ctx.elevation(...entry)
     const b=new Batch()
     b.push(0,level,0)
@@ -99,6 +99,7 @@ export function precinctLandmarks(ctx){
       })
     }
     build(b,block,solid,ctx.low,interior)
+    animate?.(ctx,level,start)
     if(dial)towerClock(ctx,b,name,level,start,...dial)
     b.pop()
     b.build(ctx,{name})

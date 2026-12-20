@@ -22,6 +22,7 @@ export async function paintedStage(city){
   const [sky,east]=await Promise.all(['sundown','east'].map(painting))
   const ctx=makeStage(renderer,{sky,art:{east},low:false})
   ctx.resize(innerWidth,innerHeight)
+  ctx.clockStart=11*3600+3590
   await city(ctx,()=>{})
   const shade=canyon(ctx.towers??ctx.shapes,ctx.canyon)
   const still=new Vector3()

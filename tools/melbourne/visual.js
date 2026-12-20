@@ -139,6 +139,9 @@ const views={
   walkRear:[-115.5,-16.6,-179,-122,-15.4,-174],
   gpoDial:[-246,13,-72,-252,12.2,-82],
   gpoQuarter:[-246,13,-72,-252,12.2,-82,912],
+  gauntRest:[-134.3,-14.6,-130.3,-128,-12.2,-131,9,43],
+  gauntLeft:[-134.3,-14.6,-130.3,-128,-12.2,-131,10.6,43],
+  gauntRight:[-134.3,-14.6,-130.3,-128,-12.2,-131,12.1,43],
   gauntDial:[-135,-14,-129.6,-128,-12.2,-131],
   hallDial:[-8,5,-318,-20,4.65,-320],
   stationDial:[239,6,-62,252,5.2,-66],
@@ -202,6 +205,7 @@ async function simpleStage(){
   const ticks=[],shapes=[]
   const ctx={scene,camera,shapes,low:true,u:{},material:()=>surface,
     tick(fn){ticks.push(fn)},solid:collectSolids(shapes),step(){},finish(){}}
+  ctx.clockStart=11*3600+3590
   await city(ctx,()=>{})
   scene.traverse(obj=>{
     if(obj.isMesh)obj.material=obj.geometry.attributes.color?surface:water
