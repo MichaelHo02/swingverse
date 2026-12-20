@@ -12,16 +12,17 @@ export const crossings=junctions
 export const avenues=[-696,-464,-232,0,232]
 
 // Rotate each street into its own frame so the grid shares the same markings.
-function avenue(b,half,intersections,tracks,level){
-  b.box(0,level,0,19,.02,2*half,road)
+function avenue(b,half,intersections,tracks,level,start=-half,trackStart=start,trackEnd=half){
+  b.box(0,level,(half+start)/2,19,.02,half-start,road)
   for(const side of [-1,1]){
-    b.box(side*12.1,level+.02,0,5,.045,2*half,stone)
-    b.box(side*9.55,level+.05,0,.22,.08,2*half,stripe)
-    if(tracks)for(const x of [1.2,2.6])b.box(side*x,level+.09,0,.13,.04,2*half,rail)
-    for(let z=-half+4;z<half;z+=9){
+    b.box(side*12.1,level+.02,(half+start)/2,5,.045,half-start,stone)
+    b.box(side*9.55,level+.05,(half+start)/2,.22,.08,half-start,stripe)
+    if(tracks)for(const x of [1.2,2.6])b.box(side*x,level+.09,(trackStart+trackEnd)/2,.13,.04,trackEnd-trackStart,rail)
+    for(let z=start+4;z<half;z+=9){
       if(intersections.every(v=>Math.abs(v-z)>21))b.box(4.1*side,level+.04,z,.14,.02,4,stripe)
     }
     for(const z of intersections){
+      if(z+side*19<start)continue
       for(let i=-8;i<=8;i+=2)b.box(i,level+.065,z+side*16,.94,.02,3.5,stripe)
       b.box(side*6.5,level+.055,z+side*19,5.3,.02,.28,stripe)
     }
@@ -77,18 +78,24 @@ export function streets(ctx,street){
   b.pop()
   for(const z of crossings){
     b.push(-235,street,z,Math.PI/2)
-    avenue(b,545,avenues.map(x=>x+235),[-296,-64,864].includes(z),.018)
+    avenue(b,545,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018)
     b.pop()
   }
   for(const x of avenues){
     b.push(x,street,0)
-    avenue(b,1020,crossings,x!==-464,.115)
+    avenue(b,1020,crossings,x!==-464,.115,-982,-965,x===-232?838:1020)
     b.pop()
   }
   for(const [line] of lines){
     b.push(line,street,0)
+    for(const z of line===-232?[-939,811]:[-939]){
+      const sign=z<0?1:-1
+      for(const d of [-.7,.7])b.rod([-1.9*sign+d,.205,z],[1.9*sign+d,.205,z+36*sign],.08,rail,5)
+      stop(b,z,-sign)
+    }
     for(const z of stops)for(const s of [-1,1])stop(b,z-s*57,s)
-    for(let z=-920;z<920;z+=46){
+    const end=line===-232?838:1020
+    for(let z=-920;z<end;z+=46){
       if(crossings.some(v=>Math.abs(v-z)<15))continue
       for(const x of [-9.7,9.7]){
         b.rod([x,0,z],[x,8,z],.125,iron,6,.075)
@@ -97,7 +104,7 @@ export function streets(ctx,street){
       }
       b.box(0,7,z,19.4,.045,.045,iron)
     }
-    for(const x of [-1.9,1.9])b.box(x,6.96,0,.05,.05,1930,iron)
+    for(const x of [-1.9,1.9])b.box(x,6.96,(end-965)/2,.05,.05,end+965,iron)
     b.pop()
   }
   lanes(ctx,avenues,crossings)

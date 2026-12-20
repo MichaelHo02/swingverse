@@ -45,7 +45,7 @@ export const lines=[
 // the same green window, allowing room for both ends to clear the junction.
 // A platform on each side sits upstream of the crossing on its own track.
 export const stops=junctions.slice(1,-1)
-const cycle=300
+const cycle=600
 function schedule(x,side){
   const route=side>0?junctions:junctions.slice().reverse()
   const keys=[]
@@ -56,16 +56,21 @@ function schedule(x,side){
     }
     keys.push([time,z,12*side])
   }
-  keys.unshift([keys[0][0]-15,route[0]-185*side,12*side])
-  keys.push([keys.at(-1)[0]+15,route.at(-1)+185*side,12*side])
-  // Keep the turnaround outside the playable map. Hold the last point
-  // until the timetable repeats, even where the green offsets differ.
+  // Reverse short of Spring Street. Only the western terminus is off-map.
+  if(side>0)keys[0]=[keys[0][0]+4,-939,0]
+  else keys[keys.length-1]=[keys.at(-1)[0]-4,-939,0]
+  if(x===-232){
+    // Bourke ends at Southern Cross station, before Spencer Street.
+    if(side<0)keys[0]=[keys[0][0]+4,811,0]
+    else keys[keys.length-1]=[keys.at(-1)[0]-4,811,0]
+  }else if(side<0)keys.unshift([keys[0][0]-15,route[0]-185*side,12*side])
+  else keys.push([keys.at(-1)[0]+15,route.at(-1)+185*side,12*side])
   return t=>{
-    const time=((t-keys[0][0])%cycle+cycle)%cycle+keys[0][0]
+    if(t<keys[0][0])return keys[0][1]
     for(let i=1;i<keys.length;i++){
       const [a,p,v]=keys[i-1],[b,q,w]=keys[i]
-      if(time>=b)continue
-      const u=(time-a)/(b-a)
+      if(t>=b)continue
+      const u=(t-a)/(b-a)
       return p+(q-p)*u*u*(3-2*u)+(b-a)*u*(1-u)*(v*(1-u)-w*u)
     }
     return keys.at(-1)[1]
@@ -74,22 +79,34 @@ function schedule(x,side){
 
 export function trams(ctx,street){
   const fleet=[]
-  for(const [x,name,count] of lines)for(const side of [-1,1]){
-    const position=schedule(x,side)
-    for(let i=0;i<count;i++){
+  for(const [x,name,count] of lines){
+    const inbound=schedule(x,-1),outbound=schedule(x,1)
+    for(let i=0;i<count*2;i++){
       const mesh=car(ctx,name+' Street tram')
       const offset=30*(Math.floor(i*10/count)+lines.findIndex(line=>line[0]===x))
-      const at=t=>position(t+offset)
-      mesh.position.set(x+side*1.9,street+.25,at(0))
+      const at=t=>{
+        const time=((t+offset+5)%cycle+cycle)%cycle-5
+        const eastbound=time<270
+        const z=eastbound?inbound(time):outbound(time-270)
+        // Cross to the opposite track while rolling out of a terminus.
+        const distance=eastbound?(x===-232?811-z:100):z+939
+        const u=Math.min(1,Math.max(0,distance/36))
+        return [x+(eastbound?-1:1)*1.9*(2*u*u*(3-2*u)-1),z]
+      }
+      const [a,z]=at(0)
+      mesh.position.set(a,street+.25,z)
       fleet.push({mesh,at})
     }
   }
   ctx.tick(t=>{
-    for(const {mesh,at} of fleet)mesh.position.z=at(t)
+    for(const {mesh,at} of fleet){
+      const [x,z]=at(t)
+      mesh.position.x=x
+      mesh.position.z=z
+    }
   })
-  // Stable slots, with each end of the loop beyond the playable track.
-  ctx.movers=t=>fleet.map(({mesh,at})=>({
-    x:mesh.position.x,y:street+1.97,z:at(t),w:2.65,h:3.13,d:26.9,
-    tag:'tram',grip:true,roof:true
-  }))
+  ctx.movers=t=>fleet.map(({at})=>{
+    const [x,z]=at(t)
+    return {x,y:street+1.97,z,w:2.65,h:3.13,d:26.9,tag:'tram',grip:true,roof:true}
+  })
 }

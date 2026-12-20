@@ -58,6 +58,17 @@ The [Melbourne Skydeck guide](https://media.journeybeyond.com.au/wp-content/uplo
 
 `north.js` models the [State Library reading room](https://www.slv.vic.gov.au/visit/our-magnificent-spaces/la-trobe-reading-room), [Melbourne Central](https://www.melbournecentral.com.au/centre-info/our-heritage) and [RMIT Storey Hall](https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/storey-hall-thirty-years). These references inform exterior geometry only. Roof and wall collisions use simplified volumes.
 
+## Spring Street and Treasury Gardens
+
+The eastern boundary extends to z = −1120 to include the Spring Street frontages and the roofs behind the parliamentary colonnade. The building and street tree exports include a margin to −1150. Gardens use projected council footways and park trees. Fine stonework, metalwork, flags, roof profiles and stair counts are interpretations. The roof and stair checks in `check.mjs` use the game motor.
+
+- [Parliament House](https://www.parliament.vic.gov.au/visit/architecture-tour/) uses survey structure 812895 for the wings and forecourt, with stepped approaches, lamp standards and a recessed colonnade.
+- [Old Treasury Building](https://www.oldtreasurybuilding.org.au/about-us/history-old-treasury/) uses structure 818568 for the long sandstone façade facing Collins Street. The entrance steps lead to a closed façade.
+- [Princess Theatre](https://vhd-dr.heritage.vic.gov.au/places/805/download-report#page=2) uses structure 809046 for the auditorium and street frontage with three crest-topped mansards.
+- [Hotel Windsor](https://vhdstaging.heritagecouncil.vic.gov.au/places/804/download-report#page=2) uses structure 811750 for the arcades, entrance and twin towers.
+
+The Spring Street grid is straightened. Two pieces of a small structure near Little Bourke Street are shifted ten metres onto the pavement to clear traffic. The tram network is illustrative. Vehicles reverse before Spring Street and the Bourke Street service also reverses before Southern Cross. The rolling crossovers, stops and 600-second cycle are for gameplay. The tests sample both vehicle fleets and tram positions every quarter second.
+
 ## Map fidelity goal
 
 Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
@@ -69,5 +80,5 @@ Make the playable map recognisable from street level, in a swing and on the atla
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, gardens and Birrarung Marr | Waterwall motion, sculpture, rail approaches and paths at different elevations |
 | Central grid | Council lanes and building massing, street signs, trams and crowds | Arcades, individual shopfronts, laneway art and street gradients |
 | Northern CBD | State Library, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Forecourt sculpture, finer dome details and shopfronts |
-| Eastern CBD | Survey buildings and street grid | Parliament, Princess Theatre and Treasury precinct |
+| Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto start and rail crossings | Southern Cross roof, viaducts and western skyline |

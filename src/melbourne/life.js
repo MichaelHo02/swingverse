@@ -51,9 +51,9 @@ export function traffic(low){
   }
   for(const x of avenues){
     if(x===-232)continue // Bourke Street Mall is for people and trams.
-    add([-1025,...crossings.slice(1,-1),x===-464?864:1030].map(z=>[x,z]),x===-464?6:7.84,x===0||x===232)
+    add([-967,...crossings.slice(1,-1),x===-464?864:1030].map(z=>[x,z]),x===-464?6:7.84,x===0||x===232)
   }
-  for(const z of crossings.slice(1,-1)){
+  for(const z of crossings.slice(0,-1)){
     if(z===-296)continue // Swanston Street
     add([-669,...avenues.slice(1,-1),205].map(x=>[x,z]),5.8)
   }
@@ -105,7 +105,7 @@ export function walks(low,shapes){
       const u=x+12*s
       add(u,crossings[j-1]+19,u,crossings[j]-19,x===0||x===-232?6:14)
     }
-    for(const z of crossings.slice(1))for(let i=1;i<avenues.length;i++){
+    for(const z of crossings)for(let i=1;i<avenues.length;i++){
       add(avenues[i-1]+19,z+12*s,avenues[i]-19,z+12*s,z===-296?6:15)
     }
   }
@@ -114,6 +114,7 @@ export function walks(low,shapes){
   }
   add(736,-269,896,-269,6)
   add(563,-259,624,-259,7)
+  add(-274,-1006,-186,-1006,7)
   // State Library forecourt inside the Swanston pavement.
   add(-679,-317,-590,-317,6)
   // From the station crossing to the square, stage and atrium.

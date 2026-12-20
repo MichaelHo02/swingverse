@@ -1,3 +1,4 @@
+import {east} from './east.js'
 import {north} from './north.js'
 // As in island/landmarks, suppress the survey massing only where a custom
 // model replaces it. Share projected centres with the atlas and the mirror.
@@ -21,7 +22,8 @@ export const precinct=[
     contains:(x,z)=>x>=247&&x<398&&z>=-524&&z<=-311,
     mirror:[[281,-399,57,37,23,0],[318,-476,135,49,24,-.16],[360,-343,36,27,15,0]]},
   ...arts,
-  ...north
+  ...north,
+  ...east
 ]
 export function precinctLandmarks(ctx){
   for(const {name,build} of precinct){

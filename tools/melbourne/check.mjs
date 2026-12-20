@@ -65,9 +65,9 @@ console.log({meshes:scene.children.length,solids:shapes.length,grips,checkpoints
 
 function checkRoute(x,z){
   assert.ok(Number.isFinite(x+z))
-  // Car and tram loops turn beyond the map edges. Check fixed obstacles
-  // everywhere and moving conflicts throughout the playable area.
-  const hits=at(x,-18.9,z).filter(s=>!s.dynamic||Math.abs(z)<=990)
+  // Check fixed obstacles along the entire route
+  // and moving conflicts throughout the playable area.
+  const hits=at(x,-18.9,z).filter(s=>!s.dynamic||z>=-1120&&z<=990)
   assert.equal(hits.length,0,'blocked route at '+[x,z])
   if(ctx.waterAt(x,z))assert.ok(at(x,-19.5,z).some(s=>s.tag==='bridge'),'unbridged route at '+[x,z])
 }
@@ -76,7 +76,7 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
   const pos=new Float32Array(fleet.cars.length*4)
   fleet.positions(pos,0)
   const initial=pos.slice()
-  for(let t=0;t<300;t+=.25){
+  for(let t=0;t<600;t+=.25){
     geo.update(t,spawn)
     fleet.positions(pos,t)
     for(let i=0;i<pos.length;i+=4)checkRoute(pos[i],pos[i+1])
@@ -120,7 +120,8 @@ console.log('Both Southbank rooftops and promenade kiosks checked')
 const landings=[
   [261.5,-258,39],[149.2,-336.6,93.2],[281,-399,22.5],
   [527,-241,18.8],[679,-228,162],[818,-222,19.5],
-  [-634.5,-402,43.5],[-633,-208,84],[-737,-329,23.9]
+  [-634.5,-402,43.5],[-633,-208,84],[-737,-329,23.9],
+  [-236,-1036,25.1],[-5,-1035,20],[-324,-972,21.5],[-165,-974,37.1]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -148,3 +149,40 @@ assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
 assert.equal(land(-634,-320),'ground','library forecourt')
 assert.equal(at(-634,-18.8,-320).length,0)
 console.log('Northern landmarks and library approach checked')
+
+assert.ok(ctx.edges.some(([axis,n])=>axis==='z'&&n<=-1120))
+for(let x=-430;x<220;x++)assert.equal(at(x,-18.8,-992).length,0,'Spring St '+x)
+for(let t=0;t<600;t+=.25){
+  const trams=ctx.movers(t)
+  for(const [i,a] of trams.entries()){
+    if(a.z>990)continue
+    assert.ok(a.z>=-939,'eastern terminus')
+    for(const dz of [-13,0,13])assert.ok(!at(a.x,-18.8,a.z+dz).some(s=>!s.dynamic),'tram blocked at '+[a.x,a.z+dz])
+    for(const b of trams.slice(i+1)){
+      assert.ok(Math.abs(a.x-b.x)>=a.w||Math.abs(a.z-b.z)>=a.d,'tram conflict at '+[t,a.x,a.z,b.x,b.z])
+    }
+  }
+}
+console.log('Spring Street landmarks, roadway and 600 second tram cycle checked')
+
+for(const [x,z,n] of [[-236,-1024,24],[-5,-1026,23]]){
+  motor.reset([x,-19.19,z+14])
+  for(let i=1;i<=125&&motor.position.z>z+.4;i++)motor.step(i/60,1/60,{y:1})
+  assert.ok(motor.position.z<=z+.4,'stairway blocked')
+  assert.equal(motor.action.mode,'ground')
+  assert.ok(Math.abs(motor.position.y+19.2-.18*n)<.1,'top tread')
+}
+// Approach the steps from Bourke and Collins in free flight.
+// The taller Collins corner wins from further back. Check both that
+// natural anchor and the Treasury roof once the player crosses the road.
+for(const [x,z,target] of [[-236,-982,-1024],[-5,-982,-977],[-5,-998,-1026]]){
+  motor.reset([x,-9,z])
+  motor.velocity.z=-22
+  let hooked=false
+  for(let i=1;i<=60;i++){
+    motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1})
+    if(motor.action.anchor&&Math.abs(motor.action.anchor.z-target)<1)hooked=true
+  }
+  assert.ok(hooked,'missing Spring St grip at '+[x,z,target])
+}
+console.log('Parliament and Treasury stairs and swing approaches checked')

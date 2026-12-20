@@ -35,6 +35,10 @@ export function gardens(ctx,bank){
     const y=STREET+.012
     b.quad([edge(z),y,z],[edge(z+5),y,z+5],[bank(z+5,0)-5,y,z+5],[bank(z,0)-5,y,z],grass)
   }
+  // Treasury Gardens and the reserves along Spring Street.
+  for(const [a,c] of [[46,220],[-444,-286],[-177,-60]]){
+    b.box((a+c)/2,STREET+.006,-1099,c-a,.012,184,grass)
+  }
   for(const poly of data.paths){
     const [outer,...holes]=poly.map(r=>{
       const points=[]
@@ -45,7 +49,7 @@ export function gardens(ctx,bank){
     const points=[...outer,...holes.flat()].map(p=>[p.x,STREET+.055,p.y])
     for(const [i,j,k] of faces)b.tri(points[k],points[j],points[i],paving)
   }
-  b.build(ctx,{name:'Arts precinct footways'})
+  b.build(ctx,{name:'Melbourne park footways'})
   const random=rng(3181)
   // Group the crowns by park cell so off-screen groves can be culled.
   const cells=new Map()
