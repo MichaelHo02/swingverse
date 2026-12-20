@@ -237,7 +237,7 @@ export function streets(ctx,street){
   b.pop()
   for(const z of crossings){
     b.push(-235,street,z,Math.PI/2)
-    avenue(b,z===-760?500:545,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018,-545,-545,545,strip(-235,z,true),z===-992)
+    avenue(b,z===-760?500:z===-64?480:545,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018,-545,-545,545,strip(-235,z,true),z===-992)
     b.pop()
   }
   for(const x of avenues){

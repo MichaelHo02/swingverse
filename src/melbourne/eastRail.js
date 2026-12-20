@@ -1,29 +1,34 @@
 import {Batch,STREET} from '../island/water/kit.js'
 import {elevation} from './grade.js'
-import {limits,sections} from './cutting.js'
+import {underSquare} from './underSquare.js'
+import {limits,sections,stationGrade,stationLevel,trackCentres} from './cutting.js'
 import survey from './rail.json' with {type:'json'}
 
 const stone={kind:'stone',color:0x887b73},rust={kind:'iron',color:0x8d5747}
 const bed={kind:'stone',color:0x5e5660},dark={kind:'iron',color:0x333340}
 const steel={kind:'zinc',color:0x697679},head={kind:'iron',color:0xbdbabb}
-const black={kind:'paint',color:0x151724},light={kind:'light',color:0xffdd9a}
+const black={kind:'paint',color:0x151724}
 const sides=[-1,1]
 
 // Interpolate in the survey plane. Insert a vertex wherever the grade
 // changes so train wheels and rails follow the same vertical profile.
-function alignment(raw){
-  const line=[]
+function alignment(raw,x0){
+  const line=[[x0,-28,0],[x0,-150,stationGrade(150)],[x0,-266,stationLevel]]
+  for(const d of [310,370,435,500]){
+    const t=(d-266)/279
+    line.push([x0+(raw[0][0]-x0)*t*t*(3-2*t),-d,stationLevel])
+  }
   for(let i=1;i<raw.length;i++){
     const [x,z]=raw[i-1],[a,c]=raw[i]
     const add=d=>line.push([x+(a-x)*(d+z)/(z-c),-d,limits(d)?.[2]??0])
     if(i===1)add(545)
-    for(const d of [865,900,932,1248])if(d> -z&&d< -c)add(d)
+    for(const d of [650,700,865,900,932,1248])if(d> -z&&d< -c)add(d)
     if(c<=-1248)break
     add(-c)
   }
   return line
 }
-export const eastLines=Object.fromEntries(Object.entries(survey).map(([name,line])=>[name,alignment(line)]))
+export const eastLines=Object.fromEntries(Object.entries(survey).map(([name,line],i)=>[name,alignment(line,trackCentres[i])]))
 
 function cutting(ctx,b){
   const point=(d,j)=>{
@@ -55,13 +60,7 @@ function cutting(ctx,b){
       }
     }
   }
-  // Dark recessed openings under the eastern end of Federation Square.
-  b.box(311.5,STREET-.1,-544.7,83,6.7,.65,black)
-  b.box(311.5,STREET+3.5,-544,83,1,2.6,stone)
-  ctx.solid(311.5,STREET+.3,-544.7,83,7.4,.65,{tag:'retaining'})
-  for(const x of [270.5,283,300,314.8,328,341,352.5])
-    b.box(x,STREET-.16,-545.36,1.2,6.5,1.7,stone)
-  for(const line of Object.values(eastLines))b.box(line[0][0],STREET+2.66,-545.17,1.9,.12,.14,light)
+  underSquare(ctx,b)
 }
 
 function permanentWay(ctx,line){

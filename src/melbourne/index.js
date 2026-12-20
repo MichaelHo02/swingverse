@@ -1,3 +1,4 @@
+import {railFloor} from './cutting.js'
 import {barakBridge} from './barak.js'
 import {parliamentStation,liftTower} from './parliamentStation.js'
 import {platformRise} from './tramStops.js'
@@ -164,6 +165,7 @@ function horizon(ctx){
 }
 
 export async function city(ctx,progress){
+  ctx.dryBelowWater=(x,z)=>railFloor(x,z)!==undefined
   ctx.elevation=(u,v)=>stationGround(u,v)+platformRise(u,v)
   choose(course)
   const {x,y,z}=course.start

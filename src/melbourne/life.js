@@ -1,3 +1,4 @@
+import {platformCentres,platformLevel} from './cutting.js'
 import {barakWalk} from './barak.js'
 import {courtWalks} from './parkWalks.js'
 import {parliamentCuts} from './stationCuts.js'
@@ -218,6 +219,9 @@ export function walks(low,shapes){
   for(const {x,z,dx,dz} of arenaWalks){
     file(x-16*dx,z-16*dz,x+16*dx,z+16*dz,8,.12)
   }
+  file(282,-273,359,-273,7,.55)
+  for(const x of platformCentres)for(const s of [-1,1])
+    file(x+s*1.86,-240,x+s*1.86,-155,11,.32)
   for(const [x,z,a,b] of highWalks)file(x,z,a,b,8,.59)
   return map
 }
@@ -234,6 +238,7 @@ const arenaWalks=parkStops.flatMap(([d])=>[-1,1].map(side=>{
 }))
 
 export function pedestrianRise(x,z){
+  if(z< -150&&z> -243&&x>280&&x<349)return platformLevel-.15
   if(x>545&&x<681&&z< -850&&z> -1187){
     for(const [a,b,c,d,yaw] of highWalks){
       if(z<=b+3&&z>=d-3&&Math.abs((x-a)*Math.cos(yaw)-(z-b)*Math.sin(yaw))<2.6)

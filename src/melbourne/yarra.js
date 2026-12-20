@@ -160,7 +160,7 @@ function terrain(ctx,b){
       const a=banks[i][side],c=banks[i+1][side],s=side?1:-1
       const outer=side?3100:-3100
       const base=[[a,STREET,z],[c,STREET,z+step],[outer,STREET,z+step],[outer,STREET,z]]
-      if(side||z>=-545||z< -935)b.quad(...base,land)
+      if(side||z>=-28||z< -935||z>=-545&&z< -270)b.quad(...base,land)
       else outsideRail(base,part=>{
         for(let j=2;j<part.length;j++)b.tri(part[0],part[j-1],part[j],land)
       })

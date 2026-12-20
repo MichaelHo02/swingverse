@@ -2,8 +2,16 @@
 // rectangular park surface outside the same opening as the graded hill.
 import {split} from './grade.js'
 
+// The five station islands share a flat stopping zone. Beyond the west
+// end the ballast rises to meet the existing viaduct at street level.
+export const stationLevel=-7.45
+export const platformLevel=stationLevel+1.21
+export const platformCentres=[286.5,299.7,312.9,326.1,339.3]
+export const trackCentres=[281.36,293.1,306.3,319.5,332.7,345.9]
+export const stationGrade=d=>stationLevel*Math.max(0,Math.min(1,(d-28)/122))
+
 export const sections=[
-  [545,270,353,-3.35],[650,270,354,-3.35],[700,272,356,-3.35],
+  [545,270,353,stationLevel],[650,270,354,-4.65],[700,272,356,-3.35],
   [750,277,366,-3.35],[800,288,381,-3.35],[835,299,396,-3.35],
   [865,313,413,-3.35],[900,330,437,-1.55],[932,350,464,0]
 ]
@@ -16,7 +24,9 @@ export function limits(d){
 }
 
 export function railFloor(x,z){
-  if(x<270||x>464||z> -545||z< -932)return
+  if(x<270||x>464||z> -28||z< -932)return
+  if(z> -266)return x>=280&&x<=349?stationGrade(-z):undefined
+  if(z> -545)return x<=353?stationLevel:undefined
   const [a,b,y]=limits(-z)
   if(x>=a&&x<=b)return y
 }
@@ -24,6 +34,17 @@ export function railFloor(x,z){
 // Input polygons are convex. Split into horizontal bands first, then
 // keep only the pieces on either side of each retaining wall.
 export function outsideRail(poly,emit){
+  if(poly.every(p=>p[0]<=280)||poly.every(p=>p[0]>=349)||
+    poly.every(p=>p[2]<=-266)||poly.every(p=>p[2]>=-28))return outsideEast(poly,emit)
+  for(const f of [p=>p[2]+266,p=>-28-p[2],p=>p[0]-280,p=>349-p[0]]){
+    const [out,inside]=split(poly,f)
+    if(out.length>=3)outsideEast(out,emit)
+    if(inside.length<3)return
+    poly=inside
+  }
+}
+
+function outsideEast(poly,emit){
   if(poly.every(p=>p[0]<=270)||poly.every(p=>p[0]>=464)||
     poly.every(p=>p[2]>=-545)||poly.every(p=>p[2]<=-932))return emit(poly)
   const [west,east]=split(poly,p=>-p[2]-545)

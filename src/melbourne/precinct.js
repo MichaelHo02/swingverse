@@ -36,7 +36,7 @@ export const precinct=[
   {name:"St Paul's Cathedral",at:[149.2,-336.6],build:cathedral,
     contains:(x,z)=>x>=123&&x<212&&z>=-355&&z<=-320,
     mirror:[[167,-337,81,25,26,0],[149,-337,12,12,93,0],[203,-337,9,25,53,0]]},
-  {name:'Federation Square',at:[305,-361],build:square,
+  {name:'Federation Square',at:[305,-361],entry:[248,-361],build:square,
     contains:(x,z)=>x>=247&&x<398&&z>=-524&&z<=-311,
     mirror:[[281,-399,57,37,23,0],[318,-476,135,49,24,-.16],[360,-343,36,27,15,0]]},
   ...arts,

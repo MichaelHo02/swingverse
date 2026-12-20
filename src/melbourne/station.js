@@ -1,3 +1,5 @@
+import {stationLevel,platformLevel,platformCentres,stationGrade} from './cutting.js'
+import {stopLabel} from './platformSigns.js'
 import {bands,rect,edges} from '../island/landmarks/kit.js'
 import {inset,ring,slash,lettering} from '../world/bridge/landing/relief.js'
 
@@ -107,31 +109,109 @@ export function station(b,block,solid){
   b.rod([252,28,-65.8],[252,32,-65.8],6.6,copper,8,1)
   solid(252,29,-65.8,6,2,6)
   // Swanston Street concourse, brick arcades and platform canopies.
-  block(316,6.6,-273,90,13.2,14,ochre)
+  block(316,9.3,-273,90,7.8,14,ochre)
+  // Two open bays face the tram stop and the square.
+  // The river end of the ticket hall opens onto the north bank.
+  for(const [a,c] of [[271,296.2],[300.7,331.3],[335.8,361]])
+    block((a+c)/2,2.7,-279.8,c-a,5.4,.4,brick)
+  for(let j=-7;j<=7;j++)block(316+j*5.85,2.7,-266.42,.4,5.4,.46,brick)
+  for(let x=278;x<=357;x+=7)b.box(x,5.3,-273,3,.11,.52,ivory)
+  b.push(361.05,6.47,-273,Math.PI/2)
+  b.box(0,0,0,13.3,1.44,.17,ink)
+  lettering(b,'FLINDERS STREET',0,0,.11,.8,ivory)
+  b.pop()
   b.push(316,0,-280,Math.PI)
   for(let i=-7;i<=7;i++){
     const x=i*5.85
-    inset(b,x,4.1,.06,4.5,8,glass)
+    if(Math.abs(i)===3){
+      b.box(x,5,.1,4.5,.8,.28,ink)
+      lettering(b,'TRAINS',x,5,.26,.56,ivory)
+      b.box(x,6.7,.06,4.5,2.6,.13,glass)
+    }else inset(b,x,4.1,.06,4.5,8,glass)
     ring(b,x,8,.07,2.25,0,glass,16)
     b.box(x,5,.18,.17,10,.21,cream)
     b.box(x+2.68,6,.26,.8,12,.6,brick)
     b.box(x,11.8,.3,5.85,.6,.65,cream)
   }
   b.pop()
-  for(let i=0;i<5;i++){
-    const x=286.5+i*13.2,end=i===4?-84:-28,len=266+end,z=-266+len/2
-    block(x,.27,z,7.4,.54,len,0x89878b)
-    block(x,6.13,z,8,.32,len,0x798793)
-    for(const s of [-1,1]){
-      b.box(x+3.46*s,.56,z,.26,.04,len,0xffc942)
-      b.box(x+3.99*s,6.12,z,.15,.49,len,cream)
-      for(const track of [5.22,6.65])b.box(x+track*s,.1,z,.14,.2,len,ink)
-    }
-    for(let j=-259;j<end;j+=11){
-      b.box(x,3.2,j,.28,5.7,.28,copper)
-      for(const s of [-1,1])b.rod([x,4.45,j],[x+s*3.6,6,j],.09,copper,4)
-    }
+  for(const [i,x] of platformCentres.entries()){
+    b.push(x,3.76,-266.7,Math.PI)
+    for(const side of [-1,1])b.box(side*1.62,.82,0,.08,1.64,.09,copper)
+    b.box(0,0,0,4.35,.96,.18,ink)
+    stopLabel(b,'PLAT '+(2*i+1)+'  '+(2*i+2),.11,.42,ivory)
+    b.pop()
+    island(b,block,solid,x,i)
   }
   entrance(b,block)
   dome(b,solid)
+}
+
+function island(b,block,solid,x,i){
+  const grey={kind:'stone',color:0x908884},roof={kind:'zinc',color:0x647984}
+  const yellow={kind:'paint',color:0xf8cc39},navy={kind:'paint',color:0x1f384f}
+  const level=platformLevel
+  // The west end follows the grade up to the viaduct. The east end,
+  // including the entire stopping zone, stays level beneath the canopies.
+  for(const [a,d] of [[i===4?84:28,150],[150,266]]){
+    const y=stationGrade(a),h=stationGrade(d),length=d-a,mid=-(a+d)/2
+    const height=level-stationLevel,slope=(y-h)/length
+    b.beam([x,y+height/2,-a],[x,h+height/2,-d],7.4,height,grey)
+    solid(x,(y+h+height)/2,mid,7.4,height,length,0,0,slope)
+    for(const s of [-1,1]){
+      const u=x+s*3.46
+      b.beam([u,y+height+.022,-a],[u,h+height+.022,-d],.25,.035,yellow)
+    }
+    const end=Math.min(d,243),span=end-a
+    const cap=6.17
+    b.beam([x,y+cap,-a],[x,h+cap,-end],8,.34,roof)
+    solid(x,(y+h)/2+cap,-(a+end)/2,8,.34,span,0,0,slope)
+    for(const s of [-1,1]){
+      const u=x+s*3.99
+      b.beam([u,y+cap,-a],[u,h+cap,-end],.15,.49,cream)
+    }
+  }
+  for(let d=239;d>(i===4?84:28);d-=11){
+    const y=stationGrade(d)
+    block(x,y+3.6,-d,.25,4.8,.25,copper)
+    for(const s of [-1,1]){
+      b.rod([x,y+4.45,-d],[x+s*3.6,y+6,-d],.09,copper,4)
+      b.box(x+s*2.5,y+5.9,-d,.22,.092,3,ivory)
+    }
+    if(d>150&&d<230){
+      block(x,y+1.45,-d+3,1,.48,3.6,navy)
+      b.box(x,y+1.89,-d+3,.11,.59,3.6,copper)
+    }
+  }
+  for(const d of [170,210,240]){
+    for(const s of [-1,1]){
+      solid(x+s*1.78,level+3.64,-d,1.76,.9,.15)
+      b.push(x+s*1.78,level+3.64,-d,0)
+      b.box(0,.56,0,.095,1.12,.08,copper)
+      b.box(0,0,0,1.76,.9,.15,navy)
+      for(const yaw of [0,Math.PI]){
+        b.push(0,0,0,yaw)
+        stopLabel(b,String(2*i+(s<0?1:2)),.09,.65,ivory)
+        b.pop()
+      }
+      b.pop()
+    }
+  }
+  // Two flights and a flat half-landing. The motor follows a continuous
+  // slope beneath each flight to avoid catching on individual nosings.
+  const run=9,drop=-level/2
+  for(const flight of [0,1]){
+    const z=-266+flight*11,y=-flight*drop
+    solid(x,y-drop/2-.18,z+run/2,4.5,.36,run,0,0,-drop/run)
+    for(let k=0;k<20;k++){
+      b.box(x,y-drop*k/20-.16,z+run*(k+.5)/20,4.5,.32,run/20+.003,grey)
+      b.box(x,y-drop*k/20+.006,z+run*(k+.93)/20,4.5,.018,.063,cream)
+    }
+    for(const s of [-1,1]){
+      const u=x+s*2.18
+      b.rod([u,y+1.06,z],[u,y-drop+1.06,z+run],.055,copper,6)
+      solid(u,y-drop/2+.51,z+run/2,.09,1.02,run,0,0,-drop/run)
+      for(let j=0;j<=5;j++)b.box(u,y-drop*j/5+.53,z+run*j/5,.08,1.06,.08,copper)
+    }
+    if(!flight)block(x,-drop-.15,z+10,4.5,.3,2,grey)
+  }
 }

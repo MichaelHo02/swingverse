@@ -1,3 +1,4 @@
+import {stationLevel} from './cutting.js'
 import {eastLines,eastRail} from './eastRail.js'
 import {Batch} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
@@ -74,7 +75,7 @@ function rails(ctx,which){
 // Distance along the path keeps each bogie on its own section of track.
 // Derive the body yaw and pitch from the two bogies, even across joints.
 function track(points){
-  const line=[[306.3,-260,0],...points.map(([x,z,h],i)=>{
+  const line=[[306.3,-260,stationLevel],[306.3,-150,stationLevel],...points.map(([x,z,h],i)=>{
     const a=points[Math.max(0,i-1)],b=points[Math.min(i+1,points.length-1)]
     const dx=b[0]-a[0],dz=b[1]-a[1],r=2.5/Math.hypot(dx,dz)
     return [x-r*dz,z+r*dx,h]
@@ -82,7 +83,7 @@ function track(points){
   return timetable(line)
 }
 
-function timetable(line){
+function timetable(line,stop=72){
   const distances=[0]
   for(let i=1;i<line.length;i++){
     const [x,z]=line[i-1],[u,v]=line[i]
@@ -96,7 +97,7 @@ function timetable(line){
   }
   return (t,j)=>{
     const phase=Math.max(0,Math.min(1,(Math.abs((t%180)-90)-8)/74))
-    const d=72+(distances.at(-1)-146)*(.5-.5*Math.cos(phase*Math.PI))+j*18.45
+    const d=stop+(distances.at(-1)-74-stop)*(.5-.5*Math.cos(phase*Math.PI))+j*18.45
     const [x,z,h]=point(d-6.5),[u,v,k]=point(d+6.5)
     return {x:(x+u)/2,z:(z+v)/2,y:STREET+(h+k)/2+2.1,yaw:Math.atan2(u-x,v-z),
       slope:(k-h)/Math.hypot(u-x,v-z),w:3,h:3.72,d:18,tag:'tram',grip:true,roof:true}
@@ -107,8 +108,8 @@ export function viaduct(ctx){
   rails(ctx,1)
   commuter(ctx,track(rails(ctx,2)),'Western commuter train',0)
   eastRail(ctx)
-  commuter(ctx,timetable(eastLines.waverley),'Glen Waverley train',38)
-  commuter(ctx,timetable(eastLines.frankston),'Frankston train',129)
+  commuter(ctx,timetable(eastLines.waverley,177),'Glen Waverley train',38)
+  commuter(ctx,timetable(eastLines.frankston,177),'Frankston train',129)
 }
 
 function commuter(ctx,position,name,offset){

@@ -1,3 +1,6 @@
+import {PerspectiveCamera} from 'three'
+import {createLens} from '../../src/game/camera.js'
+import {platformCentres,platformLevel,stationLevel} from '../../src/melbourne/cutting.js'
 import {eastLines} from '../../src/melbourne/eastRail.js'
 import {barakWalk,treetopWalk,courtLink,stopAccess} from '../../src/melbourne/barak.js'
 import {pedestrianRise} from '../../src/melbourne/life.js'
@@ -119,8 +122,13 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
       }
       // Check extra clearance at both car turnarounds on St Kilda Road.
       if((Math.abs(x-330)<15||Math.abs(x-1130)<15)&&Math.abs(z+298)<9){
-        for(const tram of northSouth)assert.ok(Math.abs(x-tram.x)>=16||Math.abs(z-tram.z)>=2.8,
-          'tram at turnaround '+[x,z,t])
+        for(const car of northSouth){
+          if(Math.abs(x-car.x)>=16||Math.abs(z-car.z)>=2.8)continue
+          // Railcars passing under Swanston Street share the tram body
+          // type. Require their full roof to clear the underside of the deck.
+          assert.ok(car.y+car.h/2+Math.abs(car.slope)*car.d/2<=-19.92,
+            'vehicle conflict at turnaround '+[x,z,t])
+        }
       }
     }
   }
@@ -360,7 +368,35 @@ console.log('Both show court tunnels and ten Western Courts entrances checked')
 console.log('Melbourne Park court, two swing exits and both entrance plazas checked')
 assert.equal(land(305,-361),'ground')
 assert.equal(at(305,-18.9,-361).length,0,'square remains open')
-assert.equal(at(286.5,-18,-134).length,0,'platform has clearance')
+assert.ok(Math.abs(motor.position.y+19.2)<.01,'square deck at grade')
+for(const x of platformCentres){
+  const bay=x<310?298.45:333.55
+  const way=[[bay,-282.3],[bay,-272],[x+1.24,-272],[x+1.24,-246],[x+1.24,-172]]
+  followPath(way,-19.2,-19.2+platformLevel)
+  followPath(way.reverse(),-19.2+platformLevel,-19.2)
+  assert.equal(at(x+1.24,-19.2+platformLevel+1.5,-203).length,0,'platform has clearance')
+}
+followPath([[364,-272],[282,-272]],-19.2,-19.2)
+followPath([[282,-272],[364,-272]],-19.2,-19.2)
+assert.ok(at(305,-19.5,-361).some(s=>s.tag==='bridge'),'walkable Fed Square deck')
+assert.equal(rise(305,-361),stationLevel)
+
+// The dry station, tunnel and cutting lie below the Yarra plane.
+const eye=new PerspectiveCamera(50,1.6,.1,4000)
+const stationLens=createLens(eye,motor,ctx)
+for(const [x,z,y] of [[288.3,-172,platformLevel],[310,-383,stationLevel],[302,-572,rise(302,-572)]]){
+  motor.reset([x,-19.2+y,z])
+  stationLens.reset({yaw:0,pitch:.03,zoom:5})
+  for(let i=1;i<=45;i++){
+    motor.step(i/60,1/60)
+    stationLens.update(1/60)
+  }
+  assert.equal(motor.action.mode,'ground')
+  const chest=motor.position.clone()
+  chest.y+=1
+  assert.ok(Math.abs(chest.project(eye).y)<.6,'rail camera lost player '+[x,z,eye.position.y])
+  assert.ok(eye.position.y< -22.2,'rail camera stuck at waterline')
+}
 console.log('Flinders Street precinct roofs, platform clearance and square checked')
 
 for(let x=527;x<=1070;x+=2){
@@ -688,7 +724,7 @@ for(const [t,x] of [[40,-635],[100,-176],[160,276],[220,678]]){
   for(const time of [t-1,t+1,600-t-1,600-t+1]){
     const stop=ctx.movers(time)[20]
     assert.equal(stop.x,x,'station dwell')
-    assert.ok(Math.abs(stop.y+19.2-1.97-rise(stop.x,stop.z))<.01)
+    assert.ok(Math.abs(stop.y+19.2-1.97-roadElevation(stop.x,stop.z))<.01)
   }
 }
 // The capital lettering helper skips digits. Count the stop number's
@@ -935,6 +971,21 @@ for(const [index,times] of [[tramCount+4,[5,15,21,35,80,94,110]],[tramCount+7,[0
     for(let i=1;i<=120;i++)motor.step(start+i/60,1/60)
     const p=motor.position,q=ctx.movers(start+2)[index]
     assert.ok(motor.action.mode==='ground'&&Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'roof '+[index,start,p.toArray(),q.x,q.z])
+  }
+}
+for(const [index,arrival,x] of [[tramCount+4,52,293.1],[tramCount+7,141,319.5]]){
+  const centre=ctx.movers(arrival)[index]
+  assert.ok(Math.abs(centre.x-x)<.005&&Math.abs(centre.z+205)<.005)
+  for(const dt of [-6,6])assert.equal(ctx.movers(arrival+dt)[index].z,centre.z)
+  // Remain on a single roof through the portal, the deck, and the stop.
+  const start=arrival-39,car=ctx.movers(start)[index]
+  motor.reset([car.x,car.y+car.h/2,car.z],0,start)
+  for(let tick=1;tick<=78*60;tick++){
+    const t=start+tick/60
+    motor.step(t,1/60)
+    if(tick%15)continue
+    const p=motor.position,q=ctx.movers(t)[index]
+    assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.12,'through ride '+[t,index,p.toArray(),q.z])
   }
 }
 console.log('Richmond tracks, cutting levels and east train roof rides checked')
