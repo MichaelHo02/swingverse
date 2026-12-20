@@ -1,3 +1,4 @@
+import {elevation} from './grade.js'
 import {phase} from '../world/street/fleet.js'
 import {Batch} from '../world/batch.js'
 
@@ -77,6 +78,7 @@ function schedule(x,side){
   }
 }
 
+const slope=(x,z)=>(elevation(x,z+13)-elevation(x,z-13))/26
 export function trams(ctx,street){
   const fleet=[]
   for(const [x,name,count] of lines){
@@ -94,7 +96,7 @@ export function trams(ctx,street){
         return [x+(eastbound?-1:1)*1.9*(2*u*u*(3-2*u)-1),z]
       }
       const [a,z]=at(0)
-      mesh.position.set(a,street+.25,z)
+      mesh.position.set(a,street+.25+elevation(a,z),z)
       fleet.push({mesh,at})
     }
   }
@@ -103,10 +105,12 @@ export function trams(ctx,street){
       const [x,z]=at(t)
       mesh.position.x=x
       mesh.position.z=z
+      mesh.position.y=street+.25+elevation(x,z)
+      mesh.rotation.x=-Math.atan(slope(x,z))
     }
   })
   ctx.movers=t=>fleet.map(({at})=>{
     const [x,z]=at(t)
-    return {x,y:street+1.97,z,w:2.65,h:3.13,d:26.9,tag:'tram',grip:true,roof:true}
+    return {x,y:street+1.97+elevation(x,z),slope:slope(x,z),z,w:2.65,h:3.13,d:26.9,tag:'tram',grip:true,roof:true}
   })
 }

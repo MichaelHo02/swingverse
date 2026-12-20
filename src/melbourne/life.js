@@ -8,6 +8,7 @@ import {blocks,walkway,CROWD} from '../island/traffic/people.js'
 import {sidewalk} from '../world/sidewalk.js'
 import {fleet,convoys,drive,separate} from '../world/street/fleet.js'
 import {optics} from '../world/street/light.js'
+import {elevation} from './grade.js'
 import {walkY} from '../world/street/map.js'
 import {rng} from '../world/batch.js'
 import {avenues,crossings} from './streets.js'
@@ -75,7 +76,7 @@ export function walks(low,shapes){
     const g=walkway(x,z,(a-x)/length,(b-z)/length,length,count)
     if(room)for(const e of g.edges)e.room=room
     const sphere=new Sphere()
-    sphere.center.set(g.center[0],walkY+.907,g.center[1])
+    sphere.center.set(g.center[0],walkY+elevation(...g.center)+.907,g.center[1])
     sphere.radius=g.sphere.radius
     g.sphere=sphere
     map.file(g,Math.min(x,a)-3,Math.min(z,b)-3,Math.max(x,a)+3,Math.max(z,b)+3)
@@ -84,12 +85,13 @@ export function walks(low,shapes){
   // Only static shapes take part, before the game adds moving vehicles.
   const geo=geometry({shapes}),near=[]
   function clear(x,z,radius){
-    const solids=geo.query(x-3,z-3,x+3,z+3,near,walkY-1,walkY+2)
+    const y=walkY+elevation(x,z)
+    const solids=geo.query(x-3,z-3,x+3,z+3,near,y-1,y+2)
     let dry=!wet(x,z)
     for(const shape of solids){
-      if(shape.tag==='bridge'&&shape.maxY<=walkY){
+      if(shape.tag==='bridge'&&shape.maxY<=y){
         if(geo.overlap(shape,x,z,0))dry=true
-      }else if(shape.maxY>walkY&&geo.overlap(shape,x,z,radius))return false
+      }else if(shape.maxY>y&&geo.overlap(shape,x,z,radius))return false
     }
     return dry
   }

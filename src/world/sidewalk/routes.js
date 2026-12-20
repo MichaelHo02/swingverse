@@ -489,6 +489,7 @@ export function routes(ctx,players,outside) {
     for(const a of g.people){
       if(a.route)place(a,t)
       else if(a.anchor){a.x=a.anchor.x;a.z=a.anchor.z}
+      if(ctx.elevation)a.y=walkY+ctx.elevation(a.x,a.z)
       mingle(a,player,dt,reset||a.lastFrame!==frame-1,nearby)
       a.lastFrame=frame
     }

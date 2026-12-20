@@ -1,3 +1,4 @@
+import {pave,elevation} from './grade.js'
 import {ShapeUtils,Vector2} from 'three'
 import {Batch,rng} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
@@ -39,6 +40,11 @@ export function gardens(ctx,bank){
   for(const [a,c] of [[46,220],[-444,-286],[-177,-60]]){
     b.box((a+c)/2,STREET+.006,-1099,c-a,.012,184,grass)
   }
+  // Flagstaff Gardens, Carlton Gardens and the eastern triangle.
+  const grassAt=points=>pave(b,points.map(([x,z])=>[x,STREET+.012,z]),grass)
+  grassAt([[-970,415],[-970,615],[-711,615],[-711,415]])
+  grassAt([[-970,-1190],[-970,-967],[-778,-775],[-711,-775],[-711,-1190]])
+  grassAt([[-711,-1190],[-711,-1007],[-450,-1007],[-450,-1041]])
   for(const poly of data.paths){
     const [outer,...holes]=poly.map(r=>{
       const points=[]
@@ -47,7 +53,7 @@ export function gardens(ctx,bank){
     })
     const faces=ShapeUtils.triangulateShape(outer,holes)
     const points=[...outer,...holes.flat()].map(p=>[p.x,STREET+.055,p.y])
-    for(const [i,j,k] of faces)b.tri(points[k],points[j],points[i],paving)
+    for(const [i,j,k] of faces)pave(b,[points[k],points[j],points[i]],paving)
   }
   b.build(ctx,{name:'Melbourne park footways'})
   const random=rng(3181)
@@ -57,12 +63,13 @@ export function gardens(ctx,bank){
     const key=Math.floor(x/180)*100+Math.floor(z/180)
     if(!cells.has(key))cells.set(key,new Batch())
     const batch=cells.get(key)
+    const level=STREET+elevation(x,z)
     if(isPalm){
-      palm(batch,x,z,STREET+6+random()*4,r+1,ctx.low)
+      palm(batch,x,z,level+6+random()*4,r+1,ctx.low)
       continue
     }
-    const y=STREET+2.9+r
-    batch.rod([x,STREET,z],[x,y,z],.22,wood,5,.13)
+    const y=level+2.9+r
+    batch.rod([x,level,z],[x,y,z],.22,wood,5,.13)
     batch.sphere(x,y,z,r,1.08*r,r,greens[Math.floor(random()*3)],ctx.low?5:7,4)
     if(!ctx.low&&r>3)batch.sphere(x-.34*r,y+.48*r,z+.3*r,.72*r,.72*r,.75*r,greens[3],5,4)
   }

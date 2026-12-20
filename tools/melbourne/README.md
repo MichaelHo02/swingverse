@@ -29,13 +29,13 @@ The statistics report generic building geometry within six fixed camera frustums
 
 The river and roads are adapted from [Vicmap Hydro](https://discover.data.vic.gov.au/dataset/vicmap-hydro-water-polygon), State of Victoria, and [Road Segment](https://data.melbourne.vic.gov.au/explore/dataset/road-segment/), City of Melbourne, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-[2023 Building Footprints](https://data.melbourne.vic.gov.au/explore/dataset/2023-building-footprints/), City of Melbourne, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The derived blocks retain that attribution. The tool crops, rotates and projects footprints into local metres, flattens terrain, subtracts structure base elevations and approximates outlines with oriented rectangular solids. Small features are omitted. Each row stores x, z, width, depth, height and yaw in radians. Art direction, track positions and the course are illustrative. Code follows the repository MIT licence.
+[2023 Building Footprints](https://data.melbourne.vic.gov.au/explore/dataset/2023-building-footprints/), City of Melbourne, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The derived blocks retain that attribution. The tool crops, rotates and projects footprints into local metres, subtracts structure base elevations and approximates outlines with oriented rectangular solids. Small features are omitted. Each row stores x, z, width, depth, height and yaw in radians. Art direction, track positions and the course are illustrative. Code follows the repository MIT licence.
 
 Park paths are projected and clipped from [Footpaths](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/), City of Melbourne, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Park and street trees are adapted from the [City of Melbourne Urban Forest](https://data.melbourne.vic.gov.au/explore/dataset/trees-with-species-and-dimensions-urban-forest/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The map keeps street locations and estimates crown radii using trunk diameters. Download the [bounded JSON extract](https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/trees-with-species-and-dimensions-urban-forest/exports/json?select=longitude%2Clatitude%2Cdiameter_breast_height%2Ccommon_name%2Clocated_in&where=longitude%3E144.94%20AND%20longitude%3C144.99%20AND%20latitude%3E%20-37.83%20AND%20latitude%3C%20-37.8) and run `node tools/melbourne/trees.mjs /path/to/trees.json`. The Hoddle Grid, station, stops and 20 articulated trams are stylised. Trams on Collins, Flinders, Bourke and La Trobe use a fictional timetable tied to the fleet signal cycle.
 
 ## Scope
 
-This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. Streets use flat terrain, and the tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
+This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. The first terrain pass covers La Trobe and its approaches. Other streets remain flat. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
 
 ## Southbank landmarks
 
@@ -151,9 +151,17 @@ The movement checks walk both diagonal paths, cross the plaza and take the stair
 
 The [centre history](https://www.melbournecentral.com.au/centre-info/our-heritage) gives the 50 m Shot Tower and glass cone. The two simplified ground-floor passages connect Swanston and La Trobe streets through Shot Tower Square. The first gallery has stair access. The upper galleries and individual shops are closed. The gold watch starts at Melbourne time and runs on elapsed game time, without the hourly show. The motor tests cover both approaches, a circuit around the tower, a balcony round trip and all three watch hands.
 
+## La Trobe Street and northern coverage
+
+Run `node tools/melbourne/levels.mjs /path/to/export.geojson` with the same 2023 building survey used for blocks. Each row in `levels.json` gives projected z, median structure base elevation in metres AHD and number of distinct structures. The estimator uses nearby properties within 90 m of the street centreline and 75 m of each station along it. These are building datums. They approximate the relief at block scale and cannot establish exact road, kerb or doorway levels.
+
+The reference is 14 m AHD at Elizabeth. The profile descends 8 m from Swanston, then rises 15.2 m towards William. A level section serves the library and shopping centre. The ties into Lonsdale are provisional, capped at an 8 percent gradient. The grade does not extend across the remaining CBD yet. Street slabs and rails are split at slope transitions. Movement, vehicles, pedestrians and the camera use the same height function. Building roofs remain level with downhill plinths. Validate with the two-way run and road and rail raycasts in `check.mjs`.
+
+The park conversion now includes the edges of Flagstaff and Carlton gardens with a buffer beyond the playable boundary. The lawn outlines are approximations, the tree and path positions come from the council exports above.
+
 ## Map fidelity goal
 
-Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
+Prioritise street relief, missing blocks, open spaces, façade detail and transport. Keep most buildings exterior-only. Add interiors selectively when they connect streets or offer a distinctive public destination. Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
 
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
@@ -165,6 +173,6 @@ Make the playable map recognisable from street level, in a swing and on the atla
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station interiors and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Lift lobbies, fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
-| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall and La Trobe tram corridor | Franklin Street beyond the boundary, gallery access, Queen’s Hall and shopfronts |
+| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall and La Trobe tram corridor | Continue the La Trobe grades south, audit street gaps and refine the Royal Mint and Flagstaff approaches |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto start, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and tram approaches |

@@ -8,7 +8,7 @@ import {createMotor} from "../../src/game/motor.js"
 import {traffic} from "../../src/melbourne/life.js"
 import {bridges} from "../../src/melbourne/yarra.js"
 import assert from 'node:assert/strict'
-import {Scene,MeshBasicMaterial,Vector3} from 'three'
+import {DoubleSide,Raycaster,Scene,MeshBasicMaterial,Vector3} from 'three'
 import {city} from '../../src/melbourne/index.js'
 import {course} from '../../src/game/routes/chosen.js'
 import {geometry} from '../../src/game/motion/geometry.js'
@@ -34,8 +34,13 @@ for(const t of [0,12,44,110,205]){
   for(const [i,body] of ctx.movers(t).entries()){
     assert.equal(body.x,trams[i].position.x)
     assert.equal(body.z,trams[i].position.z)
+    if(i<20){
+      assert.ok(Math.abs(body.y-trams[i].position.y-1.72)<1e-5)
+      assert.ok(Math.abs(body.slope+Math.tan(trams[i].rotation.x))<1e-5)
+    }
   }
 }
+const rise=ctx.elevation
 const spawn=new Vector3(...ctx.summit.position)
 const geo=geometry(ctx,spawn)
 const {pick}=hooks(geo)
@@ -74,7 +79,7 @@ function checkRoute(x,z){
   assert.ok(Number.isFinite(x+z))
   // Check fixed obstacles along the entire route
   // and moving conflicts throughout the playable area.
-  const hits=at(x,-18.9,z).filter(s=>!s.dynamic||z>=-1120&&z<=1020)
+  const hits=at(x,-18.9+rise(x,z),z).filter(s=>!s.dynamic||z>=-1120&&z<=1020)
   assert.equal(hits.length,0,'blocked route at '+[x,z])
   if(ctx.waterAt(x,z))assert.ok(at(x,-19.5,z).some(s=>s.tag==='bridge'),'unbridged route at '+[x,z])
 }
@@ -137,12 +142,12 @@ const landings=[
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
-  const name=precinct[i].name
+  const name=precinct[i].name,dy=rise(...(precinct[i].entry??precinct[i].at))
   assert.ok(scene.getObjectByName(name),name)
-  motor.reset([x,roof-15,z])
+  motor.reset([x,dy+roof-15,z])
   for(let j=1;j<=120;j++)motor.step(j/60,1/60)
   assert.equal(motor.action.mode,'ground',name)
-  assert.ok(Math.abs(motor.position.y-(roof-19.2))<.1,name)
+  assert.ok(Math.abs(motor.position.y-(dy+roof-19.2))<.1,name)
 }
 assert.equal(land(305,-361),'ground')
 assert.equal(at(305,-18.9,-361).length,0,'square remains open')
@@ -158,14 +163,42 @@ assert.ok(at(679,105,-228).some(s=>s.grip),'spire grip')
 assert.ok(scene.getObjectByName('Yarra park trees'))
 console.log('Arts Precinct roofs, gallery entrance, spire and St Kilda Road checked')
 assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
+// Verify the submitted road triangles independently of the ground solver.
+const road=scene.getObjectByName('Graded roads')
+road.material.side=DoubleSide
+const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+for(let z=-945;z<920;z+=7.5){
+  probe.ray.origin.set(-696,50,z)
+  const hit=probe.intersectObject(road)[0]
+  assert.ok(hit&&Math.abs(hit.point.y-(-19.2+.125+rise(-696,z)))<.005,'La Trobe mesh '+z)
+  probe.ray.origin.x=-694.8
+  const rail=probe.intersectObject(road)[0]
+  assert.ok(rail&&Math.abs(rail.point.y-(-19.2+.225+rise(-694.8,z)))<.005,'rail mesh '+z)
+}
+assert.equal(rise(-696,-296),8)
+assert.equal(rise(-696,-64),0)
+assert.ok(rise(-696,400)>15)
+assert.equal(rise(0,-296),0)
+for(const [from,to] of [[-295,397],[397,-295]]){
+  const x=-689,dir=Math.sign(to-from)
+  motor.reset([x,-19.19+rise(x,from),from])
+  for(let i=1;i<6200&&dir*(to-motor.position.z)>1;i++){
+    motor.step(i/60,1/60,{y:1},dir===1?Math.PI:0)
+    const p=motor.position
+    assert.ok(Math.abs(p.y+19.2-rise(p.x,p.z))<.04,'grade contact '+p.toArray())
+  }
+  assert.ok(Math.abs(motor.position.z-to)<1.1,'La Trobe walk '+motor.position.toArray())
+}
+console.log('La Trobe ground, rails, tram pitch and two-way hill run checked')
+const swanston=rise(-634,-320)
 assert.equal(land(-634,-320),'ground','library forecourt')
-assert.equal(at(-634,-18.8,-320).length,0)
-motor.reset([-634.5,-19.18,-318])
+assert.equal(at(-634,-18.8+swanston,-320).length,0)
+motor.reset([-634.5,-19.18+swanston,-318])
 for(let j=1;j<=720&&motor.position.z> -397;j++)motor.step(j/60,1/60,{y:1},0)
 assert.ok(motor.position.z<=-397,'library ascent '+motor.position.toArray())
-assert.ok(Math.abs(motor.position.y+19.2-8.7)<.08,'reading room floor')
-assert.ok(at(-634.5,-10,-402).length,'central desk')
-assert.ok(at(-630.86,-10,-393.22).length,'radial desk')
+assert.ok(Math.abs(motor.position.y-swanston+19.2-8.7)<.08,'reading room floor')
+assert.ok(at(-634.5,-10+swanston,-402).length,'central desk')
+assert.ok(at(-630.86,-10+swanston,-393.22).length,'radial desk')
 for(let j=1;j<=720&&motor.position.z< -319;j++)motor.step(12+j/60,1/60,{y:1},Math.PI)
 assert.ok(motor.position.z>=-319,'library exit '+motor.position.toArray())
 assert.equal(motor.action.mode,'ground')
@@ -178,7 +211,7 @@ for(let t=0;t<600;t+=.25){
   for(const [i,a] of trams.entries()){
     if(a.z>1020)continue
     assert.ok(a.z>=-939,'eastern terminus')
-    for(const dz of [-13,0,13])assert.ok(!at(a.x,-18.8,a.z+dz).some(s=>!s.dynamic),'tram blocked at '+[a.x,a.z+dz])
+    for(const dz of [-13,0,13])assert.ok(!at(a.x,-18.8+rise(a.x,a.z+dz),a.z+dz).some(s=>!s.dynamic),'tram blocked at '+[a.x,a.z+dz])
     for(const b of trams.slice(i+1)){
       assert.ok(Math.abs(a.x-b.x)>=a.w||Math.abs(a.z-b.z)>=a.d,'tram conflict at '+[t,a.x,a.z,b.x,b.z])
     }
@@ -269,11 +302,11 @@ console.log('Western commuter clearance, mesh alignment and roof rides checked')
 // Start and finish just inside the junction to avoid the crossing traffic.
 assert.ok(at(170,-18.9,-273.7).length)
 assert.ok(at(258.3,-18.9,-330).length)
-assert.ok(at(-725,-18.9,-259).length,'State Library gate')
-for(const x of [-645.3,-623.7])assert.ok(at(x,-18.8,-324).length,'mounted bronze')
-assert.ok(at(-634.5,-18.8,-313.8).length,'Barry monument')
-assert.ok(at(-633,-18.8,-208).length,'shot tower base')
-assert.ok(at(-633,29,-208).length,'shot tower crown')
+assert.ok(at(-725,-18.9+swanston,-259).length,'State Library gate')
+for(const x of [-645.3,-623.7])assert.ok(at(x,-18.8+swanston,-324).length,'mounted bronze')
+assert.ok(at(-634.5,-18.8+swanston,-313.8).length,'Barry monument')
+assert.ok(at(-633,-18.8+swanston,-208).length,'shot tower base')
+assert.ok(at(-633,29+swanston,-208).length,'shot tower crown')
 const mallPaths=[
   ['Melbourne Central Swanston entrance',-642,-285,-642,-217],
   ['Melbourne Central La Trobe entrance',-684,-216,-614,-216],
@@ -322,7 +355,7 @@ const mallPaths=[
 ]
 for(const [name,x,z,u,v] of [...lanes,...mallPaths]){
   const length=Math.hypot(u-x,v-z),yaw=Math.atan2(x-u,z-v)
-  motor.reset([x,-19.18,z])
+  motor.reset([x,-19.18+rise(x,z),z])
   let tick=0
   const remaining=()=>Math.hypot(motor.position.x-u,motor.position.z-v)
   while(tick<length*10&&remaining()>1.5)motor.step(++tick/60,1/60,{y:1},yaw)
@@ -330,11 +363,11 @@ for(const [name,x,z,u,v] of [...lanes,...mallPaths]){
   assert.equal(motor.action.mode,'ground',name)
 }
 // Ascend to the first gallery, walk the balcony and return to the square.
-motor.reset([-650,-19.18,-208])
+motor.reset([-650,-19.18+swanston,-208])
 for(let i=1;i<=260&&motor.position.z< -186;i++)motor.step(i/60,1/60,{y:1},Math.PI)
-assert.ok(Math.abs(motor.position.y+19.2-6)<.09,'gallery ascent '+motor.position.toArray())
+assert.ok(Math.abs(motor.position.y-swanston+19.2-6)<.09,'gallery ascent '+motor.position.toArray())
 for(let i=1;i<=280&&motor.position.x< -619;i++)motor.step(5+i/60,1/60,{y:1},-Math.PI/2)
-assert.ok(motor.position.x>=-619&&Math.abs(motor.position.y+13.2)<.1,'gallery crossing')
+assert.ok(motor.position.x>=-619&&Math.abs(motor.position.y-swanston+13.2)<.1,'gallery crossing')
 for(let i=1;i<=280&&motor.position.x> -650;i++)motor.step(10+i/60,1/60,{y:1},Math.PI/2)
 for(let i=1;i<=260&&motor.position.z> -208;i++)motor.step(15+i/60,1/60,{y:1},0)
 assert.ok(motor.position.z<=-208&&motor.action.mode==='ground','gallery return '+motor.position.toArray())
@@ -357,7 +390,7 @@ for(let j=1;j<=450&&motor.position.z> -284;j++)motor.step(28+j/60,1/60,{y:1},0)
 assert.ok(motor.position.z<=-284,'theatre exit '+motor.position.toArray())
 assert.equal(motor.action.mode,'ground')
 for(const x of [-725,-65.5,135.5,170,208.5]){
-  motor.reset([x,-10,-304])
+  motor.reset([x,-10+rise(x,-304),-304])
   motor.velocity.set(0,0,21)
   for(let j=1;j<=55&&!motor.action.anchor;j++)
     motor.step(j/60,1/60,{y:1,grip:true,gripDown:j===1},Math.PI)

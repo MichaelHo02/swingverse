@@ -1,3 +1,4 @@
+import {pave,drape} from './grade.js'
 import {Batch,rng} from '../world/batch.js'
 import {lanes} from './lanes.js'
 import {stops,lines,junctions} from './trams.js'
@@ -12,12 +13,12 @@ export const crossings=junctions
 export const avenues=[-696,-464,-232,0,232]
 
 // Rotate each street into its own frame so the grid shares the same markings.
-function avenue(b,half,intersections,tracks,level,start=-half,trackStart=start,trackEnd=half){
-  b.box(0,level,(half+start)/2,19,.02,half-start,road)
+function avenue(b,half,intersections,tracks,level,start=-half,trackStart=start,trackEnd=half,strip=b.box.bind(b)){
+  strip(0,level,(half+start)/2,19,.02,half-start,road)
   for(const side of [-1,1]){
-    b.box(side*12.1,level+.02,(half+start)/2,5,.045,half-start,stone)
-    b.box(side*9.55,level+.05,(half+start)/2,.22,.08,half-start,stripe)
-    if(tracks)for(const x of [1.2,2.6])b.box(side*x,level+.09,(trackStart+trackEnd)/2,.13,.04,trackEnd-trackStart,rail)
+    strip(side*12.1,level+.02,(half+start)/2,5,.045,half-start,stone)
+    strip(side*9.55,level+.05,(half+start)/2,.22,.08,half-start,stripe)
+    if(tracks)for(const x of [1.2,2.6])strip(side*x,level+.09,(trackStart+trackEnd)/2,.13,.04,trackEnd-trackStart,rail)
     for(let z=start+4;z<half;z+=9){
       if(intersections.every(v=>Math.abs(v-z)>21))b.box(4.1*side,level+.04,z,.14,.02,4,stripe)
     }
@@ -69,7 +70,7 @@ function canopy(ctx,street){
       }
       // Keep the surveyed tree beside the Block Arcade door but lift
       // its canopy above the approach and the third-person camera.
-      const entrance=Math.hypot(x+10.3,z+130.2)<.5
+      const entrance=Math.hypot(x+10.3,z+130.2)<.5||Math.hypot(x+644.4,z+305.4)<.5
       const y=street+(entrance?5.7:2.5)+r
       b.rod([x,street,z],[x,y,z],.21,{kind:'wood',color:0x5a4142},5,.12)
       const shade=rand()
@@ -79,7 +80,7 @@ function canopy(ctx,street){
           {kind:'leaf',color:shade<.45?0x899852:0xb5a44d},6,3)
       }
     }
-    b.build(ctx,{name:'Melbourne street trees'})
+    drape(b.build(ctx,{name:'Melbourne street trees'}))
   }
 }
 
@@ -98,6 +99,12 @@ function stop(b,z,side){
 
 export function streets(ctx,street){
   const b=new Batch()
+  const paving=new Batch()
+  const strip=(x,z,across)=>(a,y,c,w,h,d,style)=>{
+    const point=(u,v)=>across?[x+v,street+y+h/2,z-u]:[x+u,street+y+h/2,z+v]
+    const l=a-w/2,r=a+w/2,m=c-d/2,n=c+d/2
+    pave(paving,[point(l,m),point(l,n),point(r,n),point(r,m)],style)
+  }
   // Continue Swanston Street across Princes Bridge to St Kilda Road.
   b.push(821,street,-298,Math.PI/2)
   b.box(0,.04,0,49,.045,598,road)
@@ -113,13 +120,13 @@ export function streets(ctx,street){
   b.pop()
   for(const z of crossings){
     b.push(-235,street,z,Math.PI/2)
-    avenue(b,545,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018)
+    avenue(b,545,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018,-545,-545,545,strip(-235,z,true))
     b.pop()
   }
   for(const x of avenues){
     b.push(x,street,0)
     if(x===-232)mallPaving(b)
-    avenue(b,1020,crossings,x!==-464,.115,-982,-965,x===-232?838:1020)
+    avenue(b,1020,crossings,x!==-464,.115,-982,-965,x===-232?838:1020,strip(x,0,false))
     b.pop()
   }
   for(const [line] of lines){
@@ -140,10 +147,14 @@ export function streets(ctx,street){
       }
       b.box(0,7,z,19.4,.045,.045,iron)
     }
-    for(const x of [-1.9,1.9])b.box(x,6.96,(end-965)/2,.05,.05,end+965,iron)
+    for(const x of [-1.9,1.9]){
+      if(line!==-696)b.box(x,6.96,(end-965)/2,.05,.05,end+965,iron)
+      else for(let v=-965;v<end;v+=5)b.box(x,6.96,v+2.5,.05,.05,5,iron)
+    }
     b.pop()
   }
   lanes(ctx,avenues,crossings)
-  b.build(ctx,{name:'Hoddle Grid'})
+  paving.build(ctx,{name:'Graded roads'})
+  drape(b.build(ctx,{name:'Hoddle Grid'}))
   canopy(ctx,street)
 }

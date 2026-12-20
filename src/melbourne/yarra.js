@@ -1,3 +1,4 @@
+import {pave} from './grade.js'
 import {gardens} from './gardens.js'
 import {promenade} from './promenade.js'
 import {ShapeUtils,Vector2} from 'three'
@@ -112,11 +113,13 @@ function terrain(ctx,b){
     }
   }
   for(const s of [-1,1])b.box(0,STREET-.5,s*(3100+half)/2,6200,1,3100-half,land)
+  pave(b,[[-3100,STREET-.001,-3100],[-3100,STREET-.001,985],
+    [-450,STREET-.001,985],[-450,STREET-.001,-3100]],land)
   for(const ring of roads){
     const outline=[]
     for(let i=0;i<ring.length;i+=2)outline.push(new Vector2(ring[i],ring[i+1]))
     const points=outline.map(p=>[p.x,STREET+.03,p.y])
-    for(const [i,j,k] of ShapeUtils.triangulateShape(outline,[]))b.tri(points[k],points[j],points[i],asphalt)
+    for(const [i,j,k] of ShapeUtils.triangulateShape(outline,[]))pave(b,[points[k],points[j],points[i]],asphalt)
   }
   approach(b,310,-296,377,-298,29)
   approach(b,310,864,394,864,30)

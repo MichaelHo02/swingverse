@@ -1,3 +1,4 @@
+import {elevation} from './grade.js'
 import {shops} from './shops.js'
 import {viaduct} from './viaduct.js'
 import {ordinary,landmarks,towers} from './landmarks.js'
@@ -66,9 +67,12 @@ function building(ctx,b,[x,z,w,d,h,yaw],hidden){
   }
   const seed=Math.abs(Math.round(x*7+z*11))
   const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
-  ctx.solid(x,street+h/2,z,w,h,d,{yaw})
-  b.push(x,street,z,yaw)
-  b.box(0,h/2,0,w,h,d,style)
+  // Keep roofs level and extend the plinth to the downhill edge.
+  const rise=elevation(x,z),base=street+rise
+  const skirt=x< -440?Math.min(rise,Math.hypot(w,d)*.045):0
+  ctx.solid(x,base+(h-skirt)/2,z,w,h+skirt,d,{yaw})
+  b.push(x,base,z,yaw)
+  b.box(0,(h-skirt)/2,0,w,h+skirt,d,style)
   // Larger roof sections take plant and parapets. Keep the launch clear.
   if(w>9&&d>9&&h>14&&Math.hypot(x-course.start.x,z-course.start.z)>25){
     const trim={kind:'zinc',color:0xb5a7a0}
@@ -77,7 +81,7 @@ function building(ctx,b,[x,z,w,d,h,yaw],hidden){
       b.box(sign*(w/2-.12),h+.19,0,.24,.38,d,trim)
     }
     b.box(0,h+.64,0,4,1.28,3,trim)
-    ctx.solid(x,street+h+.64,z,4,1.28,3,{tag:'duct',yaw,grip:false})
+    ctx.solid(x,base+h+.64,z,4,1.28,3,{tag:'duct',yaw,grip:false})
     if(!ctx.low)for(const u of [-1,1])b.rod([u,h+1.28,0],[u,h+1.37,0],.8,glazing,8)
   }
   if(h>9&&(Math.abs(x)<180||Math.min(w,d)>7)){
@@ -87,7 +91,9 @@ function building(ctx,b,[x,z,w,d,h,yaw],hidden){
       const base=hidden(x,z,yaw+i*Math.PI/2,front,a)
       if(base>=h)continue
       b.push(0,0,0,i*Math.PI/2)
-      const close=(Math.abs(x)<120||x>400&&x<600)&&a>2.5
+      const laTrobe=Math.abs(x+696)<68&&Math.cos(yaw+i*Math.PI/2)**2<.15&&
+        (x+696)*Math.sin(yaw+i*Math.PI/2)<0
+      const close=(laTrobe||Math.abs(x)<120||x>400&&x<600)&&a>2.5
       if(close){
         // Stone piers on the older blocks, slim mullions on curtain walls.
         const metal=h>55?{kind:'iron',color:0x242940}:{kind:'stone',color:0xc19883}
@@ -136,6 +142,7 @@ function horizon(ctx){
 }
 
 export async function city(ctx,progress){
+  ctx.elevation=elevation
   choose(course)
   const {x,y,z}=course.start
   ctx.summit={position:[x,y,z],yaw:Math.atan2(x,z-course.rings[0][2])}

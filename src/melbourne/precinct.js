@@ -47,11 +47,12 @@ export const precinct=[
 export function precinctLandmarks(ctx){
   waterWall(ctx)
   centralWatch(ctx)
-  for(const {name,build} of precinct){
+  for(const {name,build,at,entry=at} of precinct){
+    const level=STREET+ctx.elevation(...entry)
     const b=new Batch()
-    b.push(0,STREET,0)
+    b.push(0,level,0)
     function solid(x,y,z,w,h,d,yaw=0,r=0,slope=0){
-      ctx.solid(x,STREET+y,z,w,h,d,{yaw,r,slope})
+      ctx.solid(x,level+y,z,w,h,d,{yaw,r,slope})
     }
     function block(x,y,z,w,h,d,style,yaw=0){
       b.box(x,y,z,w,h,d,style,yaw)
@@ -61,7 +62,7 @@ export function precinctLandmarks(ctx){
     // shell and the complete collision model remain in the world.
     function interior(draw){
       const detail=new Batch()
-      detail.push(0,STREET,0)
+      detail.push(0,level,0)
       draw(detail)
       detail.pop()
       const mesh=detail.build(ctx,{name:name+' interior'})

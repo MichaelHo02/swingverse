@@ -178,7 +178,7 @@ function storey(b,block){
 }
 
 export const north=[
-  {name:'State Library Victoria',at:[-634.5,-402],build:library,
+  {name:'State Library Victoria',at:[-634.5,-402],entry:[-634.5,-329],build:library,
     contains:(x,z)=>x>=-684&&x< -586&&z>=-515&&z<=-343,
     mirror:[[-634,-426,92,168,24,0]]},
   {name:'Melbourne Central',at:[-633,-208],build:central,

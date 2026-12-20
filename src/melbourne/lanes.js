@@ -1,3 +1,4 @@
+import {pave,drape} from './grade.js'
 import {ShapeUtils,Vector2} from 'three'
 import {Batch} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
@@ -25,15 +26,22 @@ function blade(b,y,word){
 
 export function lanes(ctx,avenues,crossings){
   const b=new Batch()
+  const pavement=new Batch()
+  pavement.push(0,STREET,0)
   b.push(0,STREET,0)
   for(const [little,,points] of segments){
     const path=[]
     for(let i=0;i<points.length;i+=2)path.push(new Vector2(points[i],points[i+1]))
     const v=path.map(p=>[p.x,little?.021:.014,p.y])
-    for(const [a,c,d] of ShapeUtils.triangulateShape(path,[]))b.tri(v[d],v[c],v[a],little?asphalt:stone)
+    for(const [a,c,d] of ShapeUtils.triangulateShape(path,[]))pave(pavement,[v[d],v[c],v[a]],little?asphalt:stone)
     for(let i=0;i<v.length;i++){
       const p=v[i],q=v[(i+1)%v.length]
-      if(Math.hypot(q[0]-p[0],q[2]-p[2])>3)b.rod(p,q,.095,rim,4)
+      const length=Math.hypot(q[0]-p[0],q[2]-p[2])
+      if(length>3){
+        const n=Math.min(p[0],q[0])< -450?Math.ceil(length/5):1
+        const at=t=>p.map((x,i)=>x+(q[i]-x)*t/n)
+        for(let j=0;j<n;j++)b.rod(at(j),at(j+1),.095,rim,4)
+      }
     }
   }
   for(const [i,x] of avenues.entries())for(const [j,z] of crossings.entries()){
@@ -48,5 +56,7 @@ export function lanes(ctx,avenues,crossings){
     }
   }
   b.pop()
-  b.build(ctx,{name:'CBD lanes and street signs'})
+  pavement.pop()
+  pavement.build(ctx,{name:'Lane paving'})
+  drape(b.build(ctx,{name:'CBD lanes and street signs'}))
 }

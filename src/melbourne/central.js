@@ -154,7 +154,7 @@ export function centralWatch(ctx){
     b.box(0,length*.4,0,w,length*1.2,.033,style)
     ring(b,0,0,.025,.105,0,style,10)
     const hand=b.build(ctx,{name:'Central watch '+name,dynamic:true,shadow:false})
-    hand.position.set(u,STREET+y,v-d)
+    hand.position.set(u,STREET+ctx.elevation(u,v)+y,v-d)
     ctx.tick(time=>{
       hand.visible=!ctx.camera||ctx.camera.position.distanceTo(hand.position)<75
       hand.rotation.z=(start+time)*Math.PI*2/period
@@ -165,6 +165,8 @@ export function centralWatch(ctx){
 export function centre(b,block,solid,low,interior){
   // Split the existing mass at street level. The Swanston entrance is
   // offset to clear the 55 m survey strips on its southern side.
+  // Continue the western plinth down to the descending Elizabeth approach.
+  block(x,-1.66,-158.5,94,3.32,47,slate)
   for(const s of both){
     block(x+s*35.5,18.75,z,23,26.5,146,0x896960)
     block(x,18.75,z+s*48.5,48,26.5,49,0xb09275)
