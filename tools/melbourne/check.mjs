@@ -1864,6 +1864,14 @@ assert.ok(!settings.visible,'pavilion details culled at Rialto')
 ctx.camera=null
 console.log('Mint parking aisles, pavilion crossing, roofs, gates and William Street swing checked')
 assert.equal(rise(-696,-296),11.5)
+// Keep the two library landings and the north entrance at Central flat.
+for(const z of [-350,-338.1,-314.9,-296])assert.equal(rise(-680,z),11.5)
+for(const [z,h] of [[-367.6,25],[-338.1,24],[-314.9,23],[-274.4,22]])
+  assert.ok(Math.abs(rise(-696,z)+10-h)<.92,'library contour '+z)
+for(const x of [-698,-694])for(let z=-400;z<=-250;z+=.5){
+  const mid=(rise(x,z-13)+rise(x,z+13))*.5
+  assert.ok(Math.abs(rise(x,z)-mid)<.35,'La Trobe tram chord '+[x,z])
+}
 // Independent Vicmap crossings in metres AHD, including both ends
 // of the Elizabeth valley and William crest.
 for(const [z,ahd] of [[-955,34],[-461,28],[-431,27],[-396,26],[-211,19],

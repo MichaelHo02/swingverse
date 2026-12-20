@@ -1249,6 +1249,17 @@ the 56 La Trobe crossings is now 0.108 m, with the maximum still 1.53 m
 at the library approach. Lonsdale averages 0.056 m with a 0.277 m maximum.
 Inspect `centralGrade centralSill libraryGrade latrobe`.
 
+At the State Library approach, split the final descent at the 24 m
+Vicmap contour (local z −338.1) after grading
+the grid. Other streets retain the original samples. A maximum 11%
+cross slope to the lawn is a gameplay compromise. Soften the crest
+and ease into Swanston so the difference between the centre and mean
+end heights of a 26 m tram stays under 0.35 m on both tracks here.
+The 56-crossing La Trobe mean absolute error falls to 0.087 m and the
+maximum to 0.908 m. The lawn and Swanston crossing remain at 21.5 m
+AHD. A current kerb and rail survey is still needed. Compare
+`visual.mjs --paint libraryRise latrobeEast`.
+
 Narrowing the Collins Street landing from z −405 to −350 restores the
 climb beyond Swanston while preserving the Town Hall portico and station
 entry. Mean absolute error across 44 Collins crossings fell from 2.133 to

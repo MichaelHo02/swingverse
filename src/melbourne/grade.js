@@ -6,7 +6,7 @@ import {kingsGround} from './kingsProfile.js'
 import {queensGround} from './queensProfile.js'
 import survey from './levels.json' with {type:'json'}
 import river from './river.json' with {type:'json'}
-const {columns,levels}=survey
+const {levels}=survey,columns=survey.columns.slice()
 export const southEdge=350
 const rows=levels.map(([x])=>x).concat(southEdge)
 // Relative to 10 m AHD. Cap the transitions to horizontal entrances,
@@ -60,20 +60,21 @@ function between(x){
 }
 heights.splice(street+1,0,between(-680),between(-657))
 rows.splice(street+1,0,-680,-657)
+// Keep the lawn level at x = -680. Match the 11% transverse limit
+// used at Central while retaining the 6.4% longitudinal approach.
+const lawnCrest=11.5+.11*16
 for(const [j,z] of columns.entries()){
   const measured=levels[street][1][j]-datum
   // The library lawn ends 16 metres south of the roadway. Approach
   // the landing in two axes rather than clamping the whole road to it.
   if(z>=-405&&z<=-350){
-    const road=Math.min(measured,11.5+.078*(16-350-z))
+    const road=Math.min(measured,lawnCrest+.064*(-350-z))
     heights[street-1][j]=heights[street][j]=road
   }
   if(z<=-350||z>=-64)continue
   // Keep the fixed Swanston crossing and a continuous descent through
   // the two adjacent tram stops, then recover the Elizabeth contours.
-  const east=11.5+.078*16
-  const road=z<=-296?11.5+(east-11.5)*(-296-z)/54:
-    z< -253?11.5+(levels[street][1][columns.indexOf(-253)]-datum-11.5)*(z+296)/43:measured
+  const road=z< -253?11.5+(levels[street][1][columns.indexOf(-253)]-datum-11.5)*(z+296)/43:measured
   heights[street-1][j]=heights[street][j]=road
   if(z> -296){
     // Inside the Central podium the terrain meets the fixed concourse.
@@ -81,6 +82,19 @@ for(const [j,z] of columns.entries()){
     const floor=heights[street+2][j]
     heights[street+1][j]=road+(floor-road)*16/39
   }
+}
+// Split at the 24 m Vicmap crossing after grading the rest of the grid.
+// Adding a column before the mall constraint would flatten Bourke Street.
+// Ease off the crest to keep the 26 m tram close to the rails.
+{
+  const z=-338.1,j=columns.indexOf(-296)
+  const t=(z-columns[j-1])/(columns[j]-columns[j-1])
+  const road=Math.min(24-datum,lawnCrest-.014*(z+350))
+  for(const [i,row] of heights.entries()){
+    const interpolated=row[j-1]+(row[j]-row[j-1])*t
+    row.splice(j,0,i<=street?road:interpolated)
+  }
+  columns.splice(j,0,z)
 }
 // The fountain needs a level apron and the Treasury stair is 26 m wide.
 // Keep the original profile outside Spring Street and blend to the kerb.
