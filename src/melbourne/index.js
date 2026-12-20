@@ -1,3 +1,4 @@
+import {upperWest,upperStrip,upperDatum} from './upperWest.js'
 import {aspire,aspireDatum,aspireStrip} from './aspire.js'
 import {freshwater,freshwaterStrip} from './freshwater.js'
 import {prima,primaStrip} from './prima.js'
@@ -109,6 +110,7 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
 }
 
 function landmarkDatum(x,z,h){
+  if(upperStrip(x,z,h))return upperDatum
   if(aspireStrip(x,z,h))return aspireDatum
   if(freshwaterStrip(x,z,h))return 0
   if(primaStrip(x,z,h))return 0
@@ -230,6 +232,7 @@ export async function city(ctx,progress){
   aurora(ctx)
   prima(ctx)
   aspire(ctx)
+  upperWest(ctx)
   freshwater(ctx)
   southWay(ctx)
   cityMarkings(ctx)

@@ -179,6 +179,14 @@ and repeated fins. Floor spacing, lights, entrance and signage are estimates.
 The lobby is closed. Inspect `collinsFront collinsEntry collinsSpine collinsCrest`.
 The harness checks four roof landings and grips, then the pavement in both directions.
 
+## Upper West Side
+
+The 2023 City footprints 818417, 809143, 810128 and 813286 provide 17 outlines for the Lonsdale to Little Bourke block. Regenerate `upperWest.json` with `build.mjs`. The four towers and low structures share a single ground reference so the surveyed strips and visible landings agree across the slope. Two low structures extend into the podium.
+
+[Far East Consortium’s project description](https://fareast.net.au/project/upper-west-side/) identifies the green roof and retail base. Its [construction history](https://fareast.net.au/track-record/) shows the horizontal balcony bands, blue glazing, amber panels and staggered podium screens. Bay spacing, shop divisions, screen colours, garden planting and paths are estimates. Roof access from inside the complex, the street art and individual shop identities remain open. The adjacent Fifth is separate.
+
+Use `visual.mjs --paint upperWest upperGreen upperWalk upperRose upperHudson`. The checks cover 14 roof and podium landings, two garden walks in both directions and distance culling of retail detail.
+
 ## West Side Place
 
 City of Melbourne 2023 structures 900438 and 900368 supply the 22 podium,
@@ -1021,4 +1029,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

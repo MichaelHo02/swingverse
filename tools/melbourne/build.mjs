@@ -10,7 +10,8 @@ function local([lon,lat]){
   return [.341*e-.94*n+11,600-.94*e-.341*n]
 }
 const fedWest={},fedEast={},aspire={},bourkePlace={},aurora={},grand={},prima={},freshwater={}
-const outlines={'816815':fedWest,'812338':fedEast,'900668':aspire,'810264':freshwater,'815445':prima,'819274':aurora,'900669':grand}
+const upperWest={'818417':{},'809143':{},'813286':{},'810128':{}}
+const outlines={...upperWest,'816815':fedWest,'812338':fedEast,'900668':aspire,'810264':freshwater,'815445':prima,'819274':aurora,'900669':grand}
 const collins568=[],westSide=[],premier=[],rialto=[],boxes=[],decks=[],southgate=[],aquarium=[]
 // Keep the actual office outlines for the landmark kit, including roof plant.
 // Retain the hotel setbacks above the retail podium and its service lane.
@@ -86,6 +87,9 @@ if(Object.keys(grand).sort().join()!=='186.8,196.3,33.8,36.3,9.1')throw Error('M
 writeFileSync(new URL('../../src/melbourne/grand.json',import.meta.url),JSON.stringify(grand)+'\n')
 if(Object.keys(fedWest).length!==5||Object.keys(fedEast).length!==3)throw Error('Review Federation Square roofs')
 writeFileSync(new URL('../../src/melbourne/fedRoofs.json',import.meta.url),JSON.stringify([fedWest,fedEast])+'\n')
+for(const [id,count] of [['818417',7],['809143',4],['813286',3],['810128',3]])
+  if(Object.keys(upperWest[id]).length!==count)throw Error('Missing Upper West Side tier '+id)
+writeFileSync(new URL('../../src/melbourne/upperWest.json',import.meta.url),JSON.stringify(upperWest)+'\n')
 if(Object.keys(aspire).sort().join()!=='206.9,210.2,213.7,30.1,34.2,41.2')throw Error('Missing Aspire tier')
 writeFileSync(new URL('../../src/melbourne/aspire.json',import.meta.url),JSON.stringify(aspire)+'\n')
 if(Object.keys(freshwater).sort().join()!=='154.5,16.5,197.0,204.5,36.0,39.5')throw Error('Missing Freshwater tier')

@@ -909,6 +909,25 @@ for(const [x,z,h] of [[-278,-1114,13.5],[-279,-1118,12.7],[-279,-1152,8.6],[-229
   assert.ok(Math.abs(motor.position.y-y)<.04,'Annexe roof '+motor.position.toArray())
 }
 console.log('Members Annexe roof garden, courtyard and both stair towers checked')
+const upperRoof=scene.getObjectByName('Upper West Side')
+for(const [x,z,h] of [[-425,779,153],[-410,781,150.7],[-435,790,145],[-440,783,139.5],
+  [-425,737,148.2],[-433,748,140.1],[-389,828,124],[-388,816,122.1],[-371,835,117.4],
+  [-390,735,82.7],[-379,735,80.9],[-375,727,76.8],[-410,761,16.6],[-412,798,16.6]]){
+  const y=h-19.2+elevation(-406,777)
+  probe.ray.origin.set(x,200,z)
+  const hit=probe.intersectObject(upperRoof)[0]
+  assert.ok(hit&&Math.abs(hit.point.y-y)<.04,'Upper West roof '+[x,z])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Upper West grip '+[x,z])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Upper West landing '+[x,z])
+}
+for(const path of [[[-425,764],[-402,764],[-383,764],[-383,794]],[[-445,798],[-397,798]]]){
+  const y=elevation(-406,777)-19.2+16.6
+  followPath(path,y,y)
+  followPath(path.reverse(),y,y)
+}
+console.log('Upper West Side fourteen landings and both garden walks checked')
 const aspireRoof=scene.getObjectByName('Aspire Melbourne')
 for(const [x,z,h] of [[-600,666,213.7],[-604,666,210.2],[-612,668,206.9],
   [-600,677,206.9],[-617,664,41.2],[-606,649,34.2],[-586,665,34.2],[-587,678,30.1]]){
@@ -2350,6 +2369,11 @@ assert.ok(!signs.visible,'distant museum detail')
 assert.ok(shops.every(m=>!m.visible),'distant lane decorations')
 const fronts=scene.children.filter(m=>m.name==='Grid storefronts')
 assert.ok(fronts.length>10&&fronts.every(m=>!m.visible),'hide street detail at launch')
+const upperShops=scene.getObjectByName('Upper West Side retail')
+assert.ok(!upperShops.visible,'hide Upper West Side retail at launch')
+ctx.camera.position=new Vector3(-459,-13,734)
+ctx.advance(0)
+assert.ok(upperShops.visible,'Upper West Side street glazing')
 ctx.camera.position=new Vector3(-605,-13,-57)
 ctx.advance(0)
 assert.ok(fronts.some(m=>m.visible)&&fronts.some(m=>!m.visible),'Elizabeth shop windows')
