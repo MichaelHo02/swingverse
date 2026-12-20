@@ -189,10 +189,10 @@ export const citySquare=[
     mirror:[[62.5,-359.5,95,31,53,0],[31,-363.5,20,23,59.5,0],[95,-363.5,20,23,59.5,0]]}
 ]
 
-export function stationBlade(b,ceiling){
+export function stationBlade(b,ceiling,name='TOWN HALL'){
   b.box(0,4.17,0,12,1.19,.22,pitch)
   for(const s of both)b.rod([s*5.5,4.72,0],[s*5.5,ceiling,0],.06,iron,5)
-  lettering(b,'TOWN HALL',.7,4.17,.15,.72,milk,1)
+  lettering(b,name,.7,4.17,.15,.72,milk,Math.min(1,12/name.length))
   inset(b,-4.75,4.17,.15,1.06,1.06,ochre)
   lettering(b,'T',-4.75,4.17,.18,.7,pitch)
 }

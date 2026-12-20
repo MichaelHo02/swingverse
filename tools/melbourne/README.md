@@ -133,6 +133,12 @@ The [Town Hall Station precinct plan](https://bigbuild.vic.gov.au/__data/assets/
 
 Movement tests cover both pub doors, the footpath, alley connections, canopy and hotel landings, gate approaches and nearby swing anchors.
 
+## State Library Station
+
+The La Trobe and Swanston street corner uses the open space between the 2023 survey tower and the tram crossing. The [station design](https://bigbuild.vic.gov.au/use-metro-tunnel/stations/state-library/design) gives the 12 m column height and the pedestrian connection towards Literature Lane. The [station audio tour](https://bigbuild.vic.gov.au/use-metro-tunnel/stations/state-library/audio-tour) describes the glazed elevation, drum lights and two-tone ceiling. The game uses an original abstract landscape on the glass in place of Danie Mellor’s *Forever*. The roof, gate line, lane alignment and finishes are estimates.
+
+Both street approaches lead to surface barriers. The underground interchange, over-station development and Franklin Street entrance are omitted. Franklin Street lies beyond the current northern gameplay boundary. Checks cover the lane, both approaches, a swing from Swanston and the roof landing.
+
 ## Map fidelity goal
 
 Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
@@ -147,6 +153,6 @@ Make the playable map recognisable from street level, in a swing and on the atla
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station interiors and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Lift lobbies, fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
-| Northern CBD | State Library, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Forecourt sculpture, finer dome details and shopfronts |
+| Northern CBD | State Library, State Library Station, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Franklin Street beyond the boundary, forecourt sculpture, finer dome details and shopfronts |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto start, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and tram approaches |

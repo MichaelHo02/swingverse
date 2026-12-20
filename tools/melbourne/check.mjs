@@ -133,7 +133,7 @@ const landings=[
   [-212,-131,14],[-25,-130,29],[-20,-320,32.5],
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
   [31,-325,9.76],[31,-363.5,59.5],
-  [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44]
+  [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -260,7 +260,12 @@ console.log('Western commuter clearance, mesh alignment and roof rides checked')
 // Start and finish just inside the junction to avoid the crossing traffic.
 assert.ok(at(170,-18.9,-273.7).length)
 assert.ok(at(258.3,-18.9,-330).length)
+assert.ok(at(-725,-18.9,-259).length,'State Library gate')
 const mallPaths=[
+  ['La Trobe colonnade',-711,-280,-711,-202],
+  ['Literature Lane',-709,-204,-742,-204],
+  ['Library station Swanston',-725,-286,-725,-262],
+  ['Library station La Trobe',-707,-271,-733,-271],
   ['Hotel Swanston door',208.5,-285,208.5,-265],
   ['Hotel Flinders door',220,-267,208,-267],
   ['Swanston footpath',150,-285,218,-285],
@@ -319,7 +324,7 @@ assert.ok(Math.abs(motor.position.x+74)<.55,'return stair approach')
 for(let j=1;j<=450&&motor.position.z> -284;j++)motor.step(28+j/60,1/60,{y:1},0)
 assert.ok(motor.position.z<=-284,'theatre exit '+motor.position.toArray())
 assert.equal(motor.action.mode,'ground')
-for(const x of [-65.5,135.5,170,208.5]){
+for(const x of [-725,-65.5,135.5,170,208.5]){
   motor.reset([x,-10,-304])
   motor.velocity.set(0,0,21)
   for(let j=1;j<=55&&!motor.action.anchor;j++)

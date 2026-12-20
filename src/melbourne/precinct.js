@@ -1,3 +1,4 @@
+import {libraryStation} from './libraryStation.js'
 import {flinders} from './flinders.js'
 import {swanston} from './swanston.js'
 import {citySquare,waterWall} from './citySquare.js'
@@ -39,7 +40,8 @@ export const precinct=[
   ...collins,
   ...citySquare,
   ...swanston,
-  ...flinders
+  ...flinders,
+  libraryStation
 ]
 export function precinctLandmarks(ctx){
   waterWall(ctx)
