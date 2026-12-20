@@ -60,6 +60,13 @@ function neighbours(rows){
 
 function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   if(wet(x,z))return
+  // Square off the two overlapping podium corners beside the west footway.
+  if((x===534.15&&z===885.04)||(x===537.14&&z===884.18)){
+    const cut=(878.4-z+w*Math.sin(yaw)/2)/Math.cos(yaw)+d/2
+    x+=Math.sin(yaw)*cut/2
+    z+=Math.cos(yaw)*cut/2
+    d-=cut
+  }
   if(crownPassage(ctx,b,street,x,z,w,d,h,yaw,
     row=>facade(ctx,b,detail,row,hidden)))return
   // Replace the solid Exhibition Street extension with a graded deck.

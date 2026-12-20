@@ -16,6 +16,8 @@ const southbank=[
 ]
 export const towers=[...southbank,...wharf]
 export function ordinary([x,z,w,d,h,yaw]){
+  // Open both banks below the custom deck of 806853.
+  if(h===5.5&&yaw===.0041&&x>408&&x<524&&z>841&&z<883)return false
   // Surveyed shelters 804300, 804299 and 813000 are open platforms on
   // Bourke and Collins. Their solid extrusions block the passenger paths.
   if((x===-238.31&&z===-106.61&&h===3.5)||(x===-225.06&&z===-101.13&&h===3)||

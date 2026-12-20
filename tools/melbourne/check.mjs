@@ -557,6 +557,18 @@ const road=scene.getObjectByName('Graded roads')
 road.material.side=DoubleSide
 const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
 // Cross each level independently, then follow both river paths below.
+for(const z of [848,862,876]){
+  const path=[339,390,408,447,485,523,545,598].map(x=>[x,z])
+  followPath(path,-19.2,-19.2)
+  followPath(path.reverse(),-19.2,-19.2)
+}
+for(const side of [0,1]){
+  const path=[]
+  for(let z=842;z<=882;z+=4)path.push([bank(z,side)+(side?3:-3),z,0])
+  followPath(path,-19.2,-19.2)
+  followPath(path.reverse(),-19.2,-19.2)
+}
+console.log("Spencer Street Bridge deck, footways and river walks checked")
 const kingsMesh=scene.getObjectByName('Kings Bridge split decks')
 kingsMesh.material.side=DoubleSide
 for(const s of [-1,0,1]){

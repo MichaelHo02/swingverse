@@ -75,6 +75,19 @@ Use the council Footpaths outlines and building structure 802351 for the two lan
 
 Follow the western stair at the Southbank end down 13 steps to [Ponyfish Island](https://www.yarrariver.melbourne/listings/35/ponyfish-island). The lower deck, [eight canopies](https://taitform.com.au/our-work/case-study-ponyfish-island/) and [arched bar and seating](https://www.broadsheet.com.au/melbourne/food-and-drink/article/now-open-new-look-ponyfish-island-slice-palm-springs-smack-bang-middle-yarra) are stylised. The deck sits 66 cm above the simulated water. Its supports and stair placement allow for the player and camera. No water mask is filled. The tests cover both approaches, the return ascent, the lower landing and open water.
 
+## Spencer Street Bridge
+
+Council structure 806853 gives a 32 m deck centred at z 861.84, with a
+5.5 m extrusion. The [bridge dimensions and historic references](https://en.wikipedia.org/wiki/Spencer_Street_Bridge)
+describe three steel spans, two concrete piers and 3.7 m footways.
+The raised crossing leaves both Vicmap banks open. Its grades, pier
+positions, parapets and overhead fittings are approximate. The western
+landing trims two overlapping podium corners. Traffic uses the existing
+Clarendon Street circuit. Both footways carry pedestrians. The tracks
+are decorative pending tram turns and service modelling. Inspect with
+`node tools/melbourne/visual.mjs spencer spencerWalk`. Verify actual
+pier facing, stops, quay levels and approach gradients in a future pass.
+
 ## Kings Bridge
 
 Council structure 800617 gives the alignment across the Yarra and separate
@@ -435,4 +448,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and part of Treasury Gardens | Nicholls memorial paving, Treasury Gardens monuments, rear chambers and detailed rooflines |
-| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Southern Kings Way ramps, Spencer Street Bridge profiles, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Southern Kings Way ramps, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

@@ -215,6 +215,7 @@ export function walks(low,shapes){
   add(330,-318,331,-367,6)
   add(219,-315,219,-377,5)
   for(let z=-400;z<800;z+=40)add(bank(z,1)+5,z,bank(z+40,1)+5,z+40,6)
+  for(const z of [848,876])file(352,z,581,z,14,.29)
   for(const bridge of bridges){
     if(bridge===walker){
       for(let i=1;i<walk.length;i++)add(...walk[i-1],...walk[i],6,.85)

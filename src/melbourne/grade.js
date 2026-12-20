@@ -1,3 +1,4 @@
+import {spencerRise} from './spencer.js'
 import {kingsGround} from './kingsProfile.js'
 // Local metres. Rows run north to south and columns east to west.
 // Use the same triangular facets for road paving and physical support.
@@ -146,6 +147,7 @@ export function split(vertices,f){
 // The player can also pass underneath, so only road traffic and walkers
 // use the deck height directly. The motor uses the actual deck colliders.
 export function roadElevation(x,z){
+  if(x>=341&&x<=596&&Math.abs(z-862)<16)return spencerRise(x)
   if(x>300&&x<690&&z>600&&z<720)return kingsGround(x,z)??elevation(x,z)
   if(x>=313&&x<=416&&z>285&&z<350)return queensGround(x,z)
   if(x>=310&&x<=522&&Math.abs(z+298)<=14.5)

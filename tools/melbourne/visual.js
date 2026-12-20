@@ -4,6 +4,8 @@ import {city} from '../../src/melbourne/index.js'
 
 const views={
   kings:[465,33,555,425,-14,652],
+  spencer:[465,25,766,468,-15,865],
+  spencerWalk:[413,-17.4,835,412,-17,884],
   crownRamp:[449,24,675,543,-15,683],
   kingsWay:[500,-5,670,597,-5,690],
   whiteman:[723,24,666,651,-8,691],
