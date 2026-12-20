@@ -585,6 +585,19 @@ for(const [x,z,median] of lonsdaleTrees){
   assert.ok(hit&&hit.point.y>y+.045&&hit.point.y<y+.135,'Lonsdale tree grate '+z)
 }
 console.log('Lonsdale median grates and both traffic settings checked')
+const westRoof=scene.getObjectByName('West Side Place')
+for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,742,230.6]]){
+  const y=h+elevation(-524,z>784?818:750)-19.2
+  probe.ray.origin.set(x,285,z)
+  assert.ok(Math.abs(probe.intersectObject(westRoof)[0].point.y-y)<.02,'West Side roof '+x)
+  assert.ok(at(x,y-.05,z).some(s=>s.grip),'West Side grip '+x)
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'West Side landing '+motor.position.toArray())
+}
+for(const [a,c] of [[-476,-572],[-572,-476]])
+  followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
+console.log('Four West Side Place roof landings and both lane directions checked')
 const premierRoof=scene.getObjectByName("Premier Tower")
 probe.ray.origin.set(-190,260,829)
 assert.ok(Math.abs(probe.intersectObject(premierRoof)[0].point.y-227)<.02,"Premier plant roof")

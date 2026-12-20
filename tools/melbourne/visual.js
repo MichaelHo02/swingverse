@@ -4,6 +4,10 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  westSky:[-341,177,1041,-521,123,782],
+  westRoof:[-427,305,812,-515,202,790],
+  westLane:[-469,-11,784,-537,0,784],
+  westSpencer:[-454,7,874,-509,4,847],
   arenaGables:[806,-12,-1172,818,-17,-1186,246],
   arenaBoard:[824,-17,-1185,789,-17,-1164,247],
   arenaReturn:[831,-11,-1189,798,-18,-1173,255],

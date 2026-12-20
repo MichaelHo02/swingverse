@@ -1,3 +1,4 @@
+import {westSide,westSideStrip,westDatum} from './westSide.js'
 import {premier,premierStrip} from './premier.js'
 import {rialto,rialtoStrip} from './rialto.js'
 import {cityMarkings} from './cityRoad.js'
@@ -100,10 +101,11 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   const seed=Math.abs(Math.round(x*7+z*11))
   const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
   // Keep roofs level and extend the plinth to the downhill edge.
-  const rise=elevation(x,z),base=street+rise
-  const skirt=Math.min(rise,Math.hypot(w,d)*.065)
+  const west=westSideStrip(x,z,h)
+  const rise=west?westDatum(z):elevation(x,z),base=street+rise
+  const skirt=west?rise:Math.min(rise,Math.hypot(w,d)*.065)
   ctx.solid(x,base+(h-skirt)/2,z,w,h+skirt,d,{yaw})
-  if(rialtoStrip(x,z,h)||premierStrip(x,z,h))return
+  if(west||rialtoStrip(x,z,h)||premierStrip(x,z,h))return
   b.push(x,base,z,yaw)
   b.box(0,(h-skirt)/2,0,w,h+skirt,d,style)
   // Larger roof sections take plant and parapets. Keep the launch clear.
@@ -197,6 +199,7 @@ export async function city(ctx,progress){
   landmarks(ctx)
   rialto(ctx)
   premier(ctx)
+  westSide(ctx)
   southWay(ctx)
   cityMarkings(ctx)
   // Group by position, not height. The camera can then cull whole blocks.
