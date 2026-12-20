@@ -275,7 +275,7 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
           assert.ok(Math.abs(x-a)>(median?2:1.45),'Lonsdale tree clearance '+[x,z,a,b])
         }
       }
-      if(x>=292&&x<=536&&Math.abs(z-862)<12)
+      if(x>=292&&x<=545&&Math.abs(z-862)<12)
         assert.ok(Math.abs(z-862)>7.5,"Spencer boarding island clearance "+[x,z])
       if(x> -440&&x< -268&&Math.abs(z+992)<14){
         const side=Math.sign(z-springZ(x))
@@ -1992,7 +1992,7 @@ for(const [x,,mid] of platforms)for(const side of [-1,1]){
 for(const [i,side] of [-1,1].entries()){
   const index=27+i,tram=streetTrams[index]
   assert.equal(tram.name,'Spencer Street tram')
-  for(const [stop,x] of [314,504].entries()){
+  for(const [stop,x] of [320.2,523.5].entries()){
     const time=3+50*(side>0?stop:1-stop)
     ctx.advance(time)
     const body=ctx.movers(time)[index],door=tram.getObjectByName('Tram door 1')
@@ -2000,8 +2000,15 @@ for(const [i,side] of [-1,1].entries()){
     assert.ok(door.visible&&door.scale.x===side&&door.position.z<-.6,'Spencer boarding side')
     ctx.advance(time+4)
     assert.ok(!door.visible)
+    for(const k of [-8,6]){
+      const z=862-side*4.7,y=roadElevation(x+k,z)-19.2+3.29
+      assert.ok(at(x+k,y-.06,z).some(s=>s.grip&&s.tag==='shelter'),'Spencer shelter grip')
+      motor.reset([x+k,y+2,z])
+      for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+      assert.ok(Math.abs(motor.position.y-y)<.04,'Spencer shelter landing')
+    }
     const z=862-side*4.7,path=[-21,-15,0,15,21].map(d=>[x+d,z])
-    const y=d=>-19.2+roadElevation(x+d,z)+(x===504?.04:0)
+    const y=d=>-19.2+roadElevation(x+d,z)+(stop?.04:0)
     followPath(path,y(-21),y(21))
     followPath(path.reverse(),y(21),y(-21))
   }

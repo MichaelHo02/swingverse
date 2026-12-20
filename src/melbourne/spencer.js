@@ -16,7 +16,9 @@ export function spencerRise(x){
 
 // A local Route 96 shuttle on each track. Sample the rail heights
 // beneath the two ends to pitch the moving solid with the car.
-export const spencerStops=[[314,'124  BATMAN PARK'],[504,'124A  CASINO MCEC']]
+// DTP directional stop pairs 18186/18196 and 18197/18185. A common
+// midpoint keeps both directions alongside the same in-game platform.
+export const spencerStops=[[320.2,'124  BATMAN PARK'],[523.5,'124A  CASINO MCEC']]
 export function spencerTram(t,side){
   const time=((t+(side<0?50:0))%100+100)%100
   const leg=time%50,from=time>=50?1:0
@@ -95,22 +97,39 @@ export function spencerBridge(ctx){
     }
     for(const [d,label] of spencerStops){
       const u=side*4.7
-      for(const [a,c,h,k] of [[-19,-15,.05,.34],[-15,15,.34,.34],[15,19,.34,.05]]){
-        const y=spencerRise(d+a)+h,v=spencerRise(d+c)+k
+      // Break the Casino platform at station 523, where the grade
+      // changes. The ramp ends follow the same profile as the tram.
+      const cuts=[-19,-15,...profile.map(([x])=>x-d).filter(v=>v> -15&&v<15),15,19]
+      const top=a=>spencerRise(d+a)+(Math.abs(a)===19?.05:.34)
+      for(let i=1;i<cuts.length;i++){
+        const a=cuts[i-1],c=cuts[i],y=top(a),v=top(c)
         b.beam([u,y-.15,d+a],[u,v-.15,d+c],2.8,.3,granite)
         b.beam([side*3.54,y+.012,d+a],[side*3.54,v+.012,d+c],.25,.02,0xffc945)
         ctx.solid(d+(a+c)/2,STREET+(y+v)/2-.15,862-u,2.8,.3,c-a,
           {yaw,slope:(v-y)/(c-a),tag:'platform'})
+        if(i===1||i===cuts.length-1)continue
+        for(const h of [.54,1.02])b.beam([side*6,y+h,d+a],[side*6,v+h,d+c],.066,.066,iron)
       }
+      for(let k=-15;k<=15;k+=2.5)b.box(side*6,top(k)+.51,d+k,.095,1.06,.095,iron)
       for(const delta of [-8,6]){
         const x=d+delta,y=spencerRise(x)
-        for(const k of [-3,3])b.box(side*5.93,spencerRise(x+k)+1.74,x+k,.14,2.8,.14,iron)
+        for(const k of [-3,3]){
+          b.box(side*5.93,spencerRise(x+k)+1.74,x+k,.14,2.8,.14,iron)
+          b.beam([side*5.93,y+2.25,x+k],[side*4.65,y+3.1,x+k],.1,.12,iron)
+        }
         b.box(u,y+3.19,x,2.75,.2,8,iron)
+        ctx.solid(x,STREET+y+3.19,862-u,2.75,.2,8,{yaw,tag:'shelter'})
         b.box(u,y+3.06,x,.15,.06,6,lamp)
-        b.push(u,y+2.82,x,side*Math.PI/2)
-        b.box(0,0,0,7.5,.58,.12,0x176352)
-        stopLabel(b,label,.08,.32,lamp)
-        b.pop()
+        b.box(side*5.87,y+1.63,x,.045,1.53,5.86,{kind:'glass',color:0x496375})
+        b.box(side*5.82,y+1.48,x,.06,.12,5.86,paint)
+        b.box(side*5.57,y+.83,x,.52,.12,3.1,ashlar)
+        for(const k of [-1.14,1.14])b.box(side*5.62,y+.58,x+k,.31,.53,.1,steel)
+        for(const face of [-1,1]){
+          b.push(u+face*1.3,y+2.82,x,face*Math.PI/2)
+          b.box(0,0,0,7.9,.58,.12,0x176352)
+          stopLabel(b,label,.08,.32,lamp)
+          b.pop()
+        }
       }
     }
   }

@@ -405,8 +405,15 @@ Clarendon Street circuit. Both footways carry pedestrians. Two trams shuttle bet
 Batman Park (124) and Casino/MCEC (124A) on a fictional 100 s cycle.
 [Route 96](https://en.wikipedia.org/wiki/Melbourne_tram_route_96)
 supplies the crossing and stop sequence. The council footprints around
-806920–806922 and bridge 806853 constrain the approaches. Platform
-centres at x 314 and 504 are estimates. Through turns and signal timing
+806920–806922 and bridge 806853 constrain the approaches. The [DTP Public Transport Lines and Stops](https://opendata.transport.vic.gov.au/dataset/public-transport-lines-and-stops)
+export (State of Victoria, CC BY 4.0) gives directional records
+18186/18196 at x 293.2/347.2 and 18197/18185 at x 520.2/526.8.
+Use the midpoint of each pair (320.2 and 523.5) on the existing
+two-track alignment. These are shared simulation centres. Individual
+platform ends, stagger and entrance paths remain estimates. The Casino
+platform follows the deck break at 523. Check the approaches and eight
+shelter landings with `visual.mjs --paint casinoBoard batmanBoard spencerShelter`.
+Through turns and signal timing
 remain open. Inspect with
 `node tools/melbourne/visual.mjs spencerTram spencerRail batmanStop casinoStop spencerWalk`. Verify actual
 pier facing, stops, quay levels and approach gradients in a future pass.
