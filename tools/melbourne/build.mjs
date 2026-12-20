@@ -9,7 +9,7 @@ function local([lon,lat]){
   const e=(lon-144.957)*88040, n=(lat+37.81835)*111000
   return [.341*e-.94*n+11,600-.94*e-.341*n]
 }
-const rialto=[],boxes=[],decks=[],southgate=[],aquarium=[]
+const premier=[],rialto=[],boxes=[],decks=[],southgate=[],aquarium=[]
 // Keep the actual office outlines for the landmark kit, including roof plant.
 // Retain the hotel setbacks above the retail podium and its service lane.
 const custom=new Set(['816936','800304','802351','804083','816305'])
@@ -25,6 +25,7 @@ for(const {geometry:g,properties:p} of features){
       continue
     }
     if(rings[0].length<6||Math.abs(area(rings[0]))<16)continue
+    if(p.structure_id==="900117")premier.push([+height.toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==="803943"&&height>150)
       rialto.push([height,rings[0].map(n=>+n.toFixed(2))])
     // Resolve the two separate deck centrelines before converting the
@@ -64,6 +65,9 @@ for(const {geometry:g,properties:p} of features){
 if(!boxes.length)throw Error('No CBD footprints found')
 if(decks.length!==68)throw Error('Expected both Flinders Street viaducts')
 if(southgate.length!==19)throw Error('Missing Southgate tower outlines')
+premier.sort((a,b)=>a[0]-b[0])
+if(premier.map(row=>row[0]).join()!=="30.6,243.1,246.2")throw Error("Unexpected Premier Tower sections")
+writeFileSync(new URL("../../src/melbourne/premier.json",import.meta.url),JSON.stringify(premier)+"\n")
 rialto.sort((a,b)=>a[0]-b[0])
 if(rialto.length!==9||rialto.at(-1)[0]!==249)throw Error("Unexpected Rialto roof levels")
 writeFileSync(new URL("../../src/melbourne/rialto.json",import.meta.url),JSON.stringify(rialto)+"\n")

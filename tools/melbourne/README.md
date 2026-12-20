@@ -56,6 +56,19 @@ Park paths and street footways are projected and clipped from [Footpaths](https:
 
 This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. Terrain covers much of the Hoddle Grid, the Arts Precinct and the gardens east of St Kilda Road. The quays and western Southbank remain level. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
 
+## Premier Tower
+
+At Bourke and Spencer, [Premier Tower](https://en.wikipedia.org/wiki/Premier_Tower)
+has a curved glass shaft. Council structure 900117 supplies the 30.6 m
+podium, 243.1 m tower and 246.2 m plant enclosure. The footprint importer
+writes `premier.json` as well as the existing collision strips.
+The model interpolates the folds between the podium and roof. Individual
+floor plans, entrance bays, screening and signs are illustrative. The
+exterior can differ from the rectangular collision strips at the corners.
+Check the plant roof, grip and both pavement approaches with the motor.
+Inspect `node tools/melbourne/visual.mjs premierSky premierTop spencerEntry`.
+Verify the actual hotel entrance and the façade at intermediate levels.
+
 ## Rialto Towers
 
 The [Rialto architectural description](https://en.wikipedia.org/wiki/Rialto_Towers)
@@ -488,4 +501,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and part of Treasury Gardens | Nicholls memorial paving, Treasury Gardens monuments, rear chambers and detailed rooflines |
-| Western CBD | Rialto twin towers and launch, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown carpark portals, Kings Way ramp traffic, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto twin towers and launch, Premier Tower, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown carpark portals, Kings Way ramp traffic, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

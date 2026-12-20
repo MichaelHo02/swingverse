@@ -1,3 +1,4 @@
+import {premier,premierStrip} from './premier.js'
 import {rialto,rialtoStrip} from './rialto.js'
 import {cityMarkings} from './cityRoad.js'
 import {southWay} from './southWay.js'
@@ -102,7 +103,7 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   const rise=elevation(x,z),base=street+rise
   const skirt=Math.min(rise,Math.hypot(w,d)*.065)
   ctx.solid(x,base+(h-skirt)/2,z,w,h+skirt,d,{yaw})
-  if(rialtoStrip(x,z,h))return
+  if(rialtoStrip(x,z,h)||premierStrip(x,z,h))return
   b.push(x,base,z,yaw)
   b.box(0,(h-skirt)/2,0,w,h+skirt,d,style)
   // Larger roof sections take plant and parapets. Keep the launch clear.
@@ -195,6 +196,7 @@ export async function city(ctx,progress){
   horizon(ctx)
   landmarks(ctx)
   rialto(ctx)
+  premier(ctx)
   southWay(ctx)
   cityMarkings(ctx)
   // Group by position, not height. The camera can then cull whole blocks.

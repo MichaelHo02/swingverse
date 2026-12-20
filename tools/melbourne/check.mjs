@@ -558,6 +558,14 @@ assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
 const road=scene.getObjectByName('Graded roads')
 road.material.side=DoubleSide
 const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+const premierRoof=scene.getObjectByName("Premier Tower")
+probe.ray.origin.set(-190,260,829)
+assert.ok(Math.abs(probe.intersectObject(premierRoof)[0].point.y-227)<.02,"Premier plant roof")
+assert.ok(at(-190,226.95,829).some(s=>s.grip),"Premier rooftop grip")
+for(const path of [[[-219,815],[-219,852]],[[-219,852],[-155,852]]]){
+  followPath(path,-19.2,-19.2)
+  followPath(path.reverse(),-19.2,-19.2)
+}
 const launchRoof=scene.getObjectByName("Rialto Towers")
 probe.ray.origin.set(spawn.x,260,spawn.z)
 assert.ok(Math.abs(probe.intersectObject(launchRoof)[0].point.y-spawn.y)<.1,"Rialto launch roof")

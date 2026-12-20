@@ -4,6 +4,10 @@ import {city} from '../../src/melbourne/index.js'
 
 const views={
   rialtoTwin:[-92,222,450,72,137,557],
+  premierSky:[-293,205,1020,-187,113,832],
+  premier:[-275,129,960,-187,106,832],
+  premierTop:[-140,249,875,-188,198,833],
+  spencerEntry:[-241,-9,870,-204,0,835],
   rialto:[-67,179,653,77,108,559],
   rialtoRoof:[133,265,518,80,211,562],
   rialtoNorth:[-31,75,535,60,110,552],
