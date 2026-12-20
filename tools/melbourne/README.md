@@ -567,6 +567,10 @@ The adjacent pontoon follows the [69 m length reported by Broadsheet](https://ww
 
 The checks traverse the gangway and stairs both ways and test water on either side of the hull. Seasonal changes, including pool configurations from earlier years, are not simulated.
 
+## Federation Square riverside pavilions
+
+The two southern pavilions share the [Fed Square pinwheel treatment](https://fedsquare.com/history-design) with the rest of the civic buildings. The City of Melbourne building footprints fix their setbacks. `build.mjs` exports the five profiles of 816815 (5.4, 7.9, 11.6, 14.3 and 18.3 m) and three of 812338 (16, 20.4 and 25.9 m) in `fedRoofs.json`. Duplicate 25.9 m records are merged. The motor checks each roof against the rendered surface and walks the deck between them in both directions. Check `fedSouth fedWest fedCrest fedLane`. The cladding divisions, storefronts and horizontal plaza grade remain estimates. The northern pavilions and atrium still use simplified envelopes.
+
 ## Flinders Street entrance and platform elevation
 
 Development Victoria’s [station restoration](https://www.development.vic.gov.au/projects/flinders-street-station), [Swanston corner photograph](https://www.development.vic.gov.au/__data/assets/image/0014/36113/FlindersSt2.jpg) and [brick elevation](https://www.development.vic.gov.au/__data/assets/image/0021/17715/fss.jpg) guide the triangular pediment, four upper windows, central clock, banded columns, fanlight and arched platform bays. The entrance clock faces diagonally across the intersection and shares the tower time. Six solid granite steps lead up to the departure clocks. The gates remain closed. Door divisions, roof trim, step dimensions and window counts are estimates.
@@ -990,7 +994,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
-| Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
+| Flinders and Swanston | Flinders Street Station, Federation Square with two surveyed riverside pavilions, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
 | Southbank and Yarra | Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn and spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Garden Square eastern stairs and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |

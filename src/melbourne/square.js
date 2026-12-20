@@ -1,3 +1,6 @@
+import {grain,rectangles} from '../island/polygon.js'
+import {surveyTier} from './surveyTier.js'
+import fedRoofs from './fedRoofs.json' with {type:'json'}
 import {fedEntrance} from './flinders.js'
 import {chamfer,edges,bands,fins,outline,rect} from '../island/landmarks/kit.js'
 import {rng} from '../world/batch.js'
@@ -43,7 +46,40 @@ function pavilion(b,solid,random,x,z,w,d,h,yaw,glazed=false,base=0){
   b.pop()
 }
 
-export function square(b,block,solid){
+// The two riverside buildings have setbacks on several different axes.
+// Use the same measured ring for the cladding, roof and support strips.
+function riversidePavilions(b,solid,low){
+  for(const [index,tiers] of fedRoofs.entries()){
+    const random=rng(816815+index)
+    let base=0
+    for(const key of Object.keys(tiers).sort((a,b)=>Number(a)-Number(b))){
+      const top=Number(key),ring=tiers[key],h=top-base
+      const yaw=grain(ring),c=Math.cos(yaw),s=Math.sin(yaw)
+      const boxes=rectangles([ring],yaw,1.4,26)
+      for(let i=0;i<boxes.length;i+=4){
+        const [l,a,r,d]=boxes.slice(i,i+4),u=(l+r)/2,v=(a+d)/2
+        solid(c*u+s*v,base+h/2,c*v-s*u,r-l,h,d-a,yaw)
+      }
+      surveyTier(b,ring,top,.14,zinc,(w,angle,p,i)=>{
+        if(!base){
+          inset(b,w/2,2.35,0,w,4.7,glass)
+          for(let j=.25;j<w;j+=2.45)inset(b,j,2.35,.1,.14,4.7,metal)
+        }
+        const start=base||4.7,span=top-start
+        if(span<1||w<1.7)inset(b,w/2,start+span/2,0,w,span,metal)
+        else{
+          const rows=Math.max(1,Math.round(span/4)),cols=Math.max(1,Math.round(w/(low?10:7)))
+          for(let j=0;j<rows;j++)for(let k=0;k<cols;k++)
+            panel(b,(k+.5)*w/cols,start+(j+.5)*span/rows,w/cols,span/rows,random,(i+k)%4===2)
+        }
+        b.box(w/2,top-.075,0,w,.15,.23,silver)
+      })
+      base=top
+    }
+  }
+}
+
+export function square(b,block,solid,low){
   const random=rng(2002)
   // Paved civic court and the western edge of the railway deck.
   for(let i=0;i<28;i++)for(let j=0;j<41;j++){
@@ -58,8 +94,7 @@ export function square(b,block,solid){
   hall(281,-399,54,33,22.5,.08)
   hall(280,-436,55,23,21,-.05)
   hall(319,-486,134,48,24,-.14)
-  hall(365,-414,30,42,20.4,-.16)
-  hall(359,-343,32,24,14.4,.21)
+  riversidePavilions(b,solid,low)
   // Glazed atrium with exposed steel lattice and a folded roof.
   hall(317,-441,17,51,19,0,true)
   fins(b,rect(317,-441,8.5,25.5),0,19,silver,{step:5,w:.25,d:.5})

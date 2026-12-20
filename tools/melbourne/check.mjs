@@ -831,6 +831,21 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+const riverPavilions=scene.getObjectByName('Federation Square')
+for(const [x,z,h] of [[358.5,-346,18.3],[363.25,-334,14.3],[371.75,-355.5,11.6],
+  [354,-354.25,7.9],[349,-325.5,5.4],[368.5,-429.75,25.9],[363.75,-411.75,20.4],[373.5,-403.25,16]]){
+  const y=h-19.2
+  probe.ray.origin.set(x,36,z)
+  const hit=probe.intersectObject(riverPavilions)[0]
+  assert.ok(hit&&Math.abs(hit.point.y-y)<.04,'Fed roof '+[x,z,hit?.point.y,y])
+  assert.ok(at(x,y-.05,z).some(s=>s.grip),'Fed grip '+[x,z])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Fed landing '+motor.position.toArray())
+}
+for(const path of [[[330,-319],[330,-367],[382,-370]],[[382,-370],[330,-367],[330,-319]]])
+  followPath(path,-19.2,-19.2)
+console.log('Federation Square eight pavilion landings and both directions across the deck checked')
 const parliamentRoof=scene.getObjectByName('Parliament House')
 for(const [x,z,h] of [[-251.6,-1098,25.6],[-223.6,-1096,25.7],[-245,-1090,25.6],
   [-237,-1095,22],[-277,-1101,18.7],[-262,-1093,18.7],[-215,-1092,10.2]]){
