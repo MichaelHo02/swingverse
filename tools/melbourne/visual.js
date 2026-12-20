@@ -3,6 +3,10 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  rialtoTwin:[-92,222,450,72,137,557],
+  rialto:[-67,179,653,77,108,559],
+  rialtoRoof:[133,265,518,80,211,562],
+  rialtoNorth:[-31,75,535,60,110,552],
   kings:[465,33,555,425,-14,652],
   cityRoad:[825,65,499,899,-14,610],
   cityUnder:[864,-16,564,913,-15,670],

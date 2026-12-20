@@ -56,6 +56,20 @@ Park paths and street footways are projected and clipped from [Footpaths](https:
 
 This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. Terrain covers much of the Hoddle Grid, the Arts Precinct and the gardens east of St Kilda Road. The quays and western Southbank remain level. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
 
+## Rialto Towers
+
+The [Rialto architectural description](https://en.wikipedia.org/wiki/Rialto_Towers)
+identifies the blue mirrored curtain wall. The nine tower sections above
+the podium come from structure 803943 in the 2023 council export.
+`build.mjs` writes the continuous perimeter of each setback to
+`rialto.json` alongside the existing rectangular collision strips.
+The north and south roofs reach 178 m and 249 m in this model.
+Glazing tints, mullion spacing, roof vents and warning lights are illustrative.
+The roof test compares the drawn surface at the launch with the course
+start. Refine the Collins Street atrium and check the clipped roof corners
+against the collision strips. Inspect `node tools/melbourne/visual.mjs
+rialtoTwin rialtoRoof rialtoNorth`.
+
 ## Southbank landmarks
 
 `src/melbourne/landmarks.js` replaces the upper survey slices at Eureka Tower and Australia 108 while retaining their low podiums. It uses the Manhattan landmark kit for façade edges, bands and fins. The towers have simplified stepped collision volumes, roof landings and mirror silhouettes. Edit the local geometry there, keeping the atlas coordinates in sync. The map checks exercise both roof landings.
@@ -474,4 +488,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and part of Treasury Gardens | Nicholls memorial paving, Treasury Gardens monuments, rear chambers and detailed rooflines |
-| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown carpark portals, Kings Way ramp traffic, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto twin towers and launch, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown carpark portals, Kings Way ramp traffic, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
