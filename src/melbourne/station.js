@@ -50,30 +50,87 @@ function entrance(b,block){
   // The diagonal Swanston Street entrance looks northwest across the junction.
   const yaw=-3*Math.PI/4
   block(257,10.6,-262.5,24,21.2,13,ochre,yaw)
-  b.push(257,0,-262.5,yaw)
-  inset(b,0,4,6.53,17,8,ink)
-  for(let i=-3;i<=3;i++){
-    b.box(i*2.6,3.35,6.7,.22,6.7,.46,cream)
-    inset(b,i*2.6,5.6,6.96,1.6,.24,ivory)
+  // The broad granite steps rise to the diagonal wall. Use world-space
+  // supports so the treads match the rotated entrance in the motor.
+  for(let i=0;i<6;i++){
+    const d=9.4-i*.46,h=.18*(i+1)
+    block(257+d*Math.sin(yaw),h/2,-262.5+d*Math.cos(yaw),18.6,h,.46,0x96867d,yaw)
   }
-  for(let i=0;i<6;i++)b.box(0,.09+i*.18,9.4-i*.46,19,.18, .48,0x96867d)
-  b.box(0,6.27,7.9,19.3,.38,3.4,copper)
-  b.box(0,7.35,6.7,18.2,1.8,.42,brick)
-  for(let i=-6;i<=6;i++)clock(b,i*1.34,7.36,6.95,.62,i+9)
-  b.box(0,9,6.66,18.4,1.46,.48,cream)
-  lettering(b,'FLINDERS STREET STATION',0,9,6.93,.95,ink,.79)
-  // Fanlight, radiating glazing bars and a two-colour archivolt.
-  const pt=(i,r,z)=>[r*Math.cos(i*Math.PI/24),10+r*Math.sin(i*Math.PI/24),z]
+  b.push(257,0,-262.5,yaw)
+  inset(b,0,3.5,6.53,14.5,6.9,ink)
+  for(let i=-3;i<=3;i++){
+    b.box(i*2.17,2.98,6.7,.18,3.86,.46,cream)
+    inset(b,i*2.17,4.52,6.96,1.76,.23,ivory)
+  }
+  b.box(0,5.54,6.7,14.8,1.36,.42,ink)
+  for(let i=-6;i<=6;i++)clock(b,i*1.09,5.53,6.95,.49,i+9)
+  b.box(0,6.72,6.66,14.5,1.16,.48,cream)
+  lettering(b,'FLINDERS STREET STATION',0,6.72,6.93,.74,ink,.79)
+  const pt=(i,r,z)=>[r*Math.cos(i*Math.PI/24),7.3+r*Math.sin(i*Math.PI/24),z]
   for(let i=0;i<24;i++){
-    b.tri([0,10,6.57],pt(i,7.9,6.57),pt(i+1,7.9,6.57),glass)
-    b.quad(pt(i,7.9,6.6),pt(i,9.3,6.6),pt(i+1,9.3,6.6),pt(i+1,7.9,6.6),i%2?cream:brick)
-    if(i%2===0)b.rod([0,10,6.69],pt(i,8,6.69),.1,cream,5)
-    for(const r of [4,7.9,9.4])b.rod(pt(i,r,6.72),pt(i+1,r,6.72),.14,ochre,5)
+    b.tri([0,7.3,6.57],pt(i,7.16,6.57),pt(i+1,7.16,6.57),glass)
+    b.quad(pt(i,7.16,6.6),pt(i,8.1,6.6),pt(i+1,8.1,6.6),pt(i+1,7.16,6.6),i%2?cream:brick)
+    if(i%2===0)b.rod([0,7.3,6.69],pt(i,7.16,6.69),.09,cream,5)
+    for(const r of [3.9,7.16,8.1])b.rod(pt(i,r,6.72),pt(i+1,r,6.72),.11,ochre,5)
   }
   for(const s of [-1,1]){
-    b.box(s*10.45,10,6.9,2.45,20,1.2,brick)
-    for(let j=0;j<9;j++)b.box(s*10.45,1+j*2.32,7,2.7,.58,1.4,cream)
-    b.rod([s*10.45,20,6.9],[s*10.45,25.1,6.9],1.83,copper,8,.1)
+    const u=s*9.85
+    b.rod([u,0,6.52],[u,20.5,6.52],1.68,ochre,16,1.47)
+    for(let j=0;j<14;j++)b.rod([u,1+j*1.42,6.52],[u,1.1+j*1.42,6.52],1.73-j*.015,cream,16)
+    b.rod([u,20,6.52],[u,21.1,6.52],1.78,cream,12)
+    b.rod([u,21.1,6.52],[u,23.6,6.52],1.46,copper,8,.15)
+  }
+  // Four upper lights below the clock and its moulded triangular pediment.
+  for(let i=-2;i<=2;i++){
+    if(i<2)inset(b,i*3.48+1.74,18.25,6.56,3.07,3.14,glass)
+    const x=i*3.48
+    b.rod([x,16.5,6.85],[x,20.04,6.85],.36,cream,8,.3)
+    b.box(x,19.91,6.85,.93,.42,.9,brick)
+  }
+  for(const y of [16.51,20.41,21.04])b.box(0,y,6.95,17.2,.36,1.21,cream)
+  b.tri([-11.6,21,6.85],[11.6,21,6.85],[0,26.3,6.85],ochre)
+  for(const s of [-1,1])for(const [y,r] of [[21,.33],[20.27,.15]])
+    b.rod([s*11.6,y,7.08],[0,y+5.3,7.08],r,cream,6)
+  ring(b,0,22.39,7.35,2.05,0,brick)
+  ring(b,0,22.39,7.41,1.79,1.58,cream)
+  for(let i=0;i<16;i++){
+    const a=i*Math.PI/8
+    b.box(1.88*Math.sin(a),22.39+1.88*Math.cos(a),7.46,.19,.19,.19,cream)
+  }
+  b.pop()
+}
+
+// Red brick platform elevation and the corner above the concourse.
+// The level changes at platform one stay independent of this wall.
+function platformWall(b,low){
+  b.push(280,0,-14,Math.PI/2)
+  for(const y of [1,5.48,10.72])b.box(118,y,.12,236,.29,.3,cream)
+  for(let j=0;j<47;j++){
+    const x=(j+.5)*5
+    if(Math.abs(x-52)<5)continue
+    inset(b,x,3.18,.05,1.56,3,glass)
+    inset(b,x,7.92,.05,1.67,2.86,glass)
+    ring(b,x,9.35,.06,.84,0,glass,12)
+    for(const y of [1.58,6.41,8.99])inset(b,x,y,.09,2.07,.18,cream)
+    if(!low){
+      for(let i=0;i<8;i++){
+        const p=k=>[x+.93*Math.cos(k*Math.PI/8),9.35+.93*Math.sin(k*Math.PI/8),.14]
+        b.rod(p(i),p(i+1),.104,cream,4)
+      }
+      inset(b,x,7.93,.12,.084,2.95,ink)
+    }
+  }
+  b.pop()
+  b.push(272,0,-271.5,Math.PI)
+  for(const y of [5.6,12.1,19.5])b.box(0,y,.14,13,.45,.46,cream)
+  for(const x of [-4,0,4]){
+    for(const y of [8.6,15.24]){
+      inset(b,x,y,.06,2.51,3.72,glass)
+      ring(b,x,y+1.86,.08,1.25,0,glass,16)
+      b.box(x,y+.24,.18,.14,4.24,.17,cream)
+      b.box(x,y+1.82,.18,2.68,.16,.17,cream)
+      b.box(x,y-1.93,.2,2.96,.29,.4,cream)
+    }
   }
   b.pop()
 }
@@ -85,6 +142,7 @@ export function station(b,block,solid,low,interior){
   }
   interior(detail=>elizabethSubway(detail,block,solid,b),'subway details')
   block(272,10,-258,13,20,27,brick)
+  platformWall(b,low)
 
   // Break the street-level stone course at the subway opening.
   for(const [a,d] of [[14,62.5],[69.5,252]])

@@ -567,6 +567,12 @@ The adjacent pontoon follows the [69 m length reported by Broadsheet](https://ww
 
 The checks traverse the gangway and stairs both ways and test water on either side of the hull. Seasonal changes, including pool configurations from earlier years, are not simulated.
 
+## Flinders Street entrance and platform elevation
+
+Development Victoria’s [station restoration](https://www.development.vic.gov.au/projects/flinders-street-station), [Swanston corner photograph](https://www.development.vic.gov.au/__data/assets/image/0014/36113/FlindersSt2.jpg) and [brick elevation](https://www.development.vic.gov.au/__data/assets/image/0021/17715/fss.jpg) guide the triangular pediment, four upper windows, central clock, banded columns, fanlight and arched platform bays. The entrance clock faces diagonally across the intersection and shares the tower time. Six solid granite steps lead up to the departure clocks. The gates remain closed. Door divisions, roof trim, step dimensions and window counts are estimates.
+
+Check `stationFace underClocks pedimentDial stationDial stationReturn platformBrick` with `--paint`. The motor climbs and descends the steps at three offsets. The platform wall leaves the Elizabeth Street subway open.
+
 ## Elizabeth Street subway
 
 From the clock tower opposite Elizabeth Street, descend to the tiled passage. The western side heads straight to the river stairs at Evan Walker Bridge. The eastern side connects to four island ramps. The [station access guide](https://ds12k1658w1f2.cloudfront.net/wp-content/uploads/2021/06/Flinders-St.-Station-DAT-TOC-version-update-Jan-21.docx) informed the routes and [the subway restoration](https://www.premier.vic.gov.au/facelift-flinders-street-stations-historic-subways) informed the lighting, heritage tile bands and central partition. The model uses narrow metal framing in place of glazing.
@@ -615,11 +621,11 @@ The movement checks cover both arms of the GPO colonnade, both sides of the mall
 
 The GPO, Melbourne Town Hall and Flinders Street Station towers each have
 four working faces. They share Melbourne Central’s local starting time with
-Gaunt’s clock in the Royal Arcade. Hands advance once per simulated second
+Gaunt’s clock in the Royal Arcade and the Flinders entrance pediment. Hands advance once per simulated second
 when nearby and catch up on approach. The 13 smaller station departure
 clocks still show illustrative service times. Inspect `gpoDial gpoQuarter`
 15 simulated minutes apart, plus `gauntDial hallDial stationDial`.
-The motor harness compares all 26 moving hands to Melbourne Central at
+The motor harness compares all 28 moving hands to Melbourne Central at
 four elapsed times, including a complete 12-hour cycle.
 
 ### Melbourne Walk

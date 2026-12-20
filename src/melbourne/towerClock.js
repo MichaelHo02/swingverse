@@ -8,11 +8,11 @@ const cycle=Math.PI*2
 
 // One moving batch per building, with offsets measured outwards from
 // the centre in +Z, +X, -Z and -X order. Skip absent faces in the arcade.
-export function towerClock(ctx,b,name,level,start,x,y,z,r,offsets){
+export function towerClock(ctx,b,name,level,start,x,y,z,r,offsets,heading=0){
   const hands=new Batch(),faces=[]
   offsets.forEach((d,i)=>{
     if(d===null)return
-    const yaw=i*Math.PI/2
+    const yaw=heading+i*Math.PI/2
     b.push(x,y,z,yaw)
     clock(b,0,0,d,r)
     ring(b,0,0,d+.09,r*.079,0,ink,12)

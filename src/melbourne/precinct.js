@@ -35,6 +35,7 @@ import {square} from './square.js'
 
 export const precinct=[
   {name:'Flinders Street Station',at:[261.5,-258],build:station,
+    pediment:[257,22.39,-262.5,1.52,[7.53],-3*Math.PI/4],
     dial:[252,24.4,-65.8,2.68,[4.88,4.83,4.88,4.83]],
     contains:(x,z)=>(x>=244&&x<285&&z>=-278&&z< -11)||
       (x>=280&&x<381&&z>=-284&&z< -36)||
@@ -77,7 +78,7 @@ export function precinctLandmarks(ctx){
   galleryWaterwall(ctx)
   const start=ctx.clockStart??melbourneTime()
   centralWatch(ctx,start)
-  for(const {name,build,at,entry=at,dial,animate} of precinct){
+  for(const {name,build,at,entry=at,dial,pediment,animate} of precinct){
     const level=STREET+ctx.elevation(...entry)
     const b=new Batch()
     b.push(0,level,0)
@@ -104,6 +105,7 @@ export function precinctLandmarks(ctx){
     }
     build(b,block,solid,ctx.low,interior)
     animate?.(ctx,level,start)
+    if(pediment)towerClock(ctx,b,name+' pediment',level,start,...pediment)
     if(dial)towerClock(ctx,b,name,level,start,...dial)
     b.pop()
     b.build(ctx,{name})

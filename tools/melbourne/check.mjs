@@ -773,6 +773,16 @@ for(const [x,z,y] of [[344.5,-80,rise(344.5,-80)],[347.5,-105,rise(347.5,-105)],
   if(z===-105)assert.ok(motor.position.y< -22.2&&eye.position.y> -22.2,'ramp camera transition')
   else assert.ok(eye.position.y< -22.2,'rail camera stuck at waterline')
 }
+{
+  const yaw=-3*Math.PI/4,c=Math.cos(yaw),s=Math.sin(yaw)
+  const point=(u,d)=>[257+c*u+s*d,-262.5-s*u+c*d]
+  for(const u of [-5,0,5]){
+    const path=[point(u,13),point(u,6.98)]
+    followPath(path,-19.2,-18.12)
+    followPath(path.reverse(),-18.12,-19.2)
+  }
+}
+console.log('Three approaches to the Flinders Street departure clocks and back checked')
 console.log('Flinders Street precinct roofs, platform clearance and square checked')
 
 for(let x=527;x<=1070;x+=2){
@@ -2102,9 +2112,11 @@ for(const [unit,period] of [['hour',43200],['minute',3600],['second',60]]){
   ctx.advance(15)
   assert.ok(Math.abs(hand.rotation.z-angle-30*Math.PI/period)<1e-8)
 }
-for(const {name,dial} of precinct){
-  if(!dial)continue
-  const [,,,r,offsets]=dial,mesh=scene.getObjectByName(name+' clock hands')
+const clocks=precinct.filter(p=>p.dial)
+for(const {name,pediment} of precinct)if(pediment)clocks.push({name:name+' pediment',dial:pediment})
+assert.equal(clocks.reduce((n,{dial})=>n+dial[4].filter(d=>d!==null).length,0),14)
+for(const {name,dial} of clocks){
+  const [,,,r,offsets,heading=0]=dial,mesh=scene.getObjectByName(name+' clock hands')
   const pos=mesh.geometry.attributes.position
   assert.equal(pos.count,8*offsets.filter(d=>d!==null).length)
   ctx.camera.position.set(1000,1000,1000)
@@ -2117,7 +2129,7 @@ for(const {name,dial} of precinct){
     let i=0
     offsets.forEach((d,k)=>{
       if(d===null)return
-      const u=Math.cos(k*Math.PI/2),v=Math.sin(k*Math.PI/2)
+      const u=Math.cos(heading+k*Math.PI/2),v=Math.sin(heading+k*Math.PI/2)
       for(const unit of ['hour','minute']){
         const a=scene.getObjectByName('Central watch '+unit).rotation.z
         const tip=new Vector3().fromBufferAttribute(pos,i+1)
@@ -2152,7 +2164,7 @@ for(const {name,dial} of precinct){
     }
   }
 }
-console.log('Thirteen civic clock faces synchronised with Central, near and far visibility checked')
+console.log('Fourteen civic clock faces synchronised with Central, near and far visibility checked')
 console.log('Royal and Block arcade passages, Block Place, vaults, dome and interior culling checked')
 motor.reset([-43.5,-10,-313])
 for(let i=1;i<=120;i++)motor.step(i/60,1/60)
