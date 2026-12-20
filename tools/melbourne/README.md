@@ -706,9 +706,24 @@ to compare the current playable surface with historical contour crossings
 from z −955 to 858 without regenerating data. This measures interpolation
 and deliberate gameplay adjustments against the input survey. The 10 m
 floor and level entrances still affect Bourke, Collins and Flinders.
-Their maximum absolute differences are 3.52, 3.00 and 8.00 m respectively.
+Their maximum absolute differences are 3.00, 3.00 and 8.00 m respectively.
 
 The playable CBD grid uses a 10 m AHD floor. On La Trobe, the model descends 6.5 m from Swanston to Elizabeth and rises 14 m towards William. Two interpolated grid rows hold the library lawn and the Melbourne Central shopping floor level while the street falls about 4.3 m across the 168 m stretch past State Library Station. The station roof stays horizontal above the sloping paving. The northern passage of Melbourne Central climbs to meet the shopping floor. Elizabeth falls a further 5 m to Bourke. Flinders rises east from Federation Square. Horizontal landings protect entrances, arcade floors, railway decks and the Rialto start. Slopes are capped at 8 percent along each grid axis. Terrain, roads, tracks, traffic and movement share a triangulated surface. Run `check.mjs` to verify two-way traversals of all five avenues and Elizabeth, road and rail elevations, exposed river water and edge paving.
+
+The protected mall landing now stops near the first tram platforms
+instead of extending across both neighbouring hills. At the 55 Vicmap
+crossings on Bourke the mean absolute difference fell from 0.707 to
+0.309 m. Runs on both sides of the mall exercise the east climb and
+the west rise towards Queen Street. The Parliament and Southern Cross
+approaches are still constrained by the level concourses.
+
+Road segments 20065 and 20078 through 20090 (even numbers) locate the
+eight Bourke block centres. Their offsets from the straight track vary
+by up to 4.65 m. Apply those offsets to the 153 Urban Forest positions
+and place the 12 mall trees 8.4 m from the track centre, beyond both
+boarding islands. Keep the remaining trunks at least 10.8 m from the
+centreline. Check both traffic simulations and inspect `bourkeGrade
+bourkeRise bourkeWestHill littleBourkeGrade hardwareRise mallTrees mallWest`.
 
 The eight Lonsdale Street Road Segment bounds locate the Urban Forest
 rows relative to the surveyed street. The local centre ranges from

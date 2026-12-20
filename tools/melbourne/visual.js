@@ -4,6 +4,13 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  mallTrees:[-237,-16,-270,-232,-16,-206],
+  mallWest:[-229,-15,-74,-233,-17,-146],
+  bourkeGrade:[-225,-11,-490,-230,-17,-290],
+  bourkeRise:[-239,-16,-299,-234,-10,-464],
+  bourkeWestHill:[-225,-16,-47,-232,-9,121],
+  littleBourkeGrade:[-349,-16,-314,-349,-12,-428],
+  hardwareRise:[-343,-9,71,-245,-10,71],
   collinsHill:[-7,-4,-532,-1,-16,-316],
   collinsClimb:[6,-16,-314,1,-9,-499],
   regentStreet:[-7,-13.5,-362,15,-13,-383],

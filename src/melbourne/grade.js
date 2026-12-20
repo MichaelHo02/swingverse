@@ -20,8 +20,8 @@ const heights=levels.map(([x,samples])=>samples.map((h,j)=>{
     y=Math.min(level+allowance,Math.max(level-allowance,y))
   }
   landing(-745,-580,-350,-182,11.5) // Library and Melbourne Central
-  landing(-350,-174,-405,0,0) // Bourke Street Mall and arcade approaches
-  landing(-174,115,-350,0,0) // Swanston porticos and City Square
+  landing(-350,-174,-317,-47,0) // Bourke Street Mall and arcade approaches
+  landing(-116,115,-350,0,0) // Swanston porticos and City Square
   landing(-350,0,-1100,-900,20) // Parliament and Treasury stairs
   landing(-350,115,760,985,0) // Southern Cross
   landing(58,115,515,985,0) // Rialto launch

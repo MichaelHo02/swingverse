@@ -1,3 +1,4 @@
+import {bourkeTree} from '../../src/melbourne/bourkeTrees.js'
 import bikeRails from '../../src/melbourne/bicycleRails.json' with {type:'json'}
 import buildingStrips from '../../src/melbourne/blocks.json' with {type:'json'}
 import quay from '../../src/melbourne/quay.json' with {type:'json'}
@@ -165,6 +166,14 @@ function checkRoute(x,z,extra=0){
   assert.equal(hits.length,0,'blocked route at '+[x,z])
   if(ctx.waterAt(x,z))assert.ok(at(x,y-.6,z).some(s=>s.tag==='bridge'),'unbridged route at '+[x,z])
 }
+const bourkeTrees=streetTrees.map(p=>bourkeTree(...p)).filter(Boolean)
+assert.equal(bourkeTrees.length,153)
+assert.equal(bourkeTrees.filter(([,z])=>z> -296&&z< -64).length,12)
+for(const [x,z] of bourkeTrees){
+  const mall=z> -296&&z< -64
+  assert.ok(Math.abs(x+232)>=(mall?8.39:10.79),'Bourke tree clearance '+[x,z])
+  assert.ok(bourkeTrees.filter(([u,v])=>Math.hypot(x-u,z-v)<1.5).length===1)
+}
 const lonsdaleTrees=streetTrees.map(p=>lonsdaleTree(...p)).filter(Boolean)
 assert.equal(lonsdaleTrees.length,186)
 assert.equal(lonsdaleTrees.filter(t=>t[2]).length,47)
@@ -184,6 +193,12 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
     for(let i=0;i<pos.length;i+=4){
       const x=pos[i],z=pos[i+1]
       checkRoute(x,z)
+      if(Math.abs(x+232)<14&&z>=-980&&z<=852){
+        for(const [a,b] of bourkeTrees){
+          if(Math.abs(z-b)>3.8)continue
+          assert.ok(Math.abs(x-a)>1.45,'Bourke tree traffic clearance '+[x,z,a,b])
+        }
+      }
       if(Math.abs(x+464)<14&&z>=-980&&z<=852){
         for(const [a,b,median] of lonsdaleTrees){
           if(Math.abs(z-b)>3.8)continue
@@ -1121,6 +1136,8 @@ for(const [z,ahd] of [[-793,24],[-253,15],[-145,12],[-47,12],[29,16],
   assert.ok(Math.abs(rise(-464,z)+10-ahd)<.06,'Lonsdale contour '+z)
 assert.equal(rise(-464,-64),2)
 assert.equal(rise(-232,-64),0)
+for(const [z,h] of [[-445,15],[-411,14],[-367,13],[-20,11],[-6,12],[10,13],[43,15],[57,16],[106,19]])
+  assert.ok(Math.abs(rise(-232,z)+10-h)<.26,'Bourke contour '+z)
 assert.equal(rise(0,350),5)
 assert.ok(rise(232,-950)>8&&rise(232,-760)>4)
 assert.equal(rise(232,-520),0)
@@ -1138,7 +1155,7 @@ for(const [x,z,d] of [[15,-384,1],[-17,-382.5,-1]]){
 assert.ok(rise(-464,-992)>18&&rise(-464,400)>12)
 assert.ok(rise(-232,-992)>17&&rise(0,-760)>13)
 for(const [x,from,to] of [[-689,-955,858],[-689,858,-955],[-457,-955,858],[-457,858,-955],
-  [-225,-949,-320],[-225,-320,-949],[7,-930,-309],[7,-309,-930],[-10.5,-409,-310],[-10.5,-310,-409],[239,-935,-545],[239,-545,-935]]){
+  [-225,-949,-320],[-225,-320,-949],[-225,-43,154],[-225,154,-43],[7,-930,-309],[7,-309,-930],[-10.5,-409,-310],[-10.5,-310,-409],[239,-935,-545],[239,-545,-935]]){
   const dir=Math.sign(to-from)
   motor.reset([x,-19.19+rise(x,from),from])
   for(let i=1;i<Math.ceil(Math.abs(to-from)*10+100)&&dir*(to-motor.position.z)>1;i++){
