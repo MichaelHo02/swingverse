@@ -52,8 +52,15 @@ function between(x){
 heights.splice(street+1,0,between(-680),between(-657))
 rows.splice(street+1,0,-680,-657)
 for(const [j,z] of columns.entries()){
-  if(z< -350||z> -182)continue
   const measured=levels[street][1][j]-datum
+  // West of the Melbourne Central landing, let La Trobe reach the
+  // Elizabeth Street valley independently of the shopping floor.
+  if(z> -182&&z< -64){
+    heights[street-1][j]=heights[street][j]=measured
+    heights[street+1][j]=Math.max(measured,heights[street+2][j]-.078*23,
+      heights[street+1][columns.indexOf(-182)]-.078*(z+182))
+  }
+  if(z< -350||z> -182)continue
   const road=z===-296?11.5:Math.min(11.5+.078*16,Math.max(11.5-.078*39,measured))
   heights[street-1][j]=heights[street][j]=road
   if(z> -296)heights[street+1][j]=road+(11.5-road)*16/39

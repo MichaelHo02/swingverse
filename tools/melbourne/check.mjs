@@ -854,6 +854,11 @@ assert.ok(!settings.visible,'pavilion details culled at Rialto')
 ctx.camera=null
 console.log('Mint parking aisles, pavilion crossing, roofs, gates and William Street swing checked')
 assert.equal(rise(-696,-296),11.5)
+// Independent Vicmap crossings in metres AHD, including both ends
+// of the Elizabeth valley and William crest.
+for(const [z,ahd] of [[-735,26],[-559,29],[-483,29],[-114,15],[-12,15],
+  [106,19],[192,22],[383,29],[409,29],[435,28],[485,25],[813,17]])
+  assert.ok(Math.abs(rise(-696,z)+10-ahd)<.06,'La Trobe contour '+z)
 assert.equal(rise(-696,-64),5)
 assert.equal(rise(-696,400),19)
 assert.equal(rise(-464,-64),2)
@@ -864,11 +869,11 @@ assert.equal(rise(232,-520),0)
 assert.equal(rise(0,-296),0)
 assert.ok(rise(-464,-992)>18&&rise(-464,400)>12)
 assert.ok(rise(-232,-992)>17&&rise(0,-760)>13)
-for(const [x,from,to] of [[-689,-295,397],[-689,397,-295],[-457,-955,396],[-457,396,-955],
+for(const [x,from,to] of [[-689,-955,858],[-689,858,-955],[-457,-955,396],[-457,396,-955],
   [-225,-949,-320],[-225,-320,-949],[7,-930,-420],[7,-420,-930],[239,-935,-545],[239,-545,-935]]){
   const dir=Math.sign(to-from)
   motor.reset([x,-19.19+rise(x,from),from])
-  for(let i=1;i<14000&&dir*(to-motor.position.z)>1;i++){
+  for(let i=1;i<Math.ceil(Math.abs(to-from)*10+100)&&dir*(to-motor.position.z)>1;i++){
     motor.step(i/60,1/60,{y:1},dir===1?Math.PI:0)
     const p=motor.position
     assert.ok(Math.abs(p.y+19.2-rise(p.x,p.z))<.04,'grade contact '+p.toArray())
