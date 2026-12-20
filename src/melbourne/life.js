@@ -162,6 +162,8 @@ export function walks(low,shapes){
     for(const [a,c] of [[331,590],[640,898],[939,1090]])add(a,-298+s*12.45,c,-298+s*12.45,9,.81)
   }
   // Melbourne Park entrance plazas on the two arena axes.
+  file(557.4,-796,557.4,-815,7,.51)
+  file(548,-803.3,564,-803.3,7,.51)
   for(const path of [...gardenWalks,...treasuryWalks,...victoriaWalks])for(let i=1;i<path.length;i++)add(...path[i-1],...path[i],17,.61)
   for(const path of courtWalks)for(let i=1;i<path.length;i++)add(...path[i-1],...path[i],10,.64)
   add(1091.58,-1038.3,1068.97,-995.96,7,.81)

@@ -19,7 +19,8 @@ import {PerspectiveCamera} from 'three'
 import {createLens} from '../../src/game/camera.js'
 import {riverRamps,riverLanding,passage,ramps,stationGrade,trackCentres,platformCentres,platformLevel,stationLevel} from '../../src/melbourne/cutting.js'
 import {eastLines} from '../../src/melbourne/eastRail.js'
-import {barakWalk,treetopWalk,courtLink,stopAccess} from '../../src/melbourne/barak.js'
+import {bells} from "../../src/melbourne/federationBells.js"
+import {beneathWalk,barakWalk,treetopWalk,courtLink,stopAccess} from '../../src/melbourne/barak.js'
 import {pedestrianRise} from '../../src/melbourne/life.js'
 import {parkTrack,parkStops,parkCar} from '../../src/melbourne/batman.js'
 import {westernBanks,parkPoint,courtWalks,shelterLine} from '../../src/melbourne/parkWalks.js'
@@ -324,6 +325,23 @@ function followPath(route,initial,final){
   }
   assert.ok(Math.abs(motor.position.y-final)<.05,'deck level '+motor.position.toArray())
 }
+assert.equal(bells.length,39)
+assert.ok(scene.getObjectByName('Federation Bells'))
+for(const [x,z,h,r] of bells){
+  assert.ok(!beneathWalk(x,z,r),'bell under bridge '+[x,z])
+  assert.ok(h>=2&&h<=6&&r<=1.4)
+  for(const [u,v,,a] of bells){
+    if(x===u&&z===v)continue
+    assert.ok(Math.hypot(x-u,z-v)>r+a,'overlapping bells')
+  }
+  assert.equal(land(x,z),'ground')
+  assert.ok(Math.abs(motor.position.y+19.2-h-r*1.8/1.4)<.05,'bell landing '+[x,z])
+}
+for(const path of [[[557.4,-796],[557.4,-815]],[[548,-803.3],[564,-803.3]]]){
+  followPath(path,-19.2,-19.2)
+  followPath(path.reverse(),-19.2,-19.2)
+}
+console.log('Federation Bells, 39 landings and both aisles checked')
 assert.equal(bikeRails.length,29)
 assert.equal(bikeRails.filter(a=>a[2]==='hoop').length,15)
 assert.ok(scene.getObjectByName('North bank bicycle parking'))
