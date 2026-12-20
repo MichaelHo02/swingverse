@@ -1,5 +1,6 @@
 // Local axes and setbacks follow the 2023 survey. Keep each podium and
 // replace only the slices above it, in both the scene and its reflection.
+import {elevation} from './grade.js'
 import {Batch} from '../world/batch.js'
 import {STREET,chamfer,edges,fins,bands,every,outline} from '../island/landmarks/kit.js'
 
@@ -9,7 +10,8 @@ const white={kind:'zinc',color:0xe2ecf3},steel={kind:'iron',color:0x172e4b}
 const light={kind:'light',color:0xffdc7d}
 export const towers=[
   {name:'Eureka Tower',x:574,z:98,yaw:.5367,top:297.5,build:eureka},
-  {name:'Australia 108',x:722,z:205,yaw:.4732,top:319,build:australia}
+  {name:'Australia 108',x:722,z:205,yaw:.4732,top:319,build:australia},
+  {name:'Crown Towers',x:529,z:499,yaw:.23,top:152.5,build:crown,perch:[14,10]}
 ]
 export function ordinary([x,z,w,d,h]){
   // A 3 m survey strip crosses the replacement Princes Bridge ramp.
@@ -31,9 +33,10 @@ function rounded(w,d,k){
 
 function model(ctx,t){
   const b=new Batch(),c=Math.cos(t.yaw),s=Math.sin(t.yaw)
-  b.push(t.x,STREET,t.z,t.yaw)
+  const baseY=STREET+elevation(t.x,t.z)
+  b.push(t.x,baseY,t.z,t.yaw)
   function solid(x,y,z,w,h,d,angle=0){
-    ctx.solid(t.x+c*x+s*z,STREET+y,t.z-s*x+c*z,w,h,d,{yaw:t.yaw+angle})
+    ctx.solid(t.x+c*x+s*z,baseY+y,t.z-s*x+c*z,w,h,d,{yaw:t.yaw+angle})
   }
   // A pair of overlapping boxes leaves the clipped corners free to swing past.
   function tier(z,w,d,base,top,k,glass,trim){
@@ -60,6 +63,51 @@ function model(ctx,t){
   t.build(b,tier,solid)
   b.pop()
   b.build(ctx,{name:t.name})
+}
+
+// Survey 816936. The long oval sits on the retained podium and the
+// rectangular service core rises above the roof on the south-west side.
+function crown(b,tier,solid){
+  const stone={kind:'stone',color:0xd8c4a0},pane={kind:'glass',color:0x497b82}
+  const brass={kind:'iron',color:0xaf8853}
+  const oval=[]
+  for(let i=0;i<48;i++){
+    const a=i*Math.PI/24
+    oval.push(34*Math.cos(a),13.5*Math.sin(a))
+  }
+  const roof=141.5
+  edges(b,oval,(b,len,i)=>{
+    const u=len/2
+    b.quad([-u,19,0],[u,19,0],[u,roof,0],[-u,roof,0],pane)
+    b.box(-u,80.25,.09,.17,122.5,.24,brass)
+    for(let j=0;j<35;j++){
+      const y=20+j*3.46
+      b.quad([-u,y,.05],[u,y,.05],[u,y+.65,.05],[-u,y+.65,.05],stone)
+      if((j*17+i*7)%23===0)b.box(0,y+1.88,.07,len*.67,1.7,.08,light)
+    }
+    if(i%12===0)b.box(-u,80,.22,.94,122,.66,stone)
+  })
+  for(let i=0;i<48;i+=2){
+    const j=(i+2)%96
+    for(const k of [i,i+48]){
+      const v=(k+2)%96
+      b.tri([0,roof,0],[oval[v],roof,oval[v+1]],[oval[k],roof,oval[k+1]],steel)
+    }
+    // Opposite sections of the ellipse have equal width.
+    const z=(oval[i+1]+oval[j+1])/2
+    if(i<24)solid(0,80.25,0,68*Math.cos((i+1)*Math.PI/48),122.5,z*2)
+  }
+  bands(b,oval,[22,120,138.6,141],stone,{h:.88,d:.43})
+  outline(b,oval,141.5,light,.15)
+  for(const side of [-1,1]){
+    b.box(side*17,143,0,18,3,10,brass)
+    solid(side*17,143,0,18,3,10)
+    for(let i=-3;i<=3;i++)b.box(side*17+2*i,144.6,0,.78,.2,8,steel)
+  }
+  b.box(14,85.75,10,11,133.5,20,stone)
+  solid(14,85.75,10,11,133.5,20)
+  for(const y of [117,139,144,150,152])b.box(14,y,10,11.4,.48,20.4,brass)
+  for(const x of [10,12,14,16,18])b.box(x,85,20.1,.35,130,.29,steel)
 }
 
 function eureka(b,tier,solid){

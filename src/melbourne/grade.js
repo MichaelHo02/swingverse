@@ -51,7 +51,15 @@ const margin=south.columns.map((z,j)=>{
 })
 south.heights=survey.south.levels.map(([x,data],i)=>data.map((h,j)=>{
   const z=south.columns[j]
-  if(!i||!j||south.rows[i-1]<margin[j]||z>=-70)return 0
+  if(!i||!j||south.rows[i-1]<margin[j]||z===985)return 0
+  if(z>=0){
+    // Western Southbank is low floodplain. Isolated high contour readings
+    // at Kings Way and the freeway are decks rather than terrain.
+    if(x<=610&&z>=300||x<=565&&z>=230)return 0
+    const ground=Math.min(h,3,data[j-1]+1,data[j+1]+1)
+    return Math.max(0,ground-1)
+  }
+  if(z===-70)return 0
   // The promenade is the local datum. Keep the bridge landing, tram
   // reservation and gallery pools level across their width.
   if(x<=565&&z>=-314&&z<=-282)return deckRise
@@ -86,7 +94,7 @@ function interval(axis,p){
 
 export function elevation(x,z){
   if(z>=985)return 0
-  if(x>=southEdge&&(x<=south.rows[0]||z<=south.columns[0]||z>=-70))return 0
+  if(x>=southEdge&&(x<=south.rows[0]||z<=south.columns[0]))return 0
   const {rows,columns,heights}=x>=southEdge?south:north
   x=Math.min(x,rows.at(-1))
   const i=interval(rows,x),j=interval(columns,z)
@@ -140,7 +148,7 @@ function surface(b,points,style,grid){
     const v=poly.map(([x,y,z])=>[x,y+elevation(x,z),z])
     for(let i=2;i<v.length;i++)b.tri(v[0],v[i-1],v[i],style)
   }
-  if(points.every(p=>p[2]>=985)||grid===south&&points.every(p=>p[2]>=-70))return face(points)
+  if(points.every(p=>p[2]>=985))return face(points)
   // Split only at the grid lines crossed by this polygon. Outside the
   // survey rectangle elevation is constant along the outlying axis.
   function strips(poly,axis,k,emit){

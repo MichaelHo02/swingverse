@@ -1,3 +1,4 @@
+import {crownPromenade} from './crown.js'
 import {Batch,STREET,steel,lamp,planks,ashlar} from '../island/water/kit.js'
 
 const cream={kind:'cloth',color:0xffedcd}
@@ -42,7 +43,7 @@ function terrace(b,cloth){
 
 export function promenade(ctx,bank,bridges){
   const b=new Batch()
-  for(let z=-370;z<800;z+=5){
+  for(let z=-370;z<1010;z+=5){
     // Leave openings at the decks and at regular swimming exits.
     if(bridges.some(r=>Math.abs(z+2.5-r[4])<r[5]/2+5)||z%40===0)continue
     const p=(d,h)=>[bank(z+d,1)+.38,STREET+h,z+d]
@@ -54,7 +55,7 @@ export function promenade(ctx,bank,bridges){
       for(let i=0;i<16;i++)b.rod(ring(i),ring(i+1),.092,i%4?enamel:cream,6)
     }
   }
-  for(const [i,z] of [-232,-182,-132,-7,43,118,168,393,443,493,543,593].entries()){
+  for(const [i,z] of [-232,-182,-132,-7,43,118,168,393].entries()){
     const x=bank(z,1),yaw=Math.atan2(bank(z+10,1)-bank(z-10,1),20)
     b.push(x,STREET,z,yaw)
     terrace(b,canvas[i%canvas.length])
@@ -72,4 +73,5 @@ export function promenade(ctx,bank,bridges){
     b.pop()
   }
   b.build(ctx,{name:'Southbank Promenade'})
+  crownPromenade(ctx,bank)
 }

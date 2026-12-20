@@ -46,6 +46,14 @@ This is a single-player preview. The map supports local course links. Multiplaye
 The [Melbourne Skydeck guide](https://media.journeybeyond.com.au/wp-content/uploads/2022/02/00133MS-Skydeck-Experience-Guide-IN-HOUSE-PRINT.pdf) and [Multiplex project description and photos](https://www.multiplex.global/au/projects/australia-108/) informed the designs. No photography is bundled. The gold façades, starburst and glass room are stylised. Kiosks along the south bank are fictional, with solid kiosk bodies and roofs. Railings, furniture and lighting are decorative.
 
 
+## Western Southbank and Queensbridge Square
+
+Use a local 1 m AHD floor on the western floodplain. Cap contour samples at 3 m AHD to suppress elevated road decks and keep the quay and bridge approaches level. These are approximate grades. The road importer keeps eight additional boundary outlines and handles the two Queensbridge Square polygons as pedestrian paving. The [Red Stair](https://whatson.melbourne.vic.gov.au/things-to-do/queensbridge-square) has a walkable central aisle.
+
+Survey structure 800304 sets the alignment for [Sandridge Bridge](https://visitportmelbourne.com/listing/sandridge-railway-bridge/). Replace the filled bridge ends with an open crossing, 128 glass panels and nine abstract moving figures on a [15-minute cycle](https://en.wikipedia.org/wiki/Sandridge_Bridge). The panel inscriptions and individual sculptures are omitted. Trim level bridge railings where they meet the banks to preserve the promenade.
+
+[Crown Towers](https://www.skyscrapercenter.com/building/crown-towers/3829) uses survey 816936, an oval façade and an offset rooftop landing at 152.5 m. The terraces and [eight gas brigades](https://www.crownmelbourne.com.au/general/gas-brigades) are exterior approximations. The evening effect repeats every 36 seconds in game. Check both directions along the quay and over Sandridge, the stair ascent, the moving figures and the daylight cutoff with `check.mjs`.
+
 ## Flinders Street precinct
 
 `precinct.js` lists the survey footprints to replace, their reference points, simplified river reflections and builders. These are Melbourne-local models using the island landmark kit and the existing batch renderer. The big map uses the same projected metres. Opening the map and choosing a point near the Swanston and Flinders intersection gives a view of all three buildings.
@@ -62,7 +70,7 @@ The [Melbourne Skydeck guide](https://media.journeybeyond.com.au/wp-content/uplo
 
 ## Princes Bridge and the Arts Precinct
 
-The southern terrain uses a local 3 m AHD floor. The Yarra bank masks out cells over water. Bridge, gallery and theatre levels are gameplay approximations. St Kilda Road rises 5 m above the quay at Princes Bridge, reaches 6 m near the Arts Centre and drops to 5 m at the NGV. The surrounding park slopes use the contour grid, with a flat strip along the water. Recheck paths, steps and access around Hamer Hall against current surveys. The [NGV Waterwall](https://www.ngv.vic.gov.au/exhibition/waterwall/) uses a continuously moving curtain of highlights, culled beyond the forecourt.
+The Arts Precinct terrain uses a local 3 m AHD floor. The Yarra bank masks out cells over water. Bridge, gallery and theatre levels are gameplay approximations. St Kilda Road rises 5 m above the quay at Princes Bridge, reaches 6 m near the Arts Centre and drops to 5 m at the NGV. The surrounding park slopes use the contour grid, with a flat strip along the water. Recheck paths, steps and access around Hamer Hall against current surveys. The [NGV Waterwall](https://www.ngv.vic.gov.au/exhibition/waterwall/) uses a continuously moving curtain of highlights, culled beyond the forecourt.
 
 The deck and its northern ramp have separate collision so the promenade can pass underneath. Road vehicles and bridge pedestrians use the upper surface. A short survey extrusion in the ramp lane is suppressed. The three iron arches, piers, lamps and lattice are simplified.
 
@@ -180,7 +188,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, square, cathedral, platforms, Young & Jackson and two metro entrances | Refine the heritage façades and station rail approaches |
-| Southbank and Yarra | Two custom towers, elevated Princes Bridge, quays and cafés | Western Southbank terrain, riverside terraces and wharves |
+| Southbank and Yarra | Three custom towers, Princes and Sandridge bridges, Queensbridge Square, Crown terraces and sloping ground | Evan Walker Bridge, Ponyfish Island, wharves and current quay heights |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, rail approaches and Hamer Hall terraces |
 | Central grid | Council street outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |

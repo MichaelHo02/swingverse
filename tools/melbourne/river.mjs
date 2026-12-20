@@ -21,18 +21,25 @@ for(let z=-half;z<=half;z+=5){
   if(hits.length<2)throw Error('Missing bank at '+z)
   banks.push([+hits[0].toFixed(1),+hits.at(-1).toFixed(1)])
 }
-const roads=[]
+const roads=[],square=[]
 for(const {geometry:g,properties:p} of features(process.argv[3])){
   if(!g||!p.streetname||/Bridge$|Promenade|Wharf|Walk$/.test(p.streetname))continue
   for(const polygon of g.type==='MultiPolygon'?g.coordinates:[g.coordinates]){
     const points=polygon[0].slice(0,-1).map(project)
-    const [x,z]=points[0]
-    if(x>1100||Math.abs(z)>1015||x<banks[Math.round((z+half)/5)][1])continue
-    if(points.some(([u,v])=>Math.abs(v)>1030||u>1250||u<(banks[Math.round((v+half)/5)]?.[1]??0)-1))continue
-    roads.push(points.flatMap(pair=>pair.map(n=>+n.toFixed(1))))
+    const outline=points.flatMap(pair=>pair.map(n=>+n.toFixed(1)))
+    if(p.streetname==='Queensbridge Square'){
+      square.push(outline)
+      continue
+    }
+    // Keep approaches beyond the playable boundary. Exclude river faces,
+    // the light rail reservation and the separate elevated motorway.
+    if(['Yarra River','Southern Link Road','St Kilda and Port Melbourne Light Railway'].includes(p.streetname))continue
+    if(!points.some(([u,v])=>u<=1100&&Math.abs(v)<=1020&&u>=banks[Math.round((v+half)/5)][1]))continue
+    if(points.some(([u,v])=>Math.abs(v)>half||u>1400||u<(banks[Math.round((v+half)/5)]?.[1]??0)-1))continue
+    roads.push(outline)
   }
 }
 const rows=a=>a.map(row=>JSON.stringify(row)).join(',\n')
 writeFileSync(new URL('../../src/melbourne/river.json',import.meta.url),
-  '{"banks":[\n'+rows(banks)+'],\n"roads":[\n'+rows(roads.sort())+']}\n')
+  '{"banks":[\n'+rows(banks)+'],\n"roads":[\n'+rows(roads.sort())+'],"square":[\n'+rows(square)+']}\n')
 console.log(banks.length,'cross sections,',roads.length,'road polygons')

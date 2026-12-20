@@ -11,6 +11,8 @@ function local([lon,lat]){
 }
 const boxes=[],decks=[]
 for(const {geometry:g,properties:p} of features){
+  // Replaced by the oval hotel tower and the open Sandridge deck.
+  if(p.structure_id==='816936'||p.structure_id==='800304')continue
   const height=p.footprint_max_elevation-p.structure_min_elevation
   if(!g||!Number.isFinite(height)||height<3)continue
   for(const polygon of g.type==='Polygon'?[g.coordinates]:g.coordinates){

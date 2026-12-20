@@ -1,3 +1,4 @@
+import {sandridge,redStair} from './sandridge.js'
 import {pave,southEdge,southTerrain,deckRise} from './grade.js'
 import {gardens} from './gardens.js'
 import {promenade} from './promenade.js'
@@ -22,7 +23,7 @@ export const wet=(x,z)=>Math.abs(z)<=half&&x>bank(z,0)&&x<bank(z,1)
 export const bridges=[
   ['Princes Bridge',377,-298,522,-298,29],
   ['Evan Walker Bridge',335,-30,451,-65,6],
-  ['Sandridge Bridge',317,126,430,245,10],
+  ['Sandridge Bridge',334,94,426,278,9],
   ['Queens Bridge',302,301,433,332,22],
   ['Kings Bridge',347,613,508,691,30],
   ['Spencer Street Bridge',394,864,548,864,30]
@@ -37,17 +38,32 @@ function bridge(ctx,b,[name,x,z,endX,endZ,width]){
   b.push(frame)
   b.box(0,deck-.54,len/2,width,1.08,len,walk?planks:asphalt)
   ctx.solid(...world(0,deck-.54,len/2),width,1.08,len,{yaw,tag:'bridge'})
+  // Decks overlap dry land. End the barriers at the water so both quays
+  // stay walkable, measuring the two edges separately on skew bridges.
+  function barrier(edge){
+    let start=0,end=len
+    function dry(d){
+      const [x,,z]=world(edge,0,d)
+      return !wet(x,z)
+    }
+    if(!princes){
+      while(start+1<len/2&&dry(start+1))start++
+      while(end-1>len/2&&dry(end-1))end--
+    }
+    return [start,end]
+  }
   for(const sign of [-1,1]){
     const edge=sign*(width/2-.2)
     b.box(edge,deck-.58,len/2,.6,1.2,len,ashlar)
-    b.box(edge,deck+1.13,len/2,.16,.16,len,steel)
-    ctx.solid(...world(edge,deck+.58,len/2),.25,1.16,len,{yaw,tag:'rail'})
+    const [start,end]=barrier(edge),mid=(start+end)/2
+    b.box(edge,deck+1.13,mid,.16,.16,end-start,steel)
+    ctx.solid(...world(edge,deck+.58,mid),.25,1.16,end-start,{yaw,tag:'rail'})
     if(!walk){
       b.box(sign*(width/2-1.8),deck+.05,len/2,3,.1,len,granite)
       for(let d=4;d<len;d+=9)b.box(sign*1.4,deck+.024,d,.14,.04,4,0xffe2a1)
     }
-    for(let d=0;d<len;d+=2.5){
-      const lit=d%20===0
+    for(let d=start;d<end;d+=2.5){
+      const lit=(d-start)%20===0
       const h=lit?5:1.1
       b.box(edge,deck+h/2,d,.15,h,.15,steel)
       if(lit)b.sphere(edge,deck+h,d,.32,.49,.32,lamp,7,5)
@@ -84,7 +100,9 @@ function bridge(ctx,b,[name,x,z,endX,endZ,width]){
       }
     }
   }
-  for(const t of [1/3,2/3]){
+  const rail=name==='Sandridge Bridge'
+  if(rail)sandridge(ctx,b,world,yaw,len,barrier(4.18))
+  for(const t of rail?[.2,.4,.6,.8]:[1/3,2/3]){
     b.box(0,WATER-1+lift/2,len*t,width+1.2,6+lift,3.6,granite)
     ctx.solid(...world(0,WATER-1+lift/2,len*t),width+1.2,6+lift,3.6,{yaw,tag:'pier'})
   }
@@ -168,12 +186,14 @@ function terrain(ctx,b){
     const y=STREET-.001
     pave(b,[[-3100,y,lo],[-3100,y,hi],[x,y,hi],[x,y,lo]],land)
   }
-  for(const ring of roads){
+  function surface(ring,height,material){
     const outline=[]
     for(let i=0;i<ring.length;i+=2)outline.push(new Vector2(ring[i],ring[i+1]))
-    const points=outline.map(p=>[p.x,STREET+.03,p.y])
-    for(const [i,j,k] of ShapeUtils.triangulateShape(outline,[]))pave(b,[points[k],points[j],points[i]],asphalt)
+    const points=outline.map(p=>[p.x,STREET+height,p.y])
+    for(const [i,j,k] of ShapeUtils.triangulateShape(outline,[]))pave(b,[points[k],points[j],points[i]],material)
   }
+  for(const ring of roads)surface(ring,.03,asphalt)
+  for(const ring of data.square)surface(ring,.055,ashlar)
   southTerrain(b,STREET-.001,land)
   ramp(ctx,b)
   approach(b,310,864,394,864,30)
@@ -188,6 +208,7 @@ export function waterfront(ctx,blocks){
   ctx.waterAt=wet
   const b=new Batch()
   terrain(ctx,b)
+  redStair(ctx)
   promenade(ctx,bank,bridges)
   gardens(ctx,bank)
   b.build(ctx,{name:'Yarra and Southbank'})

@@ -145,19 +145,69 @@ for(const [from,to] of [[304,1080],[1080,304]]){
 motor.reset([499,-19.19,-310])
 for(let j=1;j<450&&motor.position.z< -282;j++)motor.step(j/60,1/60,{y:1},Math.PI)
 assert.ok(motor.position.z>=-282&&Math.abs(motor.position.y+19.2)<.04,'below deck '+motor.position.toArray())
-for(const {name,x,z,top} of towers){
+for(const {name,x,z,top,yaw,perch=[0,0]} of towers){
+  const high=rise(x,z)+top
+  const [u,v]=perch
   const mesh=scene.getObjectByName(name)
   assert.ok(mesh,name)
   mesh.geometry.computeBoundingBox()
-  assert.ok(Math.abs(mesh.geometry.boundingBox.max.y-(top-19.2))<.5,name)
-  motor.reset([x,top-15,z])
+  assert.ok(Math.abs(mesh.geometry.boundingBox.max.y-(high-19.2))<.5,name)
+  motor.reset([x+u*Math.cos(yaw)+v*Math.sin(yaw),high-15,z-u*Math.sin(yaw)+v*Math.cos(yaw)])
   for(let i=1;i<=120;i++)motor.step(i/60,1/60)
   assert.equal(motor.action.mode,'ground',name)
-  assert.ok(Math.abs(motor.position.y-(top-19.2))<.1,name)
+  assert.ok(Math.abs(motor.position.y-(high-19.2))<.1,name)
 }
-assert.equal(shapes.filter(s=>s.tag==='kiosk').length,12)
-console.log('Both Southbank rooftops and promenade kiosks checked')
+assert.equal(shapes.filter(s=>s.tag==='kiosk').length,8)
+console.log('Southbank rooftops and promenade kiosks checked')
 
+assert.equal(rise(610,84),1)
+assert.equal(rise(522,515),0)
+for(const dir of [1,-1]){
+  const [x,z,a,b]=dir===1?[334,94,426,278]:[426,278,334,94]
+  motor.reset([x,-19.18,z])
+  const yaw=Math.atan2(x-a,z-b)
+  for(let i=1;i<3000&&Math.hypot(a-motor.position.x,b-motor.position.z)>.8;i++){
+    motor.step(i/60,1/60,{y:1},yaw)
+    assert.notEqual(motor.action.mode,'swim')
+  }
+  assert.ok(Math.hypot(a-motor.position.x,b-motor.position.z)<1,'Sandridge '+motor.position.toArray())
+}
+motor.reset([444+Math.sin(-.84)*2,-19.18,265+Math.cos(-.84)*2])
+for(let i=1;i<180&&motor.position.y< -15.65;i++)motor.step(i/60,1/60,{y:1},-.84)
+assert.ok(Math.abs(motor.position.y+15.6)<.08,'Red Stair '+motor.position.toArray())
+for(const dir of [1,-1]){
+  const start=dir===1?300:830,end=1130-start
+  motor.reset([bank(start,1)+5,-19.18,start])
+  for(let i=1;i<6000&&dir*(end-motor.position.z)>1;i++){
+    const {x,z}=motor.position
+    const target=z+dir*2
+    motor.step(i/60,1/60,{y:1},Math.atan2(x-bank(target,1)-5,z-target))
+    assert.notEqual(motor.action.mode,'swim')
+  }
+  assert.ok(Math.abs(motor.position.z-end)<1.1,'Crown promenade '+motor.position.toArray())
+}
+const forms=scene.getObjectsByProperty('name','Sandridge moving sculpture')
+assert.equal(forms.length,9)
+ctx.advance(0)
+const startForms=forms.map(m=>m.position.clone())
+ctx.advance(225)
+forms.forEach((m,i)=>assert.ok(m.position.distanceTo(startForms[i])>.01))
+ctx.advance(900)
+forms.forEach((m,i)=>assert.ok(m.position.distanceTo(startForms[i])<.001))
+assert.equal(shapes.filter(s=>s.tag==='beacon').length,8)
+const flames=scene.getObjectByName('Crown evening display')
+ctx.u.dusk={value:1}
+ctx.advance(2)
+assert.ok(flames.visible)
+flames.geometry.computeBoundingBox()
+assert.ok(flames.geometry.boundingBox.max.y> -5)
+assert.ok(flames.geometry.attributes.position.array.every(Number.isFinite))
+ctx.advance(10)
+assert.ok(!flames.visible)
+ctx.u.dusk.value=0
+ctx.advance(1)
+assert.ok(!flames.visible)
+console.log('Sandridge crossings, sculptures, Red Stair and Crown display checked')
 const landings=[
   [261.5,-258,39],[149.2,-336.6,93.2],[281,-399,22.5],
   [527,-241,18.8],[679,-228,162],[818,-222,19.5],
@@ -198,6 +248,11 @@ road.material.side=DoubleSide
 const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
 const terrain=scene.getObjectByName('Yarra and Southbank')
 terrain.material.side=DoubleSide
+for(const [x,z] of [[610,84],[722,205],[665,120],[710,186]]){
+  probe.ray.origin.set(x,50,z)
+  const ground=-19.201+rise(x,z)
+  assert.ok(probe.intersectObject(terrain).some(hit=>Math.abs(hit.point.y-ground)<.005),'Southbank ground '+[x,z])
+}
 for(let x=524;x<1100;x+=5){
   for(const [z,offset] of [[-298,.11],[-299.2,.21],[-286,.1425]]){
     probe.ray.origin.set(x,50,z)
