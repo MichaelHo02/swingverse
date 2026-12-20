@@ -1,5 +1,7 @@
 // Generic exterior shop bays for exposed survey walls along the Hoddle Grid.
 // Keep these separate from the named laneway shops and landmark entrances.
+import {inside} from '../island/polygon.js'
+import segments from './lanes.json' with {type:'json'}
 import {avenues,crossings} from './streets.js'
 import {elevation} from './grade.js'
 
@@ -9,11 +11,26 @@ const brass={kind:'iron',color:0xe3b77d}
 const panes=[0x26334a,0x36415a,0x485567,0x524459,0x513938].map(color=>({kind:'glass',color}))
 const cloth=[0x0b5852,0x963932,0x313044,0x94632d,0x345064].map(color=>({kind:'cloth',color}))
 
+// Test the original curved road polygons rather than a grid centre line.
+// Chinatown and the hill up to Spring Street have individual façades.
+const sideRoads=segments.filter(([,name])=>
+  ['Flinders Lane','Little Collins Street','Little Bourke Street','Little Lonsdale Street'].includes(name))
+  .map(([,name,ring])=>{
+    const x=ring.filter((_,i)=>i%2===0),z=ring.filter((_,i)=>i%2)
+    return {name,ring,minX:Math.min(...x),maxX:Math.max(...x),minZ:Math.min(...z),maxZ:Math.max(...z)}
+  })
+
+function facesLane(x,z){
+  return sideRoads.some(r=>x>=r.minX&&x<=r.maxX&&z>=r.minZ&&z<=r.maxZ&&
+    !(r.name==='Little Bourke Street'&&z< -296)&&inside([r.ring],x,z))
+}
+
 export function facesStreet(x,z,angle,front){
   if(x>310||x< -780||z< -1040||z>930)return false
   const s=Math.sin(angle),c=Math.cos(angle)
   return Math.abs(s)>.95&&avenues.some(v=>Math.abs((v-x)/s-front-17)<6)||
-    Math.abs(c)>.95&&crossings.some(v=>Math.abs((v-z)/c-front-17)<6)
+    Math.abs(c)>.95&&crossings.some(v=>Math.abs((v-z)/c-front-17)<6)||
+    Math.abs(s)>.9&&facesLane(x+(front+2)*s,z+(front+2)*c)
 }
 
 export function storefront(b,x,z,angle,front,a,seed,low){

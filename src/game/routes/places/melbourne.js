@@ -11,6 +11,8 @@ export const places=[
   ['Southbank',800,20,'area',1],
   ['Yarra River',391,390,'water',1],
   ['Eureka Tower',574,98,'sight',2],
+  ['7 Spencer',348,924,'sight',3],
+  ['LIV Aston',294,925,'sight',3],
   ['Crown Towers',529,499,'sight',2],
   ['Queensbridge Square',444,280,'sight',3],
   ['Australia 108',722,205,'sight',2],

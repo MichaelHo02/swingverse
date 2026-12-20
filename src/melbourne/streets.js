@@ -1,3 +1,4 @@
+import {footways} from './footways.js'
 import {lettering} from '../world/bridge/landing/relief.js'
 import {pave,drape,roadElevation} from './grade.js'
 import {Batch,rng} from '../world/batch.js'
@@ -207,6 +208,7 @@ export function streets(ctx,street){
     b.pop()
   }
   lanes(ctx,avenues,crossings)
+  footways(ctx)
   const transit=new Batch()
   swanston(transit,street)
   transit.build(ctx,{name:'Swanston tram platforms and wires'})

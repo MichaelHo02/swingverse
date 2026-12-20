@@ -107,7 +107,7 @@ export function elevation(x,z){
 
 // Clip long road faces at every change of slope. Interpolating just the
 // two ends of a tram rail would leave it floating over Elizabeth Street.
-function split(vertices,f){
+export function split(vertices,f){
   const left=[],right=[]
   let p=vertices.at(-1),a=f(p)
   for(const q of vertices){

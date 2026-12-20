@@ -1,3 +1,4 @@
+import {wharf} from './wharf.js'
 // Local axes and setbacks follow the 2023 survey. Keep each podium and
 // replace only the slices above it, in both the scene and its reflection.
 import {elevation} from './grade.js'
@@ -8,15 +9,18 @@ const blue={kind:'glass',color:0x235a92},teal={kind:'glass',color:0x236579}
 const gold={kind:'glass',color:0xffbb35},bronze={kind:'iron',color:0xbd6d14}
 const white={kind:'zinc',color:0xe2ecf3},steel={kind:'iron',color:0x172e4b}
 const light={kind:'light',color:0xffdc7d}
-export const towers=[
+const southbank=[
   {name:'Eureka Tower',x:574,z:98,yaw:.5367,top:297.5,build:eureka},
   {name:'Australia 108',x:722,z:205,yaw:.4732,top:319,build:australia},
   {name:'Crown Towers',x:529,z:499,yaw:.23,top:152.5,build:crown,perch:[14,10]}
 ]
+export const towers=[...southbank,...wharf]
 export function ordinary([x,z,w,d,h]){
   // A 3 m survey strip crosses the replacement Princes Bridge ramp.
   if(h===3&&x>300&&x<350&&Math.abs(z+298)<10)return false
-  return h<40||!towers.some(t=>Math.hypot(t.x-x,t.z-z)<32)
+  // Former structure 903393 sits inside the replacement office podium.
+  if(x===348.88&&z===897.74&&h===8.4)return false
+  return h<40||!southbank.some(t=>Math.hypot(t.x-x,t.z-z)<32)
 }
 
 function rounded(w,d,k){
@@ -39,8 +43,8 @@ function model(ctx,t){
     ctx.solid(t.x+c*x+s*z,baseY+y,t.z-s*x+c*z,w,h,d,{yaw:t.yaw+angle})
   }
   // A pair of overlapping boxes leaves the clipped corners free to swing past.
-  function tier(z,w,d,base,top,k,glass,trim){
-    const ring=glass===teal?rounded(w,d,k):chamfer(0,z,w/2,d/2,k)
+  function tier(z,w,d,base,top,k,glass,trim,{pitch,vertical=true}={}){
+    const ring=(glass===teal||pitch)?rounded(w,d,k):chamfer(0,z,w/2,d/2,k)
     const mid=(base+top)/2,h=top-base
     solid(0,mid,z,w-2*k,h,d)
     solid(0,mid,z,w,h,d-2*k)
@@ -55,8 +59,8 @@ function model(ctx,t){
       const j=(i+2)%ring.length
       b.tri([0,top,z],[ring[j],top,ring[j+1]],[ring[i],top,ring[i+1]],steel)
     }
-    fins(b,ring,base,top,glass===gold?bronze:steel,{step:2.8,w:.14,d:.14})
-    bands(b,ring,every(base,top,3.15),trim,{h:.32,d:.19})
+    if(vertical)fins(b,ring,base,top,glass===gold?bronze:steel,{step:2.8,w:.14,d:.14})
+    bands(b,ring,every(base,top,pitch??3.15),trim,{h:pitch ? .46 : .32,d:pitch ? .33 : .19})
     outline(b,ring,top,white,.24)
     return ring
   }

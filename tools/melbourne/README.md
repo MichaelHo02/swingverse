@@ -14,6 +14,7 @@ After regenerating the river, run these commands with the same buildings and tre
 
 ```sh
 node tools/melbourne/gardens.mjs /path/to/footpaths.geojson /path/to/trees.json
+node tools/melbourne/footways.mjs /path/to/footpaths.geojson
 node tools/melbourne/surrounds.mjs /path/to/export.geojson
 node tools/melbourne/check.mjs --stats
 node tools/melbourne/check.mjs --low --stats
@@ -33,7 +34,7 @@ The river and roads are adapted from [Vicmap Hydro](https://discover.data.vic.go
 
 [2023 Building Footprints](https://data.melbourne.vic.gov.au/explore/dataset/2023-building-footprints/), City of Melbourne, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The derived blocks retain that attribution. The tool crops, rotates and projects footprints into local metres, subtracts structure base elevations and approximates outlines with oriented rectangular solids. Small features are omitted. Each row stores x, z, width, depth, height and yaw in radians. Art direction, track positions and the course are illustrative. Code follows the repository MIT licence.
 
-Park paths are projected and clipped from [Footpaths](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/), City of Melbourne, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Park and street trees are adapted from the [City of Melbourne Urban Forest](https://data.melbourne.vic.gov.au/explore/dataset/trees-with-species-and-dimensions-urban-forest/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The map keeps street locations and estimates crown radii using trunk diameters. Download the [bounded JSON extract](https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/trees-with-species-and-dimensions-urban-forest/exports/json?select=longitude%2Clatitude%2Cdiameter_breast_height%2Ccommon_name%2Clocated_in&where=longitude%3E144.94%20AND%20longitude%3C144.99%20AND%20latitude%3E%20-37.83%20AND%20latitude%3C%20-37.8) and run `node tools/melbourne/trees.mjs /path/to/trees.json`. The Hoddle Grid, station, stops and 20 articulated trams are stylised. Trams on Collins, Flinders, Bourke and La Trobe use a fictional timetable tied to the fleet signal cycle.
+Park paths and street footways are projected and clipped from [Footpaths](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/), City of Melbourne, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Park and street trees are adapted from the [City of Melbourne Urban Forest](https://data.melbourne.vic.gov.au/explore/dataset/trees-with-species-and-dimensions-urban-forest/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The map keeps street locations and estimates crown radii using trunk diameters. Download the [bounded JSON extract](https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/trees-with-species-and-dimensions-urban-forest/exports/json?select=longitude%2Clatitude%2Cdiameter_breast_height%2Ccommon_name%2Clocated_in&where=longitude%3E144.94%20AND%20longitude%3C144.99%20AND%20latitude%3E%20-37.83%20AND%20latitude%3C%20-37.8) and run `node tools/melbourne/trees.mjs /path/to/trees.json`. The Hoddle Grid, station, stops and 20 articulated trams are stylised. Trams on Collins, Flinders, Bourke and La Trobe use a fictional timetable tied to the fleet signal cycle.
 
 ## Scope
 
@@ -86,6 +87,12 @@ The eastern boundary extends to z = −1120 to include the Spring Street frontag
 - [Hotel Windsor](https://vhdstaging.heritagecouncil.vic.gov.au/places/804/download-report#page=2) uses structure 811750 for the arcades, entrance and twin towers.
 
 The Spring Street grid is straightened. Two pieces of a small structure near Little Bourke Street are shifted ten metres onto the pavement to clear traffic. The tram network is illustrative. Vehicles reverse before Spring Street and the Bourke Street service also reverses before Southern Cross. The rolling crossovers, stops and 600-second cycle are for gameplay. The tests sample both vehicle fleets and tram positions every quarter second.
+
+## North Wharf
+
+The 2023 survey predates the new towers on the former convention centre site. The old footprint is unsuitable for filling this gap. Fit [LIV Aston](https://fkaustralia.com/project/liv-aston/) and [7 Spencer](https://fkaustralia.com/project/7-spencer-street/) between the viaduct, Spencer Street, Little Dock Road and the hotel. The [office completion notice](https://www.daibiru.co.jp/english/news/2026/0423/) confirms 21 above-ground levels. The stepped office roof, fluted corners, staggered bronze residential bays, planting and arcade are procedural interpretations. The 112 m residential model and estimated 91 m office model use approximate boundaries and setbacks. The connecting path is open in both directions. Private interiors are omitted.
+
+When refreshing the survey, check for new building polygons here before regenerating the two towers. The small former structure 903393 is currently excluded at runtime. Check both rooftops, lane clearance, traffic and train motion after changes.
 
 ## Southern Cross and the western rail approaches
 
@@ -177,6 +184,8 @@ The playable CBD grid uses a 10 m AHD floor. On La Trobe, the model descends 6.5
 
 Run `node tools/melbourne/lanes.mjs /path/to/road-segment.geojson` with the council Road Segment export. Keep complete outlines with a vertex inside the playable CBD, including approaches from beyond the boundary. This restores 24 segments for a total of 393. Major grid roads, Southern Cross rail infrastructure and Southbank use separate geometry. A paved outline alone does not guarantee a clear route through adjacent buildings.
 
+The street footway importer adds 1,697 council outlines after removing park duplicates, river crossings and strips already covered by the main street kit. It simplifies rings within 14 cm where the area changes by less than 3 percent. The renderer keeps polygon holes, cuts back paving that crosses traffic lanes and splits triangles to follow the ground. Bluestone and concrete colours are illustrative. Kerbs are visual and share the road movement surface. Narrow storefronts follow the road polygons on Little Lonsdale, Little Bourke, Little Collins and Flinders Lane, with bespoke frontages retained through Chinatown. These bays do not identify real tenants.
+
 Regenerate both `build.mjs` and `surrounds.mjs` from the same footprint snapshot. Both use `bounds.mjs` to move 24 more building sections into detailed geometry when a vertex reaches the playable area. The original boundary check missed these sections when the starting vertex was outside the survey margin. Three bridge outlines require separate underpass geometry and two Southern Cross roof sections already have a custom model.
 
 The park conversion now includes the edges of Flagstaff and Carlton gardens with a buffer beyond the playable boundary. The lawn outlines are approximations, the tree and path positions come from the council exports above.
@@ -190,11 +199,11 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Flinders and Swanston | Flinders Street Station, square, cathedral, platforms, Young & Jackson and two metro entrances | Refine the heritage façades and station rail approaches |
 | Southbank and Yarra | Three custom towers, Princes and Sandridge bridges, Queensbridge Square, Crown terraces and sloping ground | Evan Walker Bridge, Ponyfish Island, wharves and current quay heights |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, rail approaches and Hamer Hall terraces |
-| Central grid | Council street outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
+| Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall and La Trobe tram corridor | Audit street gaps and refine the Royal Mint and Flagstaff approaches |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
-| Western CBD | Rialto start, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and tram approaches |
+| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and tram approaches |

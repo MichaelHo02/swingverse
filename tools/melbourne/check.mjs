@@ -158,7 +158,16 @@ for(const {name,x,z,top,yaw,perch=[0,0]} of towers){
   assert.ok(Math.abs(motor.position.y-(high-19.2))<.1,name)
 }
 assert.equal(shapes.filter(s=>s.tag==='kiosk').length,8)
-console.log('Southbank rooftops and promenade kiosks checked')
+for(const dir of [1,-1]){
+  const start=dir===1?883:958
+  motor.reset([319,-19.18,start])
+  for(let i=1;i<1100&&dir*(motor.position.z-start)<75;i++){
+    motor.step(i/60,1/60,{y:1},dir===1?Math.PI:0)
+    assert.ok(Math.abs(motor.position.y+19.2)<.04,'North Wharf lane floor')
+  }
+  assert.ok(dir*(motor.position.z-start)>=75,'North Wharf passage '+motor.position.toArray())
+}
+console.log('Southbank and North Wharf rooftops, passage and promenade kiosks checked')
 
 assert.equal(rise(610,84),1)
 assert.equal(rise(522,515),0)
@@ -246,6 +255,31 @@ assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
 const road=scene.getObjectByName('Graded roads')
 road.material.side=DoubleSide
 const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+// Test rendered paving at triangle centres, including the split at each
+// change of grade. A mesh with heights only at the original polygon corners
+// can pass a vertex test while cutting straight across a steep street.
+const footways=scene.getObjectsByProperty('name','Council street footways')
+let northPaths=0,southPaths=0,slopedPaths=0
+for(const {geometry:g} of footways){
+  const p=g.attributes.position,idx=g.index.array
+  for(let i=0;i<idx.length;i+=3){
+    const a=idx[i],b=idx[i+1],c=idx[i+2]
+    const x=(p.getX(a)+p.getX(b)+p.getX(c))/3
+    const z=(p.getZ(a)+p.getZ(b)+p.getZ(c))/3
+    const y=(p.getY(a)+p.getY(b)+p.getY(c))/3
+    if(x< -745||x>1100||z< -1120||z>1020)continue
+    assert.ok(!ctx.waterAt(x,z),'footway over water '+[x,z])
+    assert.ok(Math.abs(y+19.2-.047-rise(x,z))<.006,'footway grade '+[x,z,y,rise(x,z)])
+    if(x<310){
+      northPaths++
+      if(Math.abs(x+696)<20&&Math.abs(p.getY(a)-p.getY(c))>.1)slopedPaths++
+      for(const line of [-992,-760,-528,-296,-64,168,400,632,864])
+        assert.ok(Math.abs(z-line)>9.59,'footway over traffic '+[x,z])
+    }else if(x>500)southPaths++
+  }
+}
+assert.ok(northPaths>5000&&southPaths>1000&&slopedPaths>20,'footway counts '+[northPaths,southPaths,slopedPaths])
+console.log('Street footway triangles checked',northPaths,southPaths,slopedPaths)
 const terrain=scene.getObjectByName('Yarra and Southbank')
 terrain.material.side=DoubleSide
 for(const [x,z] of [[610,84],[722,205],[665,120],[710,186]]){
