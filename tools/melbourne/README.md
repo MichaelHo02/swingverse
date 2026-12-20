@@ -16,9 +16,26 @@ static solids so laneway raycasts place murals and shopfronts against walls.
 This loads the Melbourne city module in WebGL 2 with simple lighting,
 vertex colours and a fixed simulation time. It checks for nonblank frames.
 Inspect the images for alignment and obstructions. Run both geometry and
-motor checks below for gameplay. The full game still needs the private
-assets from the main README for final material, character and input checks.
+motor checks below for gameplay. The full playable build still needs the private
+assets from the main README for character and input checks.
 Keep generated screenshots outside the source tree or in ignored out/.
+
+For in-game artwork run
+`node tools/melbourne/visual.mjs --paint gameBourke gameCollins gameRiver`.
+The 1440 × 900 JPEGs use the suffix `-paint.jpg`. Each of these views
+uses the stationary 44° landscape lens. Other views keep their 60° test
+lens for direct comparisons. The optional eighth view value sets the
+vertical field of view in degrees.
+
+This mode builds the live Melbourne environment in the game's high-detail
+WebGL stage with its paint materials, paper and swatch textures, lighting,
+shadow maps, traffic, pedestrians and final image pass. It uses the two
+tracked sky paintings from `art/`. The harness serves both locally and
+does not start the character loader. The stationary camera supplies the
+position for the canyon lighting and nearby traffic. Motion-dependent
+effects, player shadows, controls, HUD and the private production build
+still require separate testing. Software rendering can take several
+minutes for multiple views. Use the simple default for fast geometry checks.
 
 ## Regenerate and test
 

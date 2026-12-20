@@ -4,6 +4,10 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  // Stationary landscape game lens, with no player model.
+  gameBourke:[-239,-16,-299,-234,-10,-464,12,44],
+  gameRiver:[478,29,739,362,20,560,28,44],
+  gameCollins:[6,-15.5,-326,1,-10,-499,12,44],
   latrobeKerb:[-689,-1,-625,-687,1,-751],
   collinsKerb:[4,2.6,-788,8,3,-907],
   flindersKerb:[238,-14,-622,242,-13,-772],
@@ -133,7 +137,7 @@ const views={
   latrobeWest:[-702,5,440,-696,-11,833]
 }
 
-async function init(){
+async function simpleStage(){
   const scene=new Scene(),camera=new PerspectiveCamera(60,innerWidth/innerHeight,.12,1200)
   const renderer=new WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
   renderer.setSize(innerWidth,innerHeight)
@@ -152,16 +156,27 @@ async function init(){
   scene.traverse(obj=>{
     if(obj.isMesh)obj.material=obj.geometry.attributes.color?surface:water
   })
-  window.renderMap=name=>{
-    const [x,y,z,a,h,c,time=12]=views[name]
-    camera.position.set(x,y,z)
-    camera.lookAt(a,h,c)
+  return {camera,renderer,draw(time){
     for(const tick of ticks)tick(time)
     renderer.render(scene,camera)
+  }}
+}
+
+async function init(){
+  const painted=new URLSearchParams(location.search).has('paint')
+  const ctx=painted?await (await import('./paint.js')).paintedStage(city):await simpleStage()
+  const {camera,renderer}=ctx
+  window.renderMap=name=>{
+    const [x,y,z,a,h,c,time=12,fov=60]=views[name]
+    camera.fov=fov
+    camera.updateProjectionMatrix()
+    camera.position.set(x,y,z)
+    camera.lookAt(a,h,c)
+    ctx.draw(time)
     const gl=renderer.getContext(),pixel=new Uint8Array(4)
     let lo=255,hi=0
     for(let i=1;i<8;i++)for(let j=1;j<5;j++){
-      gl.readPixels(i*128,j*128,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+      gl.readPixels(i*innerWidth/8,j*innerHeight/5,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
       lo=Math.min(lo,pixel[1])
       hi=Math.max(hi,pixel[1])
     }
