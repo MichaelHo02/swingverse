@@ -354,7 +354,7 @@ const landings=[
   [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795],
   [1040.58,-1038.33,26.2],[910.62,-1013.64,19.25],
   [...parkPoint(-144,55),.5],[...parkPoint(-72,153),.5],[...parkPoint(-182,105),.5],
-  [262,190,6.124]
+  [262,190,6.124],[194.5,347.9,17.5]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -469,6 +469,10 @@ for(let i=0;i<7;i++){
   if(i<6)assert.equal(land(x+6,z+5),'swim')
 }
 console.log('Banana Alley vaults, both jetty gangways, seven finger piers and open water checked')
+// Cross the Flinders Street frontage and turn into the Customs House portico.
+const customsWalk=[[216,324,0],[216,347.9,0],[210.3,347.9,0],[210.3,355,0]]
+followPath(customsWalk,-19.2,-19.2)
+followPath([...customsWalk].reverse(),-19.2,-19.2)
 const entranceRay=new Raycaster(new Vector3(243,-18.2,-64.55),new Vector3(1,0,0),0,9)
 assert.equal(entranceRay.intersectObject(scene.getObjectByName('Flinders Street Station')).length,0,'clock tower doorway')
 const vaultDetail=scene.getObjectByName('Banana Alley Vaults vault details')

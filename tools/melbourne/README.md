@@ -359,6 +359,16 @@ Regenerate both `build.mjs` and `surrounds.mjs` from the same footprint snapshot
 
 The park conversion now includes the edges of Flagstaff and Carlton gardens with a buffer beyond the playable boundary. The lawn outlines are approximations, the tree and path positions come from the council exports above.
 
+## Old Customs House / Immigration Museum
+
+The [Museums Victoria history](https://museumsvictoria.com.au/immigrationmuseum/deep-dives/customs-house/)
+informs the classical façade and Ionic capitals facing Flinders Street.
+Council structure 814997 supplies the two projecting wings, portico outline
+and 17.5 m roof datum. The seven generated strips are replaced together.
+Window spacing, cornices and banners are approximate. The portico is open
+for walking and the roof supports landings. The exhibition galleries are
+closed. The rear courtyard and Tribute Garden remain to be surveyed.
+
 ## Map fidelity goal
 
 Prioritise street relief, missing blocks, open spaces, façade detail and transport. Keep most buildings exterior-only. Add interiors selectively when they connect streets or offer a distinctive public destination. Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
@@ -376,4 +386,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and part of Treasury Gardens | Nicholls memorial paving, Treasury Gardens monuments, rear chambers and detailed rooflines |
-| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Melbourne Aquarium, Enterprize Wharf and Batman Park | Turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Melbourne Aquarium, Enterprize Wharf and Batman Park | Turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

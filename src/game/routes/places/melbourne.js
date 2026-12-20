@@ -7,6 +7,7 @@ export const places=[
   ['Rod Laver Arena tram stop',780.91,-1159.1,'sight',3],
   ['Rod Laver Arena',1000,-1060,'sight',1],
   ['Margaret Court Arena',910.62,-1013.64,'sight',2],
+  ['Immigration Museum',194.5,347.9,'sight',3],
   ['Enterprize Park',273,482,'area',2],
   ['Batman Park',366,760,'area',2],
   ['Melbourne Aquarium',326.4,580.9,'sight',2],
