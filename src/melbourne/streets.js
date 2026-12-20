@@ -67,7 +67,10 @@ function canopy(ctx,street){
         }
         continue
       }
-      const y=street+2.5+r
+      // Keep the surveyed tree beside the Block Arcade door but lift
+      // its canopy above the approach and the third-person camera.
+      const entrance=Math.hypot(x+10.3,z+130.2)<.5
+      const y=street+(entrance?5.7:2.5)+r
       b.rod([x,street,z],[x,y,z],.21,{kind:'wood',color:0x5a4142},5,.12)
       const shade=rand()
       b.sphere(x,y,z,r,r*1.12,r,{kind:'leaf',color:shade<.45?0x466450:0x707d43},6,4)

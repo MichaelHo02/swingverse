@@ -1,3 +1,5 @@
+import {civic} from './townHall.js'
+import {arcades} from './arcades.js'
 import {mall} from './mall.js'
 import {southernCross} from './southern.js'
 import {east} from './east.js'
@@ -27,7 +29,9 @@ export const precinct=[
   ...north,
   ...east,
   southernCross,
-  ...mall
+  ...mall,
+  ...arcades,
+  civic
 ]
 export function precinctLandmarks(ctx){
   for(const {name,build} of precinct){
@@ -40,7 +44,21 @@ export function precinctLandmarks(ctx){
       b.box(x,y,z,w,h,d,style,yaw)
       solid(x,y,z,w,h,d,yaw)
     }
-    build(b,block,solid,ctx.low)
+    // Interior ornament can disappear at distance while the roof, outer
+    // shell and the complete collision model remain in the world.
+    function interior(draw){
+      const detail=new Batch()
+      detail.push(0,STREET,0)
+      draw(detail)
+      detail.pop()
+      const mesh=detail.build(ctx,{name:name+' interior'})
+      mesh.geometry.computeBoundingSphere()
+      const {center,radius}=mesh.geometry.boundingSphere
+      ctx.tick(()=>{
+        if(ctx.camera)mesh.visible=ctx.camera.position.distanceTo(center)<radius+(ctx.low?70:145)
+      })
+    }
+    build(b,block,solid,ctx.low,interior)
     b.pop()
     b.build(ctx,{name})
   }

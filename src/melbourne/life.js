@@ -125,6 +125,10 @@ export function walks(low,shapes){
   }
   add(-340,-83.94,-251,-83.94,8,.61)
   for(const s of [-1,1])add(-232+s*7.55,-274,-232+s*7.55,-85,6,.64)
+  add(-217,-131,-121,-131,9,.78)
+  add(-173,-126,-173,-80,11,.52)
+  add(-59,-132,-15,-132,9,.66)
+  add(-63,-128,-63,-80,9,.66)
   // Southern Cross concourse and the Spencer Street entrance.
   add(-214,889,-20,889,5)
   add(-208,896,-26,896,7)

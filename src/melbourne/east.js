@@ -8,7 +8,7 @@ const base={kind:'stone',color:0x937976},stucco={kind:'stone',color:0xf6d498}
 const roof={kind:'zinc',color:0x475065},doors={kind:'wood',color:0x51312c}
 const sides=[-1,1]
 
-function arch(b,x,y,w,h,ink=glass){
+export function arch(b,x,y,w,h,ink=glass){
   const r=w/2,t=y+h-r
   inset(b,x,(y+t)/2,.04,w,t-y,ink)
   for(let i=0;i<10;i++){

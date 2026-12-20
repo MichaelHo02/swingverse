@@ -129,7 +129,8 @@ const landings=[
   [527,-241,18.8],[679,-228,162],[818,-222,19.5],
   [-634.5,-402,43.5],[-633,-208,84],[-737,-329,23.9],
   [-236,-1036,25.1],[-5,-1035,20],[-324,-972,21.5],[-165,-974,37.1],[-117,900,17.6],
-  [-252,-86,53.1],[-321,-150.5,44],[-296,-201,29]
+  [-252,-86,53.1],[-321,-150.5,44],[-296,-201,29],
+  [-212,-131,14],[-25,-130,29],[-20,-320,32.5]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -257,6 +258,12 @@ console.log('Western commuter clearance, mesh alignment and roof rides checked')
 const mallPaths=[
   ['Elizabeth colonnade',-339,-84,-250,-84],
   ['Bourke colonnade',-250,-84,-250,-117],
+  ['Royal Arcade',-221,-131,-116,-131],
+  ['Royal Elizabeth exit',-173,-131,-173,-76],
+  ['Block Arcade',-11,-132,-63,-132],
+  ['Block Elizabeth exit',-63,-132,-63,-76],
+  ['Block Place',-116,-122.35,-63,-122.35],
+  ['Town Hall portico',-57,-313,-30,-313],
   ['North mall',-243,-275,-243,-85],
   ['South mall',-221,-275,-221,-85]
 ]
@@ -269,6 +276,36 @@ for(const [name,x,z,u,v] of [...lanes,...mallPaths]){
   assert.ok(remaining()<=1.5,name+' obstructed')
   assert.equal(motor.action.mode,'ground',name)
 }
+// Drop directly onto the curved glass roofs, then inspect the interior
+// culling from outside the district and from both pedestrian junctions.
+for(const [x,z,height] of [[-181,-131,10.25],[-45,-132,10.25],[-63,-132,12.8]]){
+  motor.reset([x,height-15,z])
+  for(let i=1;i<=120;i++)motor.step(i/60,1/60)
+  assert.equal(motor.action.mode,'ground','arcade roof '+x)
+  assert.ok(Math.abs(motor.position.y+19.2-height)<.12,'glazing height '+x)
+}
+ctx.camera={position:spawn}
+ctx.advance(0)
+const interiors=scene.children.filter(m=>m.name.endsWith(' Arcade interior'))
+assert.equal(interiors.length,2)
+assert.ok(interiors.every(m=>!m.visible))
+for(const [name,x,z] of [['Royal Arcade',-173,-131],['Block Arcade',-63,-132]]){
+  ctx.camera.position=new Vector3(x,-17,z)
+  ctx.advance(0)
+  assert.ok(scene.getObjectByName(name+' interior').visible)
+}
+console.log('Royal and Block arcade passages, Block Place, vaults, dome and interior culling checked')
+motor.reset([-43.5,-10,-313])
+for(let i=1;i<=120;i++)motor.step(i/60,1/60)
+assert.equal(motor.action.mode,'ground')
+assert.ok(Math.abs(motor.position.y+19.2-5.65)<.08,'Town Hall balcony landing')
+assert.ok(at(-43.5,-18.9,-313).length===0,'Town Hall undercroft')
+motor.reset([-43.5,-10,-279])
+motor.velocity.set(0,0,-25)
+for(let i=1;i<=45&&!motor.action.anchor;i++)
+  motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},0)
+assert.ok(motor.action.anchor?.z<=-309,'Town Hall swing approach')
+console.log('Town Hall tower, balcony, portico and swing approach checked')
 for(const z of [-86,-150,-201]){
   motor.reset([-223,-10,z])
   motor.velocity.set(-21,0,0)
