@@ -25,7 +25,10 @@ const heights=levels.map(([x,samples])=>samples.map((h,j)=>{
   landing(-350,0,-1100,-900,20) // Parliament and Treasury stairs
   landing(-350,115,760,985,0) // Southern Cross
   landing(58,115,515,985,0) // Rialto launch
-  landing(175,southEdge,-520,985,0) // Federation Square, station and river
+  // The level station approach reaches up to the cathedral. East of
+  // Hosier Lane let Russell descend as far as the Flinders tram tracks.
+  landing(175,southEdge,-431,985,0)
+  landing(232,southEdge,-520,985,0)
   return Math.min(y,.08*(southEdge-x),.075*(985-z))
 }))
 heights.push(columns.map(()=>0))

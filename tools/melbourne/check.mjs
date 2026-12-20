@@ -1,5 +1,5 @@
 import {platforms,centre as swanCentre} from '../../src/melbourne/trams.js'
-import {bourkeTree,kerbTree} from '../../src/melbourne/avenueTrees.js'
+import {bourkeTree,kerbTree,russellTree} from '../../src/melbourne/avenueTrees.js'
 import bikeRails from '../../src/melbourne/bicycleRails.json' with {type:'json'}
 import buildingStrips from '../../src/melbourne/blocks.json' with {type:'json'}
 import quay from '../../src/melbourne/quay.json' with {type:'json'}
@@ -198,6 +198,13 @@ for(const [x,z] of bourkeTrees){
   assert.ok(Math.abs(x+232)>=(mall?8.39:10.79),'Bourke tree clearance '+[x,z])
   assert.ok(bourkeTrees.filter(([u,v])=>Math.hypot(x-u,z-v)<1.5).length===1)
 }
+const russellTrees=streetTrees.map(p=>russellTree(...p)).filter(Boolean)
+assert.equal(russellTrees.length,83)
+assert.equal(russellTrees.filter(t=>t[2]).length,32)
+for(const [x,z,median] of russellTrees){
+  assert.ok(median?z===-528:Math.abs(z+528)>10.69)
+  if(median)assert.ok(Math.abs(x-232*Math.round(x/232))>=21)
+}
 const lonsdaleTrees=streetTrees.map(p=>lonsdaleTree(...p)).filter(Boolean)
 assert.equal(lonsdaleTrees.length,186)
 assert.equal(lonsdaleTrees.filter(t=>t[2]).length,47)
@@ -220,6 +227,12 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
       const near=kerbBins.get(Math.floor(z/8))
       if(near)for(const [a,b] of near){
         if(Math.abs(z-b)<3.8)assert.ok(Math.abs(x-a)>1.45,'tree in traffic '+[a,b,x,z])
+      }
+      if(Math.abs(z+528)<15&&x>=-690&&x<=224){
+        for(const [a,b,median] of russellTrees){
+          if(Math.abs(x-a)>3.8)continue
+          assert.ok(Math.abs(z-b)>(median?2:1.45),'Russell tree clearance '+[x,z,a,b])
+        }
       }
       if(Math.abs(x+232)<14&&z>=-980&&z<=852){
         for(const [a,b] of bourkeTrees){
@@ -763,12 +776,12 @@ for(const [u,v] of [[-124,-10],[-112,-11],[-136,-9],[-123,3],[-125,-23]]){
   assert.ok(surface&&Math.abs(surface.point.y+19.131)<.001,'Garden Square grass '+[x,z])
 }
 const treeMeshes=scene.children.filter(m=>m.name==='Melbourne street trees')
-for(const [x,z,median] of lonsdaleTrees){
+for(const [x,z,median] of [...lonsdaleTrees,...russellTrees]){
   if(!median)continue
   const y=rise(x+.5,z)-19.2+.125
   probe.ray.origin.set(x+.5,y+1,z)
   const hit=probe.intersectObjects(treeMeshes)[0]
-  assert.ok(hit&&hit.point.y>y+.045&&hit.point.y<y+.135,'Lonsdale tree grate '+z)
+  assert.ok(hit&&hit.point.y>y+.045&&hit.point.y<y+.135,'Street tree grate '+z)
 }
 console.log('Lonsdale median grates and both traffic settings checked')
 const westRoof=scene.getObjectByName('West Side Place')
@@ -1366,16 +1379,17 @@ for(const [x,from,to] of [[-689,-955,858],[-689,858,-955],[-457,-955,858],[-457,
   }
   assert.ok(Math.abs(motor.position.z-to)<1.1,'graded street walk '+motor.position.toArray())
 }
-// Elizabeth runs perpendicular to the five avenue tests.
-for(const [from,to] of [[-700,-235],[-235,-700]]){
-  const dir=Math.sign(to-from),z=-57
+// Check north–south grades on the traffic lanes beside the tram grid.
+for(const [name,z,end] of [['Elizabeth',-57,-235],['Russell',-521,218]])
+for(const [from,to] of [[-700,end],[end,-700]]){
+  const dir=Math.sign(to-from)
   motor.reset([from,-19.19+rise(from,z),z])
-  for(let i=1;i<6000&&dir*(to-motor.position.x)>1;i++){
+  for(let i=1;i<Math.ceil(Math.abs(to-from)*10+100)&&dir*(to-motor.position.x)>1;i++){
     motor.step(i/60,1/60,{y:1},-dir*Math.PI/2)
     const p=motor.position
-    assert.ok(Math.abs(p.y+19.2-rise(p.x,p.z))<.04,'Elizabeth grade '+p.toArray())
+    assert.ok(Math.abs(p.y+19.2-rise(p.x,p.z))<.04,name+' grade '+p.toArray())
   }
-  assert.ok(Math.abs(motor.position.x-to)<1.1,'Elizabeth walk '+motor.position.toArray())
+  assert.ok(Math.abs(motor.position.x-to)<1.1,name+' walk '+motor.position.toArray())
 }
 console.log('Hoddle Grid road and rail elevations, tram pitch and two-way hill runs checked')
 const swanston=rise(-634,-320)

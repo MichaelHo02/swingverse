@@ -1,5 +1,5 @@
 import {Matrix4} from 'three'
-import {bourkeTree,kerbTree} from './avenueTrees.js'
+import {bourkeTree,kerbTree,russellTree} from './avenueTrees.js'
 import {lonsdaleTree,treePit} from './lonsdale.js'
 import {batmanAvenue} from './batman.js'
 import {outsideStairs} from './stationCuts.js'
@@ -65,10 +65,15 @@ function canopy(ctx,street){
     const b=new Batch()
     for(const [originalX,original,r] of trees.slice(k,k+120)){
       // Keep trunks clear of the moving traffic and the track pair.
-      const [x,along,median]=lonsdaleTree(originalX,original)??
+      const row=russellTree(originalX,original)
+      const [x,along,median]=row??lonsdaleTree(originalX,original)??
         bourkeTree(originalX,original)??kerbTree(originalX,original)??[originalX,original]
       let z=along
-      if(median)treePit(b,x,street+.125,z,ctx.low)
+      if(median){
+        b.push(x,0,z,row?Math.PI/2:0)
+        treePit(b,0,street+.125,0,ctx.low)
+        b.pop()
+      }
       if(x> -440&&x< -268&&Math.abs(z+992)<14){
         const side=Math.sign(z-springZ(x))
         const edge=springZ(x,side*9.55)+side*.83

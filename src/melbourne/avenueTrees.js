@@ -32,3 +32,19 @@ export function kerbTree(x,z){
   const offset=Math.max(10.8,Math.min(12.65,Math.abs(x-centre)))
   return [line+Math.sign(x-line)*offset,z]
 }
+
+// Russell Street segments 20153 through 20146, north to south. Preserve
+// each side of the road while centring the planted median on the game grid.
+const russell=[-528.15,-528.5,-528.5,-528.45,-528.45,-528.85,-528.75,-529.15]
+export function russellTree(x,z){
+  if(x< -681||x>217)return
+  const i=Math.floor((x+696)/116),d=x+696-116*i
+  const side=z-russell[i]
+  if(Math.abs(side)>15||Math.abs(x-232*Math.round(x/232))<15)return
+  if(Math.abs(side)<3){
+    // Traffic turns around at x 205 before Flinders Street.
+    const gap=i%2?Math.min(d,i===7?88:95):Math.max(21,d)
+    return [x+gap-d,-528,true]
+  }
+  return [x,-528+Math.sign(side)*Math.min(13,Math.max(10.7,Math.abs(side))),false]
+}

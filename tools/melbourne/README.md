@@ -891,6 +891,19 @@ boarding islands. Keep the remaining trunks at least 10.8 m from the
 centreline. Check both traffic simulations and inspect `bourkeGrade
 bourkeRise bourkeWestHill littleBourkeGrade hardwareRise mallTrees mallWest`.
 
+The contour audit also covers the nine north–south streets from x −730
+to 225. Russell Street drops from 23.6 m AHD at Collins to 10.41 m at
+Flinders. East of Hosier Lane the level station approach now starts at
+the Flinders tracks. The mean absolute error on 35 Russell crossings
+fell from 1.405 to 0.319 m (maximum 0.849 m). Collins improved to 1.118 m.
+The 918 m motor route runs from x −700 to 218 and back. The historical
+contours and level crossings constrain the last metres near Flinders.
+
+The eight Russell Road Segment bounds (20153 down to 20146) guide
+83 surveyed trees. The 32 median trunks have grates aligned with
+Russell Street, with the last tree clear of the traffic turnaround.
+Check `russellHill russellDescent russellGrates hosierGrade rutledgeBend`.
+
 The eight Lonsdale Street Road Segment bounds locate the Urban Forest
 rows relative to the surveyed street. The local centre ranges from
 x −468.55 to −463.35. The playable road runs at x −464, so 186 trees

@@ -7,6 +7,9 @@ const southRows=[500,522,565,610,650,690,735,780,820,860,900,950,1000,1050,1100,
 const southColumns=[-900,-830,-760,-700,-650,-600,-550,-500,-450,-405,-360,-330,-314,-298,-282,-265,-250,-230,-185,-145,-110,-70,0,84,168,230,300,400,515,632,760,864,985]
 const all=rows.concat(southRows)
 const cuts=all.map(()=>[])
+const transverse=[['Spring',-992],['Exhibition',-760],['Russell',-528],['Swanston',-296],
+  ['Elizabeth',-64],['Queen',168],['William',400],['King',632],['Spencer',864]]
+const crossCuts=transverse.map(()=>[])
 const {features,numberMatched}=JSON.parse(readFileSync(process.argv[2]))
 if(numberMatched!==undefined&&numberMatched!==features.length)throw Error('Truncated WFS response')
 for(const {geometry:g,properties:{altitude:h}} of features){
@@ -19,6 +22,10 @@ for(const {geometry:g,properties:{altitude:h}} of features){
       const [a,b]=last
       for(const [i,v] of all.entries())if((a<=v)!==(x<=v))
         cuts[i].push([b+(z-b)*(v-a)/(x-a),h])
+      for(const [i,[,v]] of transverse.entries())if((b<=v)!==(z<=v)){
+        const u=a+(x-a)*(v-b)/(z-b)
+        if(u>=-730&&u<=225)crossCuts[i].push([u,h])
+      }
     }
     last=[x,z]
   }
@@ -31,6 +38,12 @@ if(process.argv.includes('--audit')){
     const crossings=cuts[rows.indexOf(x)].filter(([z])=>z>=-955&&z<=858)
     if(!crossings.length)throw Error('Missing street contours at '+x)
     const errors=crossings.map(([z,h])=>Math.abs(elevation(x,z)+10-h))
+    const mean=errors.reduce((a,b)=>a+b)/errors.length
+    console.log(name,errors.length,'crossings, mean absolute error',mean.toFixed(3),'m, max',Math.max(...errors).toFixed(3),'m')
+  }
+  for(const [i,[name,z]] of transverse.entries()){
+    const errors=crossCuts[i].map(([x,h])=>Math.abs(elevation(x,z)+10-h))
+    if(!errors.length)throw Error('Missing street contours at '+z)
     const mean=errors.reduce((a,b)=>a+b)/errors.length
     console.log(name,errors.length,'crossings, mean absolute error',mean.toFixed(3),'m, max',Math.max(...errors).toFixed(3),'m')
   }
