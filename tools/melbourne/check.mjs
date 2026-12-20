@@ -566,7 +566,7 @@ const landings=[
   [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795],
   [1040.58,-1038.33,26.2],[910.62,-1013.64,19.25],
   [...parkPoint(-144,55),.5],[...parkPoint(-72,153),.5],[...parkPoint(-182,105),.5],
-  [262,190,6.124],[194.5,347.9,17.5],[-185,-161,37.7]
+  [262,190,6.124],[194.5,347.9,17.5],[-185,-161,37.7],[441.58,-607.03,11.5]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -784,6 +784,22 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+const artRoof=scene.getObjectByName('ArtPlay')
+const artPoint=(u,v)=>{
+  const yaw=Math.PI/2-.4139,c=Math.cos(yaw),s=Math.sin(yaw)
+  return [441.58+u*c+v*s,-607.03-u*s+v*c]
+}
+for(const [x,z,h] of [[...artPoint(.5,-4),11.5-3.1*4/8.125],
+  [...artPoint(.5,4),11.5-3.1*4/8.125],[448.81,-621.63,7.5],[444.8,-626.95,4.5]]){
+  const y=h-19.2
+  probe.ray.origin.set(x,50,z)
+  assert.ok(Math.abs(probe.intersectObject(artRoof)[0].point.y-y)<.045,'ArtPlay roof '+[x,z])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'ArtPlay grip '+[x,z])
+  assert.equal(land(x,z),'ground')
+  assert.ok(Math.abs(motor.position.y-y)<.09,'ArtPlay contact '+motor.position.toArray())
+}
+for(const s of [-1,1])followPath([artPoint(-12*s,10.5),artPoint(12*s,10.5)],-19.2,-19.2)
+console.log('ArtPlay roof pitches, annex landings and river frontage checked')
 const grandRoof=scene.getObjectByName('Melbourne Grand')
 for(const [x,z,h] of [[-524,538,196.3],[-486,543,186.8],[-535,527,186.8],[-518,524,186.8],
     [-482,546,33.8],[-524,553,36.3],[-542,527,36.3],[-543,548,9.1]]){

@@ -688,6 +688,17 @@ Inspect `arenaGables arenaBoard arenaReturn` with visual.mjs.
 The custom deck replaces the solid survey strips of 817817. The extended survey includes 25,554 detailed solids and 2,815 distant envelopes before landmark substitutions.
 
 The exporter keeps the first copy of each identical rounded box, including rotation and height. Removing 273 repeat rows saved 267 active solids and 10,032 high or 8,412 low triangles across CBD shells and storefronts. Before and after JPEGs matched pixel for pixel at auroraSouth, auroraCrest, auroraStreet, clarendonStack and springMuseum during this change.
+## ArtPlay at Birrarung Marr
+
+The [City venue photograph](https://whatson.melbourne.vic.gov.au/things-to-do/artplay)
+guides the five bays of tall multi-pane windows, pale bands, end arches,
+red brickwork and contrasting entrance wing. Structure 810460 from the
+City’s 2023 Building Footprints supplies the two alignments, 11.5 m ridge,
+7.5 m extension and small 4.5 m return. The roof pitch, side and rear windows,
+panel colours and lettering are estimates. The exterior is closed. Motor
+tests cover both pitches, ridge, wing, return and a two-way frontage walk.
+Inspect `artPlayFront artPlayEntry artPlayRoof artPlayGable`.
+
 ## Federation Bells at Birrarung Marr
 
 The [City of Melbourne outdoor artworks register](https://data.melbourne.vic.gov.au/explore/dataset/outdoor-artworks/)
@@ -901,7 +912,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
 | Southbank and Yarra | Three custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn and spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Garden Square eastern stairs and eastern boundary |
-| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
+| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane and The Causeway | Remaining south frontage outside Melbourne Walk, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
