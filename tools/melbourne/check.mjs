@@ -603,7 +603,7 @@ const landings=[
   [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795],
   [1040.58,-1038.33,26.2],[910.62,-1013.64,19.25],
   [...parkPoint(-144,55),.5],[...parkPoint(-72,153),.5],[...parkPoint(-182,105),.5],
-  [262,190,6.124],[194.5,347.9,17.5],[-185,-161,37.7],[441.58,-607.03,11.5]
+  [262,190,6.124],[194.5,347.9,17.5],[-185,-161,37.7],[441.58,-607.03,11.5],[-251,-1119,8.6]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -821,6 +821,25 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+const annexeY=rise(-251,-1119)-19.2
+const gardenPath=[[-265,-1174],[-273,-1164],[-279,-1152],[-276,-1139],[-273,-1123],
+  [-267,-1118],[-255,-1119],[-242,-1117],[-230,-1119],[-226,-1125],
+  [-229,-1140],[-228,-1150],[-230,-1160]]
+for(const [route,h] of [[gardenPath,8.6],[[[-251,-1162],[-251,-1130]],0]]){
+  const y=annexeY+h
+  for(const path of [route,route.slice().reverse()])followPath(path.map(([x,z])=>[x,z,y+19.2]),y,y)
+}
+for(const [x,z,h] of [[-278,-1114,13.5],[-279,-1118,12.7],[-279,-1152,8.6],[-229,-1140,8.6]]){
+  const y=annexeY+h
+  probe.ray.origin.set(x,48,z)
+  const hit=probe.intersectObject(scene.getObjectByName('Members Annexe'))[0]
+  assert.ok(hit&&Math.abs(hit.point.y-y)<.05,'Annexe visible landing '+[x,z,hit?.point.y,y])
+  assert.ok(at(x,y-.05,z).some(s=>s.grip),'Annexe grip '+[x,z])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Annexe roof '+motor.position.toArray())
+}
+console.log('Members Annexe roof garden, courtyard and both stair towers checked')
 const aspireRoof=scene.getObjectByName('Aspire Melbourne')
 for(const [x,z,h] of [[-600,666,213.7],[-604,666,210.2],[-612,668,206.9],
   [-600,677,206.9],[-617,664,41.2],[-606,649,34.2],[-586,665,34.2],[-587,678,30.1]]){

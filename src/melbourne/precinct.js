@@ -1,3 +1,4 @@
+import {annexe} from './annexe.js'
 import {artPlay} from './artPlay.js'
 import {melbourneWalk} from './melbourneWalk.js'
 import {customs} from './customs.js'
@@ -68,7 +69,8 @@ export const precinct=[
   bananaAlley,
   customs,
   melbourneWalk,
-  artPlay
+  artPlay,
+  annexe
 ]
 export function precinctLandmarks(ctx){
   waterWall(ctx)
