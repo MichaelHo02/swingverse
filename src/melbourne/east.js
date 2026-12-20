@@ -143,7 +143,7 @@ function treasury(b,block){
 }
 
 // Hipped mansards with a narrow crown, raised seams and metal cresting.
-function mansard(b,solid,x,z,y,w,h,style){
+export function mansard(b,solid,x,z,y,w,h,style){
   const a=w/2,r=a*.48
   for(let i=0;i<4;i++){
     b.push(x,y,z,i*Math.PI/2)

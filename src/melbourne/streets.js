@@ -29,6 +29,25 @@ function avenue(b,half,intersections,tracks,level,start=-half,trackStart=start,t
   }
 }
 
+// Pave over the traffic markings from Swanston to Elizabeth. Leave the
+// rail heads exposed and keep each boarding platform clear of furniture.
+function mallPaving(b){
+  const paver={kind:'stone',color:0x807b84}
+  for(let i=0;i<49;i++){
+    const z=-276+4*i
+    b.box(0,.19,z,30,.04,3.96,i%4?paver:stone)
+    for(const s of [-1,1]){
+      b.box(s*3.3,.217,z,.18,.01,4,stripe)
+      b.box(s*9.7,.219,z,.33,.01,4,iron)
+    }
+  }
+  for(const s of [-1,1])for(const z of [-265,-204,-160,-101]){
+    const x=s*9.7
+    for(const d of [-1,1])b.box(x,.38,z+d*1.27,.58,.46,.16,iron)
+    for(const d of [-.22,0,.22])b.box(x+d,.63,z,.18,.1,3.1,{kind:'wood',color:0xb66b43})
+  }
+}
+
 function canopy(ctx,street){
   const rand=rng(308)
   // Neighbouring trees share a mesh. Distant blocks use a single crown.
@@ -96,6 +115,7 @@ export function streets(ctx,street){
   }
   for(const x of avenues){
     b.push(x,street,0)
+    if(x===-232)mallPaving(b)
     avenue(b,1020,crossings,x!==-464,.115,-982,-965,x===-232?838:1020)
     b.pop()
   }

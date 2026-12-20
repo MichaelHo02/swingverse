@@ -128,7 +128,8 @@ const landings=[
   [261.5,-258,39],[149.2,-336.6,93.2],[281,-399,22.5],
   [527,-241,18.8],[679,-228,162],[818,-222,19.5],
   [-634.5,-402,43.5],[-633,-208,84],[-737,-329,23.9],
-  [-236,-1036,25.1],[-5,-1035,20],[-324,-972,21.5],[-165,-974,37.1],[-117,900,17.6]
+  [-236,-1036,25.1],[-5,-1035,20],[-324,-972,21.5],[-165,-974,37.1],[-117,900,17.6],
+  [-252,-86,53.1],[-321,-150.5,44],[-296,-201,29]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -253,7 +254,13 @@ console.log('Western commuter clearance, mesh alignment and roof rides checked')
 
 // Test the same pedestrian corridors with the actual movement controller.
 // Start and finish just inside the junction to avoid the crossing traffic.
-for(const [name,x,z,u,v] of lanes){
+const mallPaths=[
+  ['Elizabeth colonnade',-339,-84,-250,-84],
+  ['Bourke colonnade',-250,-84,-250,-117],
+  ['North mall',-243,-275,-243,-85],
+  ['South mall',-221,-275,-221,-85]
+]
+for(const [name,x,z,u,v] of [...lanes,...mallPaths]){
   const length=Math.hypot(u-x,v-z),yaw=Math.atan2(x-u,z-v)
   motor.reset([x,-19.18,z])
   let tick=0
@@ -262,6 +269,18 @@ for(const [name,x,z,u,v] of lanes){
   assert.ok(remaining()<=1.5,name+' obstructed')
   assert.equal(motor.action.mode,'ground',name)
 }
+for(const z of [-86,-150,-201]){
+  motor.reset([-223,-10,z])
+  motor.velocity.set(-21,0,0)
+  for(let i=1;i<=45&&!motor.action.anchor;i++)
+    motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},Math.PI/2)
+  const anchor=motor.action.anchor
+  assert.ok(anchor&&anchor.x<=-244,'mall grip at '+z)
+}
+assert.ok(at(-248,-18.8,-86).length,'GPO corner pier')
+assert.ok(at(-246,-15.1,-150).length,'Myer canopy')
+assert.ok(at(-246,-15.1,-210).length,'David Jones canopy')
+console.log('GPO colonnade, mall walks, canopies and swing approaches checked')
 assert.equal(scene.children.filter(m=>m.name==='Little Bourke Street gateway').length,4)
 assert.ok(scene.getObjectByName('Facing Heaven Archway'))
 for(const [x,z,yaw] of gates){

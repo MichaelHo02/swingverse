@@ -6,7 +6,7 @@ const cream={kind:'stone',color:0xffdf9e},ink={kind:'iron',color:0x262635}
 const brick={kind:'brick',color:0x963c27},glass={kind:'glass',color:0x244355}
 const ivory={kind:'light',color:0xffefcc}
 
-function clock(b,x,y,z,r,i){
+export function clock(b,x,y,z,r,i){
   ring(b,x,y,z,r,0,ink)
   ring(b,x,y,z+.02,.84*r,0,ivory)
   for(let j=0;j<12;j++){

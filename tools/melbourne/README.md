@@ -87,6 +87,16 @@ The twelve segments in `shops.js` follow the projected road polygons in `lanes.j
 
 The headless check traverses all twelve runs on foot, lands on each gate and checks swing acquisition on its approach. A grip may attach to a taller adjacent building. The check also exercises near and distant camera visibility.
 
+## Bourke Street Mall
+
+The three north-side landmarks use the precinct registry, island landmark bands and edges, and the same roof, clock and lettering helpers as the other Melbourne buildings. Each replaces the corresponding survey strips. The tram alignment, retail displays, street furniture and bay spacing are illustrative.
+
+- [Former General Post Office](https://vhdstaging.heritagecouncil.vic.gov.au/places/64376/download-report#page=2) uses structure 813516. The 53.1 m corner clock tower, mansards and two open colonnades face Elizabeth and Bourke. The arch curves and small roof ornaments are decorative. The walkable passage is level.
+- [Myer](https://abacusgroup.com.au/our-portfolio/asset/myer-bourke-street/) uses structure 815653. The vertical signs and pale Art Deco piers face the mall. The rear roof steps up to 44 m.
+- [David Jones](https://vhdstaging.heritagecouncil.vic.gov.au/places/29906/download-report#page=3) uses structure 817845. The former Buckley & Nunn Emporium and the narrower Men's Store have separate façades, with dark tile, chevrons and sunbursts on the latter.
+
+The movement checks cover both arms of the GPO colonnade, both sides of the mall, three roof landings, swing approaches, awnings and the full tram cycle. The department stores have closed interiors.
+
 ## Map fidelity goal
 
 Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
@@ -96,7 +106,8 @@ Make the playable map recognisable from street level, in a swing and on the atla
 | Flinders and Swanston | Station, square, cathedral and platforms | Refine the heritage façades and station rail approaches |
 | Southbank and Yarra | Two custom towers, bridges, quays and cafés | Riverside terraces and wharves |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, gardens and Birrarung Marr | Waterwall motion, sculpture, rail approaches and paths at different elevations |
-| Central grid | Council street outlines, Degraves, Centre Place, Hardware, Hosier and Rutledge | Block and Royal arcades, Bourke Street Mall, more shopfronts and street gradients |
+| Central grid | Council street outlines, Degraves, Centre Place, Hardware, Hosier and Rutledge | Town Hall, more shopfronts and street gradients |
+| Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving and trams | South frontage, Royal and Block arcades, finer roof ornament and platform layouts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
 | Northern CBD | State Library, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Forecourt sculpture, finer dome details and shopfronts |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |

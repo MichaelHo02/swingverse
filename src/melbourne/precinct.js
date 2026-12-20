@@ -1,3 +1,4 @@
+import {mall} from './mall.js'
 import {southernCross} from './southern.js'
 import {east} from './east.js'
 import {north} from './north.js'
@@ -25,7 +26,8 @@ export const precinct=[
   ...arts,
   ...north,
   ...east,
-  southernCross
+  southernCross,
+  ...mall
 ]
 export function precinctLandmarks(ctx){
   for(const {name,build} of precinct){
