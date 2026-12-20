@@ -573,7 +573,7 @@ The [centre history](https://www.melbournecentral.com.au/centre-info/our-heritag
 
 ## CBD grades and street coverage
 
-Download the [Vicmap WFS extract](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:el_contour_1to5m&outputFormat=application/json&srsName=EPSG:4326&bbox=144.946,-37.83,144.983,-37.801,EPSG:4326) and run `node tools/melbourne/levels.mjs /path/to/contours.geojson`. The importer interpolates between contour crossings along local z and writes heights in metres AHD. The CBD grid has 18 rows of 53 samples and the southern grid adds 16 rows of 33 samples. The [original Melbourne Water surveys](https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-elevation) date to the 1970s and 1980s. They describe broad hills and valleys. Kerbs, station works and current roads need newer measurements.
+Download the [Vicmap WFS extract](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:el_contour_1to5m&outputFormat=application/json&srsName=EPSG:4326&bbox=144.946,-37.83,144.983,-37.801,EPSG:4326) and run `node tools/melbourne/levels.mjs /path/to/contours.geojson`. The importer interpolates between contour crossings along local z and writes heights in metres AHD. The CBD grid has 18 rows of 65 samples and the southern grid adds 16 rows of 33 samples. The [original Melbourne Water surveys](https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-elevation) date to the 1970s and 1980s. They describe broad hills and valleys. Kerbs, station works and current roads need newer measurements.
 
 The first 12 additional columns sample contour transitions along La Trobe
 Street, including the two 15 m AHD crossings near Elizabeth and both
@@ -595,6 +595,16 @@ lonsdale lonsdaleWest`. On the same extract the Lonsdale mean absolute
 error fell from 0.119 to 0.064 m, and the maximum from 0.536 to 0.319 m.
 The La Trobe mean fell again to 0.197 m. Swanston and the library landing
 still constrain the La Trobe maximum.
+
+A further 12 columns add 216 samples. The centreline drops from 19 m
+AHD at local z −211 through 18 m at −197 and 17 m at −180 to 16 m at
+−150. Spread the transition to the fixed shopping floor across 39 m.
+The cross slope here reaches about 11%, a gameplay compromise at the
+podium. The north shop windows follow the pavement. East of Swanston,
+approach the level library lawn in both axes. The mean absolute error at
+the 56 La Trobe crossings is now 0.108 m, with the maximum still 1.53 m
+at the library approach. Lonsdale averages 0.056 m with a 0.277 m maximum.
+Inspect `centralGrade centralSill libraryGrade latrobe`.
 
 Run `node tools/melbourne/levels.mjs /path/to/contours.geojson --audit`
 to compare the current playable surface with historical contour crossings

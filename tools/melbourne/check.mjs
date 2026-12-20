@@ -1022,7 +1022,8 @@ console.log('Mint parking aisles, pavilion crossing, roofs, gates and William St
 assert.equal(rise(-696,-296),11.5)
 // Independent Vicmap crossings in metres AHD, including both ends
 // of the Elizabeth valley and William crest.
-for(const [z,ahd] of [[-735,26],[-559,29],[-483,29],[-114,15],[-12,15],
+for(const [z,ahd] of [[-955,34],[-461,28],[-431,27],[-396,26],[-211,19],
+  [-197,18],[-180,17],[-150,16],[149,21],[587,21],[-735,26],[-559,29],[-483,29],[-114,15],[-12,15],
   [106,19],[192,22],[383,29],[409,29],[435,28],[485,25],[813,17]])
   assert.ok(Math.abs(rise(-696,z)+10-ahd)<.06,'La Trobe contour '+z)
 assert.equal(rise(-696,-64),5)

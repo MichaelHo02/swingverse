@@ -53,17 +53,25 @@ heights.splice(street+1,0,between(-680),between(-657))
 rows.splice(street+1,0,-680,-657)
 for(const [j,z] of columns.entries()){
   const measured=levels[street][1][j]-datum
-  // West of the Melbourne Central landing, let La Trobe reach the
-  // Elizabeth Street valley independently of the shopping floor.
-  if(z> -182&&z< -64){
-    heights[street-1][j]=heights[street][j]=measured
-    heights[street+1][j]=Math.max(measured,heights[street+2][j]-.078*23,
-      heights[street+1][columns.indexOf(-182)]-.078*(z+182))
+  // The library lawn ends 16 metres south of the roadway. Approach
+  // the landing in two axes rather than clamping the whole road to it.
+  if(z>=-405&&z<=-350){
+    const road=Math.min(measured,11.5+.078*(16-350-z))
+    heights[street-1][j]=heights[street][j]=road
   }
-  if(z< -350||z> -182)continue
-  const road=z===-296?11.5:Math.min(11.5+.078*16,Math.max(11.5-.078*39,measured))
+  if(z<=-350||z>=-64)continue
+  // Keep the fixed Swanston crossing and a continuous descent through
+  // the two adjacent tram stops, then recover the Elizabeth contours.
+  const east=11.5+.078*16
+  const road=z<=-296?11.5+(east-11.5)*(-296-z)/54:
+    z< -253?11.5+(levels[street][1][columns.indexOf(-253)]-datum-11.5)*(z+296)/43:measured
   heights[street-1][j]=heights[street][j]=road
-  if(z> -296)heights[street+1][j]=road+(11.5-road)*16/39
+  if(z> -296){
+    // Inside the Central podium the terrain meets the fixed concourse.
+    // Spread the rise across the whole 39 m instead of a step at the kerb.
+    const floor=heights[street+2][j]
+    heights[street+1][j]=road+(floor-road)*16/39
+  }
 }
 const north={rows,columns,heights}
 const south={columns:survey.south.columns,rows:survey.south.levels.map(([x])=>x)}

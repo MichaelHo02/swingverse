@@ -1,3 +1,4 @@
+import {elevation} from './grade.js'
 import {centre} from './central.js'
 import {forecourt} from './forecourt.js'
 import {readingRoom} from './readingRoom.js'
@@ -125,10 +126,28 @@ function central(b,block,solid,low,interior){
   }
   for(const s of [-1,1]){
     b.push(x+s*47,0,z,s*Math.PI/2)
+    const foot=u=>elevation(-680,z+u)-elevation(x,z)
     for(let j=-8;j<=8;j++){
       for(let y=s<0&&j===-1?8:3;y<=30;y+=5)inset(b,j*8,y,.06,7.4,3.86,glass)
       if(s<0&&(j===-1||j===0))b.box(j*8-3.95,19,.28,.46,26,.72,iron)
-      else b.box(j*8-3.95,16,.28,.46,32,.72,iron)
+      else{
+        const u=j*8-3.95,base=s<0?Math.min(0,foot(u)-.16):0
+        b.box(u,(32+base)/2,.28,.46,32-base,.72,iron)
+      }
+      // Follow the falling pavement with a plinth and lower show windows.
+      // The entry spans u = -14 to -2, so start at the next full bay.
+      if(s<0&&j>0){
+        const l=j*8-3.65,r=j*8+3.65
+        for(const [h,k,m] of [[-.18,.32,zinc],[.32,.46,cream]]){
+          b.quad([l,foot(l)+h,.1],[r,foot(r)+h,.1],[r,foot(r)+k,.1],[l,foot(l)+k,.1],m)
+        }
+        b.quad([l,foot(l)+.46,.1],[r,foot(r)+.46,.1],[r,1.06,.1],[l,1.06,.1],glass)
+        for(let i=1;i<=3;i++){
+          const u=l+i*(r-l)/4,lo=foot(u)+.36
+          b.box(u,(lo+4.42)/2,.17,.1,4.42-lo,.12,iron)
+          b.box(u,foot(u)+.88,.16,1.74,.09,.12,zinc)
+        }
+      }
     }
     b.box(0,4.6,1.15,140,.34,2.6,zinc)
     if(s<0){

@@ -187,7 +187,7 @@ export function centre(b,block,solid,low,interior){
   for(const [a,c,l,r] of [[-680,-657,-281,-222],[-680,-657,-210,-135],
     [-609,-586,-281,-135],[-657,-609,-184,-135],[-657,-648,-281,-232],[-636,-609,-281,-232]])
     {
-      const base=a===-680?-2.1:0
+      const base=a===-680?-4.5:0
       block((a+c)/2,(5.5+base)/2,(l+r)/2,c-a,5.5-base,r-l,slate)
     }
   for(const h of [6,12,18,24]){
