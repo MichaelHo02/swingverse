@@ -741,6 +741,20 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+const hotel=scene.getObjectByName('Meriton Suites')
+for(const [x,z,h] of [[-179,594,188.3],[-178,601,188.3],[-172.7,600,180.1],
+    [-177,587,180.1],[-187.5,599,42.3],[-181,613,42.3],[-170.48,597,188.3],[-178,610.28,188.3]]){
+  const y=elevation(-180,598)-19.2+h
+  probe.ray.origin.set(x,240,z)
+  assert.ok(Math.abs(probe.intersectObject(hotel)[0].point.y-y)<.04,'Meriton roof '+[x,z])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Meriton grip '+[x,z])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Meriton landing '+motor.position.toArray())
+}
+for(const [a,c] of [[-209,-149],[-149,-209]])
+  followPath([[a,620],[c,620]],rise(a,620)-19.2,rise(c,620)-19.2)
+console.log('Meriton plant, screen, podium, shaft and King Street frontage checked')
 const house=scene.getObjectByName('Collins House')
 const houseY=elevation(-35.6,434.7)-19.2
 for(const [x,z,h] of [[-38,434,183.6],[-26,426,183.6],[-49,426,180.8],[-18.7,435,12.45]]){

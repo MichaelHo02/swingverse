@@ -114,6 +114,18 @@ incline, the mast grip and the maintenance platform. Inspect `bourkeCrown
 bourkeRoof bourkeKing bourkeStreet`. The refurbished foyer and exact
 retail podium elevations remain open.
 
+## Meriton Suites
+
+[140 King Street](https://www.meritonsuites.com.au/our-hotels/victoria/melbourne-cbd/melbourne/)
+is structure 903016. The 2025 register counts 59 above-ground levels.
+Nine council strips share a common datum. The podium reaches 42.3 m,
+the shaft 180.1 m and the service plant 188.3 m. The hotel's
+[drone photographs](https://www.meritonsuites.com.au/our-hotels/victoria/melbourne-cbd/melbourne/gallery/)
+show bronze rooftop screening, silver framing and two-storey glazing bays.
+The screens have four narrow grip surfaces at the plant height. Eight
+landings test those edges, both equipment blocks, the inner roof and the
+two podium setbacks. Screen offsets, signs and the street entry are estimates.
+
 ## Collins House
 
 At 464–466 Collins Street, council structure 819281 contains overlapping
@@ -814,4 +826,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Rialto twin towers and launch, Bourke Place, 568 Collins Street, Collins House, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto twin towers and launch, Bourke Place, 568 Collins Street, Collins House, Meriton Suites, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
