@@ -1,3 +1,4 @@
+import {aspire,aspireDatum,aspireStrip} from './aspire.js'
 import {freshwater,freshwaterStrip} from './freshwater.js'
 import {prima,primaStrip} from './prima.js'
 import {rotundaStrip} from './victoriaArt.js'
@@ -108,6 +109,7 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
 }
 
 function landmarkDatum(x,z,h){
+  if(aspireStrip(x,z,h))return aspireDatum
   if(freshwaterStrip(x,z,h))return 0
   if(primaStrip(x,z,h))return 0
   if(westSideStrip(x,z,h))return westDatum(z)
@@ -227,6 +229,7 @@ export async function city(ctx,progress){
   bourkePlace(ctx)
   aurora(ctx)
   prima(ctx)
+  aspire(ctx)
   freshwater(ctx)
   southWay(ctx)
   cityMarkings(ctx)

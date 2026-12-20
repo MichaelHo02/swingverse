@@ -821,6 +821,20 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+const aspireRoof=scene.getObjectByName('Aspire Melbourne')
+for(const [x,z,h] of [[-600,666,213.7],[-604,666,210.2],[-612,668,206.9],
+  [-600,677,206.9],[-617,664,41.2],[-606,649,34.2],[-586,665,34.2],[-587,678,30.1]]){
+  const y=h-19.2+elevation(-602,666)
+  probe.ray.origin.set(x,230,z)
+  assert.ok(Math.abs(probe.intersectObject(aspireRoof)[0].point.y-y)<.04,'Aspire roof '+[x,z])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Aspire grip '+[x,z])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Aspire landing '+motor.position.toArray())
+}
+for(const path of [[[-620,645],[-584,645]],[[-584,645],[-620,645]]])
+  followPath(path,elevation(...path[0])-19.2,elevation(...path[1])-19.2)
+console.log('Aspire Melbourne six tiers and King Street frontage checked')
 const freshRoof=scene.getObjectByName('Freshwater Place')
 for(const [x,z,h] of [[523.29,321.82,204.5],[530.93,320.62,204.5],[525.89,330.74,197],
   [535.47,303.27,154.5],[520.35,300.95,39.5],[510.56,277.85,36],[558.02,332.74,16.5]]){
