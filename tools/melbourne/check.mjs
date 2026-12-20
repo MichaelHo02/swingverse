@@ -1537,6 +1537,26 @@ for(const x of [-696,-464,-232,0,232])for(let z=-945;z<920;z+=7.5){
   const rail=probe.intersectObject(road)[0]
   assert.ok(rail&&Math.abs(rail.point.y-(-19.2+.225+rise(x+1.2,z)))<.005,'rail mesh '+[x,z])
 }
+// Same vertical datum as the original rail, including both steep grades.
+// Check the centre of the concrete, shoulder channel and rail head on
+// both tracks, away from tram islands and intersecting street surfaces.
+for(const [x,z] of [[-696,-382],[-232,-388],[0,-435],[232,320]]){
+  for(const side of [-1,1])for(const [offset,h] of [[1.9,.145],[1.31,.162],[1.2,.225],[2.6,.225],[3.54,.152]]){
+    const u=x+offset*side
+    probe.ray.origin.set(u,60,z)
+    const hit=probe.intersectObject(road)[0]
+    assert.ok(hit&&Math.abs(hit.point.y+19.2-rise(u,z)-h)<.005,'graded tram bed '+[u,z,h])
+  }
+}
+console.log('Concrete slab, rail grooves and outer joints checked on four tram streets')
+const diamonds=scene.getObjectByName('Tram crossing diamonds')
+for(const [x,z] of [[-696,-296],[-232,-296],[0,-64],[0,400],[232,864]]){
+  for(const d of [-2.6,-1.2,1.2,2.6]){
+    probe.ray.origin.set(x,60,z+d)
+    const hit=probe.intersectObject(diamonds)[0]
+    assert.ok(hit&&Math.abs(hit.point.y+19.2-rise(x,z+d)-.219)<.005,'crossing groove '+[x,z,d])
+  }
+}
 const tramway=scene.getObjectByName('Batman Avenue tramway')
 tramway.material.side=DoubleSide
 for(let d=1;d<810;d+=10)for(const u of [-2.6,-1.2,1.2,2.6]){

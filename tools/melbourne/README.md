@@ -67,6 +67,17 @@ The statistics report generic building and nearby shopfront geometry within six 
 
 `life.js` builds left-hand circuits for the island traffic solver and supplies the shared fleet and sidewalk renderers. Walking routes split around obstacles. `yarra.js` uses the same bank samples for the quays and swimming boundary. The island river shader reflects Melbourne building silhouettes. Bridge decks provide a solid floor over the water.
 
+### Tram track slabs and crossings
+
+The [Bourke and Swanston photograph](https://commons.wikimedia.org/wiki/File:Bourke_Street_Swanston_Street_intersection_2018-04-08.jpg)
+informs the concrete shoulders, dark grooves and steel crossing plates.
+These follow the existing tram lines and local terrain triangles. The
+13 diamonds cover intersections where both pairs continue across the
+road. Rail spacing, traffic paths and physical grades stay unchanged.
+Slab widths and plates are visual estimates. Point blades, curved turnouts,
+individual paving repairs and special work at termini remain approximate.
+Check with `visual.mjs --paint tramDiamond collinsRails swanstonRails`.
+
 ### Hoddle Grid traffic signals
 
 [The 2018 Bourke and Swanston intersection](https://commons.wikimedia.org/wiki/File:Bourke_Street_Swanston_Street_intersection_2018-04-08.jpg)

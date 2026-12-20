@@ -24,13 +24,48 @@ const stone={kind:'stone',color:0xb29991}
 export const crossings=junctions
 export const avenues=[-696,-464,-232,0,232]
 
+// Poured track slabs with recessed dark channels framing each rail.
+// Grade all the strips against the same triangles as the running surface.
+// Stop the concrete short of the dashed line and leave a centre seam.
+const slab={kind:'stone',color:0x6b686c}
+const channel={kind:'iron',color:0x292632}
+const seam={kind:'asphalt',color:0x34343b}
+function trackBed(strip,side,level,start,end){
+  const mid=(start+end)/2,length=end-start
+  strip(side*1.82,level+.024,mid,3.5,.012,length,slab)
+  strip(side*3.54,level+.033,mid,.085,.008,length,seam)
+  for(const u of [1.2,2.6]){
+    strip(side*u,level+.042,mid,.34,.01,length,channel)
+    strip(side*u,level+.09,mid,.13,.04,length,rail)
+  }
+}
+
+// At a junction the cross street sits lower than the avenue. Lift its
+// running faces through the diamond so the avenue slab cannot hide them.
+const crossingSteel={kind:'zinc',color:0x8c898b}
+function diamond(strip,x,z){
+  const along=strip(x,z,false),across=strip(x,z,true)
+  for(const s of [-1,1]){
+    across(1.82*s,.129,0,3.5,.012,19,slab)
+    for(const a of [1.2,2.6]){
+      across(a*s,.158,0,.34,.02,19,channel)
+      across(a*s,.201,0,.13,.036,19,rail)
+      for(const c of [-2.6,-1.2,1.2,2.6]){
+        along(c,.168,-a*s,.78,.02,.78,crossingSteel)
+        along(c,.183,-a*s,.34,.012,.78,channel)
+        across(a*s,.194,c,.34,.012,.78,channel)
+      }
+    }
+  }
+}
+
 // Rotate each street into its own frame so the grid shares the same markings.
 function avenue(b,half,intersections,tracks,level,start=-half,trackStart=start,trackEnd=half,strip=b.box.bind(b),spring=false){
   strip(0,level,(half+start)/2,19,.02,half-start,road)
   for(const side of [-1,1]){
     strip(side*12.1,level+.02,(half+start)/2,5,.045,half-start,stone)
     strip(side*9.55,level+.05,(half+start)/2,.22,.08,half-start,stripe)
-    if(tracks)for(const x of [1.2,2.6])strip(side*x,level+.09,(trackStart+trackEnd)/2,.13,.04,trackEnd-trackStart,rail)
+    if(tracks)trackBed(strip,side,level,trackStart,trackEnd)
     for(let z=start+4;z<half;z+=9){
       if((!spring||z-235< -440||z-235> -268)&&intersections.every(v=>Math.abs(v-z)>21))b.box(4.1*side,level+.04,z,.14,.02,4,stripe)
     }
@@ -271,7 +306,7 @@ function marketRails(b,street){
 export function streets(ctx,street){
   const b=new Batch()
   const paving=new Batch()
-  const strip=(x,z,across)=>(a,y,c,w,h,d,style)=>{
+  const strip=(x,z,across,target=paving)=>(a,y,c,w,h,d,style)=>{
     const point=(u,v)=>across?[x+v,street+y+h/2,z-u]:[x+u,street+y+h/2,z+v]
     const l=a-w/2,r=a+w/2,m=c-d/2,n=c+d/2
     if(across&&z===-992){
@@ -283,7 +318,7 @@ export function streets(ctx,street){
       }
       return
     }
-    outsideStairs(paving,[point(l,m),point(l,n),point(r,n),point(r,m)],style)
+    outsideStairs(target,[point(l,m),point(l,n),point(r,n),point(r,m)],style)
   }
   // Continue Swanston Street across Princes Bridge to St Kilda Road.
   b.push(821,street,-298,Math.PI/2)
@@ -313,6 +348,12 @@ export function streets(ctx,street){
     avenue(b,1020,crossings,x!==-464,.115,-982,x===232?-720:-965,x===-232?838:1020,strip(x,0,false))
     b.pop()
   }
+  const plates=new Batch()
+  for(const x of avenues)for(const z of [-296,-64,400,864]){
+    if(x===-464||x===-232&&z===864||x===232&&(z===-64||z===400))continue
+    diamond((u,v,across)=>strip(u,v,across,plates),x,z)
+  }
+  plates.build(ctx,{name:'Tram crossing diamonds'})
   for(const [line] of lines){
     b.push(line,street,0)
     for(const z of line===232?[]:line===-232?[-939,811]:[-939]){
