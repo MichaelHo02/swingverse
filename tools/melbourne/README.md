@@ -69,6 +69,14 @@ The eastern boundary extends to z = −1120 to include the Spring Street frontag
 
 The Spring Street grid is straightened. Two pieces of a small structure near Little Bourke Street are shifted ten metres onto the pavement to clear traffic. The tram network is illustrative. Vehicles reverse before Spring Street and the Bourke Street service also reverses before Southern Cross. The rolling crossovers, stops and 600-second cycle are for gameplay. The tests sample both vehicle fleets and tram positions every quarter second.
 
+## Southern Cross and the western rail approaches
+
+The Spencer Street train hall follows the 2023 survey envelope of structure 812676. The roof profiles, vents and lighting are modelled procedurally. [Grimshaw’s project description](https://grimshaw.global/projects/rail-and-mass-transit/southern-cross-station/) informed the glass frontage and freestanding retail pods. [DDA Engineers](https://dda-engineers.co.uk/project/southern-cross-station) describes the steel roof, ventilation and Y supports. The playable western limit is z = 1020. The station includes seven representative island platforms, a footbridge, ramps, departure boards and stationary regional trains. Platform numbers and track spacing are illustrative.
+
+The same `build.mjs` footprint command also emits `decks.json` with ten-metre cross-sections through structure 812243. Where the two outlines merge, the generator estimates their division. The Flinders platform approaches, the last bend and the western portals are modelled by hand. The moving three-car train runs a fictional three-minute shuttle from Flinders Street to the western approach. It reverses before the covered section and does not continue into Southern Cross. The station and viaduct share the same vehicle builder and the train uses the game's moving tram support.
+
+The map check walks both axes of the wave roof, tests the swing grip and entrance, ascends the concourse ramp and descends to a platform. It samples train clearance and alignment over a cycle and checks that a stationary rider travels with the roof of the centre carriage. Cross-braces, poles, wires, signs and seats are decorative. Sloped strips approximate the doubly curved roof.
+
 ## Map fidelity goal
 
 Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
@@ -81,4 +89,4 @@ Make the playable map recognisable from street level, in a swing and on the atla
 | Central grid | Council lanes and building massing, street signs, trams and crowds | Arcades, individual shopfronts, laneway art and street gradients |
 | Northern CBD | State Library, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Forecourt sculpture, finer dome details and shopfronts |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
-| Western CBD | Rialto start and rail crossings | Southern Cross roof, viaducts and western skyline |
+| Western CBD | Rialto start, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and tram approaches |

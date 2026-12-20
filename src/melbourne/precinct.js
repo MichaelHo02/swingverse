@@ -1,3 +1,4 @@
+import {southernCross} from './southern.js'
 import {east} from './east.js'
 import {north} from './north.js'
 // As in island/landmarks, suppress the survey massing only where a custom
@@ -23,20 +24,21 @@ export const precinct=[
     mirror:[[281,-399,57,37,23,0],[318,-476,135,49,24,-.16],[360,-343,36,27,15,0]]},
   ...arts,
   ...north,
-  ...east
+  ...east,
+  southernCross
 ]
 export function precinctLandmarks(ctx){
   for(const {name,build} of precinct){
     const b=new Batch()
     b.push(0,STREET,0)
-    function solid(x,y,z,w,h,d,yaw=0,r=0){
-      ctx.solid(x,STREET+y,z,w,h,d,{yaw,r})
+    function solid(x,y,z,w,h,d,yaw=0,r=0,slope=0){
+      ctx.solid(x,STREET+y,z,w,h,d,{yaw,r,slope})
     }
     function block(x,y,z,w,h,d,style,yaw=0){
       b.box(x,y,z,w,h,d,style,yaw)
       solid(x,y,z,w,h,d,yaw)
     }
-    build(b,block,solid)
+    build(b,block,solid,ctx.low)
     b.pop()
     b.build(ctx,{name})
   }

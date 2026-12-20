@@ -115,6 +115,9 @@ export function walks(low,shapes){
   add(736,-269,896,-269,6)
   add(563,-259,624,-259,7)
   add(-274,-1006,-186,-1006,7)
+  // Southern Cross concourse and the Spencer Street entrance.
+  add(-214,889,-20,889,5)
+  add(-208,896,-26,896,7)
   // State Library forecourt inside the Swanston pavement.
   add(-679,-317,-590,-317,6)
   // From the station crossing to the square, stage and atrium.
@@ -143,7 +146,7 @@ export function life(ctx){
   lights.build(ctx)
   const trams=ctx.movers
   ctx.movers=(t,p)=>{
-    // Unnumbered trams occupy the first stable slots. The engine offsets
+    // Trams and train carriages occupy the first stable slots. The engine offsets
     // the fleet's persistent IDs by that count, even when cars are culled.
     const list=trams(t)
     for(const vehicle of cars(t,p,100))list.push(vehicle)

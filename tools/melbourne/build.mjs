@@ -8,7 +8,7 @@ function local([lon,lat]){
   const e=(lon-144.957)*88040, n=(lat+37.81835)*111000
   return [.341*e-.94*n+11,600-.94*e-.341*n]
 }
-const boxes=[]
+const boxes=[],decks=[]
 for(const {geometry:g,properties:p} of features){
   const height=p.footprint_max_elevation-p.structure_min_elevation
   if(!g||!Number.isFinite(height)||height<3)continue
@@ -17,6 +17,25 @@ for(const {geometry:g,properties:p} of features){
     if(x< -780||x>1150||z< -1150||z>1020)continue
     const rings=polygon.map(r=>clean(r.slice(0,-1).flatMap(local)))
     if(rings[0].length<6||Math.abs(area(rings[0]))<16)continue
+    // Resolve the two separate deck centrelines before converting the
+    // other components to rectangular building strips.
+    if(p.structure_id==='812243'&&Math.abs(height-10)<.05){
+      const line=polygon[0].map(local)
+      for(let z=270;z<=940;z+=10){
+        const hits=[]
+        for(let i=1;i<line.length;i++){
+          const [a,b]=line[i-1],[c,d]=line[i]
+          if((b>z)!==(d>z))hits.push(a+(c-a)*(z-b)/(d-b))
+        }
+        hits.sort((a,b)=>a-b)
+        if(hits.length<2)throw Error('Missing rail deck at '+z)
+        const l=hits[0],r=hits.at(-1)
+        const mid=hits.length===2?l+(r-l)*.61:hits[1]
+        const other=hits.length===2?mid:hits.at(-2)
+        decks.push([z,+((l+mid)/2).toFixed(2),+((r+other)/2).toFixed(2)])
+      }
+      continue
+    }
     const yaw=-grain(rings[0]),c=Math.cos(yaw),s=Math.sin(yaw)
     const rects=rectangles(rings.filter(r=>r.length>=6),yaw,3,14)
     for(let k=0;k<rects.length;k+=4){
@@ -27,6 +46,8 @@ for(const {geometry:g,properties:p} of features){
   }
 }
 if(!boxes.length)throw Error('No CBD footprints found')
+if(decks.length!==68)throw Error('Expected both Flinders Street viaducts')
 boxes.sort((a,b)=>b[4]-a[4]||a[0]-b[0]||a[1]-b[1])
 writeFileSync(new URL('../../src/melbourne/blocks.json',import.meta.url),'[\n'+boxes.map(b=>JSON.stringify(b)).join(',\n')+'\n]\n')
 console.log(boxes.length,'building solids')
+writeFileSync(new URL('../../src/melbourne/decks.json',import.meta.url),JSON.stringify(decks)+'\n')

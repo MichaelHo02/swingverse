@@ -1,3 +1,4 @@
+import {shedHeight} from '../../src/melbourne/southern.js'
 import {coverage} from './coverage.mjs'
 import {precinct} from '../../src/melbourne/precinct.js'
 import {towers} from '../../src/melbourne/landmarks.js'
@@ -16,14 +17,18 @@ assert.equal(chosenMap('',''),'melbourne')
 assert.equal(cityName('melbourne'),'Melbourne CBD')
 const scene=new Scene(),shapes=[]
 const ctx={scene,shapes,low:process.argv.includes("--low"),u:{},material:()=>new MeshBasicMaterial(),
-  solid(x,y,z,w,h,d,{yaw=0,r=0,grip=true,tag='building'}={}){
-    shapes.push({x,y,z,w,h,d,yaw,r,grip,tag,player:true,camera:true,roof:true})
-  },tick(fn){this.advance=fn},step(){},finish(){}}
+  solid(x,y,z,w,h,d,{yaw=0,r=0,slope=0,grip=true,tag='building'}={}){
+    shapes.push({x,y,z,w,h,d,yaw,r,slope,grip,tag,player:true,camera:true,roof:true})
+  },ticks:[],tick(fn){this.ticks.push(fn)},advance(t){for(const tick of this.ticks)tick(t)},step(){},finish(){}}
 await city(ctx,()=>{})
 for(const t of [0,12,44,110,205]){
   ctx.advance(t)
   const trams=scene.children.filter(m=>m.name.endsWith(' Street tram'))
   assert.equal(trams.length,20)
+  const train=scene.children.filter(m=>m.name==='Western commuter train')
+  assert.equal(train.length,3)
+  trams.push(...train)
+  assert.equal(ctx.movers(t).length,trams.length)
   for(const [i,body] of ctx.movers(t).entries()){
     assert.equal(body.x,trams[i].position.x)
     assert.equal(body.z,trams[i].position.z)
@@ -67,7 +72,7 @@ function checkRoute(x,z){
   assert.ok(Number.isFinite(x+z))
   // Check fixed obstacles along the entire route
   // and moving conflicts throughout the playable area.
-  const hits=at(x,-18.9,z).filter(s=>!s.dynamic||z>=-1120&&z<=990)
+  const hits=at(x,-18.9,z).filter(s=>!s.dynamic||z>=-1120&&z<=1020)
   assert.equal(hits.length,0,'blocked route at '+[x,z])
   if(ctx.waterAt(x,z))assert.ok(at(x,-19.5,z).some(s=>s.tag==='bridge'),'unbridged route at '+[x,z])
 }
@@ -121,7 +126,7 @@ const landings=[
   [261.5,-258,39],[149.2,-336.6,93.2],[281,-399,22.5],
   [527,-241,18.8],[679,-228,162],[818,-222,19.5],
   [-634.5,-402,43.5],[-633,-208,84],[-737,-329,23.9],
-  [-236,-1036,25.1],[-5,-1035,20],[-324,-972,21.5],[-165,-974,37.1]
+  [-236,-1036,25.1],[-5,-1035,20],[-324,-972,21.5],[-165,-974,37.1],[-117,900,17.6]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -153,9 +158,9 @@ console.log('Northern landmarks and library approach checked')
 assert.ok(ctx.edges.some(([axis,n])=>axis==='z'&&n<=-1120))
 for(let x=-430;x<220;x++)assert.equal(at(x,-18.8,-992).length,0,'Spring St '+x)
 for(let t=0;t<600;t+=.25){
-  const trams=ctx.movers(t)
+  const trams=ctx.movers(t).slice(0,20)
   for(const [i,a] of trams.entries()){
-    if(a.z>990)continue
+    if(a.z>1020)continue
     assert.ok(a.z>=-939,'eastern terminus')
     for(const dz of [-13,0,13])assert.ok(!at(a.x,-18.8,a.z+dz).some(s=>!s.dynamic),'tram blocked at '+[a.x,a.z+dz])
     for(const b of trams.slice(i+1)){
@@ -186,3 +191,60 @@ for(const [x,z,target] of [[-236,-982,-1024],[-5,-982,-977],[-5,-998,-1026]]){
   assert.ok(hooked,'missing Spring St grip at '+[x,z,target])
 }
 console.log('Parliament and Treasury stairs and swing approaches checked')
+
+// Walk across and along the wave roof. The collider follows one gradient
+// per strip, so allow the transverse variation within half a strip.
+for(const yaw of [Math.PI,-Math.PI/2]){
+  motor.reset([-117,shedHeight(-117,900)-19.1,900])
+  for(let i=1;i<=300;i++){
+    motor.step(i/60,1/60,{y:1},yaw)
+    const p=motor.position
+    assert.ok(Math.abs(p.y+19.2-shedHeight(p.x,p.z))<.45,'roof contact')
+  }
+  assert.ok(Math.hypot(motor.position.x+117,motor.position.z-900)>35,'roof traversal')
+}
+motor.reset([-117,-14,851])
+motor.velocity.z=20
+for(let i=1;i<=60&&!motor.action.anchor;i++)motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},Math.PI)
+assert.ok(Math.abs(motor.action.anchor?.z-878)<1,'Spencer Street canopy grip')
+assert.equal(at(-117,-18.8,879).length,0,'concourse entrance')
+assert.ok(at(-117,-12,879).length,'upper glazing')
+motor.reset([-175,-19.18,901])
+let tick=0
+for(const [yaw,count,level] of [[Math.PI/2,270,6.25],[Math.PI,116,6.25],[-Math.PI/2,255,.58]]){
+  for(let i=0;i<count;i++)motor.step(++tick/60,1/60,{y:1},yaw)
+  assert.equal(motor.action.mode,'ground')
+  assert.ok(Math.abs(motor.position.y+19.2-level)<.1,'platform ramp')
+}
+console.log('Southern Cross roof, entrance, footbridge and platform checked')
+
+// Check both ends and sides of each coach against the fixed survey,
+// including platform edges, on the full outbound and return journey.
+const coaches=scene.children.filter(m=>m.name==='Western commuter train')
+for(let t=0;t<180;t+=.25){
+  ctx.advance(t)
+  for(const [i,car] of ctx.movers(t).slice(20).entries()){
+    const mesh=coaches[i]
+    assert.equal(mesh.position.y,car.y)
+    assert.equal(mesh.rotation.y,car.yaw)
+    for(const d of [-9,0,9])for(const u of [-1.5,1.5]){
+      const x=car.x+d*Math.sin(car.yaw)+u*Math.cos(car.yaw)
+      const z=car.z+d*Math.cos(car.yaw)-u*Math.sin(car.yaw)
+      const y=car.y+car.slope*d
+      for(const s of geo.query(x-1,z-1,x+1,z+1,[],y-1.6,y+1.75)){
+        if(!s.dynamic&&geo.overlap(s,x,z,.01)){
+          assert.ok(geo.top(s,x,z)<=y-1.6||s.minY>=y+1.75,'train obstruction at '+[x,z])
+        }
+      }
+    }
+  }
+}
+for(const start of [0,16,45,82,115]){
+  const c=ctx.movers(start)[21]
+  motor.reset([c.x,c.y+c.h/2,c.z],0,start)
+  for(let i=1;i<=120;i++)motor.step(start+i/60,1/60)
+  const p=motor.position,q=ctx.movers(start+2)[21]
+  assert.equal(motor.action.mode,'ground')
+  assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'train roof ride')
+}
+console.log('Western commuter clearance, mesh alignment and roof rides checked')
