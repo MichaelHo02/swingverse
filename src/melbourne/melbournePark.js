@@ -330,6 +330,7 @@ function western(b,block,solid,low){
     b.pop()
   }
   parkPromenade(b,solid,low)
+  gardenSquare(b,solid,low)
   coveredWalk(b,solid)
   for(const [j,path] of courtWalks.entries()){
     for(let i=1;i<path.length;i++){
@@ -345,7 +346,49 @@ function western(b,block,solid,low){
   }
 }
 
-// Garden Square between the western courts and the stadium approaches.
+// A grass circle of about 26 m radius on the precinct plan. Keep the
+// centre clear for events and group the seating around the perimeter.
+function gardenSquare(b,solid,low){
+  const {hit}=local(b,solid,parkPoint(-124,-10),axis)
+  const grass={kind:'paint',color:0x7fa658},edge={kind:'stone',color:0xd5cabc}
+  const timber={kind:'zinc',color:0xa67550}
+  const point=(a,r,y)=>[Math.cos(a)*r,y,Math.sin(a)*r]
+  const n=low?40:64
+  for(let i=0;i<n;i++){
+    const a=i*2*Math.PI/n,c=(i+1)*2*Math.PI/n
+    b.tri([0,.069,0],point(c,26,.069),point(a,26,.069),grass)
+    for(const [r,t,m] of [[26,26.45,edge],[26.45,28.2,paving],[28.2,28.42,slate]])
+      b.quad(point(a,r,.069),point(c,r,.069),point(c,t,.069),point(a,t,.069),m)
+  }
+  for(const i of [1,2,4,5,7,8,10,11]){
+    const a=i*Math.PI/6
+    const [u,,v]=point(a,24.4,0)
+    const h=4.8+i%3
+    b.rod([u,0,v],[u,h,v],.23,frame,7,.13)
+    hit(u,h/2,v,.44,h,.44)
+    b.sphere(u,h,v,3.41,3.09,3.32,i%2?0x496a46:0x567942,low?6:9,5)
+    if(!low)b.sphere(u+.9,h+1.2,v-.9,2.41,2.25,2.48,0x729351,7,4)
+    const [x,,z]=point(a,22.35,0),yaw=-a-Math.PI/2
+    b.push(x,0,z,yaw)
+    for(const s of both)b.box(s*1.25,.21,0,.12,.42,.56,frame)
+    for(let j=0;j<4;j++)b.box(0,.47,j*.17-.255,3.6,.09,.15,timber)
+    for(const y of [.7,.91])b.box(0,y,-.32,3.6,.17,.07,timber)
+    b.pop()
+    hit(x,.26,z,3.6,.52,.66,yaw)
+    hit(x+.32*Math.cos(a),.75,z+.32*Math.sin(a),3.6,.5,.08,yaw)
+  }
+  for(const [x,z,yaw] of [[-32,4,-Math.PI/2],[8,27,0]]){
+    b.push(x,0,z,yaw)
+    b.box(0,1.21,0,5.6,2.42,.34,navy)
+    lettering(b,'GARDEN',0,1.68,.19,.67,lamp)
+    lettering(b,'SQUARE',0,.79,.19,.67,lamp)
+    b.pop()
+    hit(x,1.21,z,5.6,2.42,.34,yaw)
+  }
+  b.pop()
+}
+
+// Western Courts promenade beside the practice courts.
 function parkPromenade(b,solid,low){
   const {box,hit}=local(b,solid,[1000,-1060],axis)
   for(const [u,v,yaw,title] of [[-150,88,Math.PI/2,'WESTERN COURTS'],[-110,99,0,'MELBOURNE PARK']]){

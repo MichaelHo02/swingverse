@@ -485,6 +485,11 @@ for(const route of [...courtWalks,shelterLine.slice(0,4),[[1091.58,-1038.3],[106
   followPath(route,-19.2,-19.2)
   followPath(route.slice().reverse(),-19.2,-19.2)
 }
+for(const a of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
+  const route=[-28,0,28].map(d=>parkPoint(-124+d*Math.cos(a),-10+d*Math.sin(a)))
+  followPath(route,-19.2,-19.2)
+}
+console.log("Garden Square approaches and both grass diameters checked")
 for(const [u,v,side] of [[-147,55,1],[-75,153,-1]]){
   const path=[37,25,17,7].map(d=>parkPoint(u+d*side,v))
   followPath(path,-19.2,-18.7)
@@ -635,6 +640,13 @@ assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
 const road=scene.getObjectByName('Graded roads')
 road.material.side=DoubleSide
 const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+const lawn=scene.getObjectByName('Western Courts')
+for(const [u,v] of [[-124,-10],[-112,-11],[-136,-9],[-123,3],[-125,-23]]){
+  const [x,z]=parkPoint(u,v)
+  probe.ray.origin.set(x,-18,z)
+  const surface=probe.intersectObject(lawn)[0]
+  assert.ok(surface&&Math.abs(surface.point.y+19.131)<.001,'Garden Square grass '+[x,z])
+}
 const treeMeshes=scene.children.filter(m=>m.name==='Melbourne street trees')
 for(const [x,z,median] of lonsdaleTrees){
   if(!median)continue

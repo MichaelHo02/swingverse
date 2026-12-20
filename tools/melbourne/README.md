@@ -528,6 +528,16 @@ The [AO26 map](https://ausopen.com/sites/default/files/2026-01/ao26_transport-ma
 
 Council structure 806905 is classified as a tram stop. Its 12 extruded strips are replaced by an open 3 m shelter. The centreline follows the bends of the footprint. The approach connects to the western walk. [Route 70](https://transport.vic.gov.au/route/timetable/940/70-waterfront-city-docklands-wattle-park) serves the precinct. The shelter treatment and supports are estimates.
 
+The precinct map places Garden Square between Court 3 and the northern
+arena entrance. At the scale of the two courts its grass circle measures
+about 52 m across, centred near (−124, −10) on the court axes. The lower
+walk joins the covered tram approach to the Court 3 path. A second route
+wraps around the grass to the arena. Both feed the spectator system. Run
+the motor along each route in both directions and across both lawn axes.
+Inspect `tennisPlan gardenCourt gardenGate gardenLawn`. Eight trees, seats
+and two signs are illustrative. The older kiosks are on the Western Courts
+promenade. The eastern stairs and event installations remain open.
+
 ## Exhibition Street to Melbourne Park
 
 The [Exhibition Street extension history](https://www.sydneytramwaymuseum.com.au/tramway/wp-content/uploads/2023/07/278-Trolley-Wire-Aug-1999.pdf#page=3) and [Melbourne Park access guide](https://www.melbournepark.com.au/plan-your-visit/getting-here/) guide the route. Four Flinders Street trams continue around the bend. The running times fit the existing game signals. The bridge has footways on both sides and unsimulated car lanes. The grade, bends, poles, shelters and turnaround are approximations.
@@ -705,7 +715,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
 | Southbank and Yarra | Three custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
-| Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Garden Square landscaping and eastern boundary |
+| Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn and spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Garden Square eastern stairs and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane and The Causeway | Remaining south frontage outside Melbourne Walk, bell strikers, finer roof ornament and platform layouts |

@@ -29,3 +29,14 @@ export const courtWalks=[
   [[-110,112],[-32,131.55],[-26,139],[15,139],[65,75],[91,56],[91,20]]
 ].map(path=>path.map(([u,v])=>parkPoint(u,v)))
 courtWalks.push([shelterLine[3],parkPoint(-258,88)])
+
+// Melbourne Park precinct plan. The central grass is on the arena side
+// of Court 3. Reach it from the end of the covered tram approach.
+const squareWalks=[
+  [[-180,11],[-158,22],[-110,22]],
+  [[-180,11],[-158,-20],[-151,-29],[-139,-38],[-124,-41],
+    [-110,-38],[-99,-30],[-93,-17],[-94,6],[-110,22]],
+  [[-158,-20],[-158,22]],
+  [[-94,6],[-87,6]]
+].map(path=>path.map(([u,v])=>parkPoint(u,v)))
+courtWalks.push([shelterLine.at(-1),squareWalks[0][0]],...squareWalks)
