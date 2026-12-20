@@ -656,6 +656,18 @@ clocks still show illustrative service times. Inspect `gpoDial gpoQuarter`
 The motor harness compares all 28 moving hands to Melbourne Central at
 four elapsed times, including a complete 12-hour cycle.
 
+### Elizabeth Street corner and the Causeway
+
+The 2023 City footprints 804782 and 807472 and the street addresses linked
+below define the two frontages flanking Royal Arcade. The 47 m lift overrun,
+40 m corner block, lower shoulders and the narrow building’s stepped light
+courts retain their surveyed strips. The [2019 mall photograph](https://commons.wikimedia.org/wiki/File:Bourke_Street_Mall_2019-09-16.jpg)
+and [view beside Royal Arcade](https://commons.wikimedia.org/wiki/File:Deva_House_-_Side_Elevation,_Bourke_St.jpg)
+guide the coloured masonry, balcony rails, blade sign, upper bays and cornices.
+Balcony depth, glazing, side elevation and shop fitouts are approximate.
+The four awnings are landable. Test six roof positions and walk both street
+edges in both directions. Check `mallCorner mallNarrow mallSouth mallReturn`.
+
 ### Melbourne Walk
 
 The [operator’s frontage photographs](https://melbournewalk.com.au/) and
@@ -1048,7 +1060,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn, spectator paths and Centrepiece terrace stairs, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Tennis HQ and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
-| Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane and The Causeway | Remaining south frontage outside Melbourne Walk, finer roof ornament and platform layouts |
+| Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane, The Causeway and the Elizabeth Street corner | South frontage east of Union Lane, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Heritage upper storeys, individual murals and remaining passages |

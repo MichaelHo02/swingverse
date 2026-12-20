@@ -1,3 +1,4 @@
+import {southMall,mallShell} from './southMall.js'
 import {centreStrip} from './centrepiece.js'
 import {upperWest,upperStrip,upperDatum} from './upperWest.js'
 import {aspire,aspireDatum,aspireStrip} from './aspire.js'
@@ -131,6 +132,11 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   const rise=datum??elevation(x,z),base=street+rise
   const skirt=datum===undefined?Math.min(rise,Math.hypot(w,d)*.065):rise
   ctx.solid(x,base+(h-skirt)/2,z,w,h+skirt,d,{yaw})
+  const shell=mallShell(x,z,h)
+  if(shell){
+    b.box(x,base+h/2,z,w,h,d,shell,yaw)
+    return
+  }
   if(datum!==undefined||strip568(x,z,h)||rialtoStrip(x,z,h)||premierStrip(x,z,h))return
   b.push(x,base,z,yaw)
   b.box(0,(h-skirt)/2,0,w,h+skirt,d,style)
@@ -235,6 +241,7 @@ export async function city(ctx,progress){
   prima(ctx)
   aspire(ctx)
   upperWest(ctx)
+  southMall(ctx)
   freshwater(ctx)
   southWay(ctx)
   cityMarkings(ctx)
