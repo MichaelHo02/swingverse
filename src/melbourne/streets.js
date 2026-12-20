@@ -1,3 +1,4 @@
+import {Matrix4} from 'three'
 import {bourkeTree,kerbTree} from './avenueTrees.js'
 import {lonsdaleTree,treePit} from './lonsdale.js'
 import {batmanAvenue} from './batman.js'
@@ -164,21 +165,41 @@ function stop(ctx,b,paving,street,line,route,z,side,name,length){
 }
 
 // Narrow island platforms leave the outer lanes clear for traffic.
-function swanston(b,street){
+function swanston(ctx,b,street){
   const green={kind:'paint',color:0x087252}
   const amber={kind:'paint',color:0xfbb648}
   const milk={kind:'light',color:0xffefce}
   for(const [x,name] of platforms)for(const side of [-1,1]){
-    b.push(x,street+roadElevation(x,centre(x)+4.28*side),centre(x)+4.28*side,side===1?0:Math.PI)
-    b.box(0,.18,0,34,.36,1.84,stone)
-    b.box(0,.37,-.78,34,.03,.18,amber)
+    const z=u=>centre(u)+4.28*side
+    const y=u=>street+roadElevation(u,z(u))
+    // Shear the shelter to the grade. Posts stay vertical on the
+    // Princes Bridge approach. Split the boarding edge at each ramp.
+    function frame(u,v,h,k){
+      const slope=(k-h)/(v-u)
+      const m=new Matrix4().makeRotationY(side===1?0:Math.PI)
+      m.elements[1]=slope*side
+      m.elements[2]=(z(v)-z(u))/(v-u)*side
+      m.setPosition((u+v)/2,(h+k)/2,(z(u)+z(v))/2)
+      b.push(m)
+      return slope
+    }
+    for(const [l,r] of [[-20,-17],[-17,0],[0,17],[17,20]]){
+      const a=x+l,c=x+r,h=y(a)+(l===-20?.12:.36),k=y(c)+(r===20?.12:.36)
+      const slope=frame(a,c,h,k)
+      b.box(0,-.126,0,r-l,.252,1.84,stone)
+      b.box(0,.014,-.78,r-l,.028,.18,amber)
+      b.pop()
+      ctx.solid((a+c)/2,(h+k)/2-.126,(z(a)+z(c))/2,1.84,.252,r-l,
+        {yaw:Math.PI/2,slope,tag:'bridge',grip:false})
+    }
+    frame(x-8,x+8,y(x-8),y(x+8))
     for(const u of [-7,0,7]){
       b.box(u,1.8,.66,.12,3,.13,iron)
       b.box(u,.78,.34,2.6,.12,.43,iron)
     }
     b.box(0,3.45,0,16,.19,1.95,green)
     b.box(0,3.32,0,14,.06,.18,milk)
-    b.box(0,2.96,.67,7,.73,.18,iron)
+    b.box(0,2.96,.67,Math.max(7,name.length*.35+.52),.73,.18,iron)
     for(const yaw of [0,Math.PI]){
       b.push(0,2.96,.67,yaw)
       stopLabel(b,name,.1,.4,milk)
@@ -284,7 +305,7 @@ export function streets(ctx,street){
   lanes(ctx,avenues,crossings)
   footways(ctx)
   const transit=new Batch()
-  swanston(transit,street)
+  swanston(ctx,transit,street)
   batmanAvenue(ctx)
   transit.build(ctx,{name:'Swanston tram platforms and wires'})
   paving.build(ctx,{name:'Graded roads'})

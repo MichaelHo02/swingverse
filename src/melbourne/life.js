@@ -1,3 +1,4 @@
+import {platforms,centre} from './trams.js'
 import {hallLevel} from './hamerWalk.js'
 import {rampTraffic} from './rampTraffic.js'
 import {victoriaWalks} from './victoriaWalks.js'
@@ -93,7 +94,7 @@ export function traffic(low){
   add([[619,-120],[632,-16],[652,86],[671,190],[726,300],
     [774,390],[820,480],...cityRoad],4)
   // The turnarounds clear the rail pair between tram passes.
-  add([[330,-298],[455,-298],[618,-298],[778,-298],[921,-298],[1130,-298]],6.6)
+  add([[400,-298],[455,-298],[618,-298],[778,-298],[921,-298],[1135,-298]],6.6)
   // Outside the two tram islands, with turns beyond the terminal cars.
   add([-65,-19,48,115,169].map(d=>qPoint(d)),8.5,true)
   add([-48,45,152,207,258,308].map(d=>wayPoint(d)),4.6,true)
@@ -196,6 +197,8 @@ export function walks(low,shapes){
     const wide=kind==='china'||kind==='hill'
     add(x,z,a,b,wide?7:9,wide?2.08:1.05)
   }
+  for(const [x] of platforms)for(const s of [-1,1])
+    file(x-13,centre(x-13)+s*4.17,x+13,centre(x+13)+s*4.17,6,.23)
   file(502,-278.1,538,-278.1,7,.63)
   file(490,-246,496,-272,8,.57)
   file(-422.69,-349.72,-422.69,-340.68,3,.46)
@@ -289,6 +292,8 @@ const arenaWalks=[...parkStops,[755]].flatMap(([d])=>[-1,1].map(side=>{
 }))
 
 export function pedestrianRise(x,z){
+  if(Math.abs(Math.abs(z-centre(x))-4.17)<.83&&platforms.some(([u])=>Math.abs(x-u)<17))
+    return .21
   if(x>=487&&x<541&&z< -244&&z> -281)return hallLevel(z)-elevation(x,z)-.15
   if(Math.abs(Math.abs(z-862)-4.7)<1&&spencerStops.some(([d])=>Math.abs(x-d)<15))return .19
   if(x>255&&x<470&&z>267&&z<366){

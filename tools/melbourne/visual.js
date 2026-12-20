@@ -5,6 +5,12 @@ import {city} from '../../src/melbourne/index.js'
 
 const views={
   // Stationary landscape game lens, with no player model.
+  tramCentral:[-647,-5.4,-304,-636,-5.8,-299,40,44],
+  tramBourke:[-283,-17,-285,-298,-17,-294,521,44],
+  tramCollins:[47,-17,-305,62,-17,-299,130,44],
+  tramRamp:[342,-15,-288,326,-16,-295,437,44],
+  tramArts:[723,-12,-307,739,-12,-300,223,44],
+  tramGrant:[1044,-11,-308,1057,-11,-300,252,44],
   hamerPlan:[500,80,-265,511,-15,-257],
   hamerFront:[528,-12,-288,527,-9,-270,12,44],
   hamerRiver:[445,-10,-249,509,-8,-240,12,44],

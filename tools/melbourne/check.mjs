@@ -1,3 +1,4 @@
+import {platforms,centre as swanCentre} from '../../src/melbourne/trams.js'
 import {bourkeTree,kerbTree} from '../../src/melbourne/avenueTrees.js'
 import bikeRails from '../../src/melbourne/bicycleRails.json' with {type:'json'}
 import buildingStrips from '../../src/melbourne/blocks.json' with {type:'json'}
@@ -238,7 +239,7 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
         if(x> -400&&x< -348)springSides.add(side)
       }
       // Check extra clearance at both car turnarounds on St Kilda Road.
-      if((Math.abs(x-330)<15||Math.abs(x-1130)<15)&&Math.abs(z+298)<9){
+      if((Math.abs(x-400)<15||Math.abs(x-1135)<15)&&Math.abs(z+298)<9){
         for(const car of northSouth){
           if(Math.abs(x-car.x)>=16||Math.abs(z-car.z)>=2.8)continue
           // Railcars passing under Swanston Street share the tram body
@@ -1349,7 +1350,7 @@ for(const route of [
 }
 console.log('Tianjin Garden pool, pavilion crossing, both traffic lanes and graded rails checked')
 assert.ok(scene.getObjectByName('Swanston tram platforms and wires'))
-for(const [t,x] of [[40,-635],[100,-176],[160,276],[220,678]]){
+for(const [t,x] of [[40,-637.7],[79,-296.4],[130,60.5],[163,327.5],[223,736.6],[252,1055.5]]){
   for(const time of [t-1,t+1,600-t-1,600-t+1]){
     const stop=ctx.movers(time)[20]
     assert.equal(stop.x,x,'station dwell')
@@ -1433,6 +1434,19 @@ for(let t=0;t<600;t+=.25){
 for(const [k,[,,east,west]] of through.entries())for(const [i,expected] of [east,west].entries())
   assert.deepEqual([...visited[k][i]].sort((a,b)=>a-b),expected)
 const streetTrams=scene.children.filter(m=>m.name.endsWith(' Street tram'))
+for(const [x,,mid] of platforms)for(const side of [-1,1]){
+  const time=side===1?mid:600-mid
+  ctx.advance(time)
+  const door=streetTrams[20].getObjectByName('Tram door 1')
+  assert.ok(door.visible&&door.scale.x===side&&door.position.z<-.6,'Swanston boarding '+x)
+  ctx.advance(time+3)
+  assert.ok(!door.visible)
+  const path=[-22,-15,0,15,22].map(d=>[x+d,swanCentre(x+d)-side*4.15])
+  const y=point=>-19.2+roadElevation(...point)
+  const start=y(path[0]),end=y(path.at(-1))
+  followPath(path,start,end)
+  followPath(path.reverse(),end,start)
+}
 for(const [i,side] of [-1,1].entries()){
   const index=27+i,tram=streetTrams[index]
   assert.equal(tram.name,'Spencer Street tram')

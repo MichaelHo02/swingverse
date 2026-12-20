@@ -149,8 +149,12 @@ function interpolate(keys){
 
 // The same Hermite timetable in the other direction through the grid.
 // Each through movement takes the opposing signal window at a crossing.
+// Transport Victoria stop complexes projected onto the straight track.
+// Centre, sign, middle of four-second dwell, parent STOP_ID.
 export const platforms=[
-  [-635,'8  STATE LIBRARY'],[-176,'BOURKE ST'],[276,'13  FED SQUARE'],[678,'14  ARTS PRECINCT']
+  [-637.7,'8  MELBOURNE CENTRAL',40,302208],[-296.4,'10  BOURKE ST MALL',79,302206],
+  [60.5,'11  COLLINS ST',130,302205],[327.5,'13  FLINDERS ST',163,302204],
+  [736.6,'14  ARTS PRECINCT',223,302203],[1055.5,'17  GRANT ST',252,302200]
 ]
 function swanston(side){
   const keys=[]
@@ -159,16 +163,15 @@ function swanston(side){
     keys.push([time,x,side*speed])
   }
   for(const [slot,x] of [[0,-894],[30,-696],[60,-464],[90,-232],[120,0],[150,232],
-    [171,330],[210,618],[240,921],[256,1130],[270,1190]]){
-    const junction=slot>0&&slot<270&&slot%30===0
-    point(slot,x,slot>0&&slot<270?10:0,junction)
-    const stop=platforms.find(([u])=>u>x&&u<x+70)
-    if(stop){
-      point(slot+8,stop[0],0)
-      point(slot+12,stop[0],0)
-    }
+    [210,618],[240,921],[264,1130],[277,1190]]){
+    const junction=slot>0&&slot<=240
+    point(slot,x,slot>0&&slot<277?10:0,junction)
   }
-  return interpolate(side>0?keys:keys.reverse())
+  for(const [x,,mid] of platforms){
+    point(mid-2,x,0)
+    point(mid+2,x,0)
+  }
+  return interpolate(keys.sort((a,b)=>a[0]-b[0]))
 }
 export const centre=x=>-296-2*Math.min(1,Math.max(0,(x-310)/67))
 const slope=(x,z,across)=>across?(elevation(x+13,z)-elevation(x-13,z))/26:
@@ -208,13 +211,24 @@ export function trams(ctx,street){
   }
   const south=swanston(1),north=swanston(-1)
   for(let i=0;i<5;i++){
-    const mesh=car(ctx,'Swanston Street tram')
+    const mesh=car(ctx,'Swanston Street tram',[6,16,64,67,72][i]),move=doors(ctx,mesh)
     const at=t=>{
       const time=(t+120*i+cycle)%cycle,down=time<300
       const x=down?south(time):north(time)
       return [x,centre(x)+(down?-1.9:1.9)]
     }
-    fleet.push({mesh,at,across:true})
+    function board(t){
+      const time=(t+120*i+cycle)%cycle,down=time<300
+      const local=down?time:cycle-time
+      const near=!ctx.camera||ctx.camera.position.distanceTo(mesh.position)<(ctx.low?55:115)
+      let open=0
+      if(near)for(const [,,mid] of platforms){
+        const remain=2-Math.abs(local-mid)
+        if(remain>0)open=Math.min(1,remain/.65)
+      }
+      move(down?1:-1,open)
+    }
+    fleet.push({mesh,at,across:true,board})
   }
   // Model the local bridge segment only. One car shuttles on each
   // track and opens the platform-side doors during the six-second dwell.
