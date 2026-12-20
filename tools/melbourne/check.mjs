@@ -1231,6 +1231,18 @@ console.log('Collins Place hotel, office tower, plant rooms and podium landings 
 for(const [a,c] of [[-900,-780],[-780,-900]]){
   followPath([[10,a],[10,c]],elevation(10,a)-19.2,elevation(10,c)-19.2)
 }
+const roof530=scene.getObjectByName('530 Collins Street')
+const base530=elevation(-18,590)-19.2
+for(const [x,z,h] of [[-45,590,159.5],[-27,588,154.5],[-91,594,59.5],[-41,614,53],[-16,570,33.5],[-20,590,12.5],[-16.95,590,5.66]]){
+  const y=base530+h
+  probe.ray.origin.set(x,y+3,z)
+  assert.ok(Math.abs(probe.intersectObject(roof530)[0].point.y-y)<.04,'530 Collins roof '+[x,z,h])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'530 Collins grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'530 Collins landing '+motor.position.toArray())
+}
+console.log('530 Collins stepped tower, podium and entrance canopy checked')
 const roof555=scene.getObjectByName('555 Collins Street')
 const base555=-19.2
 for(const [x,z,h] of [[31,664,144.8],[50,676,144.8],[23,666,134.1],[18,665,50.5],[60,648,40.6],[18,670,4.935]]){
