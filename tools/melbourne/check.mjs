@@ -950,6 +950,30 @@ probe.ray.origin.set(115,50,-1020.3)
 assert.ok(Math.abs(probe.intersectObject(park)[0].point.y+19.2-rise(115,-1020.3)-.045)<.003)
 // The northern backdrop has foot traffic but the player stops at x -745.
 assert.ok(scene.getObjectByName('Treasury Gardens furniture'))
+const fallsSpray=scene.getObjectByName('Victoria cascade spray')
+const streamPos=fallsSpray.geometry.attributes.position
+ctx.camera={position:new Vector3(835,-14,-481)}
+ctx.advance(12)
+assert.ok(fallsSpray.visible)
+const firstFall=streamPos.getY(0)
+ctx.advance(12.13)
+assert.ok(Math.abs(streamPos.getY(0)-firstFall)>.001)
+ctx.camera.position.set(0,0,0)
+ctx.advance(13)
+assert.ok(!fallsSpray.visible)
+ctx.camera=null
+const rotundaY=rise(869.4,-476.25)-19.2
+for(const [x,z,u,v] of [[859,-476.25,880,-476.25],[869.4,-486,869.4,-466]]){
+  for(const [a,b] of [[[x,z],[u,v]],[[u,v],[x,z]]]){
+    followPath([a,[869.4,-476.25]],rise(...a)-19.2,rotundaY+.51)
+    followPath([[869.4,-476.25],b],rotundaY+.51,rise(...b)-19.2)
+  }
+}
+for(const [x,z,y] of [[869.4,-476.25,rotundaY+10.5],[845.5+1.06,-484.3,rise(845.5,-484.3)-19.2+2.97]]){
+  assert.equal(land(x,z),'ground')
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Victoria Gardens landing '+motor.position.toArray())
+}
+console.log('Lady Clarke colonnade in four directions, finial and cascade landings checked')
 const victoriaWater=scene.getObjectByName('Queen Victoria Gardens lake')
 for(const [x,z,offset] of [[806,-485,.046],[823,-482,.046],[798,-466,.046],[802,-476,.1],[820,-493,.1]]){
   probe.ray.origin.set(x,50,z)

@@ -1,3 +1,4 @@
+import {rotundaStrip} from './victoriaArt.js'
 import {aurora,auroraStrip,auroraDatum} from './aurora.js'
 import {bourkePlace,bourkeStrip,bourkeDatum} from './bourkePlace.js'
 import {collins568,strip568} from './collins568.js'
@@ -71,7 +72,7 @@ function neighbours(rows){
 }
 
 function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
-  if(wet(x,z)||houseStrip(x,z,h))return
+  if(wet(x,z)||houseStrip(x,z,h)||rotundaStrip(x,z,h))return
   // Square off the two overlapping podium corners beside the west footway.
   if((x===534.15&&z===885.04)||(x===537.14&&z===884.18)){
     const cut=(878.4-z+w*Math.sin(yaw)/2)/Math.cos(yaw)+d/2
