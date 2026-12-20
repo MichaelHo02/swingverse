@@ -741,6 +741,20 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+const grandRoof=scene.getObjectByName('Melbourne Grand')
+for(const [x,z,h] of [[-524,538,196.3],[-486,543,186.8],[-535,527,186.8],[-518,524,186.8],
+    [-482,546,33.8],[-524,553,36.3],[-542,527,36.3],[-543,548,9.1]]){
+  const y=elevation(-516,540)-19.2+h
+  probe.ray.origin.set(x,240,z)
+  assert.ok(Math.abs(probe.intersectObject(grandRoof)[0].point.y-y)<.04,'Melbourne Grand roof '+[x,z])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Melbourne Grand grip '+[x,z])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Melbourne Grand landing '+motor.position.toArray())
+}
+for(const [a,c] of [[514,562],[562,514]])
+  followPath([[-475.5,a],[-475.5,c]],rise(-475.5,a)-19.2,rise(-475.5,c)-19.2)
+console.log('Melbourne Grand five roof tiers, curved ends and Lonsdale frontage checked')
 const hotel=scene.getObjectByName('Meriton Suites')
 for(const [x,z,h] of [[-179,594,188.3],[-178,601,188.3],[-172.7,600,180.1],
     [-177,587,180.1],[-187.5,599,42.3],[-181,613,42.3],[-170.48,597,188.3],[-178,610.28,188.3]]){

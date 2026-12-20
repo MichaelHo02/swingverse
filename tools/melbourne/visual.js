@@ -5,6 +5,10 @@ import {city} from '../../src/melbourne/index.js'
 
 const views={
   // Stationary landscape game lens, with no player model.
+  grandGate:[-467,-7.5,539,-479,-6.6,545,12,44],
+  grandCurve:[-467,57,547,-484,76,543,12,44],
+  grandPlant:[-481,219,518,-512,174,539,12,44],
+  grandRear:[-555,149,500,-517,133,539,12,44],
   meritonGate:[-187,-13.7,626,-181,-12.5,616,12,44],
   meritonRise:[-172,-5,638,-179,53,608,12,44],
   meritonKing:[-135,156,645,-178,155,598,12,44],
