@@ -19,13 +19,15 @@ node tools/melbourne/check.mjs --stats
 node tools/melbourne/check.mjs --low --stats
 ```
 
-The statistics report generic building geometry within six fixed camera frustums using Three.js bounding spheres. They exclude other geometry and do not measure frame rate. The map batches nearby façades together and omits window detail buried within other buildings. The outer skyline extends beyond the playable boundary and is scenery only.
+The statistics report generic building and nearby shopfront geometry within six fixed camera frustums using Three.js bounding spheres. They exclude other geometry and do not measure frame rate. The map batches nearby façades together and omits window detail buried within other buildings. The street pass checks the outward normal and setback of each survey strip against the major avenues and cross streets. It adds windows to narrow strips and steps generic glazed bays and awnings along sloping footpaths. The shops represent exterior detail only. A distance check hides whole batches beyond 195 m on high and 110 m on low. The outer skyline extends beyond the playable boundary and is scenery only.
 
 ## How the map works
 
 `life.js` builds left-hand circuits for the island traffic solver and supplies the shared fleet and sidewalk renderers. Walking routes split around obstacles. `yarra.js` uses the same bank samples for the quays and swimming boundary. The island river shader reflects Melbourne building silhouettes. Bridge decks provide a solid floor over the water.
 
 ## Attribution
+
+Terrain derived from [Vicmap Elevation, 1 to 5 metre contours for metropolitan Melbourne](https://discover.data.vic.gov.au/dataset/vicmap-elevation-contour-line-1-to-5-metres-covering-metropolitan-melbourne), © State of Victoria, Department of Transport and Planning, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contours have been projected, interpolated and adjusted for gameplay.
 
 The river and roads are adapted from [Vicmap Hydro](https://discover.data.vic.gov.au/dataset/vicmap-hydro-water-polygon), State of Victoria, and [Road Segment](https://data.melbourne.vic.gov.au/explore/dataset/road-segment/), City of Melbourne, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -153,9 +155,9 @@ The [centre history](https://www.melbournecentral.com.au/centre-info/our-heritag
 
 ## CBD grades and street coverage
 
-Run `node tools/melbourne/levels.mjs /path/to/export.geojson` with the 2023 building survey used for blocks. The 8 × 19 grid in `levels.json` stores a projected x per row and a z per column. Each cell gives the median building base in metres AHD and the distinct structure count within 90 m along x and 75 m along z. Building datums approximate block-scale relief. The next accuracy check needs surveyed road levels, especially at kerbs and entrances.
+Download the [Vicmap WFS extract](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:el_contour_1to5m&outputFormat=application/json&srsName=EPSG:4326&bbox=144.946,-37.83,144.983,-37.801,EPSG:4326) and run `node tools/melbourne/levels.mjs /path/to/contours.geojson`. Each of the 18 rows cuts the contour lines along local z. The importer interpolates between consecutive crossings at 31 positions per row and writes heights in metres AHD. The [original Melbourne Water surveys](https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-elevation) date to the 1970s and 1980s. They describe broad hills and valleys. Kerbs, station works and current roads need newer measurements.
 
-The model uses 14 m AHD as its floor. La Trobe descends 8 m from Swanston to Elizabeth and rises 15.2 m towards William. Lonsdale, Bourke and Collins now have separate profiles. The library approaches, Bourke Street Mall, central heritage passages and Spring Street landings use level sections. Grades taper toward the railway and river. The mesh splits paving and rails along the same triangles that support movement, traffic and the camera. Level roofs have downhill plinths. Run `check.mjs` for two-way hill runs, road and rail raycasts and edge paving checks.
+The playable grid uses a 10 m AHD floor. On La Trobe, the model descends 6.5 m from Swanston to Elizabeth and rises 14 m towards William. Elizabeth falls a further 5 m to Bourke. Flinders rises east from Federation Square. Horizontal landings protect entrances, arcade floors, railway decks and the Rialto start. Slopes are capped at 8 percent along each grid axis. Southbank and the riverfront remain level. Terrain, roads, tracks, traffic and movement share a triangulated surface. Run `check.mjs` to verify two-way traversals of all five avenues and Elizabeth, road and rail elevations, exposed river water and edge paving.
 
 Run `node tools/melbourne/lanes.mjs /path/to/road-segment.geojson` with the council Road Segment export. Keep complete outlines with a vertex inside the playable CBD, including approaches from beyond the boundary. This restores 24 segments for a total of 393. Major grid roads, Southern Cross rail infrastructure and Southbank use separate geometry. A paved outline alone does not guarantee a clear route through adjacent buildings.
 

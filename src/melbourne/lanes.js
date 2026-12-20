@@ -1,4 +1,4 @@
-import {pave,drape} from './grade.js'
+import {pave,drape,southEdge} from './grade.js'
 import {ShapeUtils,Vector2} from 'three'
 import {Batch} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
@@ -38,7 +38,7 @@ export function lanes(ctx,avenues,crossings){
       const p=v[i],q=v[(i+1)%v.length]
       const length=Math.hypot(q[0]-p[0],q[2]-p[2])
       if(length>3){
-        const n=Math.min(p[0],q[0])<232?Math.ceil(length/5):1
+        const n=Math.min(p[0],q[0])<southEdge?Math.ceil(length/5):1
         const at=t=>p.map((x,i)=>x+(q[i]-x)*t/n)
         for(let j=0;j<n;j++)b.rod(at(j),at(j+1),.095,rim,4)
       }

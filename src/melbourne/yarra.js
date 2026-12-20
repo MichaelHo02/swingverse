@@ -1,4 +1,4 @@
-import {pave} from './grade.js'
+import {pave,southEdge} from './grade.js'
 import {gardens} from './gardens.js'
 import {promenade} from './promenade.js'
 import {ShapeUtils,Vector2} from 'three'
@@ -113,8 +113,12 @@ function terrain(ctx,b){
     }
   }
   for(const s of [-1,1])b.box(0,STREET-.5,s*(3100+half)/2,6200,1,3100-half,land)
-  pave(b,[[-3100,STREET-.001,-3100],[-3100,STREET-.001,985],
-    [232,STREET-.001,985],[232,STREET-.001,-3100]],land)
+  // Only the eastern hill continues past Flinders. A single rectangle
+  // extending to x=350 would cover the inside bend of the Yarra.
+  for(const [x,lo,hi] of [[southEdge,-3100,-520],[232,-520,985]]){
+    const y=STREET-.001
+    pave(b,[[-3100,y,lo],[-3100,y,hi],[x,y,hi],[x,y,lo]],land)
+  }
   for(const ring of roads){
     const outline=[]
     for(let i=0;i<ring.length;i+=2)outline.push(new Vector2(ring[i],ring[i+1]))

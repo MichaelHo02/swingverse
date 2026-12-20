@@ -2,20 +2,41 @@
 // Use the same triangular facets for road paving and physical support.
 import survey from './levels.json' with {type:'json'}
 const {columns,levels}=survey
-const rows=levels.map(([x])=>x).concat(232)
-const datum=14
-const heights=levels.map(([x,samples])=>samples.map(([h],j)=>{
+export const southEdge=350
+const rows=levels.map(([x])=>x).concat(southEdge)
+// Relative to 10 m AHD. Cap the transitions to horizontal entrances,
+// concourses and railway decks rather than flattening whole neighbourhoods.
+const datum=10
+const heights=levels.map(([x,samples])=>samples.map((h,j)=>{
   const z=columns[j]
-  // Keep Swanston's library approaches, Bourke Street Mall and the
-  // two Spring Street stair landings level. Blend out before the
-  // Spencer Street train hall, river, viaduct and Collins launch.
-  if(x<=-580&&z>=-350&&z<=-182)return 8
-  if(x>=-350&&z>=-405&&z<=0)return 0
-  if(x>=-350&&x<=0&&z<=-900)return 18
-  if(z===985||x>=-350&&z>=760||x>=0&&z>=0||x===115&&z>=-520)return 0
-  return Math.max(0,h-datum)
+  let y=Math.max(0,h-datum)
+  function landing(x0,x1,z0,z1,level){
+    const distance=Math.hypot(Math.max(x0-x,0,x-x1),Math.max(z0-z,0,z-z1))
+    const allowance=.078*distance
+    y=Math.min(level+allowance,Math.max(level-allowance,y))
+  }
+  landing(-745,-580,-350,-182,11.5) // Library and Melbourne Central
+  landing(-350,115,-405,0,0) // Mall, arcades and Swanston precinct
+  landing(-350,0,-1100,-900,20) // Parliament and Treasury stairs
+  landing(-350,115,760,985,0) // Southern Cross
+  landing(58,115,515,985,0) // Rialto launch
+  landing(175,southEdge,-520,985,0) // Federation Square, station and river
+  return Math.min(y,.08*(southEdge-x),.075*(985-z))
 }))
 heights.push(columns.map(()=>0))
+
+// Limit abrupt drops where a historical cutting meets a modern level deck.
+// Propagate the permitted rise in both directions along each grid axis.
+function limit(axis,read,write){
+  for(const step of [1,-1]){
+    for(let i=step>0?1:axis.length-2;i>=0&&i<axis.length;i+=step){
+      const cap=read(i-step)+.08*Math.abs(axis[i]-axis[i-step])
+      if(read(i)>cap)write(i,cap)
+    }
+  }
+}
+for(const row of heights)limit(columns,j=>row[j],(j,y)=>row[j]=y)
+for(const j of columns.keys())limit(rows,i=>heights[i][j],(i,y)=>heights[i][j]=y)
 
 function interval(axis,p){
   let a=0,b=axis.length-1
@@ -28,7 +49,7 @@ function interval(axis,p){
 }
 
 export function elevation(x,z){
-  if(x>=232||z>=985)return 0
+  if(x>=southEdge||z>=985)return 0
   const i=interval(rows,x),j=interval(columns,z)
   const u=Math.max(0,(x-rows[i])/(rows[i+1]-rows[i]))
   const v=Math.max(0,(z-columns[j])/(columns[j+1]-columns[j]))
@@ -63,7 +84,7 @@ export function pave(b,points,style){
     const v=poly.map(([x,y,z])=>[x,y+elevation(x,z),z])
     for(let i=2;i<v.length;i++)b.tri(v[0],v[i-1],v[i],style)
   }
-  if(points.every(p=>p[0]>=232)||points.every(p=>p[2]>=985))return face(points)
+  if(points.every(p=>p[0]>=southEdge)||points.every(p=>p[2]>=985))return face(points)
   // Split only at the grid lines crossed by this polygon. Outside the
   // survey rectangle elevation is constant along the outlying axis.
   function strips(poly,axis,k,emit){

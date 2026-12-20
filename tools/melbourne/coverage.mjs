@@ -1,7 +1,8 @@
 // Estimate the amount of city geometry submitted with Three's sphere culling.
 // Same aspect ratio, lens and poses on both tiers. This is not a GPU timing.
 import {Frustum,Matrix4,PerspectiveCamera} from 'three'
-export function coverage(scene){
+export function coverage(scene,ctx){
+  const camera=ctx.camera
   const lens=new PerspectiveCamera(65,16/9,.1,3000)
   const frustum=new Frustum()
   const rows={}
@@ -14,8 +15,12 @@ export function coverage(scene){
     lens.rotation.set(-pitch,yaw,0,'YXZ')
     lens.updateMatrixWorld()
     frustum.setFromProjectionMatrix(new Matrix4().multiplyMatrices(lens.projectionMatrix,lens.matrixWorldInverse))
-    const city=scene.children.filter(m=>m.name==='Melbourne CBD'&&frustum.intersectsObject(m))
+    ctx.camera=lens
+    ctx.advance(0)
+    const city=scene.children.filter(m=>(m.name==='Melbourne CBD'||m.name==='Grid storefronts')&&
+      m.visible&&frustum.intersectsObject(m))
     rows[name]=city.reduce((sum,m)=>sum+m.geometry.index.count/3,0)
   }
+  ctx.camera=camera
   return rows
 }

@@ -1,3 +1,4 @@
+import {facesStreet,storefront} from './frontage.js'
 import {elevation} from './grade.js'
 import {shops} from './shops.js'
 import {viaduct} from './viaduct.js'
@@ -51,7 +52,7 @@ function neighbours(rows){
   }
 }
 
-function building(ctx,b,[x,z,w,d,h,yaw],hidden){
+function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   if(wet(x,z))return
   // The City Road underpass and Princes Bridge parapet appear as full
   // extrusions. The road deck is at grade in the flat map.
@@ -84,11 +85,15 @@ function building(ctx,b,[x,z,w,d,h,yaw],hidden){
     ctx.solid(x,base+h+.64,z,4,1.28,3,{tag:'duct',yaw,grip:false})
     if(!ctx.low)for(const u of [-1,1])b.rod([u,h+1.28,0],[u,h+1.37,0],.8,glazing,8)
   }
-  if(h>9&&(Math.abs(x)<180||Math.min(w,d)>7)){
+  const detailed=h>9&&(Math.abs(x)<180||Math.min(w,d)>7)
+  if(detailed||h>5&&x<=310){
     for(let i=0;i<4;i++){
       const a=(i%2?d:w)/2-.3,front=(i%2?w:d)/2+.03
       if(a<1.2)continue
-      const base=hidden(x,z,yaw+i*Math.PI/2,front,a)
+      const angle=yaw+i*Math.PI/2
+      const frontage=facesStreet(x,z,angle,front)
+      if(!detailed&&!frontage)continue
+      const base=hidden(x,z,angle,front,a)
       if(base>=h)continue
       b.push(0,0,0,i*Math.PI/2)
       const avenueFront=(Math.abs(x+696)<68||Math.abs(x+464)<58)&&Math.cos(yaw+i*Math.PI/2)**2<.15&&
@@ -102,7 +107,7 @@ function building(ctx,b,[x,z,w,d,h,yaw],hidden){
           const u=a*(2*j/bays-1),r=h>55?.09:.23
           b.quad([u-r,base,front+.06],[u+r,base,front+.06],[u+r,h,front+.06],[u-r,h,front+.06],metal)
         }
-        if(base===0&&h<65&&a>3){
+        if(!frontage&&base===0&&h<65&&a>3){
           const awning={kind:'cloth',color:[0x19776a,0xa54c3a,0x38364e][seed%3]}
           b.box(0,1.85,front,2*a,3.7,.14,glazing)
           b.box(0,3.85,front+.68,2*a,.25,1.6,awning)
@@ -110,7 +115,13 @@ function building(ctx,b,[x,z,w,d,h,yaw],hidden){
           b.box(0,3.39,front+.2,1.7*a,.12,.12,lamp)
         }
       }
-      for(let y=close?5:3;y<h-3;y+=4){
+      const shop=frontage&&base===0&&a>1.7&&!hidden(x,z,angle,front+1.5,a*.7)
+      if(shop){
+        detail.push(x,street+rise,z,angle)
+        storefront(detail,x,z,angle,front,a,seed,ctx.low)
+        detail.pop()
+      }
+      for(let y=close||shop?5:3;y<h-3;y+=4){
         if(y+2<=base)continue
         b.quad([-a,y,front],[a,y,front],[a,y+2,front],[-a,y+2,front],
           (seed+y)%13===0?lamp:glazing)
@@ -161,11 +172,19 @@ export async function city(ctx,progress){
   cityBlocks.forEach((row,i)=>last.set(tile(row),i))
   for(const [i,row] of cityBlocks.entries()){
     const id=tile(row)
-    if(!tiles.has(id))tiles.set(id,new Batch())
-    const b=tiles.get(id)
-    building(ctx,b,row,hidden)
+    if(!tiles.has(id))tiles.set(id,[new Batch(),new Batch()])
+    const [b,detail]=tiles.get(id)
+    building(ctx,b,detail,row,hidden)
     if(last.get(id)===i){
       b.build(ctx,{name:'Melbourne CBD'},true)
+      if(detail.indexCount){
+        const mesh=detail.build(ctx,{name:'Grid storefronts'},true)
+        mesh.geometry.computeBoundingBox()
+        const box=mesh.geometry.boundingBox
+        ctx.tick(()=>{
+          if(ctx.camera)mesh.visible=box.distanceToPoint(ctx.camera.position)<(ctx.low?110:195)
+        })
+      }
       tiles.delete(id)
     }
     if(i%3000===0)await progress(i/cityBlocks.length)

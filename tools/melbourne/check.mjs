@@ -6,7 +6,7 @@ import {precinct} from '../../src/melbourne/precinct.js'
 import {towers} from '../../src/melbourne/landmarks.js'
 import {createMotor} from "../../src/game/motor.js"
 import {traffic} from "../../src/melbourne/life.js"
-import {bridges} from "../../src/melbourne/yarra.js"
+import {bridges,bank} from "../../src/melbourne/yarra.js"
 import assert from 'node:assert/strict'
 import {DoubleSide,Raycaster,Scene,MeshBasicMaterial,Vector3} from 'three'
 import {city} from '../../src/melbourne/index.js'
@@ -65,9 +65,9 @@ for(const {geometry:g,name} of scene.children){
   row.triangles+=(g.index?.count??g.attributes.position.count)/3
   for(const attr of [...Object.values(g.attributes),g.index])row.bytes+=attr?.array.byteLength??0
 }
-const visible=coverage(scene)
+const visible=coverage(scene,ctx)
 for(const count of Object.values(visible)){
-  assert.ok(count>0&&count<stats['Melbourne CBD'].triangles,'city batches must be spatially culled')
+  assert.ok(count>0&&count<stats['Melbourne CBD'].triangles+stats['Grid storefronts'].triangles,'city batches must be spatially culled')
 }
 if(process.argv.includes('--stats')){
   console.table(stats)
@@ -167,6 +167,14 @@ assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
 const road=scene.getObjectByName('Graded roads')
 road.material.side=DoubleSide
 const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+const terrain=scene.getObjectByName('Yarra and Southbank')
+terrain.material.side=DoubleSide
+for(const z of [50,180,360,480,550]){
+  const x=bank(z,0)+9
+  assert.ok(ctx.waterAt(x,z))
+  probe.ray.origin.set(x,25,z)
+  assert.ok(!probe.intersectObject(terrain).some(hit=>Math.abs(hit.point.y+19.2)<.01),'river covered at '+z)
+}
 for(const x of [-696,-464,-232,0,232])for(let z=-945;z<920;z+=7.5){
   probe.ray.origin.set(x,50,z)
   const hit=probe.intersectObject(road)[0]
@@ -188,14 +196,19 @@ for(const [name,x,z,h] of [['Rodda Lane',-723,-348,.014],['West End Lane',-736,8
 for(const [x,z,h] of [[-730,-571,22.1],[876,1017,100.6]]){
   assert.ok(at(x,-19.2+rise(x,z)+h-1,z).length,'boundary building '+[x,z])
 }
-assert.equal(rise(-696,-296),8)
-assert.equal(rise(-696,-64),0)
-assert.ok(rise(-696,400)>15)
+assert.equal(rise(-696,-296),11.5)
+assert.equal(rise(-696,-64),5)
+assert.equal(rise(-696,400),19)
+assert.equal(rise(-464,-64),2)
+assert.equal(rise(-232,-64),0)
+assert.equal(rise(0,350),5)
+assert.ok(rise(232,-950)>8&&rise(232,-760)>4)
+assert.equal(rise(232,-520),0)
 assert.equal(rise(0,-296),0)
 assert.ok(rise(-464,-992)>18&&rise(-464,400)>12)
 assert.ok(rise(-232,-992)>17&&rise(0,-760)>13)
 for(const [x,from,to] of [[-689,-295,397],[-689,397,-295],[-457,-955,396],[-457,396,-955],
-  [-225,-949,-320],[-225,-320,-949],[7,-930,-420],[7,-420,-930]]){
+  [-225,-949,-320],[-225,-320,-949],[7,-930,-420],[7,-420,-930],[239,-935,-545],[239,-545,-935]]){
   const dir=Math.sign(to-from)
   motor.reset([x,-19.19+rise(x,from),from])
   for(let i=1;i<14000&&dir*(to-motor.position.z)>1;i++){
@@ -204,6 +217,17 @@ for(const [x,from,to] of [[-689,-295,397],[-689,397,-295],[-457,-955,396],[-457,
     assert.ok(Math.abs(p.y+19.2-rise(p.x,p.z))<.04,'grade contact '+p.toArray())
   }
   assert.ok(Math.abs(motor.position.z-to)<1.1,'graded street walk '+motor.position.toArray())
+}
+// Elizabeth runs perpendicular to the five avenue tests.
+for(const [from,to] of [[-700,-235],[-235,-700]]){
+  const dir=Math.sign(to-from),z=-57
+  motor.reset([from,-19.19+rise(from,z),z])
+  for(let i=1;i<6000&&dir*(to-motor.position.x)>1;i++){
+    motor.step(i/60,1/60,{y:1},-dir*Math.PI/2)
+    const p=motor.position
+    assert.ok(Math.abs(p.y+19.2-rise(p.x,p.z))<.04,'Elizabeth grade '+p.toArray())
+  }
+  assert.ok(Math.abs(motor.position.x-to)<1.1,'Elizabeth walk '+motor.position.toArray())
 }
 console.log('Hoddle Grid road and rail elevations, tram pitch and two-way hill runs checked')
 const swanston=rise(-634,-320)
@@ -515,6 +539,11 @@ assert.equal(shops.length,lanes.length)
 ctx.camera={position:spawn}
 ctx.advance(0)
 assert.ok(shops.every(m=>!m.visible),'distant lane decorations')
+const fronts=scene.children.filter(m=>m.name==='Grid storefronts')
+assert.ok(fronts.length>10&&fronts.every(m=>!m.visible),'hide street detail at launch')
+ctx.camera.position=new Vector3(-605,-13,-57)
+ctx.advance(0)
+assert.ok(fronts.some(m=>m.visible)&&fronts.some(m=>!m.visible),'Elizabeth shop windows')
 ctx.camera.position=new Vector3(155,-18,-474.5)
 ctx.advance(0)
 assert.ok(scene.getObjectByName('Hosier Lane shopfronts').visible,'street details')

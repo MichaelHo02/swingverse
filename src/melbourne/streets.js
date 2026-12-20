@@ -149,8 +149,12 @@ export function streets(ctx,street){
       b.box(0,7,z,19.4,.045,.045,iron)
     }
     for(const x of [-1.9,1.9]){
-      if(line===232)b.box(x,6.96,(end-965)/2,.05,.05,end+965,iron)
-      else for(let v=-965;v<end;v+=5)b.box(x,6.96,v+2.5,.05,.05,5,iron)
+      const last=line===232?-520:end
+      if(last<end)b.box(x,6.96,(end+last)/2,.05,.05,end-last,iron)
+      for(let v=-965;v<last;v+=5){
+        const span=Math.min(5,last-v)
+        b.box(x,6.96,v+span/2,.05,.05,span,iron)
+      }
     }
     b.pop()
   }
