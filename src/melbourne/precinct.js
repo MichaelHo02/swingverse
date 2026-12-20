@@ -1,3 +1,4 @@
+import {olderfleet} from './olderfleet.js'
 import {annexe} from './annexe.js'
 import {artPlay} from './artPlay.js'
 import {melbourneWalk} from './melbourneWalk.js'
@@ -78,6 +79,7 @@ export function precinctLandmarks(ctx){
   galleryWaterwall(ctx)
   const start=ctx.clockStart??melbourneTime()
   centralWatch(ctx,start)
+  olderfleet(ctx,start)
   for(const {name,build,at,entry=at,dial,pediment,animate} of precinct){
     const level=STREET+ctx.elevation(...entry)
     const b=new Batch()

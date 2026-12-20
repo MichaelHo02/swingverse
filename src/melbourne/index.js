@@ -1,3 +1,4 @@
+import {fleetStrip,fleetDatum} from './olderfleet.js'
 import {collins80,strip80,datum80,soffit80} from './collins80.js'
 import {collinsPlace,placeStrip,placeDatum} from './collinsPlace.js'
 import {collins101,datum101,strip101} from './collins101.js'
@@ -132,6 +133,7 @@ function landmarkDatum(x,z,h){
   if(sapphireStrip(x,z,h))return sapphireDatum
   if(abodeStrip(x,z,h))return abodeDatum
   if(squareStrip(x,z,h))return squareDatum
+  if(fleetStrip(x,z,h))return fleetDatum
   if(strip80(x,z,h))return datum80
   if(placeStrip(x,z,h))return placeDatum
   if(strip120(x,z,h))return datum120

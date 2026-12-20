@@ -11,7 +11,7 @@ function local([lon,lat]){
 }
 const fedWest={},fedEast={},aspire={},bourkePlace={},aurora={},grand={},prima={},freshwater={}
 const upperWest={'818417':{},'809143':{},'813286':{},'810128':{}}
-const sapphire={},abode={},square=[],collins80=[],collinsPlace=[],collins120=[],collins101=[]
+const sapphire={},abode={},square=[],olderfleet=[],collins80=[],collinsPlace=[],collins120=[],collins101=[]
 const outlines={...upperWest,'805891':abode,'900672':sapphire,'816815':fedWest,'812338':fedEast,'900668':aspire,'810264':freshwater,'815445':prima,'819274':aurora,'900669':grand}
 const collins568=[],westSide=[],premier=[],rialto=[],boxes=[],decks=[],southgate=[],aquarium=[]
 // Keep the actual office outlines for the landmark kit, including roof plant.
@@ -42,6 +42,7 @@ for(const {geometry:g,properties:p} of features){
       tiers[key]=rim
     }
     if(p.structure_id==="818123")collins101.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
+    if(p.structure_id==="807033")olderfleet.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==="819279"||p.structure_id==="816474")collins80.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==="813793"||p.structure_id==="815978")collinsPlace.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==="814763")collins120.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
@@ -104,6 +105,8 @@ if(collinsPlace.length!==6)throw Error("Missing Collins Place tiers")
 writeFileSync(new URL("../../src/melbourne/collinsPlace.json",import.meta.url),JSON.stringify(collinsPlace.sort((a,b)=>a[0]-b[0]))+"\n")
 if(collins80.length!==10)throw Error("Missing 80 Collins tiers")
 writeFileSync(new URL("../../src/melbourne/collins80.json",import.meta.url),JSON.stringify(collins80.sort((a,b)=>a[0]-b[0]))+"\n")
+if(olderfleet.length!==13)throw Error("Missing Olderfleet tiers")
+writeFileSync(new URL("../../src/melbourne/olderfleet.json",import.meta.url),JSON.stringify(olderfleet.sort((a,b)=>a[0]-b[0]))+"\n")
 if(square.length!==13)throw Error('Missing Melbourne Square outlines')
 writeFileSync(new URL('../../src/melbourne/bale.json',import.meta.url),JSON.stringify(square.sort((a,b)=>a[0]-b[0]))+'\n')
 if(Object.keys(abode).sort().join()!=='179.5,185.5,188.5,36.5')throw Error('Missing Abode318 tiers')
