@@ -306,6 +306,12 @@ for(const {S:e} of ctx.mapBlocks.list){
     checkRoute(x,z,pedestrianRise(x,z))
   }
 }
+for(const [name,x,z,u,v] of lanes.filter(([name])=>['Centre Place','Scott Alley','Cocker Alley','The Causeway'].includes(name))){
+  const route=ctx.mapBlocks.list.map(g=>g.S).filter(e=>Math.abs(e.z-z)<1&&e.x>x&&e.x<u)
+  assert.equal(route.length,1,name+" pedestrian loop")
+  assert.ok(route[0].room<=.5&&route[0].length>=u-x-7,name+" walking space")
+  for(let i=4;i<=u-x-4;i++)for(const side of [-1,1])checkRoute(x+i,z+side*.64)
+}
 console.log(ctx.mapBlocks.list.length,'walks')
 {
   const camera=new PerspectiveCamera(76,1.6,.1,250)

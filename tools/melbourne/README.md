@@ -660,7 +660,11 @@ Eight Chinatown approaches use council Road Segment polygons for Market Lane (20
 
 [Section 8](https://section8.com.au/) at 27–29 Tattersalls Lane describes an open-air container bar. Two strips of 2023 footprint 802240 previously filled the yard to 3 m. The replacement follows its stepped boundary with a gap on Tattersalls Lane. Both 6.06 × 2.44 m containers have landable roofs at the survey height above local grade. A short pedestrian route passes between pallet stacks and the side counter. The fit-out, mural and gate placement are estimates. The fence is collidable and the festoon lights and sign are decorative.
 
-The 28 segments in `shops.js` follow the projected road polygons in `lanes.json`. Five wall probes per shop bay reject large gaps or intersecting side lanes. Recheck those lines and the gate positions after changing the projection. Decorative detail draws within 235 m on high and 130 m on low. The five gateways, counter façades and café seating have simplified collision. Lights, poles, signs and trees are decorative. Pedestrians use narrower versions of the existing island walks where space allows. Centre Place is left clear for the player.
+The 28 segments in `shops.js` follow the projected road polygons in `lanes.json`. Five wall probes per shop bay reject large gaps or intersecting side lanes. Recheck those lines and the gate positions after changing the projection. Decorative detail draws within 235 m on high and 130 m on low. The five gateways, counter façades and café seating have simplified collision. Lights, poles, signs and trees are decorative. Pedestrians use narrower versions of the existing island walks where space allows. Centre Place stays free of table props. Centre Place, Scott Alley,
+Cocker Alley and The Causeway now have narrow two-way walks on the
+council lane axes. The movement checks sample both sides of each loop
+at 1 m intervals. Density and turnarounds are estimates. Inspect
+`centreCafe walkCauseway scottWalk cockerWalk` in the painted stage.
 
 Use the City [CLUE café and restaurant seating records](https://data.melbourne.vic.gov.au/explore/dataset/cafes-and-restaurants-with-seating-capacity/)
 for census year 2025. `dining.js` groups 39 abbreviated fascia names by

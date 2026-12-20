@@ -224,6 +224,12 @@ export function walks(low,shapes){
   add(-69.5,-247,-69.5,-214,8,.62)
   add(-108,-211,-57,-211,7,.59)
   add(15,-224,109,-224,11,.5)
+  // Short out-and-back streams along the surveyed café lanes. The
+  // 30 cm loop offset leaves room for returning walkers on the far side.
+  for(const [name,x,z,a,b] of lanes){
+    if(['Centre Place','The Causeway','Scott Alley','Cocker Alley'].includes(name))
+      add(x,z,a,b,11,.48)
+  }
   // City Square, station approach, and Westin frontage.
   add(20,-312,94,-312,6,.91)
   add(44,-325,108,-325,6,1.38)
