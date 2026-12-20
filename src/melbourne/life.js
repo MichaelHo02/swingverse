@@ -236,6 +236,8 @@ export function walks(low,shapes){
   add(44,-325,108,-325,6,1.38)
   add(44,-332,108,-332,7,.88)
   add(37,-340,91,-340,7,.78)
+  // Queen Street to the former Stock Exchange courtyard.
+  file(-49.2,153,-49.2,130,8,.48)
   // Southern Cross concourse and the Spencer Street entrance.
   add(-214,889,-20,889,5)
   add(-208,896,-26,896,7)

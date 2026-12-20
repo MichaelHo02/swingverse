@@ -1,3 +1,4 @@
+import {queenStrip,queenDatum} from './queenCollins.js'
 import {datum530,strip530} from './collins530.js'
 import {strip555,shell555} from './collins555.js'
 import {sightseeing} from './cruise.js'
@@ -128,6 +129,7 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
 }
 
 function landmarkDatum(x,z,h){
+  if(queenStrip(x,z,h))return queenDatum
   if(strip530(x,z,h))return datum530
   if(centreStrip(x,z,h))return 0
   if(upperStrip(x,z,h))return upperDatum

@@ -1231,6 +1231,25 @@ console.log('Collins Place hotel, office tower, plant rooms and podium landings 
 for(const [a,c] of [[-900,-780],[-780,-900]]){
   followPath([[10,a],[10,c]],elevation(10,a)-19.2,elevation(10,c)-19.2)
 }
+{
+  const mesh=scene.getObjectByName('Queen and Collins')
+  for(const [x,z,h] of [[-86,127,161.8],[-69,139,161.8],[-85,147,87.5],[-103,149,39.5],
+    [-60,145,33],[-25,121,33],[-28,131,11.4],[-29,143,21.2],[-39,133,8.2]]){
+    const y=-19.2+rise(-14.3,132)+h
+    probe.ray.origin.set(x,y+3,z)
+    assert.ok(Math.abs(probe.intersectObject(mesh)[0].point.y-y)<.04,'Queen and Collins '+[x,z,h])
+    assert.ok(at(x,y-.06,z).some(s=>s.grip),'Queen and Collins grip '+[x,z,h])
+    motor.reset([x,y+2,z])
+    for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+    assert.ok(Math.abs(motor.position.y-y)<.04,'Queen and Collins landing '+motor.position.toArray())
+  }
+  const path=[[-49.2,155],[-49.2,133],[-43.5,133]]
+  const level=([x,z])=>rise(x,z)-19.2
+  followPath(path,level(path[0]),level(path[2]))
+  path.reverse()
+  followPath(path,level(path[0]),level(path[2]))
+}
+console.log('Queen and Collins roofs, courtyard and Queen Street lane checked')
 const roof530=scene.getObjectByName('530 Collins Street')
 const base530=elevation(-18,590)-19.2
 for(const [x,z,h] of [[-45,590,159.5],[-27,588,154.5],[-91,594,59.5],[-41,614,53],[-16,570,33.5],[-20,590,12.5],[-16.95,590,5.66]]){

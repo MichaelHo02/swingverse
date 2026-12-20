@@ -1,3 +1,4 @@
+import {queenCollins} from './queenCollins.js'
 import {collins530} from './collins530.js'
 import {collins555} from './collins555.js'
 import {olderfleet} from './olderfleet.js'
@@ -84,6 +85,7 @@ export function precinctLandmarks(ctx){
   olderfleet(ctx,start)
   collins555(ctx)
   collins530(ctx)
+  queenCollins(ctx)
   for(const {name,build,at,entry=at,dial,pediment,animate} of precinct){
     const level=STREET+ctx.elevation(...entry)
     const b=new Batch()

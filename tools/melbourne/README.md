@@ -218,6 +218,21 @@ the retail pavilions and lighting are approximate. The hotel, historic
 shopfronts and internal arcade need separate work.
 Use `visual.mjs --paint lantern lanternCrown octagon`.
 
+## Queen and Collins
+
+City structure 807865 supplies nine profiles, including the narrow
+Queen Street entry between the former ES&A Bank and Safe Deposit
+Building. The 161.8 m office crown stands behind the former Stock
+Exchange. [Kerstin Thompson Architects](https://kerstinthompson.com/projects/queen-collins)
+identifies the three historic buildings and shows the courtyard,
+lanterns and corner turret. [GPT](https://www.gpt.com.au/office/properties/queen-and-collins)
+shows the pointed window and the tower's diagonals. Individual
+stone details, window bays, turret height, pedestrian traffic and
+lighting are estimates. The motor checks nine roof drops and both
+directions of the lane. The Cathedral Room, upper galleries and
+internal connections remain closed.
+Check `visual.mjs --paint gothicBank stockExchange queenPassage queenTower queenRoof`.
+
 ## 530 Collins Street
 
 Seven profiles of City structure 818705 preserve the four curved
@@ -1377,7 +1392,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Southbank and Yarra | Melbourne Square twin towers, Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn, spectator paths and Centrepiece terrace stairs, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Tennis HQ and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
-| Central grid | Council street and footway outlines, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
+| Central grid | Queen and Collins, Council street and footway outlines, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane, The Causeway and the Elizabeth Street corner | Current Centrepoint redevelopment, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
