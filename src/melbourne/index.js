@@ -1,3 +1,4 @@
+import {strip555,shell555} from './collins555.js'
 import {sightseeing} from './cruise.js'
 import {exhibition} from './exhibition.js'
 import {overTrack,trackBuilding} from './collinsDeck.js'
@@ -89,6 +90,7 @@ function neighbours(rows){
 }
 
 function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
+  if(strip555(x,z,h))return shell555(ctx,x,z,w,d,h,yaw)
   if(overTrack(x,z,h,yaw))return trackBuilding(ctx,b,x,z,w,d,h,yaw)
   if(h===167&&strip80(x,z,h)){
     ctx.solid(x,street+datum80+(h+soffit80)/2,z,w,h-soffit80,d,{yaw})
