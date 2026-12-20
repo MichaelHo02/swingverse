@@ -1,3 +1,4 @@
+import {deckHeight,deckStart} from './collinsDeck.js'
 import {spencerRise} from './spencer.js'
 import {kingsGround} from './kingsProfile.js'
 // Local metres. Rows run north to south and columns east to west.
@@ -207,6 +208,7 @@ export function split(vertices,f){
 // The player can also pass underneath, so only road traffic and walkers
 // use the deck height directly. The motor uses the actual deck colliders.
 export function roadElevation(x,z){
+  if(Math.abs(x)<=14.6&&z>=deckStart)return deckHeight(z)
   if(x>=341&&x<=596&&Math.abs(z-862)<16)return spencerRise(x)
   if(x>300&&x<690&&z>600&&z<720)return kingsGround(x,z)??elevation(x,z)
   if(x>=313&&x<=416&&z>285&&z<350)return queensGround(x,z)
@@ -276,9 +278,12 @@ export function southTerrain(b,y,style){
 }
 
 // Short pieces (street signs, tram shelters, kerbs and tree trunks).
-export function drape(mesh){
+export function drape(mesh,collins=false){
   const p=mesh.geometry.attributes.position
-  for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)+elevation(p.getX(i),p.getZ(i)))
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),z=p.getZ(i)
+    p.setY(i,p.getY(i)+(collins&&Math.abs(x)<16&&z>=deckStart?deckHeight(z):elevation(x,z)))
+  }
   mesh.geometry.boundingBox=null
   mesh.geometry.boundingSphere=null
 }

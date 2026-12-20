@@ -1594,12 +1594,21 @@ for(const z of [50,180,360,480,550]){
 for(const x of [-696,-464,-232,0,232])for(let z=-945;z<920;z+=7.5){
   probe.ray.origin.set(x,50,z)
   const hit=probe.intersectObject(road)[0]
-  assert.ok(hit&&Math.abs(hit.point.y-(-19.2+.125+rise(x,z)))<.005,'road mesh '+[x,z])
+  assert.ok(hit&&Math.abs(hit.point.y-(-19.2+.125+roadElevation(x,z)))<.005,'road mesh '+[x,z])
   if(x===-464||x===-232&&z>838||x===232&&z<=-720)continue
   probe.ray.origin.x=x+1.2
   const rail=probe.intersectObject(road)[0]
-  assert.ok(rail&&Math.abs(rail.point.y-(-19.2+.225+rise(x+1.2,z)))<.005,'rail mesh '+[x,z])
+  assert.ok(rail&&Math.abs(rail.point.y-(-19.2+.225+roadElevation(x+1.2,z)))<.005,'rail mesh '+[x,z])
 }
+for(const z of [881,925,967,975,996,1017]){
+  const y=-19.2+Math.min(7.5,(z-880)/12)
+  for(const [x,offset] of [[0,.125],[1.2,.225],[12,.1575]]){
+    probe.ray.origin.set(x,60,z)
+    const hit=probe.intersectObject(road)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-y-offset)<.005,'Collins railway deck grade '+[x,z])
+  }
+}
+assert.ok(Math.abs(ctx.movers(0)[tramCount+1].z-1000.97)<.01,'western train alongside platform')
 // Same vertical datum as the original rail, including both steep grades.
 // Check the centre of the concrete, shoulder channel and rail head on
 // both tracks, away from tram islands and intersecting street surfaces.
@@ -2337,6 +2346,32 @@ for(let i=1;i<=55&&!motor.action.anchor;i++)
 const mast=motor.action.anchor
 assert.ok(mast&&Math.hypot(mast.x-322,mast.z-557)<.4&&mast.y>4,'Aquarium mast swing from Yarra')
 console.log('Enterprize Wharf, Scar grove, Batman Park, Aquarium entrance, riverside walk and mast swing checked')
+// Verify that both pairs of rails physically meet the station throat.
+{
+  const tracks=scene.children.filter(m=>m.name==='Flinders Street viaduct')
+  for(const centre of [987,1003])for(const side of [-1,1])for(const rail of [-.72,.72]){
+    const z=centre+side*2.03+rail
+    probe.ray.origin.set(-13.6,-18,z)
+    const hit=probe.intersectObjects(tracks)[0]
+    assert.ok(hit&&Math.abs(hit.point.y+19.2-.21)<.04,'Southern Cross running rail '+[z,hit?.point.y])
+  }
+}
+for(const start of [14,149]){
+  const c=ctx.movers(start)[tramCount+1]
+  motor.reset([c.x,c.y+c.h/2,c.z],0,start)
+  for(let j=1;j<=17*60;j++){
+    const t=start+j/60
+    motor.step(t,1/60)
+    if(j%15)continue
+    const p=motor.position,q=ctx.movers(t)[tramCount+1]
+    assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.12,'Collins rail ride '+[t,p.toArray(),q.x,q.z])
+  }
+}
+for(const x of [-11.4,11.4])for(const [a,c] of [[879,1013],[1013,879]]){
+  const y=z=>roadElevation(x,z)-19.2
+  followPath([[x,a],[x,939],[x,c]],y(a),y(c))
+}
+console.log('Collins overpass footways and Southern Cross through rides in both directions checked')
 console.log('Western commuter clearance, mesh alignment and roof rides checked')
 
 // Test the same pedestrian corridors with the actual movement controller.

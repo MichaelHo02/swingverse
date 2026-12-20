@@ -10,15 +10,20 @@ const concrete={kind:'stone',color:0x968578},rail={kind:'iron',color:0xc2c2c1}
 const sides=[-1,1]
 
 // The council polygon starts partway up the approach. Fan out from the
-// Flinders platforms and blend the joined western end into the rail portal.
+// Flinders platforms. Follow DTP Alamein and Craigieburn route shapes
+// west of Spencer, easing to the four tracks either side of island 6.
 function route(which){
   const points=which===1?[[286.5,-28,0],[286.5,50,2],[284,134,6],[278,216,9]]:
     [[308.8,-28,0],[308.8,40,2],[301,110,5],[298,188,8],[291,245,9.7]]
   for(const row of decks)if(row[0]<=920)points.push([row[which],row[0],10])
-  if(which===1)points.push([188,929,10],[166,934,10],[140,936,10],[55,936,10])
-  else points.push([207,932,10],[185,942,10],[163,948,10],[135,951,10],[55,951,10])
+  if(which===1)points.push([188,929,9.22],[166,941,8.1],[144,951,7.05],[116,961,5.8],
+    [94,969,4.8],[66,978,3.46],[51,981.8,2.68],[30,984.1,1.76],[10,986,.96],[-14,987,0])
+  else points.push([210,932,9.25],[180,949,7.9],[155,962,6.7],[128,975,5.5],
+    [92,989,4],[70,995,3],[51,999,2.25],[31,1001,1.45],[10,1003,.6],[-14,1003,0])
   return points
 }
+
+const trackOffset=x=>2.03+.47*Math.min(1,Math.max(0,(x+14)/65))
 
 function rails(ctx,which){
   const points=route(which),half=which===1?6.3:5.2
@@ -31,16 +36,19 @@ function rails(ctx,which){
     const span=(a,d,w,t,m)=>b.beam([a,d,-.21],[a,k-h+d,length+.21],w,t,m)
     span(0,-.68,2*half,1.32,ballast)
     ctx.solid((x+u)/2,y+(k-h)/2-.68,(z+v)/2,half*2,1.32,length+.42,{yaw,slope,tag:'bridge'})
+    // Island spacing contracts to 4.06 m centre-to-centre in the hall.
+    const a=z>970?trackOffset(x):2.5,c=z>970?trackOffset(u):2.5
+    const conductor=(s,g,y,w,t,m)=>b.beam([s*a+g,y,-.21],[s*c+g,k-h+y,length+.21],w,t,m)
     for(const s of sides){
       span(s*half,-.6,.22,1.82,steel)
       span(s*half,1.19,.095,.095,rail)
-      for(const g of [-.72,.72])span(s*2.5+g,.11,.14,.2,rail)
+      for(const g of [-.72,.72])conductor(s,g,.11,.14,.2,rail)
       for(let d=0;d<length;d+=3.5){
         b.box(s*half,slope*d+.7,d,.09,1.04,.09,steel)
-        if(!ctx.low)b.box(s*2.5,slope*d+.014,d,3.5,.09,.29,concrete)
+        if(!ctx.low)b.box(s*(a+(c-a)*d/length),slope*d+.014,d,3.5,.09,.29,concrete)
       }
     }
-    if(i%3===0&&h>=5&&z!==280&&[168,316,400,613,632,864].every(t=>Math.abs(z-t)>19)&&x>65){
+    if((i%3===0||z>=920)&&h>=3&&z!==280&&[168,316,400,613,632,864].every(t=>Math.abs(z-t)>19)&&x>60){
       b.box(0,-2,0,half*1.82,1.42,1.9,concrete)
       b.rod([0,-h,0],[0,-2,0],1.21,concrete,10,.96)
       ctx.solid(x,STREET+(h-1)/2,z,2.4,h-1,2.4,{r:1.2,tag:'pier'})
@@ -49,26 +57,13 @@ function rails(ctx,which){
       for(const s of sides)b.box(s*half,3.05,0,.15,6.1,.15,steel)
       b.box(0,6,0,half*2,.19,.19,steel)
     }
-    if(!ctx.low)for(const s of sides)span(s*2.5,5.65,.048,.048,steel)
+    if(!ctx.low)for(const s of sides)conductor(s,0,5.65,.048,.048,steel)
     b.pop()
     if(i%18===0||i===points.length-1){
       b.build(ctx,{name:'Flinders Street viaduct'})
       b=new Batch()
     }
   }
-  // The remaining tracks disappear behind the over-track development.
-  const portal=new Batch(),z=points.at(-1)[1]
-  portal.push(53,STREET+10,z,Math.PI/2)
-  portal.box(0,2.6,0,half*2+2,6.6,5,0x131724)
-  for(const s of sides){
-    portal.box(s*half,2.6,2.6,1.1,7,.94,concrete)
-    portal.box(s*2.5,4.9,2.6,1.3,.18,.16,{kind:'light',color:0xffc585})
-    portal.box(s*4.1,2.7,2.6,.19,.27,.17,{kind:'light',color:0xf03b38})
-  }
-  portal.box(0,6.2,1,2*half+2,1.04,5,concrete)
-  portal.pop()
-  portal.build(ctx,{name:'Western rail portal'})
-  ctx.solid(53,STREET+12.8,z,5,7.8,half*2+2)
   return points
 }
 
@@ -77,9 +72,12 @@ function rails(ctx,which){
 function track(points){
   const line=[[306.3,-260,stationLevel],[306.3,-150,stationLevel],...points.map(([x,z,h],i)=>{
     const a=points[Math.max(0,i-1)],b=points[Math.min(i+1,points.length-1)]
-    const dx=b[0]-a[0],dz=b[1]-a[1],r=2.5/Math.hypot(dx,dz)
+    const dx=b[0]-a[0],dz=b[1]-a[1],r=(z>970?trackOffset(x):2.5)/Math.hypot(dx,dz)
     return [x-r*dz,z+r*dx,h]
   })]
+  // Both platform faces are 4.06 m apart in the station throat.
+  line[line.length-1]=[-14,1000.97,0]
+  line.push([-105,1000.97,0],[-183,1000.97,0])
   return timetable(line)
 }
 

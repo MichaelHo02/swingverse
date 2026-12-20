@@ -1,3 +1,4 @@
+import {deckStart,deckCrest,deckHeight,collinsDeck} from './collinsDeck.js'
 import {planeTree} from './planeTree.js'
 import {mallFurniture} from './mallFurniture.js'
 import {bridgeStart,williamPoint,williamStops} from './william.js'
@@ -145,7 +146,7 @@ function canopy(ctx,street){
         {kind:'leaf',color:shade<.45?0x899852:0xb5a44d},6,3)
     }
   }
-  for(const b of tiles.values())drape(b.build(ctx,{name:'Melbourne street trees'},true))
+  for(const b of tiles.values())drape(b.build(ctx,{name:'Melbourne street trees'},true),true)
 }
 
 function stop(ctx,b,paving,street,line,route,z,side,name,length){
@@ -309,6 +310,15 @@ export function streets(ctx,street){
   const strip=(x,z,across,target=paving)=>(a,y,c,w,h,d,style)=>{
     const point=(u,v)=>across?[x+v,street+y+h/2,z-u]:[x+u,street+y+h/2,z+v]
     const l=a-w/2,r=a+w/2,m=c-d/2,n=c+d/2
+    if(!across&&x===0&&n>deckStart){
+      const cuts=[m,...[deckStart,deckCrest].filter(q=>q>m&&q<n),n]
+      const at=(u,v)=>[u,street+y+h/2+deckHeight(v),v]
+      for(let j=1;j<cuts.length;j++){
+        const a=cuts[j-1],c=cuts[j]
+        outsideStairs(target,[at(l,a),at(l,c),at(r,c),at(r,a)],style)
+      }
+      return
+    }
     if(across&&z===-992){
       const cuts=[x+m,...springBends.filter(q=>q>x+m&&q<x+n),x+n]
       const at=(q,u)=>[q,street+y+h/2,springZ(q,-u)]
@@ -404,6 +414,7 @@ export function streets(ctx,street){
   batmanAvenue(ctx)
   transit.build(ctx,{name:'Swanston tram platforms and wires'})
   paving.build(ctx,{name:'Graded roads'})
-  drape(b.build(ctx,{name:'Hoddle Grid'}))
+  drape(b.build(ctx,{name:'Hoddle Grid'}),true)
+  collinsDeck(ctx)
   canopy(ctx,street)
 }

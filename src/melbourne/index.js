@@ -1,3 +1,4 @@
+import {overTrack,trackBuilding} from './collinsDeck.js'
 import {fleetStrip,fleetDatum} from './olderfleet.js'
 import {collins80,strip80,datum80,soffit80} from './collins80.js'
 import {collinsPlace,placeStrip,placeDatum} from './collinsPlace.js'
@@ -86,6 +87,7 @@ function neighbours(rows){
 }
 
 function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
+  if(overTrack(x,z,h,yaw))return trackBuilding(ctx,b,x,z,w,d,h,yaw)
   if(h===167&&strip80(x,z,h)){
     ctx.solid(x,street+datum80+(h+soffit80)/2,z,w,h-soffit80,d,{yaw})
     return
