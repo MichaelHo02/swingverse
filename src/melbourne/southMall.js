@@ -9,6 +9,11 @@ const slate={kind:'iron',color:0x363340},light={kind:'light',color:0xffdd9d}
 const red={kind:'cloth',color:0xa83533},navy={kind:'cloth',color:0x1c324c}
 const glass=[0x293341,0x425160,0x606671,0x514649].map(color=>({kind:'glass',color}))
 export function mallShell(x,z,h){
+  if(x> -218&&x< -140&&z> -282&&z< -192){
+    if(z> -214&&[7.9,31,37.8,42.4].includes(h))return bronze
+    if(z< -252&&[23.5,26,28.5].includes(h))return pale
+    if(z> -253&&[9.5,10.5,15].includes(h)&&x< -165)return ivory
+  }
   if(x> -217&&x< -169&&z< -141&&z> -150&&h>=23)return pale
   if(x> -217&&x< -177&&z> -121&&z< -79&&h>=13)return h>=22?sage:ivory
 }
@@ -84,8 +89,75 @@ function corner(b,w,low){
   for(const y of [4.6,13.18,14.21,37.34,39.76])b.box(0,y,.18,w,.28,.46,sage)
 }
 
+// The stepped centre of 808014 stands above the narrower side bays.
+function arcadeEast(b,low){
+  const clay={kind:'stone',color:0xad664c},sand={kind:'stone',color:0xd19073}
+  retail(b,20.8,3,low)
+  for(let j=0;j<7;j++){
+    const u=(j-3)*2.96,top=j<4?42.4:31
+    for(let k=0;k<(j<4?10:7);k++){
+      const y=6.61+k*3.5
+      windowBay(b,u,y,1.87,2.55,slate,low)
+      if(k===0){
+        for(let i=0;i<8;i++){
+          const a=i*Math.PI/8,c=(i+1)*Math.PI/8
+          slash(b,u+1.08*Math.cos(a),7.6+1.08*Math.sin(a),
+            u+1.08*Math.cos(c),7.6+1.08*Math.sin(c),.17,.22,sand)
+        }
+      }
+    }
+    for(const s of [-1,1]){
+      b.box(u+s*1.36,top/2+2,.15,.26,top-4,.4,clay)
+      b.box(u+s*1.36,top-.81,.22,.28,1.44,.47,sand)
+    }
+    inset(b,u,top-1.17,.13,2.65,1.99,clay)
+    for(let k=-2;k<=2;k++)inset(b,u+k*.46,top-1.18,.16,.14,1.39,sand)
+  }
+  b.box(-4.32,42.19,.25,12,.38,.64,sand)
+  b.box(6.07,30.8,.25,8.68,.38,.64,sand)
+}
+
+function centrepoint(b,low){
+  retail(b,39.4,0,low)
+  for(const [u,w,h] of [[-13.85,11.7,10.5],[5.85,27.7,15]]){
+    inset(b,u,5.79,.11,w,2.75,slate)
+    const n=Math.ceil(w/2)
+    for(let j=0;j<n;j++){
+      const x=u-w/2+(j+.5)*w/n
+      inset(b,x,8.62,.13,w/n-.08,2.65,glass[1])
+      inset(b,x,8.61,.16,.063,2.66,bronze)
+      if(h===15)inset(b,x,12.28,.09,w/n-.021,4.41,pale)
+    }
+    b.box(u,h-.21,.16,w,.42,.38,ivory)
+  }
+  lettering(b,'CENTREPOINT',5.85,5.74,.21,1.17,light)
+}
+
+// Swanston corner. Deep projecting window frames wrap around the turn.
+function eastCorner(b,w,n,low,face){
+  retail(b,w,1,low)
+  const unit=w/n
+  for(let j=0;j<n;j++){
+    const x=-w/2+(j+.5)*unit
+    for(let k=0;k<5;k++){
+      const y=6.53+3.66*k
+      inset(b,x,y,.03,unit,3.66,glass[(k+j)%3])
+      if(!low)inset(b,x,y,.08,.091,3.66,slate)
+    }
+    b.box(x-unit/2,13.94,.27,.21,18.99,.64,pale)
+  }
+  for(let k=0;k<=5;k++)b.box(0,4.69+3.66*k,.26,w,.24,.62,pale)
+  if(face){
+    // Generic colour panels in place of changing campaign artwork.
+    const u=5.4
+    b.box(u,13.74,.69,8.62,17.62,.28,slate)
+    inset(b,u,13.74,.85,8.35,17.34,red)
+    for(let i=0;i<6;i++)slash(b,u-4,6.2+1.64*i,u+4,12.8+1.64*i,.88,.69,i%2?navy:ivory)
+  }
+}
+
 export function southMall(ctx){
-  const b=new Batch()
+  let b=new Batch()
   function front(x,z,w,yaw,draw){
     b.push(x,STREET,z,yaw)
     draw()
@@ -108,4 +180,10 @@ export function southMall(ctx){
     for(const s of [-1,1])slash(b,4.65,17.42,4.65+s*3.78,15.86,.39,.29,ivory)
   })
   b.build(ctx,{name:'Royal Arcade neighbours'})
+  b=new Batch()
+  front(-217.17,-202.9,20.8,turn,()=>arcadeEast(b,ctx.low))
+  front(-217.22,-233.05,39.4,turn,()=>centrepoint(b,ctx.low))
+  front(-217.21,-267.14,28.66,turn,()=>eastCorner(b,28.66,10,ctx.low,false))
+  front(-207.14,-281.94,19.8,Math.PI,()=>eastCorner(b,19.8,7,ctx.low,true))
+  b.build(ctx,{name:'East mall frontages'})
 }

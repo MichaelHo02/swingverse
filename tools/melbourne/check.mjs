@@ -842,27 +842,32 @@ const cpPath=[parkPoint(-99,-30),terracePoint(-2),terracePoint(10),terracePoint(
 followPath(cpPath,-19.2,-13.8)
 followPath(cpPath.reverse(),-13.8,-19.2)
 console.log('Centrepiece roof and Garden Square stairs checked')
-const royalNeighbours=scene.getObjectByName('Royal Arcade neighbours')
-for(const [x,z] of [[-218.3,-145],[-218,-110],[-218,-89],[-199,-78.6]]){
+for(const [name,points] of [
+  ['Royal Arcade neighbours',[[-218.3,-145],[-218,-110],[-218,-89],[-199,-78.6]]],
+  ['East mall frontages',[[-218.3,-201],[-218.3,-232],[-218.3,-264],[-205,-283]]]
+])for(const [x,z] of points){
   const y=-19.2+4.31
   probe.ray.origin.set(x,y+1,z)
   // A support rod may cross the vertical ray above the awning.
-  const hit=probe.intersectObject(royalNeighbours).find(h=>h.face.normal.y>.99)
+  const hit=probe.intersectObject(scene.getObjectByName(name)).find(h=>h.face.normal.y>.99)
   assert.ok(hit&&Math.abs(hit.point.y-y)<.04,'South mall awning '+[x,z])
   motor.reset([x,y+1,z])
   for(let j=1;j<=75;j++)motor.step(j/60,1/60)
   assert.ok(Math.abs(motor.position.y-y)<.04,'South mall awning landing '+[x,z])
 }
-for(const [x,z,h] of [[-204,-144,39.5],[-210,-145,34.5],[-205,-84,40],[-180,-94,47],[-206,-109,17.5],[-205,-118,13]]){
+for(const [x,z,h] of [[-204,-144,39.5],[-210,-145,34.5],[-205,-84,40],[-180,-94,47],[-206,-109,17.5],[-205,-118,13],
+  [-209,-207,42.4],[-202,-207,37.8],[-207,-198,31],[-210,-223,15],
+  [-208,-246,10.5],[-209,-267,28.5],[-211,-276,26],[-215,-267,23.5]]){
   motor.reset([x,h-17.2,z])
   for(let j=1;j<=90;j++)motor.step(j/60,1/60)
   assert.ok(Math.abs(motor.position.y-h+19.2)<.04,'South mall roof '+[x,z,motor.position.y])
 }
-for(const path of [[[-221,-149],[-221,-81]],[[-218,-76],[-179,-76]]]){
+for(const path of [[[-221,-149],[-221,-81]],[[-218,-76],[-179,-76]],
+  [[-221,-193],[-221,-279]],[[-219,-285],[-185,-285]]]){
   followPath(path,-19.2,-19.2)
   followPath(path.reverse(),-19.2,-19.2)
 }
-console.log('South mall six roofs, four awnings and Elizabeth corner checked')
+console.log('South mall fourteen roofs, eight awnings and both corners checked')
 const lawn=scene.getObjectByName('Western Courts')
 for(const [u,v] of [[-124,-10],[-112,-11],[-136,-9],[-123,3],[-125,-23]]){
   const [x,z]=parkPoint(u,v)
