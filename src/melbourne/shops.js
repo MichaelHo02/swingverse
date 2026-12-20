@@ -25,7 +25,9 @@ export const lanes=[
   ['Cocker Alley',121,-244,147,-244,'coffee'],
   ['Howey Place',-110,-211,-55.5,-211,'coffee'],
   ['Howey Place',-55.5,-211,-55.5,-254,'coffee'],
-  ['Presgrave Place',-81,-211,-81,-251,'frames']
+  ['Presgrave Place',-81,-211,-81,-251,'frames'],
+  ['Union Lane',-217,-190.7,-121,-190.7,'paint'],
+  ['The Causeway',-217,-150.55,-121,-150.55,'coffee']
 ]
 const sides=[-1,1]
 const wood={kind:'wood',color:0x804738},cream={kind:'paint',color:0xffe0ac}
@@ -235,7 +237,7 @@ function terrace(b,x,z,yaw,id,low){
 function run(ctx,geo,[name,x,z,u,v,kind],index){
   const b=new Batch(),length=Math.hypot(u-x,v-z),dx=(u-x)/length,dz=(v-z)/length
   const yaw=Math.atan2(-dz,dx),art=kind==='paint',east=kind==='china'
-  const half=east?4.96:kind==='coffee'||kind==='frames'?1.62:art?2.54:3.23
+  const half=name==='Union Lane'?1.58:east?4.96:kind==='coffee'||kind==='frames'?1.62:art?2.54:3.23
   const point=(d,h,r)=>{
     const a=x+d*dx-r*dz,c=z+d*dz+r*dx
     return {x:a,y:STREET+elevation(a,c)+h,z:c}

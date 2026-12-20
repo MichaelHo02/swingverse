@@ -1,3 +1,4 @@
+import {collectSolids} from './solids.js'
 import {treasuryWalks} from '../../src/melbourne/treasuryWalks.js'
 import {gardenWalks} from '../../src/melbourne/flagstaffWalks.js'
 import {cityRoad} from '../../src/melbourne/cityRoad.js'
@@ -41,9 +42,7 @@ assert.equal(chosenMap('',''),'melbourne')
 assert.equal(cityName('melbourne'),'Melbourne CBD')
 const scene=new Scene(),shapes=[]
 const ctx={scene,shapes,low:process.argv.includes("--low"),u:{},material:()=>new MeshBasicMaterial(),
-  solid(x,y,z,w,h,d,{yaw=0,r=0,slope=0,grip=true,tag='building'}={}){
-    shapes.push({x,y,z,w,h,d,yaw,r,slope,grip,tag,player:true,camera:true,roof:true})
-  },ticks:[],tick(fn){this.ticks.push(fn)},advance(t){for(const tick of this.ticks)tick(t)},step(){},finish(){}}
+  solid:collectSolids(shapes),ticks:[],tick(fn){this.ticks.push(fn)},advance(t){for(const tick of this.ticks)tick(t)},step(){},finish(){}}
 const tramCount=29
 const trainNames=['Western commuter train','Glen Waverley train','Frankston train']
 await city(ctx,()=>{})
@@ -382,7 +381,7 @@ const landings=[
   [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795],
   [1040.58,-1038.33,26.2],[910.62,-1013.64,19.25],
   [...parkPoint(-144,55),.5],[...parkPoint(-72,153),.5],[...parkPoint(-182,105),.5],
-  [262,190,6.124],[194.5,347.9,17.5]
+  [262,190,6.124],[194.5,347.9,17.5],[-185,-161,37.7]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -1414,6 +1413,7 @@ const mallPaths=[
   ['Presgrave to Howey',-81,-249,-55.5,-249],
   ['Presgrave elbow',-81,-251,-98,-251],
   ['North mall',-243,-275,-243,-85],
+  ['Melbourne Walk',-222,-175,-117,-175],
   ['South mall',-221,-275,-221,-85]
 ]
 for(const [name,x,z,u,v] of [...lanes,...mallPaths]){
@@ -1477,14 +1477,14 @@ for(const [x,z,height] of [[-181,-131,10.25],[-45,-132,10.25],[-63,-132,12.8],[-
 ctx.camera={position:spawn}
 ctx.advance(0)
 const interiors=scene.children.filter(m=>m.name.endsWith(' interior'))
-assert.equal(interiors.length,7)
+assert.equal(interiors.length,8)
 assert.ok(interiors.every(m=>!m.visible))
 const dining=scene.getObjectByName('Southgate terrace dining')
 assert.ok(!dining.visible)
 ctx.camera.position=new Vector3(449,-17,-80)
 ctx.advance(0)
 assert.ok(dining.visible)
-for(const [name,x,z] of [['Royal Arcade',-173,-131],['Block Arcade',-63,-132],['The Capitol',-69,-240],['Nicholas Building',135,-263],['Young & Jackson',208.5,-267],['State Library Victoria',-634.5,-400],['Melbourne Central',-642,-220]]){
+for(const [name,x,z] of [['Melbourne Walk',-171,-175],['Royal Arcade',-173,-131],['Block Arcade',-63,-132],['The Capitol',-69,-240],['Nicholas Building',135,-263],['Young & Jackson',208.5,-267],['State Library Victoria',-634.5,-400],['Melbourne Central',-642,-220]]){
   ctx.camera.position=new Vector3(x,-17,z)
   ctx.advance(0)
   assert.ok(scene.getObjectByName(name+' interior').visible)
@@ -1590,6 +1590,19 @@ for(const z of [-86,-150,-201]){
 assert.ok(at(-248,-18.8,-86).length,'GPO corner pier')
 assert.ok(at(-246,-15.1,-150).length,'Myer canopy')
 assert.ok(at(-246,-15.1,-210).length,'David Jones canopy')
+for(const z of [-190.7,-175,-150.55]){
+  const path=[[-221,z],[-169,z],[-118,z]]
+  followPath(path,-19.2,-19.2)
+  followPath(path.reverse(),-19.2,-19.2)
+}
+assert.ok(at(-219,-14.41,-175).some(s=>s.grip),'Melbourne Walk canopy')
+assert.ok(at(-158,-8.35,-175).some(s=>s.grip),'Melbourne Walk skylight')
+motor.reset([-240,-10,-165])
+motor.velocity.set(21,0,0)
+for(let i=1;i<=45&&!motor.action.anchor;i++)
+  motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},-Math.PI/2)
+assert.ok(motor.action.anchor?.x>=-221,'Melbourne Walk approach')
+console.log('Melbourne Walk and both lanes in both directions, canopy, skylight and swing checked')
 console.log('GPO colonnade, mall walks, canopies and swing approaches checked')
 assert.equal(scene.children.filter(m=>m.name==='Little Bourke Street gateway').length,4)
 assert.ok(scene.getObjectByName('Facing Heaven Archway'))

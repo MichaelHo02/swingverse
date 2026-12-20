@@ -1,8 +1,17 @@
+import {collectSolids} from './solids.js'
 import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLight,
   DirectionalLight,PerspectiveCamera,Color,Fog,DoubleSide} from 'three'
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  walkFront:[-246,-3,-170,-217,-2,-170],
+  walkDoor:[-228,-17,-179,-217,-15,-176],
+  walkGallery:[-201,-17,-175,-154,-14,-175],
+  walkLane:[-208,-17.5,-190.8,-170,-15,-190.6],
+  walkCauseway:[-140,-17,-150.6,-185,-15,-150.6],
+  walkBlade:[-227,-10,-192,-217,-6,-176],
+  walkRoof:[-96,56,-235,-170,12,-173],
+  walkRear:[-115.5,-16.6,-179,-122,-15.4,-174],
   gpoDial:[-246,13,-72,-252,12.2,-82],
   gpoQuarter:[-246,13,-72,-252,12.2,-82,912],
   gauntDial:[-135,-14,-129.6,-128,-12.2,-131],
@@ -59,9 +68,9 @@ async function init(){
   scene.add(sun,new HemisphereLight(0xe3efff,0xe4cebb,1.52))
   const surface=new MeshLambertMaterial({vertexColors:true,side:DoubleSide})
   const water=new MeshBasicMaterial({color:0x37657a,side:DoubleSide})
-  const ticks=[]
-  const ctx={scene,camera,shapes:[],low:true,u:{},material:()=>surface,
-    tick(fn){ticks.push(fn)},solid(){},step(){},finish(){}}
+  const ticks=[],shapes=[]
+  const ctx={scene,camera,shapes,low:true,u:{},material:()=>surface,
+    tick(fn){ticks.push(fn)},solid:collectSolids(shapes),step(){},finish(){}}
   await city(ctx,()=>{})
   scene.traverse(obj=>{
     if(obj.isMesh)obj.material=obj.geometry.attributes.color?surface:water

@@ -9,7 +9,9 @@ with `npx playwright-core install chromium` or set `CHROME_PATH` to a local
 Chrome executable. Run `node tools/melbourne/visual.mjs` and inspect the
 three JPEGs in `out/`. Select specific views with e.g.
 `node tools/melbourne/visual.mjs customs latrobe`. Add camera positions
-and targets to `visual.js` for other districts.
+and targets to `visual.js` for other districts. An optional seventh number
+selects elapsed seconds (default 12). Both harnesses collect the same
+static solids so laneway raycasts place murals and shopfronts against walls.
 
 This loads the Melbourne city module in WebGL 2 with simple lighting,
 vertex colours and a fixed simulation time. It checks for nonblank frames.
@@ -324,7 +326,7 @@ The City of Melbourne’s [laneways walk](https://whatson.melbourne.vic.gov.au/t
 
 The 18 segments in `shops.js` follow the projected road polygons in `lanes.json`. Five wall probes per shop bay reject large gaps or intersecting side lanes. Recheck those lines and the gate positions after changing the projection. Decorative detail draws within 235 m on high and 130 m on low. The five gateways, counter façades and café seating have simplified collision. Lights, poles, signs and trees are decorative. Pedestrians use narrower versions of the existing island walks where space allows. Centre Place is left clear for the player.
 
-The headless check traverses all 18 runs on foot, lands on each gate and checks swing acquisition on its approach. A grip may attach to a taller adjacent building. The check also exercises near and distant camera visibility.
+The headless check traverses all 20 runs on foot, lands on each gate and checks swing acquisition on its approach. A grip may attach to a taller adjacent building. The check also exercises near and distant camera visibility.
 
 ## Bourke Street Mall
 
@@ -344,6 +346,25 @@ clocks still show illustrative service times. Inspect `gpoDial gpoQuarter`
 15 simulated minutes apart, plus `gauntDial hallDial stationDial`.
 The motor harness compares all 26 moving hands to Melbourne Central at
 four elapsed times, including a complete 12-hour cycle.
+
+### Melbourne Walk
+
+The [operator’s frontage photographs](https://melbournewalk.com.au/) and
+[street view from the mall](https://melbournewalk.com.au/melbourne-retail/stay/getting-to-melbourne-walk/)
+inform the vertical sign, canopy, stone piers, glazed bays and cornices.
+[Hickory](https://www.hickory.com.au/projects/melbourne-walk/) identifies
+the hotel and retail block between Union Lane and The Causeway. The council
+Road Segment polygons for both lanes and The Walk Arcade, [street addresses](https://data.melbourne.vic.gov.au/explore/dataset/street-addresses/)
+and 2023 footprint 810766 locate the earlier development. Its 37.7 m
+upper elevation above the local base is a proxy for the hotel roof.
+The two hotel wings, roof plant, skylight and gallery layout are estimates.
+The simplified passage is straight and seven metres wide for camera clearance.
+The upper levels are closed. The lanes use original mural and shop designs.
+
+Run `node tools/melbourne/visual.mjs walkFront walkBlade walkDoor walkGallery walkRear walkRoof walkLane walkCauseway`.
+The motor checks the hotel landing, swing approach, canopy and roof contacts
+and walks all three routes both ways. Verify as-built levels, tenancy bays,
+the rear entrance and arcade bends against newer survey data.
 
 ## Arcades and Town Hall
 
@@ -534,7 +555,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 | Arena concourses, exact stand profiles, Garden Square landscaping and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
-| Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, bell strikers, finer roof ornament and platform layouts |
+| Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane and The Causeway | Remaining south frontage outside Melbourne Walk, bell strikers, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
