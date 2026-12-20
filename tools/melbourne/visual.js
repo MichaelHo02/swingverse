@@ -3,6 +3,9 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  gardenFork:[-742,0,479,-755,-3,492],
+  gardenSeat:[-741,-1,586,-746,-3,589],
+  gardenPlan:[-835,247,512,-835,-4,513],
   rialtoTwin:[-92,222,450,72,137,557],
   premierSky:[-293,205,1020,-187,113,832],
   premier:[-275,129,960,-187,106,832],

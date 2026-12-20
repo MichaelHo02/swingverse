@@ -429,6 +429,20 @@ The lift exterior uses the three roof levels of structure 902060. The identifica
 
 `stationCuts.js` shares the excavation and player floor between Parliament and Flagstaff. The check casts rays at every Parliament tread and landing to catch uncut terrain, grass, roads and footway meshes. It walks each flight down and back with the game movement controller and tests the lift roof. Surface pedestrians avoid the openings.
 
+## Flagstaff Gardens
+
+The City of Melbourne [street furniture inventory](https://data.melbourne.vic.gov.au/explore/dataset/street-furniture-including-bollards-bicycle-rails-bins-drinking-fountains-horse-/)
+and Footpaths (CC BY 4.0) supply 55 fixture points, including 24 seats,
+and 14 path polygons crossing the park boundary. Regenerate the supplemental
+extract after gardens.json with
+`node tools/melbourne/flagstaff.mjs /path/to/footpaths.geojson /path/to/furniture.geojson`.
+The footpath export can be restricted to 600 m around 144.9535, -37.8105.
+Seat directions follow nearby path edges. Sizes, styles and the four pedestrian
+routes are estimates. Furniture is decorative and does not block movement.
+The two southern approaches reach the player boundary at x -745. The rest
+is visible scenery with pedestrians. Check `gardenSeat gardenFork gardenPlan`
+in visual.mjs. The memorial, playground and bowling greens still need work.
+
 ## Flagstaff Station
 
 The William Street entrance occupies a cutout in the council courts podium. The [station access guide](https://ds12k1658w1f2.cloudfront.net/wp-content/uploads/2021/06/Flagstaff-virtual-tour-DAT-TOC-version-updated-January-21.docx.pdf#page=3) and [station photographs](https://www.vicrailstations.com/City_Loop/Flagstaff/Flagstaff.html) inform the covered approach, lift and tactile paving. The facade, barriers and machine positions are approximate. The opposite La Trobe Street entrance follows the projected Flagstaff Railway Station point in the City of Melbourne [Landmarks and places of interest](https://data.melbourne.vic.gov.au/explore/dataset/landmarks-and-places-of-interest-including-schools-theatres-health-services-spor/) export and Footpaths asset 1467856. The stairwell cuts both the terrain and grass. Its 22 treads, direction, depth and railings are estimates. Play ends at a grille on the lower landing. There is no underground concourse or platform connection.
@@ -504,6 +518,6 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
-| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
+| Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and part of Treasury Gardens | Nicholls memorial paving, Treasury Gardens monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto twin towers and launch, Premier Tower, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown carpark portals, Kings Way ramp traffic, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

@@ -1,3 +1,5 @@
+import {gardenFurniture} from './gardenFurniture.js'
+import flagstaff from './flagstaff.json' with {type:'json'}
 import {outsideRail,railFloor} from './cutting.js'
 import {beneathWalk} from './barak.js'
 import {parliamentGardens} from './parliamentGardens.js'
@@ -72,7 +74,8 @@ export function gardens(ctx,bank){
   outsideStairs(b,[[-970,415],[-970,615],[-711,615],[-711,415]].map(([x,z])=>[x,STREET+.012,z]),grass)
   grassAt([[-970,-1190],[-970,-967],[-778,-775],[-711,-775],[-711,-1190]])
   grassAt([[-711,-1190],[-711,-1007],[-450,-1007],[-450,-1041]])
-  for(const poly of data.paths){
+  gardenFurniture(ctx)
+  for(const poly of [...data.paths,...flagstaff.paths]){
     const [outer,...holes]=poly.map(r=>{
       const points=[]
       for(let i=0;i<r.length;i+=2)points.push(new Vector2(r[i],r[i+1]))
