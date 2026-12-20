@@ -27,7 +27,16 @@ export const lanes=[
   ['Howey Place',-55.5,-211,-55.5,-254,'coffee'],
   ['Presgrave Place',-81,-211,-81,-251,'frames'],
   ['Union Lane',-217,-190.7,-121,-190.7,'paint'],
-  ['The Causeway',-217,-150.55,-121,-150.55,'coffee']
+  ['The Causeway',-217,-150.55,-121,-150.55,'coffee'],
+  // Centre lines and half widths of the side approaches to Little Bourke.
+  ['Market Lane',-345,-664.4,-251,-664.05,'market',2.8],
+  ['Tattersalls Lane',-450,-353.4,-355,-353.8,'back',1.6],
+  ['Heffernan Lane',-450,-453.9,-355,-453.6,'back',2.58],
+  ['Brien Lane',-345,-605.35,-250,-604.95,'back',1.2],
+  ['Coverlid Place',-345,-583.96,-275,-583.66,'back',2.36],
+  ['Globe Alley',-397,-340.7,-355,-340.8,'back',2.04],
+  ['Star Alley',-343,-335.7,-301,-335.7,'back',1.26],
+  ['Dean Alley',-344,-463,-298,-462.9,'back',1.61]
 ]
 const sides=[-1,1]
 const wood={kind:'wood',color:0x804738},cream={kind:'paint',color:0xffe0ac}
@@ -131,11 +140,32 @@ function pictures(b,w,id,low){
   }
 }
 
-function counter(b,w,kind,id,low){
+// The narrower service alleys have roller doors and loading lights
+// between premises. Keep their fixtures against the wall.
+function loadingBay(b,w,id,low){
+  const metal={kind:'zinc',color:[0x445163,0x788086,0x44534e,0x635259][id%4]}
+  const shutter=w-2.24
+  inset(b,-.82,1.66,.04,shutter,3.32,metal)
+  for(const s of sides)b.box(-.82+s*shutter/2,1.7,.09,.11,3.4,.15,iron)
+  for(let j=0;j<17;j+=low?3:1)inset(b,-.82,.1+j*.185,.063,shutter,.024,iron)
+  b.box(-.82,3.28,.16,shutter+.29,.36,.32,metal)
+  const x=w/2-.88
+  inset(b,x,1.18,.04,1.1,2.36,pitch)
+  inset(b,x,1.17,.06,.97,2.22,wood)
+  b.box(x-.29,1.13,.11,.24,.05,.09,brass)
+  b.box(x,2.65,.16,.8,.15,.26,iron)
+  b.box(x,2.59,.21,.66,.05,.22,milk)
+  if(!low){
+    b.rod([x+.68,0,.09],[x+.68,3.72,.09],.057,iron,5)
+    for(const y of [.38,2.28,3.52])b.box(x+.68,y,.08,.18,.08,.17,brass)
+  }
+}
+
+function counter(b,w,kind,id,low,tenant){
   const east=kind==='china',dine=kind==='dining',small=kind==='coffee'
   const signs=east?china:dine?dining:cafes
-  const label=signs[id%signs.length]
-  const paint={kind:'paint',color:(east?reds:cloth)[id%5]}
+  const label=tenant??signs[id%signs.length]
+  const paint={kind:'paint',color:tenant==='FLOWER DRUM'?0x9c1e28:tenant?0x30252a:(east?reds:cloth)[id%5]}
   const light=east&&id%3===1?{kind:'light',color:0xff8d66}:milk
   const h=small?3.18:3.55+.115*(id%4)
   inset(b,0,h/2,0,w,h,paint)
@@ -195,8 +225,8 @@ function counter(b,w,kind,id,low){
     for(const s of sides){
       b.push(0,0,0,s===1?0:Math.PI)
       inset(b,0,5.27,.12,1.04,3.18,pitch)
-      const word=['YUM','TEA','WOK','TEA','HOT','YUM','BBQ','BAR','SUN'][id%9]
-      for(let i=0;i<word.length;i++)lettering(b,word[i],0,6.21-i*.93,.137,.68,light)
+      const word=tenant?(tenant==='FLOWER DRUM'?'DRUM':'HU'):['YUM','TEA','WOK','TEA','HOT','YUM','BBQ','BAR','SUN'][id%9]
+      for(let i=0;i<word.length;i++)lettering(b,word[i],0,5.28+((word.length-1)/2-i)*.93,.137,.68,light)
       b.pop()
     }
     b.pop()
@@ -234,10 +264,10 @@ function terrace(b,x,z,yaw,id,low){
   b.pop()
 }
 
-function run(ctx,geo,[name,x,z,u,v,kind],index){
+function run(ctx,geo,[name,x,z,u,v,kind,laneHalf],index){
   const b=new Batch(),length=Math.hypot(u-x,v-z),dx=(u-x)/length,dz=(v-z)/length
   const yaw=Math.atan2(-dz,dx),art=kind==='paint',east=kind==='china'
-  const half=name==='Union Lane'?1.58:east?4.96:kind==='coffee'||kind==='frames'?1.62:art?2.54:3.23
+  const half=laneHalf??(name==='Union Lane'?1.58:east?4.96:kind==='coffee'||kind==='frames'?1.62:art?2.54:3.23)
   const point=(d,h,r)=>{
     const a=x+d*dx-r*dz,c=z+d*dz+r*dx
     return {x:a,y:STREET+elevation(a,c)+h,z:c}
@@ -245,7 +275,7 @@ function run(ctx,geo,[name,x,z,u,v,kind],index){
   const wall=(d,s,h)=>geo.cast(point(d,h,0),point(d,h,s*9),.015)
   b.push(x,STREET,z,yaw)
   // Centre Place and the side lanes keep their narrower survey paving.
-  if(length>80){
+  if(length>80&&!laneHalf){
     for(let d=1;d<length-1;d+=1.18){
       const finish=kind==='dining'?0x975e51:east?0x4d4b55:0x665d69
       b.quad([d,.035,-half],[d,.035,half],[d+1.16,.035,half],[d+1.16,.035,-half],finish)
@@ -273,6 +303,8 @@ function run(ctx,geo,[name,x,z,u,v,kind],index){
   const n=Math.max(2,Math.round(length/(art||kind==='frames'?5.2:6.9))),step=length/n
   for(const s of sides)for(let i=0;i<n;i++){
     const d=step*(i+.5),id=i+17*index+(s===1?4:0)
+    // Keep the open container yard at 27–29 Tattersalls Lane.
+    if(name==='Tattersalls Lane'&&s===1&&Math.abs(x+d+424)<9)continue
     // The museum has its own recessed entrance and display boards.
     if(name==='Cohen Place'&&s===-1&&x+d-step/2< -408)continue
     // Sample both ends and the middle of each bay. An open cross lane
@@ -288,6 +320,7 @@ function run(ctx,geo,[name,x,z,u,v,kind],index){
     b.box(0,h/2,-(far-r)/2,width,h,far-r,art?pitch:{kind:'brick',color:id%2?0x805353:0xa67867})
     if(kind==='frames')pictures(b,width,id,ctx.low)
     else if(art)mural(b,width,h,id,ctx.low)
+    else if(kind==='back'&&id%4!==0)loadingBay(b,width,id,ctx.low)
     else{
       if(high)for(const j of [-1,0,1]){
         const a=j*width*.29
@@ -296,7 +329,9 @@ function run(ctx,geo,[name,x,z,u,v,kind],index){
         b.box(a,6.86,.07,1.55,.21,.2,cream)
         inset(b,a,5.76,.046,.074,2,wood)
       }
-      counter(b,width,kind,id,ctx.low)
+      const tenant=kind==='market'&&Math.abs(x+d+294)<3?(s===1?'FLOWER DRUM':'HUTONG'):undefined
+      if(kind==='back'&&laneHalf<1.7)loadingBay(b,width,id,ctx.low)
+      else counter(b,width,kind==='market'?'china':kind==='back'?'coffee':kind,id,ctx.low,tenant)
     }
     b.pop()
     const p=point(d,h/2,s*(far+r)/2)

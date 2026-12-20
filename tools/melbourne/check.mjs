@@ -1705,6 +1705,14 @@ const mallPaths=[
   ['Melbourne Walk',-222,-175,-117,-175],
   ['South mall',-221,-275,-221,-85]
 ]
+const chinaSides=lanes.filter(row=>row[5]==='market'||row[5]==='back')
+assert.equal(chinaSides.length,8)
+for(const [name,x,z,u,v] of chinaSides){
+  const mesh=scene.getObjectByName(name+' shopfronts')
+  assert.ok(mesh&&mesh.geometry.index.count>600,name+' frontage geometry')
+  followPath([[u,v],[x,z]],rise(u,v)-19.2,rise(x,z)-19.2)
+}
+console.log('Eight Chinatown side lanes checked on the return approach')
 for(const [name,x,z,u,v] of [...lanes,...mallPaths]){
   const length=Math.hypot(u-x,v-z),yaw=Math.atan2(x-u,z-v)
   motor.reset([x,-19.18+rise(x,z),z])

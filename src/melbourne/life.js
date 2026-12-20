@@ -187,6 +187,10 @@ export function walks(low,shapes){
   // Allow for the width of the island crowd loop and its corner turns.
   for(const [,x,z,a,b,kind] of lanes){
     if(kind==='coffee')continue
+    if(kind==='back'||kind==='market'){
+      add(x,z,a,b,kind==='market'?8:14,kind==='market'?.88:.48)
+      continue
+    }
     const wide=kind==='china'||kind==='hill'
     add(x,z,a,b,wide?7:9,wide?2.08:1.05)
   }
