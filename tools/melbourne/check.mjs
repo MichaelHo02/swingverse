@@ -784,6 +784,19 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+const freshRoof=scene.getObjectByName('Freshwater Place')
+for(const [x,z,h] of [[523.29,321.82,204.5],[530.93,320.62,204.5],[525.89,330.74,197],
+  [535.47,303.27,154.5],[520.35,300.95,39.5],[510.56,277.85,36],[558.02,332.74,16.5]]){
+  const y=h-19.2
+  probe.ray.origin.set(x,230,z)
+  assert.ok(Math.abs(probe.intersectObject(freshRoof)[0].point.y-y)<.04,'Freshwater roof '+[x,z])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Freshwater grip '+[x,z])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Freshwater landing '+motor.position.toArray())
+}
+for(const path of [[[477,284],[491,325]],[[491,325],[477,284]]])followPath(path,-19.2,-19.2)
+console.log('Freshwater Place six tiers and Queensbridge Square frontage checked')
 const primaRoof=scene.getObjectByName('Prima Pearl')
 for(const [x,z,h] of [[620,414,253.5],[615,404,244.5],[619,425,244.5],[604,412,244.5],
     [635,422,244.5],[613,380,36.5],[588,413,36.5],[649,407,43],[654,405,36.5]]){

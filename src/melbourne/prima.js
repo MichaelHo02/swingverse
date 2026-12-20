@@ -1,7 +1,6 @@
 // Prima Pearl, council structure 815445. Reuse the survey collision strips.
-import {ShapeUtils,Vector2} from 'three'
+import {surveyTier} from './surveyTier.js'
 import {Batch,STREET} from '../island/water/kit.js'
-import {area,simplify} from '../island/polygon.js'
 import {inset,lettering} from '../world/bridge/landing/relief.js'
 import survey from './prima.json' with {type:'json'}
 
@@ -12,17 +11,9 @@ const metal={kind:'zinc',color:0xb49377},dark={kind:'iron',color:0x342c33}
 const roof={kind:'tar',color:0x544f58},lamp={kind:'light',color:0xffdfae}
 
 function tier(b,base,top,levels,low){
-  const ring=simplify(survey[top.toFixed(1)],low?.18:.04),points=[]
-  for(let i=0;i<ring.length;i+=2)points.push(new Vector2(ring[i],ring[i+1]))
-  if(area(ring)>0)points.reverse()
-  const at=i=>[points[i].x,top,points[i].y]
-  for(const [a,c,d] of ShapeUtils.triangulateShape(points,[]))b.tri(at(d),at(c),at(a),roof)
-  const plant=top===253.5,tower=top===244.5
-  for(const [i,p] of points.entries()){
-    const q=points[(i+1)%points.length],w=p.distanceTo(q)
-    const angle=-Math.atan2(q.y-p.y,q.x-p.x),mid=(top+base)/2
+  const plant=top===253.5,tower=top===244.5,mid=(top+base)/2
+  surveyTier(b,survey[top.toFixed(1)],top,low?.18:.04,roof,(w,angle,p,i)=>{
     const count=Math.ceil(w/(low?2.9:1.48)),bay=w/count
-    b.push(p.x,0,p.y,angle)
     for(let j=0;j<count;j++){
       const u=bay*(j+.5)
       // Carry the change in reflection around the two rounded ends.
@@ -58,8 +49,7 @@ function tier(b,base,top,levels,low){
       if(!low&&!tower&&!plant&&y>6)
         for(let k=1;k<5;k++)inset(b,w/2,y-h-k*.33,.07,w,.095,metal)
     }
-    b.pop()
-  }
+  })
 }
 
 export function prima(ctx){
