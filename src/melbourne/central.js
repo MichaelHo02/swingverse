@@ -153,10 +153,13 @@ function casework(b,solid){
 }
 
 // Read the local Melbourne time once. Run the hands off elapsed game time.
-export function centralWatch(ctx){
+export function melbourneTime(){
   const parts=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',
     hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date()).split(':')
-  const start=parts.reduce((a,p)=>60*a+Number(p),0)
+  return parts.reduce((a,p)=>60*a+Number(p),0)
+}
+
+export function centralWatch(ctx,start){
   const [u,y,v]=watch
   for(const [name,period,length,w,d,style] of [['hour',43200,.98,.15,.54,iron],
     ['minute',3600,1.34,.11,.59,pitch],['second',60,1.53,.045,.63,trim]]){

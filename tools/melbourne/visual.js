@@ -3,6 +3,11 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  gpoDial:[-246,13,-72,-252,12.2,-82],
+  gpoQuarter:[-246,13,-72,-252,12.2,-82,912],
+  gauntDial:[-135,-14,-129.6,-128,-12.2,-131],
+  hallDial:[-8,5,-318,-20,4.65,-320],
+  stationDial:[239,6,-62,252,5.2,-66],
   treasuryPath:[153,-4,-1122,165,-9,-1125],
   treasuryGate:[110,-1,-1015,125,-7,-1037],
   treasuryPlan:[135,165,-1097,135,-8,-1096],

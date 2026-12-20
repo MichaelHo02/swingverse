@@ -1,7 +1,7 @@
 import {stationLevel,platformLevel,platformCentres,stationGrade} from './cutting.js'
 import {elizabethSubway} from './elizabethSubway.js'
 import {stopLabel} from './platformSigns.js'
-import {bands,rect,edges} from '../island/landmarks/kit.js'
+import {bands,rect} from '../island/landmarks/kit.js'
 import {inset,ring,slash,lettering} from '../world/bridge/landing/relief.js'
 
 const copper={kind:'zinc',color:0x388477},ochre={kind:'stone',color:0xe7a33e}
@@ -16,6 +16,7 @@ export function clock(b,x,y,z,r,i){
     const a=j*Math.PI/6,s=r*Math.sin(a),c=r*Math.cos(a)
     slash(b,x+.66*s,y+.66*c,x+.81*s,y+.81*c,z+.04,.045*r,ink)
   }
+  if(i===undefined)return
   for(const [a,l] of [[i*.53,.49],[i*2.1,.73]])
     slash(b,x,y,x+l*r*Math.sin(a),y+l*r*Math.cos(a),z+.05,r*.085,ink)
 }
@@ -114,7 +115,6 @@ export function station(b,block,solid,low,interior){
   block(252,16.5,-65.8,9.5,23,9.6,ochre)
   const tower=rect(252,-65.8,4.75,4.8)
   bands(b,tower,[20.4,21.1,27.7],cream,{h:.45,d:.46})
-  edges(b,tower,b=>clock(b,0,24.4,.08,2.68,5))
   b.rod([252,28,-65.8],[252,32,-65.8],6.6,copper,8,1)
   solid(252,29,-65.8,6,2,6)
   // Swanston Street concourse, brick arcades and platform canopies.

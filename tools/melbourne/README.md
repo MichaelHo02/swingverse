@@ -336,11 +336,20 @@ The three north-side landmarks use the precinct registry, island landmark bands 
 
 The movement checks cover both arms of the GPO colonnade, both sides of the mall, three roof landings, swing approaches, awnings and the full tram cycle. The department stores have closed interiors.
 
+The GPO, Melbourne Town Hall and Flinders Street Station towers each have
+four working faces. They share Melbourne Central’s local starting time with
+Gaunt’s clock in the Royal Arcade. Hands advance once per simulated second
+when nearby and catch up on approach. The 13 smaller station departure
+clocks still show illustrative service times. Inspect `gpoDial gpoQuarter`
+15 simulated minutes apart, plus `gauntDial hallDial stationDial`.
+The motor harness compares all 26 moving hands to Melbourne Central at
+four elapsed times, including a complete 12-hour cycle.
+
 ## Arcades and Town Hall
 
 Royal Arcade, Block Arcade and Block Place follow the council Road Segment polygons, with bends straightened and the narrowest passages widened for the camera. The entrances and roof wings replace the full-height survey strips. The glass vaults have inclined collision surfaces. The dome uses six stepped collision volumes. Shop windows and mosaic designs are original, the signs are fictional and individual shops remain closed. Interior details are culled independently from the roofs and walls.
 
-- [Royal Arcade](https://royalarcade.com.au/pages/history) uses structure 805364. The main passage runs from Bourke to Little Collins with an Elizabeth Street branch. Gaunt’s clock and the flanking figures are static.
+- [Royal Arcade](https://royalarcade.com.au/pages/history) uses structure 805364. The main passage runs from Bourke to Little Collins with an Elizabeth Street branch. Gaunt’s clock runs with the GPO. The two bell strikers remain static.
 - [Block Arcade](https://vhdstaging.heritagecouncil.vic.gov.au/places/64610) uses structures 812295 and 812296. The galleries from Collins and Elizabeth meet under an octagonal dome. Block Place links the elbow to Little Collins.
 - [Melbourne Town Hall](https://librarysearch.melbourne.vic.gov.au/cgi-bin/spydus.exe/ENQ/OPAC/ARCENQ?RNI=1272729&SETLVL=) and the [administration building](https://vhdstaging.heritagecouncil.vic.gov.au/places/813) use structures 818838 and 804893. The player can pass under the Swanston portico, land on its balcony and swing toward the frontage. The auditorium roof follows the survey ridge height. The hall interiors are closed.
 
@@ -525,7 +534,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 | Arena concourses, exact stand profiles, Garden Square landscaping and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
-| Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |
+| Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, bell strikers, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |

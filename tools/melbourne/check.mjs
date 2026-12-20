@@ -1497,6 +1497,36 @@ for(const [unit,period] of [['hour',43200],['minute',3600],['second',60]]){
   ctx.advance(15)
   assert.ok(Math.abs(hand.rotation.z-angle-30*Math.PI/period)<1e-8)
 }
+for(const {name,dial} of precinct){
+  if(!dial)continue
+  const [,,,r,offsets]=dial,mesh=scene.getObjectByName(name+' clock hands')
+  const pos=mesh.geometry.attributes.position
+  assert.equal(pos.count,8*offsets.filter(d=>d!==null).length)
+  ctx.camera.position.set(1000,1000,1000)
+  ctx.advance(0)
+  assert.ok(!mesh.visible)
+  ctx.camera.position.copy(mesh.position)
+  for(const t of [0,900,10800,43200]){
+    ctx.advance(t)
+    assert.ok(mesh.visible)
+    let i=0
+    offsets.forEach((d,k)=>{
+      if(d===null)return
+      const u=Math.cos(k*Math.PI/2),v=Math.sin(k*Math.PI/2)
+      for(const unit of ['hour','minute']){
+        const a=scene.getObjectByName('Central watch '+unit).rotation.z
+        const tip=new Vector3().fromBufferAttribute(pos,i+1)
+          .add(new Vector3().fromBufferAttribute(pos,i+2)).multiplyScalar(.5)
+        const length=r*(unit==='hour'?.5:.74)
+        assert.ok(Math.abs(tip.x*u-tip.z*v-length*Math.sin(a))<.0001,name+' horizontal '+unit)
+        assert.ok(Math.abs(tip.y-length*Math.cos(a))<.0001,name+' vertical '+unit)
+        assert.ok(Math.abs(tip.x*v+tip.z*u-d-(unit==='hour'?.06:.075))<.0001)
+        i+=4
+      }
+    })
+  }
+}
+console.log('Thirteen civic clock faces synchronised with Central, near and far visibility checked')
 console.log('Royal and Block arcade passages, Block Place, vaults, dome and interior culling checked')
 motor.reset([-43.5,-10,-313])
 for(let i=1;i<=120;i++)motor.step(i/60,1/60)

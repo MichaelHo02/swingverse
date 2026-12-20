@@ -2,7 +2,6 @@
 // Elizabeth Street. Columns and the floor above are separate solids.
 import {bands,rect,edges} from '../island/landmarks/kit.js'
 import {inset,slash,lettering,brass,glass,iron,milk,pitch,both} from '../world/bridge/landing/relief.js'
-import {clock} from './station.js'
 import {mansard} from './east.js'
 
 const stone={kind:'stone',color:0xe1b792},trim={kind:'stone',color:0xffe8c6}
@@ -77,7 +76,6 @@ function gpo(b,block,solid,low){
   bands(b,rect(x,z,4.2,4.2),[21,27,28,34.9,39.6,40],trim,{d:.52,h:.4})
   for(let i=0;i<4;i++){
     b.push(x,0,z,i*Math.PI/2)
-    clock(b,0,31.4,4.26,2.84,10)
     for(const s of both){
       b.box(3.64*s,30.5,4.25,.72,18.5,.63,trim)
       pane(b,s*1.34,24.1,1.65,4.2,4.26)
@@ -212,6 +210,7 @@ function jones(b,block,solid,low){
 
 export const mall=[
   {name:'Melbourne GPO',at:[-252,-86],build:gpo,
+    dial:[-252,31.4,-86,2.84,[4.26,4.26,4.26,4.26]],
     contains:(x,z)=>x< -246&&x> -345&&z> -120&&z< -80,
     mirror:[[-296,-100.5,96,37,20,0],[-252,-86,8.4,8.4,53.1,0]]},
   {name:'Myer',at:[-296,-150.5],build:myer,

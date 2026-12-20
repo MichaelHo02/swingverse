@@ -8,7 +8,8 @@ import {mintYard} from './mintYard.js'
 import {mint} from './mint.js'
 import {flagstaff} from './flagstaff.js'
 import {southgate} from './southgate.js'
-import {centralWatch} from './central.js'
+import {towerClock} from './towerClock.js'
+import {centralWatch,melbourneTime} from './central.js'
 import {libraryStation} from './libraryStation.js'
 import {flinders} from './flinders.js'
 import {swanston} from './swanston.js'
@@ -31,6 +32,7 @@ import {square} from './square.js'
 
 export const precinct=[
   {name:'Flinders Street Station',at:[261.5,-258],build:station,
+    dial:[252,24.4,-65.8,2.68,[4.88,4.83,4.88,4.83]],
     contains:(x,z)=>(x>=244&&x<285&&z>=-278&&z< -11)||
       (x>=280&&x<381&&z>=-284&&z< -36)||
       (x>231&&x<237&&z> -262&&z< -214),
@@ -67,8 +69,9 @@ export const precinct=[
 export function precinctLandmarks(ctx){
   waterWall(ctx)
   galleryWaterwall(ctx)
-  centralWatch(ctx)
-  for(const {name,build,at,entry=at} of precinct){
+  const start=melbourneTime()
+  centralWatch(ctx,start)
+  for(const {name,build,at,entry=at,dial} of precinct){
     const level=STREET+ctx.elevation(...entry)
     const b=new Batch()
     b.push(0,level,0)
@@ -94,6 +97,7 @@ export function precinctLandmarks(ctx){
       })
     }
     build(b,block,solid,ctx.low,interior)
+    if(dial)towerClock(ctx,b,name,level,start,...dial)
     b.pop()
     b.build(ctx,{name})
   }

@@ -1,7 +1,6 @@
 import {bands,rect} from '../island/landmarks/kit.js'
 import {both,brass,glass,inset,lettering,ring,slash} from '../world/bridge/landing/relief.js'
 import {arch,mansard} from './east.js'
-import {clock} from './station.js'
 
 const stone={kind:'stone',color:0xdaba97},cream={kind:'stone',color:0xffebc8}
 const base={kind:'stone',color:0x746878},slate={kind:'zinc',color:0x455068}
@@ -82,7 +81,6 @@ function townHall(b,block,solid,low){
   bands(b,rect(x,z,3.25,3.25),[20,21,26.55,27],cream,{h:.31,d:.33})
   for(let i=0;i<4;i++){
     b.push(x,0,z,i*Math.PI/2)
-    clock(b,0,23.85,3.32,2.12,10)
     for(const s of both)column(b,s*2.68,3.26,21,5.35,.29,low)
     b.pop()
   }
@@ -100,6 +98,7 @@ function townHall(b,block,solid,low){
 
 export const civic={
   name:'Melbourne Town Hall',at:[-43.5,-313],build:townHall,
+    dial:[-20,23.85,-320,2.12,[3.32,3.32,3.32,3.32]],
   contains:(x,z)=>x> -112&&x< -16&&z< -308&&(z> -352||x> -71&&z> -372),
   mirror:[[-44,-344.5,54,55,20,0],[-41.5,-355,33,34,29.9,0],[-20,-320,6.5,6.5,34,0],[-91.5,-333.5,41,37,22,0]]
 }

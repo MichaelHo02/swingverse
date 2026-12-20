@@ -2,7 +2,6 @@
 // Local +X runs along each gallery. Keep the shop walls, glazed roofs and
 // upper floors separate so the street solver can see through the arcade.
 import {inset,ring,slash,lettering,iron,brass,pitch,milk,glass,both} from '../world/bridge/landing/relief.js'
-import {clock} from './station.js'
 
 const cream={kind:'stone',color:0xffe7bc},stucco={kind:'stone',color:0xe9c4a0}
 const white={kind:'ceramic',color:0xfff5e4},green={kind:'iron',color:0x215452}
@@ -145,7 +144,6 @@ function front(b,x,z,yaw,w,h,name,half,offset=0){
 // Gaunt's clock and the two carved bell strikers over Little Collins.
 function gaunt(b){
   b.push(-128.1,0,-131,-turn)
-  clock(b,0,7,.14,1.58,9)
   ring(b,0,7,.22,1.71,1.58,gold)
   for(const s of both){
     const u=s*2.23
@@ -255,6 +253,7 @@ function blockArcade(b,block,solid,low,interior){
 
 export const arcades=[
   {name:'Royal Arcade',at:[-173,-131],build:royal,
+    dial:[-128.1,7,-131,1.58,[null,null,null,.14]],
     contains:(x,z)=>x> -218&&x< -121&&z> -141&&z< -120||
       x> -177.5&&x< -168&&z>=-120&&z< -79,
     mirror:[[-169,-131,96,20,12,0],[-173,-100,9,40,12,0]]},
