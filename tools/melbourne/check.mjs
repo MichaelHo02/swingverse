@@ -295,7 +295,7 @@ const landings=[
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
   [31,-325,9.76],[31,-363.5,59.5],
   [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
-  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17]
+  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -655,6 +655,20 @@ for(const start of [0,16,45,82,115]){
   assert.equal(motor.action.mode,'ground')
   assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'train roof ride')
 }
+for(const route of [
+  [[244,580],[247,605],[252,605],[247,615],[303,618]],
+  [540,550,560,570,580,585,590,595,600,605,610].map(z=>[bank(z,0)-2.4,z])
+]){
+  followPath(route,-19.2,-19.2)
+  followPath(route.slice().reverse(),-19.2,-19.2)
+}
+motor.reset([375,-12,532])
+motor.velocity.set(-17,0,16)
+for(let i=1;i<=55&&!motor.action.anchor;i++)
+  motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},2.32)
+const mast=motor.action.anchor
+assert.ok(mast&&Math.hypot(mast.x-322,mast.z-557)<.4&&mast.y>4,'Aquarium mast swing from Yarra')
+console.log('Aquarium entrance, riverside walk and mast swing checked')
 console.log('Western commuter clearance, mesh alignment and roof rides checked')
 
 // Test the same pedestrian corridors with the actual movement controller.

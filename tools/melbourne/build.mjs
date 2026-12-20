@@ -9,7 +9,7 @@ function local([lon,lat]){
   const e=(lon-144.957)*88040, n=(lat+37.81835)*111000
   return [.341*e-.94*n+11,600-.94*e-.341*n]
 }
-const boxes=[],decks=[],southgate=[]
+const boxes=[],decks=[],southgate=[],aquarium=[]
 // Keep the actual office outlines for the landmark kit, including roof plant.
 // Retain the hotel setbacks above the retail podium and its service lane.
 const custom=new Set(['816936','800304','802351','804083','816305'])
@@ -44,6 +44,12 @@ for(const {geometry:g,properties:p} of features){
       }
       continue
     }
+    // Aquarium roofs share the viaduct ID. The rail deck was extracted
+    // above. Retain these individual curved outlines for the landmark.
+    if((p.structure_id==='812243'&&p.footprint_type==='Structure')||p.structure_id==='812244'){
+      aquarium.push([height,rings[0].map(n=>+n.toFixed(2))])
+      continue
+    }
     const yaw=-grain(rings[0]),c=Math.cos(yaw),s=Math.sin(yaw)
     const rects=rectangles(rings.filter(r=>r.length>=6),yaw,3,14)
     for(let k=0;k<rects.length;k+=4){
@@ -56,6 +62,10 @@ for(const {geometry:g,properties:p} of features){
 if(!boxes.length)throw Error('No CBD footprints found')
 if(decks.length!==68)throw Error('Expected both Flinders Street viaducts')
 if(southgate.length!==19)throw Error('Missing Southgate tower outlines')
+aquarium.sort((a,b)=>a[0]-b[0])
+if(aquarium.map(r=>r[0]).join()!=='4.5,6,7.5,9.5,11,15')throw Error('Unexpected Aquarium outlines')
+writeFileSync(new URL('../../src/melbourne/aquarium.json',import.meta.url),
+  '[\n'+aquarium.map(row=>JSON.stringify(row)).join(',\n')+'\n]\n')
 southgate.sort((a,b)=>a[1]-b[1])
 writeFileSync(new URL('../../src/melbourne/southgate.json',import.meta.url),
   '[\n'+southgate.map(row=>JSON.stringify(row)).join(',\n')+'\n]\n')
