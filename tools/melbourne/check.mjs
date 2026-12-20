@@ -6,6 +6,7 @@ import {rampPeriod} from '../../src/melbourne/rampTraffic.js'
 import {lonsdaleTree} from '../../src/melbourne/lonsdale.js'
 import streetTrees from '../../src/melbourne/trees.json' with {type:'json'}
 import {collectSolids} from './solids.js'
+import {victoriaWalks} from '../../src/melbourne/victoriaWalks.js'
 import {treasuryWalks} from '../../src/melbourne/treasuryWalks.js'
 import {gardenWalks} from '../../src/melbourne/flagstaffWalks.js'
 import {cityRoad} from '../../src/melbourne/cityRoad.js'
@@ -949,6 +950,17 @@ probe.ray.origin.set(115,50,-1020.3)
 assert.ok(Math.abs(probe.intersectObject(park)[0].point.y+19.2-rise(115,-1020.3)-.045)<.003)
 // The northern backdrop has foot traffic but the player stops at x -745.
 assert.ok(scene.getObjectByName('Treasury Gardens furniture'))
+const victoriaWater=scene.getObjectByName('Queen Victoria Gardens lake')
+for(const [x,z,offset] of [[806,-485,.046],[823,-482,.046],[798,-466,.046],[802,-476,.1],[820,-493,.1]]){
+  probe.ray.origin.set(x,50,z)
+  assert.ok(Math.abs(rise(x,z)-3)<.001)
+  assert.ok(probe.intersectObject(victoriaWater).some(hit=>Math.abs(hit.point.y+16.2-offset)<.002),'Victoria lake '+[x,z])
+}
+for(const [x,z] of [[780,-500],[833,-450],[860,-500],[820,-516]]){
+  for(const [u,v] of [[1,0],[-1,0],[0,1],[0,-1]])
+    assert.ok(Math.abs(rise(x+u,z+v)-rise(x,z))<.081,'Victoria bank slope')
+}
+console.log('Queen Victoria Gardens water plane, both tree islands and graded banks checked')
 const pondMesh=scene.getObjectByName('Treasury Gardens lake')
 const pondLevel=rise(111,-1150)-19.2
 for(const [x,z] of [[111,-1150],[120,-1186],[97,-1174],[105,-1148]]){
@@ -981,7 +993,7 @@ for(const [x,z,h] of [[43.7,-1012.5,5.2],[128.1,-1017,5.2],[202.9,-1009.6,1.24]]
   }
 }
 console.log('Spring Street monuments, landings and two-way frontage checked')
-for(const route of [...gardenWalks,...treasuryWalks]){
+for(const route of [...gardenWalks,...treasuryWalks,...victoriaWalks]){
   for(let i=1;i<route.length;i++){
     const [x,z]=route[i-1],[u,v]=route[i]
     for(let j=0;j<=10;j++){
@@ -1001,7 +1013,7 @@ for(const route of [...gardenWalks,...treasuryWalks]){
   followPath(path,a,b)
   followPath(path.slice().reverse(),b,a)
 }
-console.log('Flagstaff and Treasury Gardens footways, furniture and playable approaches checked')
+console.log('Flagstaff, Treasury and Queen Victoria Gardens footways, furniture and playable approaches checked')
 const steps=scene.getObjectByName('Flagstaff Station')
 steps.material.side=DoubleSide
 for(let i=0;i<=22;i++){

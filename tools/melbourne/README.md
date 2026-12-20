@@ -329,6 +329,21 @@ Survey structure 800304 sets the alignment for [Sandridge Bridge](https://visitp
 
 `north.js` models the [State Library reading room](https://www.slv.vic.gov.au/visit/our-magnificent-spaces/la-trobe-reading-room), [Melbourne Central](https://www.melbournecentral.com.au/centre-info/our-heritage) and [RMIT Storey Hall](https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/storey-hall-thirty-years). Roof and wall collisions use simplified volumes.
 
+## Queen Victoria Gardens
+
+The ornamental lake uses [Vicmap Hydro Water Area Polygon 8214145](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:hy_water_area_polygon&outputFormat=application/json&srsName=EPSG:4326&bbox=144.967,-37.828,144.979,-37.819,EPSG:4326),
+© State of Victoria, Department of Transport and Planning,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Run
+`node tools/melbourne/pond.mjs /path/to/water.geojson --victoria` to
+rebuild `victoriaLake.json`. The council tree clusters suggest two small
+palm islands and a bank indentation. Their edges are illustrative.
+A local grid within 12 terrain cells holds the basin at a nominal 6 m AHD,
+3 m above the Southbank datum. The water is shallow and walkable.
+The perimeter loop and five approaches follow the council paving in
+`gardens.json`. The motor checks each path in both directions. Inspect
+`victoriaPlan victoriaJetty victoriaShore victoriaPath` in visual.mjs.
+The other garden ponds, exact water levels and margins need further survey.
+
 ## Princes Bridge and the Arts Precinct
 
 The Arts Precinct terrain uses a local 3 m AHD floor. The Yarra bank masks out cells over water. Bridge, gallery and theatre levels are gameplay approximations. St Kilda Road rises 5 m above the quay at Princes Bridge, reaches 6 m near the Arts Centre and drops to 5 m at the NGV. The surrounding park slopes use the contour grid, with a flat strip along the water. Recheck paths, steps and access around Hamer Hall against current surveys. The [NGV Waterwall](https://www.ngv.vic.gov.au/exhibition/waterwall/) uses a continuously moving curtain of highlights, culled beyond the forecourt.
@@ -830,7 +845,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
 | Southbank and Yarra | Three custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn and spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Garden Square eastern stairs and eastern boundary |
-| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
+| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands and six paths, Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane and The Causeway | Remaining south frontage outside Melbourne Walk, bell strikers, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |

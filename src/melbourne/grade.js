@@ -139,10 +139,20 @@ const lake={rows:lakeRows,columns:[-1200,-1135,-1100],heights:lakeRows.map(x=>{
   return [bed,bed,y]
 })}
 
+// Queen Victoria Gardens. Refine only the twelve south cells around
+// the lake. The perimeter interpolates the existing triangular surface.
+const victoria={rows:[735,780,820,833,860,900],columns:[-550,-516,-500,-450,-405]}
+const inVictoria=(x,z)=>x>=735&&x<=900&&z>=-550&&z<=-405
+victoria.heights=victoria.rows.map(x=>victoria.columns.map(z=>
+  x>=780&&x<=860&&z>=-516&&z<=-450?(x===860?5.05:3):interpolate(south,x,z)))
+
 export function elevation(x,z){
   if(z>=985)return 0
   if(x>=southEdge&&(x<=south.rows[0]||z<=south.columns[0]))return 0
-  const {rows,columns,heights}=x>=southEdge?south:z< -1100&&x>=58&&x<=175?lake:north
+  if(x>=southEdge)return interpolate(inVictoria(x,z)?victoria:south,x,z)
+  return interpolate(z< -1100&&x>=58&&x<=175?lake:north,x,z)
+}
+function interpolate({rows,columns,heights},x,z){
   x=Math.min(x,rows.at(-1))
   const i=interval(rows,x),j=interval(columns,z)
   const u=Math.max(0,(x-rows[i])/(rows[i+1]-rows[i]))
@@ -215,6 +225,8 @@ function surface(b,points,style,grid){
     if(poly.length>=3)emit(poly,i===axis.length-1?-1:i)
   }
   strips(points,rows,0,(band,i)=>strips(band,columns,2,(cell,j)=>{
+    if(grid===south&&i>=0&&j>=0&&inVictoria(rows[i],columns[j])&&rows[i]<900&&columns[j]< -405)
+      return surface(b,cell,style,victoria)
     if(grid===north&&j<0&&i>=0&&rows[i]>=58&&rows[i]<175&&cell.every(p=>p[2]<=-1100))
       return surface(b,cell,style,lake)
     if(i<0||j<0)return face(cell)
@@ -229,6 +241,11 @@ export function southTerrain(b,y,style){
   const {rows,columns,heights}=south
   for(let i=1;i<rows.length;i++)for(let j=1;j<columns.length;j++){
     if(!heights[i-1][j-1]&&!heights[i][j-1]&&!heights[i][j]&&!heights[i-1][j])continue
+    if(inVictoria(rows[i-1],columns[j-1])&&inVictoria(rows[i],columns[j])){
+      surface(b,[[rows[i-1],y,columns[j-1]],[rows[i-1],y,columns[j]],
+        [rows[i],y,columns[j]],[rows[i],y,columns[j-1]]],style,victoria)
+      continue
+    }
     const p=(r,c)=>[rows[r],y+heights[r][c],columns[c]]
     const a=p(i-1,j-1),d=p(i,j)
     b.tri(a,p(i-1,j),d,style)

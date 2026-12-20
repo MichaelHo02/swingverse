@@ -5,6 +5,10 @@ import {city} from '../../src/melbourne/index.js'
 
 const views={
   // Stationary landscape game lens, with no player model.
+  victoriaPlan:[814,109,-484,807,-16,-484,12,44],
+  victoriaJetty:[791,-14.52,-499,818,-15,-480,12,44],
+  victoriaShore:[827,-14.35,-460,802,-15,-491,12,44],
+  victoriaPath:[849,-12,-484,800,-16,-482,12,44],
   grandGate:[-467,-7.5,539,-479,-6.6,545,12,44],
   grandCurve:[-467,57,547,-484,76,543,12,44],
   grandPlant:[-481,219,518,-512,174,539,12,44],
