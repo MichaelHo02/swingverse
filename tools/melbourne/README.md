@@ -159,6 +159,12 @@ The adjacent pontoon follows the [69 m length reported by Broadsheet](https://ww
 
 The checks traverse the gangway and stairs both ways and test water on either side of the hull. Seasonal changes, including pool configurations from earlier years, are not simulated.
 
+## Elizabeth Street subway
+
+From the clock tower opposite Elizabeth Street, descend to the tiled passage. The western side heads straight to the river stairs at Evan Walker Bridge. The eastern side connects to four island ramps. The [station access guide](https://ds12k1658w1f2.cloudfront.net/wp-content/uploads/2021/06/Flinders-St.-Station-DAT-TOC-version-update-Jan-21.docx) informed the routes and [the subway restoration](https://www.premier.vic.gov.au/facelift-flinders-street-stations-historic-subways) informed the lighting, heritage tile bands and central partition. The model uses narrow metal framing in place of glazing.
+
+The passage sits 6.4 m below the local datum. Its width, slopes and platform assignments fit the simulated tracks. The game simplifies the southern access to stairs and leaves the first island accessible from the Swanston Street concourse only. Checks cover both directions between the clock and river, all four ramp returns, the camera below water level and the five tracks crossing the passage.
+
 ## Flinders Street platforms and the Federation Square deck
 
 Enter through either opening marked TRAINS on the Swanston Street side or from the river end of the concourse. All five flights of stairs lead down to island platforms. The Glen Waverley and Frankston trains stop for 16 seconds. The western commuter shuttle uses a separate track. The platforms have independent pedestrian loops. The trains do not simulate boarding, real timetables or actual platform assignments.
@@ -337,7 +343,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
-| Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and the western grades |
+| Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, Elizabeth Street subway, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments, southern access ramp and Degraves subway |
 | Southbank and Yarra | Three custom towers, Princes, Evan Walker and Sandridge bridges, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 | Arena concourses, exact stand profiles, Garden Square landscaping and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |

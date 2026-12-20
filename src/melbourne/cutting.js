@@ -10,6 +10,18 @@ export const platformCentres=[286.5,299.7,312.9,326.1,339.3]
 export const trackCentres=[281.36,293.1,306.3,319.5,332.7,345.9]
 export const stationGrade=d=>stationLevel*Math.max(0,Math.min(1,(d-28)/122))
 
+// The subway is the lowest floor. The ballast above it is a separate
+// sloping deck so both levels can carry the player at the same coordinates.
+export const passage=-6.4
+export const ramps=platformCentres.slice(1)
+export function subwayFloor(x,z){
+  if(x<253||x>342||z> -43||z< -100)return
+  if(z>=-69&&z<=-63)return passage*Math.min(1,(x-253)/18)
+  if(z> -63&&x>=337.3&&x<=341.3)return passage*Math.max(0,(-z-46)/17)
+  if(z< -69&&ramps.some(u=>Math.abs(u-x)<=1.6))
+    return passage+(-z-69)/31*(stationGrade(100)+platformLevel-stationLevel-passage)
+}
+
 export const sections=[
   [545,270,353,stationLevel],[650,270,354,-4.65],[700,272,356,-3.35],
   [750,277,366,-3.35],[800,288,381,-3.35],[835,299,396,-3.35],
@@ -34,6 +46,21 @@ export function railFloor(x,z){
 // Input polygons are convex. Split into horizontal bands first, then
 // keep only the pieces on either side of each retaining wall.
 export function outsideRail(poly,emit){
+  // The clock tower stair descends through the land north of the rail cut.
+  if(!poly.every(p=>p[0]<=253)&&!poly.every(p=>p[0]>=280)&&
+    !poly.every(p=>p[2]<=-69)&&!poly.every(p=>p[2]>=-63)){
+    for(const f of [p=>p[2]+69,p=>-63-p[2],p=>p[0]-253,p=>280-p[0]]){
+      const [out,inside]=split(poly,f)
+      if(out.length>=3)clipRail(out,emit)
+      if(inside.length<3)return
+      poly=inside
+    }
+    return
+  }
+  clipRail(poly,emit)
+}
+
+function clipRail(poly,emit){
   if(poly.every(p=>p[0]<=280)||poly.every(p=>p[0]>=349)||
     poly.every(p=>p[2]<=-266)||poly.every(p=>p[2]>=-28))return outsideEast(poly,emit)
   for(const f of [p=>p[2]+266,p=>-28-p[2],p=>p[0]-280,p=>349-p[0]]){

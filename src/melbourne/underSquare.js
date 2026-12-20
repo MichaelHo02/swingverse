@@ -1,7 +1,7 @@
 // The Federation Square deck carries the plaza independently of the
 // train floor. All heights are relative to the Hoddle Grid datum.
 import {STREET} from '../island/water/kit.js'
-import {stationLevel as base} from './cutting.js'
+import {stationGrade,ramps,stationLevel as base} from './cutting.js'
 import {elevation} from './grade.js'
 
 const concrete={kind:'stone',color:0x807977},steel={kind:'iron',color:0x444951}
@@ -17,10 +17,31 @@ export function underSquare(ctx,b){
   // Open station throat and west fan. The land mesh is cut away here.
   for(const [lo,hi,y0,y1] of [[28,150,0,base],[150,266,base,base],[266,545,base,base]]){
     const [left,right]=lo===266?[270,353]:[280,349]
-    b.quad([left,y0,-lo],[right,y0,-lo],[right,y1,-hi],[left,y1,-hi],ballast)
+    if(lo===28){
+      // Leave open shafts for the platform ramps and river stairs.
+      function strip(a,d,l,r){
+        const y=stationGrade(a),h=stationGrade(d)
+        b.quad([l,y,-a],[r,y,-a],[r,h,-d],[l,h,-d],ballast)
+      }
+      strip(28,43,left,right)
+      for(const [l,r] of [[left,337.3],[341.3,right]])strip(43,63,l,r)
+      strip(63,69,left,right)
+      let start=left
+      for(const x of ramps){
+        strip(69,100,start,x-1.6)
+        start=x+1.6
+      }
+      strip(69,100,start,right)
+      strip(100,150,left,right)
+      const a=stationGrade(63),c=stationGrade(69)
+      ctx.solid(311,STREET+(a+c)/2-.2,-66,62,.4,6,{tag:'bridge',slope:(a-c)/6})
+    }else b.quad([left,y0,-lo],[right,y0,-lo],[right,y1,-hi],[left,y1,-hi],ballast)
     for(const x of [left,right]){
       const edge=x===left?x-.15:x+.15
-      box(edge,base/2,-(lo+hi)/2,.3,-base,hi-lo,lo===266?concrete:brick)
+      if(lo===28&&x===left){
+        for(const [a,d] of [[28,63],[69,150]])box(edge,base/2,-(a+d)/2,.3,-base,d-a,brick)
+        box(edge,-1.43,-66,.3,2.86,6,brick)
+      }else box(edge,base/2,-(lo+hi)/2,.3,-base,hi-lo,lo===266?concrete:brick)
       if(lo===266)continue
       for(let d=lo+2;d<hi;d+=4)b.box(edge,.53,-d,.1,1.06,.1,steel)
       b.box(edge,1.03,-(hi+lo)/2,.09,.09,hi-lo,steel)

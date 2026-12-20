@@ -51,6 +51,7 @@ export const places=[
   ['Flinders Street Viaduct',277,353,'sight',3],
   ['Spencer Street',-421,864,'area',2],
   ['Rialto Towers',90,558,'sight',1],
+  ['Elizabeth Street Subway',247,-66,'sight',3],
   ['Flinders Street Station',261.5,-258,'sight',1],
   ['Arbory Bar and Eatery',356,-188,'sight',3],
   ['Afloat',382,-163,'sight',3],

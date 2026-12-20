@@ -1,6 +1,6 @@
 import {PerspectiveCamera} from 'three'
 import {createLens} from '../../src/game/camera.js'
-import {platformCentres,platformLevel,stationLevel} from '../../src/melbourne/cutting.js'
+import {passage,ramps,stationGrade,trackCentres,platformCentres,platformLevel,stationLevel} from '../../src/melbourne/cutting.js'
 import {eastLines} from '../../src/melbourne/eastRail.js'
 import {barakWalk,treetopWalk,courtLink,stopAccess} from '../../src/melbourne/barak.js'
 import {pedestrianRise} from '../../src/melbourne/life.js'
@@ -99,7 +99,10 @@ function checkRoute(x,z,extra=0){
   // Check fixed obstacles along the entire route
   // and moving conflicts throughout the playable area.
   const y=-18.9+roadElevation(x,z)+extra
-  const hits=at(x,y,z).filter(s=>geo.top(s,x,z)>=y&&(!s.dynamic||z>=-1190&&z<=1020))
+  // A sloped platform spans the subway. Its low end can be below the
+  // pedestrian even when the underside above their head is clear.
+  const hits=at(x,y,z).filter(s=>geo.top(s,x,z)>=y&&geo.bottom(s,x,z,.45)<=y+1&&
+    (!s.dynamic||z>=-1190&&z<=1020))
   assert.equal(hits.length,0,'blocked route at '+[x,z])
   if(ctx.waterAt(x,z))assert.ok(at(x,y-.6,z).some(s=>s.tag==='bridge'),'unbridged route at '+[x,z])
 }
@@ -403,6 +406,34 @@ for(const x of platformCentres){
   followPath(way.reverse(),-19.2+platformLevel,-19.2)
   assert.equal(at(x+1.24,-19.2+platformLevel+1.5,-203).length,0,'platform has clearance')
 }
+for(const x of [0,...ramps]){
+  const z=x?-67.45:-64.55
+  const route=[[243,z],[252,z],[272,z,passage],[x||339.3,z,passage]]
+  if(x)route.push([x,-72],[x,-98],[x+1.92,-103],[x+1.92,-167])
+  else route.push([339.3,-62],[339.3,-46],[341,-43],[365,-38])
+  for(const dir of [1,-1]){
+    const end=x?-19.2+platformLevel:-19.2
+    followPath(dir>0?route:route.slice().reverse(),dir>0?-19.2:end,dir>0?end:-19.2)
+  }
+}
+for(const x of trackCentres.filter(x=>x<342)){
+  const route=[[x,-56],[x,-76]]
+  const level=d=>-19.2+stationGrade(d)
+  followPath(route,level(56),level(76))
+  followPath(route.reverse(),level(76),level(56))
+}
+const entranceRay=new Raycaster(new Vector3(243,-18.2,-64.55),new Vector3(1,0,0),0,9)
+assert.equal(entranceRay.intersectObject(scene.getObjectByName('Flinders Street Station')).length,0,'clock tower doorway')
+const subwayDetail=scene.getObjectByName('Flinders Street Station subway details')
+for(const [position,visible] of [[[302,-24,-65],true],[[92,211,552],false]]){
+  const saved=ctx.camera
+  ctx.camera=new PerspectiveCamera()
+  ctx.camera.position.set(...position)
+  ctx.advance(0)
+  assert.equal(subwayDetail.visible,visible)
+  ctx.camera=saved
+}
+console.log('Elizabeth Street subway, Evan Walker Bridge and four platform ramps checked')
 followPath([[364,-272],[282,-272]],-19.2,-19.2)
 followPath([[282,-272],[364,-272]],-19.2,-19.2)
 assert.ok(at(305,-19.5,-361).some(s=>s.tag==='bridge'),'walkable Fed Square deck')
@@ -411,9 +442,9 @@ assert.equal(rise(305,-361),stationLevel)
 // The dry station, tunnel and cutting lie below the Yarra plane.
 const eye=new PerspectiveCamera(50,1.6,.1,4000)
 const stationLens=createLens(eye,motor,ctx)
-for(const [x,z,y] of [[288.3,-172,platformLevel],[310,-383,stationLevel],[302,-572,rise(302,-572)]]){
+for(const [x,z,y] of [[302,-64.55,passage],[288.3,-172,platformLevel],[310,-383,stationLevel],[302,-572,rise(302,-572)]]){
   motor.reset([x,-19.2+y,z])
-  stationLens.reset({yaw:0,pitch:.03,zoom:5})
+  stationLens.reset({yaw:z===-64.55?-Math.PI/2:0,pitch:.03,zoom:5})
   for(let i=1;i<=45;i++){
     motor.step(i/60,1/60)
     stationLens.update(1/60)
@@ -980,7 +1011,11 @@ for(const line of Object.values(eastLines)){
     for(let d=1;d<len;d+=8){
       const u=x+(a-x)*d/len,v=z+(c-z)*d/len,level=y+(h-y)*d/len
       if(v< -1190)continue
-      assert.ok(Math.abs(rise(u,v)-level)<.01,'rail floor '+[u,v,rise(u,v),level])
+      if(v<=-63&&v>=-69&&u<342){
+        assert.equal(rise(u,v),passage)
+        assert.ok(at(u,-19.2+level-.2,v).some(s=>s.tag==='bridge'&&
+          Math.abs(geo.top(s,u,v)+19.2-level)<.01),'rail deck above subway')
+      }else assert.ok(Math.abs(rise(u,v)-level)<.01,'rail floor '+[u,v,rise(u,v),level])
       probe.ray.origin.set(u,30,v)
       assert.equal(probe.intersectObject(yarra).length,0,'water over railway '+[u,v])
       if(v>=-932)assert.ok(probe.intersectObject(floor).some(hit=>Math.abs(hit.point.y+19.2-level)<.01),'cutting floor '+[u,v])

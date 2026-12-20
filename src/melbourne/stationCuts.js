@@ -1,6 +1,6 @@
 // World-space stairwells. One profile drives the treads, the movement
 // floor and the holes in the road, footpath, lawn and terrain batches.
-import {railFloor,outsideRail} from './cutting.js'
+import {subwayFloor,railFloor,outsideRail} from './cutting.js'
 import {elevation,pave,split} from './grade.js'
 
 function stair(name,x,z,dx,dz,r,flights,n,tread,landing,apron){
@@ -44,7 +44,7 @@ export function stationGround(x,z){
       return cut.floor
     }
   }
-  return railFloor(x,z)??elevation(x,z)
+  return subwayFloor(x,z)??railFloor(x,z)??elevation(x,z)
 }
 
 export function outsideStairs(b,points,style){

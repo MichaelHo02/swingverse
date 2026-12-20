@@ -1,4 +1,5 @@
 import {stationLevel,platformLevel,platformCentres,stationGrade} from './cutting.js'
+import {elizabethSubway} from './elizabethSubway.js'
 import {stopLabel} from './platformSigns.js'
 import {bands,rect,edges} from '../island/landmarks/kit.js'
 import {inset,ring,slash,lettering} from '../world/bridge/landing/relief.js'
@@ -76,16 +77,24 @@ function entrance(b,block){
   b.pop()
 }
 
-export function station(b,block,solid){
-  block(258,10,-133,20,20,238,ochre)
+export function station(b,block,solid,low,interior){
+  for(const [x,width,start,end,height,m] of [[258,20,14,252,20,ochre],[274,12,14,250,11,brick]]){
+    for(const [a,d] of [[start,62.5],[69.5,end]])block(x,height/2,-(a+d)/2,width,height,d-a,m)
+    block(x,(height+5)/2,-66,width,height-5,7,m)
+  }
+  interior(detail=>elizabethSubway(detail,block,solid,b),'subway details')
   block(272,10,-258,13,20,27,brick)
-  block(274,5.5,-132,12,11,236,brick)
-  bands(b,rect(258,-133,10,119),[1,6,13.3,19.8],cream,{h:.48,d:.65})
+
+  // Break the street-level stone course at the subway opening.
+  for(const [a,d] of [[14,62.5],[69.5,252]])
+    bands(b,rect(258,-(a+d)/2,10,(d-a)/2),[1],cream,{h:.48,d:.65})
+  bands(b,rect(258,-133,10,119),[6,13.3,19.8],cream,{h:.48,d:.65})
   b.push(248,0,-247,-Math.PI/2)
   for(let i=0;i<32;i++){
     const x=3.6+i*7.31
-    b.box(x-3.4,10,.32,.7,20,.7,brick)
+    if(Math.abs(x-3.4-181)>4)b.box(x-3.4,10,.32,.7,20,.7,brick)
     for(const y of [3.4,9.8,15.7]){
+      if(y===3.4&&Math.abs(x-181)<6)continue
       inset(b,x,y,.08,3.6,4,glass)
       ring(b,x,y+2,.1,1.8,0,glass,16)
       for(const s of [-1,1])b.box(x+s*1.98,y,.23,.36,4.4,.46,brick)
@@ -102,7 +111,7 @@ export function station(b,block,solid){
     b.rod([252.5,23,z],[252.5,29,z],6.1,copper,4,1.7)
     solid(252.5,25,z,5,4,5)
   }
-  block(252,14,-65.8,9.5,28,9.6,ochre)
+  block(252,16.5,-65.8,9.5,23,9.6,ochre)
   const tower=rect(252,-65.8,4.75,4.8)
   bands(b,tower,[20.4,21.1,27.7],cream,{h:.45,d:.46})
   edges(b,tower,b=>clock(b,0,24.4,.08,2.68,5))
@@ -153,10 +162,18 @@ function island(b,block,solid,x,i){
   // The west end follows the grade up to the viaduct. The east end,
   // including the entire stopping zone, stays level beneath the canopies.
   for(const [a,d] of [[i===4?84:28,150],[150,266]]){
-    const y=stationGrade(a),h=stationGrade(d),length=d-a,mid=-(a+d)/2
+    const y=stationGrade(a),h=stationGrade(d),length=d-a
     const height=level-stationLevel,slope=(y-h)/length
-    b.beam([x,y+height/2,-a],[x,h+height/2,-d],7.4,height,grey)
-    solid(x,(y+h+height)/2,mid,7.4,height,length,0,0,slope)
+    function paving(u,w,start,end){
+      const p=stationGrade(start)+height/2,q=stationGrade(end)+height/2
+      b.beam([u,p,-start],[u,q,-end],w,height,grey)
+      solid(u,(p+q)/2,-(start+end)/2,w,height,end-start,0,0,slope)
+    }
+    if(i&&a<100){
+      if(a<69)paving(x,7.4,a,69)
+      for(const s of [-1,1])paving(x+s*2.65,2.1,a,100)
+      paving(x,7.4,100,d)
+    }else paving(x,7.4,a,d)
     for(const s of [-1,1]){
       const u=x+s*3.46
       b.beam([u,y+height+.022,-a],[u,h+height+.022,-d],.25,.035,yellow)
@@ -171,6 +188,7 @@ function island(b,block,solid,x,i){
     }
   }
   for(let d=239;d>(i===4?84:28);d-=11){
+    if(i&&d>=68&&d<=101)continue
     const y=stationGrade(d)
     block(x,y+3.6,-d,.25,4.8,.25,copper)
     for(const s of [-1,1]){
