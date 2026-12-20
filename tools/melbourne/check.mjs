@@ -469,6 +469,39 @@ console.log('Parliament Station five stair returns, excavations, treads and lift
   followPath(loop.reverse(),.8,.8)
 }
 console.log('Gordon Reserve fountain spray, plinths and both directions of the circular path checked')
+{
+  const x=-389.3,z=-1088.91,y=rise(x,z)-19.2+.55
+  const curtain=scene.getObjectByName('Coles Fountain curtain')
+  const pos=curtain.geometry.attributes.position
+  ctx.advance(1)
+  const first=pos.getY(2)
+  ctx.advance(1.29)
+  assert.ok(Math.abs(first-pos.getY(2))>.01)
+  assert.ok(at(-358.21,4,-1092.45).some(s=>Math.abs(s.maxY-(rise(-358.21,-1092.45)-19.2+2.7))<.01))
+  assert.ok(at(-408.5,rise(-408.5,-1061.4)-19,-1061.4).some(s=>s.tag==='bench'))
+  ctx.camera={position:spawn}
+  ctx.advance(2)
+  assert.equal(curtain.visible,false)
+  ctx.camera=null
+  ctx.advance(2.5)
+  assert.ok(curtain.visible)
+  const garden=scene.getObjectByName('Parliament Gardens')
+  garden.material.side=DoubleSide
+  for(let i=0;i<8;i++){
+    const a=-2.27+(i+.5)*Math.PI/4,u=x+Math.sin(a)*4.9,v=z+Math.cos(a)*4.9
+    assert.ok(at(u,y+1,v).some(s=>s.r===.12),'steel support '+i)
+    const p=x+Math.sin(a)*2,q=z+Math.cos(a)*2
+    probe.ray.origin.set(p,10,q)
+    assert.ok(Math.abs(probe.intersectObject(garden)[0].point.y-y)<.005,'level basin '+i)
+  }
+  for(const a of [-2.27,.42]){
+    const path=[[x+11*Math.sin(a),z+11*Math.cos(a)],[x,z]]
+    const start=rise(...path[0])-19.2
+    followPath(path,start,y)
+    followPath(path.reverse(),y,start)
+  }
+}
+console.log('Coles Fountain walk-in opening, downhill steps, flowing curtain and Nicholls memorial checked')
 
 for(const [name,x,z,h] of [['Rodda Lane',-723,-348,.014],['West End Lane',-736,821,.014],
   ['Treasury Place',33,-1095,.035],['Albert Street',-468,-1022,.035]]){

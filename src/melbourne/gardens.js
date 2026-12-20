@@ -1,3 +1,4 @@
+import {parliamentGardens} from './parliamentGardens.js'
 import {gordonReserve} from './gordon.js'
 import {outsideStairs} from './stationCuts.js'
 import {elevation} from './grade.js'
@@ -12,7 +13,8 @@ const greens=[0x345942,0x4c6938,0x60793a,0x768344].map(color=>({kind:'leaf',colo
 
 function palm(b,x,z,h,r,low){
   b.rod([x,STREET+elevation(x,z),z],[x,h,z],.33,wood,6,.24)
-  const reserve=x>-120&&x< -60&&z<-1007&&z>-1060
+  const reserve=(x>-120&&x< -60&&z<-1007&&z>-1060)||
+    (x> -440&&x< -345&&z< -1050&&z> -1120)
   if(reserve){
     b.rod([x,h-1.24,z],[x,h,z],.29,wood,8,.69)
     r*=1.42
@@ -44,6 +46,7 @@ function palm(b,x,z,h,r,low){
 
 export function gardens(ctx,bank){
   gordonReserve(ctx)
+  parliamentGardens(ctx)
   const b=new Batch()
   for(let z=-1450;z< -325;z+=5){
     const x=Math.min(2200,bank(z,1)+9),u=Math.min(2200,bank(z+5,1)+9)
