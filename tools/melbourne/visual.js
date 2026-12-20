@@ -5,6 +5,11 @@ import {city} from '../../src/melbourne/index.js'
 
 const views={
   // Stationary landscape game lens, with no player model.
+  houseShop:[2,-11.9,439,-17.6,-8.6,434.7,12,44],
+  houseRise:[5,15,445,-27,79,432,12,44],
+  houseSky:[66,134,378,-34,124,434,12,44],
+  housePlan:[-61,195,413,-36,161,434,12,44],
+  houseWing:[-8,33,405,-35,31,428,12,44],
   yardGate:[-423,-11.35,-355,-423,-10.96,-347,12,44],
   yardBar:[-422.8,-11.9,-347.5,-424,-11.75,-338,12,44],
   yardPlan:[-426,4,-352,-424,-13,-344],

@@ -741,6 +741,22 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+const house=scene.getObjectByName('Collins House')
+const houseY=elevation(-35.6,434.7)-19.2
+for(const [x,z,h] of [[-38,434,183.6],[-26,426,183.6],[-49,426,180.8],[-18.7,435,12.45]]){
+  const y=houseY+h
+  probe.ray.origin.set(x,240,z)
+  assert.ok(Math.abs(probe.intersectObject(house)[0].point.y-y)<.04,'Collins House roof '+x)
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Collins House grip '+x)
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.03,'Collins House landing '+x)
+}
+assert.ok(!at(-33,houseY+40,426).length,'clear below Collins House extension')
+assert.ok(at(-33,houseY+45,426).some(s=>s.grip),'Collins House extension')
+for(const [a,c] of [[416,451],[451,416]])
+  followPath([[-12,a],[-12,c]],rise(-12,a)-19.2,rise(-12,c)-19.2)
+console.log('Collins House terrace, level 14 cantilever, roof grips and footway checked')
 const collinsTower=scene.getObjectByName('568 Collins Street')
 for(const [x,z,h] of [[-36,730,222.5],[-37,739,217.5],[-37,722,217.5],[-16,732,40.5]]){
   const y=h-19.2
