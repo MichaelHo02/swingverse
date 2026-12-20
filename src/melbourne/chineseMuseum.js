@@ -46,7 +46,7 @@ function opening(b,u,y,w,door,low){
   }
 }
 
-function lion(b,low,s){
+export function lion(b,low,s){
   const form=(x,y,z,w,h,d,m=marble)=>b.sphere(x,y,z,w,h,d,m,low?6:9,5)
   b.box(0,.36,0,.85,.72,.99,shade)
   for(const y of [.1,.61,.74])b.box(0,y,0,.98,.12,1.08,marble)

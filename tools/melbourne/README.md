@@ -106,7 +106,13 @@ The eastern boundary extends to z = −1120 to include the Spring Street frontag
 - [Princess Theatre](https://vhd-dr.heritage.vic.gov.au/places/805/download-report#page=2) uses structure 809046 for the auditorium and street frontage with three crest-topped mansards.
 - [Hotel Windsor](https://vhdstaging.heritagecouncil.vic.gov.au/places/804/download-report#page=2) uses structure 811750 for the arcades, entrance and twin towers.
 
-The Spring Street grid is straightened. Two pieces of a small structure near Little Bourke Street are shifted ten metres onto the pavement to clear traffic. The tram network is illustrative. Vehicles reverse before Spring Street and the Bourke Street service also reverses before Southern Cross. The rolling crossovers, stops and 600-second cycle are for gameplay. The tests sample both vehicle fleets and tram positions every quarter second.
+Spring Street follows the grid outside the Little Bourke Street bend. The two approaching kerbs in the Footpaths export reach roughly −989.5 and −981 m in local coordinates. The rail pair and both car queues follow the same interpolated bend in `spring.js`. The transitions and shared track lanes are approximations. The vehicle solver still uses the original signal locations. No tram service runs on this particular segment in the game. The tram network is illustrative. Vehicles reverse before Spring Street and the Bourke Street service also reverses before Southern Cross. The rolling crossovers, stops and 600-second cycle are for gameplay. The tests sample both vehicle fleets and tram positions every quarter second.
+
+### Tianjin Garden
+
+The [district history](https://chinatownmelbourne.com.au/about-chinatown/) places the pavilion, water feature and seating at the Spring Street entrance. The revised street alignment lets structure 900416 occupy the surveyed location near (−369.35, −996.32) with 4.8 m high roof corners. The roof landing uses a flat 3.795 m deck under the turned-up corners. The peppercorn tree positions come from the council tree survey. The pond, perforated rock, low wall and red posts draw on [Alza08’s 2022 photograph](https://commons.wikimedia.org/wiki/File:Melbourne_Tianjin_Garden.jpg). Their sizes, the wall panels, the lion placements and the sign are illustrative. The pond is a shallow decorative surface with a solid base. The grade continues through the open pavilion.
+
+The map check exercises the park routes in both directions, tests the water level, samples all four rail heads and checks both traffic lanes over a 600-second cycle on each graphics tier.
 
 ## North bank parks
 
@@ -247,7 +253,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
-| Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions and pedestrians | Tianjin Garden, more side lanes and heritage upper storeys |
+| Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Melbourne Aquarium, Enterprize Wharf and Batman Park | Turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

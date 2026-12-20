@@ -80,6 +80,7 @@ export const places=[
   ['Elizabeth Street',-394,-64,'area',2],
   ['Swanston Street',-545,-296,'area',2],
   ['Parliament House',-236,-1053,'sight',1],
+  ['Tianjin Garden',-369.35,-996.32,'area',2],
   ['Princess Theatre',-324,-957,'sight',2],
   ['Hotel Windsor',-158,-968,'sight',2],
   ['Old Treasury Building',-5,-1035,'sight',1],

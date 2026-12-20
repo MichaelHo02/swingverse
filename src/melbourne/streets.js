@@ -1,3 +1,4 @@
+import {springBends,springZ} from './spring.js'
 import {routes,islands} from './tramStops.js'
 import {footways} from './footways.js'
 import {number,stopLabel} from './platformSigns.js'
@@ -16,14 +17,14 @@ export const crossings=junctions
 export const avenues=[-696,-464,-232,0,232]
 
 // Rotate each street into its own frame so the grid shares the same markings.
-function avenue(b,half,intersections,tracks,level,start=-half,trackStart=start,trackEnd=half,strip=b.box.bind(b)){
+function avenue(b,half,intersections,tracks,level,start=-half,trackStart=start,trackEnd=half,strip=b.box.bind(b),spring=false){
   strip(0,level,(half+start)/2,19,.02,half-start,road)
   for(const side of [-1,1]){
     strip(side*12.1,level+.02,(half+start)/2,5,.045,half-start,stone)
     strip(side*9.55,level+.05,(half+start)/2,.22,.08,half-start,stripe)
     if(tracks)for(const x of [1.2,2.6])strip(side*x,level+.09,(trackStart+trackEnd)/2,.13,.04,trackEnd-trackStart,rail)
     for(let z=start+4;z<half;z+=9){
-      if(intersections.every(v=>Math.abs(v-z)>21))b.box(4.1*side,level+.04,z,.14,.02,4,stripe)
+      if((!spring||z-235< -440||z-235> -268)&&intersections.every(v=>Math.abs(v-z)>21))b.box(4.1*side,level+.04,z,.14,.02,4,stripe)
     }
     for(const z of intersections){
       if(z+side*19<start)continue
@@ -57,7 +58,14 @@ function canopy(ctx,street){
   // Neighbouring trees share a mesh. Distant blocks use a single crown.
   for(let k=0;k<trees.length;k+=120){
     const b=new Batch()
-    for(const [x,z,r] of trees.slice(k,k+120)){
+    for(const [x,original,r] of trees.slice(k,k+120)){
+      // Keep trunks clear of the moving traffic and the track pair.
+      let z=original
+      if(x> -440&&x< -268&&Math.abs(z+992)<14){
+        const side=Math.sign(z-springZ(x))
+        const edge=springZ(x,side*9.55)+side*.83
+        if(side*(z-edge)<0)z=edge
+      }
       // The council honey locust row runs down the middle of Hardware
       // Lane. Fork the trunks overhead to leave the walking level clear.
       if(x>-342&&x< -246&&Math.abs(z-71)<1){
@@ -200,6 +208,15 @@ export function streets(ctx,street){
   const strip=(x,z,across)=>(a,y,c,w,h,d,style)=>{
     const point=(u,v)=>across?[x+v,street+y+h/2,z-u]:[x+u,street+y+h/2,z+v]
     const l=a-w/2,r=a+w/2,m=c-d/2,n=c+d/2
+    if(across&&z===-992){
+      const cuts=[x+m,...springBends.filter(q=>q>x+m&&q<x+n),x+n]
+      const at=(q,u)=>[q,street+y+h/2,springZ(q,-u)]
+      for(let j=1;j<cuts.length;j++){
+        const a=cuts[j-1],c=cuts[j]
+        pave(paving,[at(a,l),at(c,l),at(c,r),at(a,r)],style)
+      }
+      return
+    }
     pave(paving,[point(l,m),point(l,n),point(r,n),point(r,m)],style)
   }
   // Continue Swanston Street across Princes Bridge to St Kilda Road.
@@ -218,7 +235,7 @@ export function streets(ctx,street){
   b.pop()
   for(const z of crossings){
     b.push(-235,street,z,Math.PI/2)
-    avenue(b,545,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018,-545,-545,545,strip(-235,z,true))
+    avenue(b,545,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018,-545,-545,545,strip(-235,z,true),z===-992)
     b.pop()
   }
   for(const x of avenues){

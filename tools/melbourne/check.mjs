@@ -1,3 +1,4 @@
+import {springZ,springLane} from '../../src/melbourne/spring.js'
 import northbank from '../../src/melbourne/northbank.json' with {type:'json'}
 import {boarding,platformRise} from '../../src/melbourne/tramStops.js'
 import {stopLabel} from '../../src/melbourne/platformSigns.js'
@@ -95,7 +96,7 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
   assert.ok(fleet.cars.length>0)
   const pos=new Float32Array(fleet.cars.length*4)
   fleet.positions(pos,0)
-  const initial=pos.slice()
+  const initial=pos.slice(),springSides=new Set()
   for(let t=0;t<600;t+=.25){
     geo.update(t,spawn)
     fleet.positions(pos,t)
@@ -103,6 +104,11 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
     for(let i=0;i<pos.length;i+=4){
       const x=pos[i],z=pos[i+1]
       checkRoute(x,z)
+      if(x> -440&&x< -268&&Math.abs(z+992)<14){
+        const side=Math.sign(z-springZ(x))
+        assert.ok(Math.abs(z-springLane(x,side))<.002,'Spring Street lane '+[x,z])
+        if(x> -400&&x< -348)springSides.add(side)
+      }
       // Check extra clearance at both car turnarounds on St Kilda Road.
       if((Math.abs(x-330)<15||Math.abs(x-1130)<15)&&Math.abs(z+298)<9){
         for(const tram of northSouth)assert.ok(Math.abs(x-tram.x)>=16||Math.abs(z-tram.z)>=2.8,
@@ -111,6 +117,7 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
     }
   }
   assert.ok(pos.some((v,i)=>i%4<2&&Math.abs(v-initial[i])>1))
+  assert.equal(springSides.size,2,'both directions at Tianjin Garden')
   console.log(fleet.cars.length,'cars')
 }
 assert.ok(ctx.mapBlocks.list.length>0)
@@ -296,7 +303,7 @@ const landings=[
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
   [31,-325,9.76],[31,-363.5,59.5],
   [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
-  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5]
+  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -515,6 +522,32 @@ console.log('Northern landmarks and reading room round trip checked')
 
 assert.ok(ctx.edges.some(([axis,n])=>axis==='z'&&n<=-1120))
 for(let x=-430;x<220;x++)assert.equal(at(x,-18.8+rise(x,-992),-992).length,0,'Spring St '+x)
+// The old grid line remains walkable. Check the actual curved rails too.
+for(let x=-439;x< -268;x+=2){
+  for(const offset of [-2.6,-1.2,1.2,2.6]){
+    const z=springZ(x,offset),y=rise(x,z)-19.2
+    assert.equal(at(x,y+.34,z).length,0,'Spring rail clearance '+[x,z])
+    probe.ray.origin.set(x,50,z)
+    const hit=probe.intersectObject(road)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-y-.128)<.006,'Spring rail grade '+[x,z,hit?.point.y,y])
+  }
+}
+const garden=scene.getObjectByName('Tianjin Garden')
+garden.material.side=DoubleSide
+const surfaceHeights=[-382,-378].map(x=>{
+  probe.ray.origin.set(x,40,-997.6)
+  return probe.intersectObject(garden)[0].point.y
+})
+assert.ok(Math.abs(surfaceHeights[0]-surfaceHeights[1])<.001,'level garden pool')
+assert.ok(surfaceHeights[0]>rise(-382,-997.6)-19.2,'pool above slope')
+for(const route of [
+  [[-397,-991.3],[-369.35,-991.3],[-369.35,-996.32],[-369.35,-1001]],
+  [[-359,-995.8],[-364,-992],[-388,-992],[-390,-997],[-385,-997]]
+]){
+  for(const path of [route,route.slice().reverse()])
+    followPath(path,rise(...path[0])-19.2,rise(...path.at(-1))-19.2)
+}
+console.log('Tianjin Garden pool, pavilion crossing, both traffic lanes and graded rails checked')
 assert.ok(scene.getObjectByName('Swanston tram platforms and wires'))
 for(const [t,x] of [[40,-635],[100,-176],[160,276],[220,678]]){
   for(const time of [t-1,t+1,600-t-1,600-t+1]){

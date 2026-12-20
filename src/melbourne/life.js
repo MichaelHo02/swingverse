@@ -1,3 +1,4 @@
+import {springBends,springLane} from './spring.js'
 import {boarding,platformRise} from './tramStops.js'
 import {walk,walker} from './walker.js'
 import {lanes} from './shops.js'
@@ -29,6 +30,12 @@ function circuit(nodes,lane){
       const sign=i===ordered.length-1?-1:1
       const dx=sign*(a-x)/length,dz=sign*(b-z)/length
       const u=x+dz*lane,v=z-dx*lane
+      if(i&&z===-992&&ordered[i-1][1]===-992){
+        // Insert bend vertices between junctions without adding signals.
+        const bends=direction===1?springBends:springBends.slice().reverse()
+        for(const q of bends)if((q-ordered[i-1][0])*dx>0&&(x-q)*dx>21)
+          points.push(q,springLane(q,-direction))
+      }
       if(i&&i<ordered.length-1){
         stops.push([points.length/2,nodes.indexOf(ordered[i]),Math.abs(dz)>.7])
         points.push(u-dx*21,v-dz*21)
@@ -113,6 +120,12 @@ export function walks(low,shapes){
       add(u,crossings[j-1]+19,u,crossings[j]-19,x===0||x===-232?6:14)
     }
     for(const z of crossings)for(let i=1;i<avenues.length;i++){
+      if(z===-992&&avenues[i]===-232&&s===-1){
+        add(-443,-1004,-405,-1004,11,.75)
+        add(-399,-991.25,-357,-991.25,8,.44)
+        add(-344,-1004,-252,-1004,12,.75)
+        continue
+      }
       add(avenues[i-1]+19,z+12*s,avenues[i]-19,z+12*s,z===-296?6:15)
     }
   }

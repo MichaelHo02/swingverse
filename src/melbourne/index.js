@@ -161,9 +161,6 @@ export async function city(ctx,progress){
   ctx.summit={position:[x,y,z],yaw:Math.atan2(x,z-course.rings[0][2])}
   ctx.edges=[['x',-745,1],['x',1100,-1],['z',-1120,1],['z',1020,-1]]
   const cityBlocks=blocks.filter(row=>ordinary(row)&&!precinct.some(p=>p.contains(row[0],row[1],row[4])))
-    // Move a small survey shelter out of the straightened Spring St lanes.
-    .map(row=>row[4]===4.8&&Math.abs(row[0]+369)<1&&Math.abs(row[1]+995)<3?
-      [row[0],row[1]-10,...row.slice(2)]:row)
   waterfront(ctx,cityBlocks.concat(precinct.flatMap(p=>p.mirror),towers.map(t=>[t.x,t.z,t.w??43,t.d??25,t.top,t.yaw])))
   horizon(ctx)
   landmarks(ctx)
