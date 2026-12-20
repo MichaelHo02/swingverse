@@ -2,6 +2,22 @@
 
 This local map extension adds Melbourne CBD to Map → Main courses. The existing default stays Manhattan. Melbourne loads its own geometry only when selected. The course starts on Rialto and follows Collins Street east through nine checkpoints. Reset returns to the start.
 
+## Browser inspection without the character pack
+
+From the repository root, use Node 24 and run `npm ci`. Install Chromium
+with `npx playwright-core install chromium` or set `CHROME_PATH` to a local
+Chrome executable. Run `node tools/melbourne/visual.mjs` and inspect the
+three JPEGs in `out/`. Select specific views with e.g.
+`node tools/melbourne/visual.mjs customs latrobe`. Add camera positions
+and targets to `visual.js` for other districts.
+
+This loads the Melbourne city module in WebGL 2 with simple lighting,
+vertex colours and a fixed simulation time. It checks for nonblank frames.
+Inspect the images for alignment and obstructions. Run both geometry and
+motor checks below for gameplay. The full game still needs the private
+assets from the main README for final material, character and input checks.
+Keep generated screenshots outside the source tree or in ignored out/.
+
 ## Regenerate and test
 
 With the upstream dependencies installed, run `node tools/melbourne/check.mjs`. This checks selection, geometry, rooftop support, clear checkpoint centres and one forward grip search per checkpoint. It also checks tram collision alignment, samples car and pedestrian routes for obstructions, and runs the player motor in open water and on six bridges. It uses a basic material and a stand-in for the renderer context. The upstream game still needs its normal character and scene assets.
@@ -58,6 +74,20 @@ The 5.8 m terrace, stairs, entrance and connection to the hall are gameplay appr
 Use the council Footpaths outlines and building structure 802351 for the two landings and the diagonal centre span. The building importer drops the closed survey extrusion. The [bridge design account](https://en.wikipedia.org/wiki/Evan_Walker_Bridge) describes the skew arch, triangular support, covered lookout and island tree. The [deck retrofit study](https://sisau.com.au/wp-content/uploads/2017/11/SIS-Featured-Case-Studies-WEB.pdf#page=13) provides a reference for the walking surface. The three spans share a level floor with the quays. The main span measures about 45 m in game. The bends, arch height and landing details are approximate.
 
 Follow the western stair at the Southbank end down 13 steps to [Ponyfish Island](https://www.yarrariver.melbourne/listings/35/ponyfish-island). The lower deck, [eight canopies](https://taitform.com.au/our-work/case-study-ponyfish-island/) and [arched bar and seating](https://www.broadsheet.com.au/melbourne/food-and-drink/article/now-open-new-look-ponyfish-island-slice-palm-springs-smack-bang-middle-yarra) are stylised. The deck sits 66 cm above the simulated water. Its supports and stair placement allow for the player and camera. No water mask is filled. The tests cover both approaches, the return ascent, the lower landing and open water.
+
+## Kings Bridge
+
+Council structure 800617 gives the alignment across the Yarra and separate
+5 m and 11 m extrusions. Those strips formerly produced solid walls beside
+the water. The [Southbank heritage statement](https://planning-schemes.app.planning.vic.gov.au/static/incorporateddocs/legacy/Melbourne/402131/C305melb-Southbank-Statements-of-Significance-Dec-2020.pdf#page=33)
+describes steel girders beneath a concrete deck, with side lanes splitting
+away from the central road. The river crossing uses that arrangement, with
+approximate grades, pier spacing and shortened side approaches.
+
+The central car circuit turns back before Crown. The two outer paths
+connect the aquarium side with the promenade. Test the three decks and
+both paths below in both directions. The [Crown access ramps](https://www.infrabuild.com/wp-content/uploads/sites/8/2022/02/Crown20Casino20Carpark20Melbourne-2.pdf#page=2)
+and elevated continuation over City Road remain outside this crossing.
 
 ## Queens Bridge and Route 58
 
@@ -386,4 +416,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and part of Treasury Gardens | Nicholls memorial paving, Treasury Gardens monuments, rear chambers and detailed rooflines |
-| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Melbourne Aquarium, Enterprize Wharf and Batman Park | Turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Kings Bridge, Melbourne Aquarium, Enterprize Wharf and Batman Park | Kings Way continuation, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

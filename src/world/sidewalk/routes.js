@@ -365,7 +365,8 @@ function block(edges,random,k,j,skip){
   for(let i=0;i<pairs;i++){
     const e=edges[next()%edges.length]
     const end=random()>.5?1:-1
-    const v=island?3.932:3.103
+    const v=e.talkOffset??(island?3.932:3.103)
+    if(v<1.6)continue
     for(const u of [22.34,8.09,18.72,2.853,25.63,31.57]){
       if(u>e.length*.5-.81||!clear(e,u*end,v,1.34)||bounds(e,u*end)[0]>.943)continue
       anchor(e,u*end-.581,v-.007,1.865,[9,11,0,4][next()],'talk',1)

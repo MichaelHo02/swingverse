@@ -1,3 +1,5 @@
+import {routes as footTraffic} from '../../src/world/sidewalk/routes.js'
+import {kPoint,kLevel,upper,lower} from '../../src/melbourne/kingsProfile.js'
 import {qPoint,qLevel,qStops} from '../../src/melbourne/queensProfile.js'
 import {PerspectiveCamera} from 'three'
 import {createLens} from '../../src/game/camera.js'
@@ -149,6 +151,26 @@ for(const {S:e} of ctx.mapBlocks.list){
   }
 }
 console.log(ctx.mapBlocks.list.length,'walks')
+{
+  const camera=new PerspectiveCamera(76,1.6,.1,250)
+  camera.position.set(370,14,645)
+  camera.lookAt(430,-14,650)
+  camera.updateMatrixWorld()
+  const people=footTraffic(ctx)
+  const paths=ctx.mapBlocks.list.filter(g=>g.S.length>150&&Math.abs(g.S.x-421)<5&&Math.abs(g.S.z-649)<21)
+  assert.equal(paths.length,2)
+  for(let t=0;t<=120;t+=2){
+    people(t,0,camera,new Vector3(370,14,645))
+    for(const g of paths){
+      assert.ok(g.people.length>0)
+      for(const a of g.people){
+        const offset=((a.x-365)*.264-(a.z-634))/Math.hypot(1,.264)
+        assert.ok(Math.abs(Math.abs(offset)-18)<1.9,'Kings pedestrian '+[a.role,a.x,a.z,offset])
+      }
+    }
+  }
+  console.log('Both Kings Bridge crowds stay on the outer footways')
+}
 const motor=createMotor(ctx)
 function land(x,z){
   motor.reset([x,2,z])
@@ -534,6 +556,32 @@ assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
 const road=scene.getObjectByName('Graded roads')
 road.material.side=DoubleSide
 const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+// Cross each level independently, then follow both river paths below.
+const kingsMesh=scene.getObjectByName('Kings Bridge split decks')
+kingsMesh.material.side=DoubleSide
+for(const s of [-1,0,1]){
+  const spans=s?lower(s):upper
+  const route=spans.map(([d])=>kPoint(d,18*s))
+  route.unshift(kPoint(spans[0][0]-2,18*s))
+  if(s)route.push(kPoint(spans.at(-1)[0]+2,18*s))
+  const end=s?-19.2:-8.2
+  followPath(route,-19.2,end)
+  followPath(route.reverse(),end,-19.2)
+  for(let d=-24;d<=134;d+=4){
+    const [x,z]=kPoint(d,18*s)
+    probe.ray.origin.set(x,20,z)
+    const hit=probe.intersectObject(kingsMesh)[0]
+    assert.ok(hit&&Math.abs(hit.point.y+19.2-kLevel(d,spans)-(s?.12:.104))<.02,'Kings deck '+[d,s])
+  }
+}
+for(const side of [0,1]){
+  const route=[]
+  for(let z=side?630:605;z<=(side?700:665);z+=5)route.push([bank(z,side)+(side?4:-4),z,0])
+  followPath(route,-19.2,-19.2)
+  followPath(route.reverse(),-19.2,-19.2)
+}
+console.log('Kings Bridge upper road, two side decks and both underpasses checked')
+
 // Test rendered paving at triangle centres, including the split at each
 // change of grade. A mesh with heights only at the original polygon corners
 // can pass a vertex test while cutting straight across a steep street.

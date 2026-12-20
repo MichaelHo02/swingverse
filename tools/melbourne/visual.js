@@ -1,0 +1,48 @@
+import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLight,
+  DirectionalLight,PerspectiveCamera,Color,Fog,DoubleSide} from 'three'
+import {city} from '../../src/melbourne/index.js'
+
+const views={
+  kings:[465,33,555,425,-14,652],
+  quay:[486,-17.45,642,491,-17,667],
+  station:[229,25,-302,261,-2,-249],
+  customs:[250,-10,376,198,-11,348],
+  latrobe:[-462,1,214,-462,-6,-76]
+}
+
+async function init(){
+  const scene=new Scene(),camera=new PerspectiveCamera(60,innerWidth/innerHeight,.12,1200)
+  const renderer=new WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+  renderer.setSize(innerWidth,innerHeight)
+  document.body.append(renderer.domElement)
+  scene.background=new Color(0xaecce5)
+  scene.fog=new Fog(0xaecce5,160,890)
+  const sun=new DirectionalLight(0xffeaca,1.85)
+  sun.position.set(70,95,-50)
+  scene.add(sun,new HemisphereLight(0xe3efff,0xe4cebb,1.52))
+  const surface=new MeshLambertMaterial({vertexColors:true,side:DoubleSide})
+  const water=new MeshBasicMaterial({color:0x37657a,side:DoubleSide})
+  const ticks=[]
+  const ctx={scene,camera,shapes:[],low:true,u:{},material:()=>surface,
+    tick(fn){ticks.push(fn)},solid(){},step(){},finish(){}}
+  await city(ctx,()=>{})
+  scene.traverse(obj=>{
+    if(obj.isMesh)obj.material=obj.geometry.attributes.color?surface:water
+  })
+  window.renderMap=name=>{
+    const [x,y,z,a,h,c]=views[name]
+    camera.position.set(x,y,z)
+    camera.lookAt(a,h,c)
+    for(const tick of ticks)tick(12)
+    renderer.render(scene,camera)
+    const gl=renderer.getContext(),pixel=new Uint8Array(4)
+    let lo=255,hi=0
+    for(let i=1;i<8;i++)for(let j=1;j<5;j++){
+      gl.readPixels(i*128,j*128,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+      lo=Math.min(lo,pixel[1])
+      hi=Math.max(hi,pixel[1])
+    }
+    return {triangles:renderer.info.render.triangles,range:hi-lo}
+  }
+}
+init().catch(e=>{window.mapFailure=e.stack})

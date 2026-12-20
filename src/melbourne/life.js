@@ -1,3 +1,4 @@
+import {kPoint} from './kingsProfile.js'
 import {qx,qz,qPoint,qStops} from './queensProfile.js'
 import {afloatRise,terraceWalks} from './afloat.js'
 import {riverAccess,passage,platformCentres,platformLevel} from './cutting.js'
@@ -84,6 +85,7 @@ export function traffic(low){
   add([[330,-298],[455,-298],[618,-298],[778,-298],[921,-298],[1130,-298]],6.6)
   // Outside the two tram islands, with turns beyond the terminal cars.
   add([-65,-19,48,115,169].map(d=>qPoint(d)),8.5,true)
+  add([-48,45,142].map(d=>kPoint(d)),5.8,true)
   return {cars,positions:drive(paths),parked:[]}
 }
 
@@ -93,7 +95,11 @@ export function walks(low,shapes){
     const length=Math.hypot(x-a,z-b)
     const count=Math.max(3,Math.round(length/(low?spacing*1.7:spacing)))
     const g=walkway(x,z,(a-x)/length,(b-z)/length,length,count)
-    if(room)for(const e of g.edges)e.room=room
+    for(const e of g.edges){
+      if(room)e.room=room
+      // A stationary pair needs space beside the moving stream.
+      e.talkOffset=e.room-.45
+    }
     const sphere=new Sphere()
     sphere.center.set(g.center[0],walkY+elevation(...g.center)+pedestrianRise(...g.center)+.907,g.center[1])
     sphere.radius=g.sphere.radius
@@ -232,6 +238,7 @@ export function walks(low,shapes){
   for(let z=-28;z<62;z+=30)file(bank(z,0)-2.3,z,bank(z+30,0)-2.3,z+30,10,.22)
   file(347.5,-49,347.5,-105,12,.25)
   for(const side of [-1,1]){
+    file(...kPoint(-26,side*18),...kPoint(side>0?136:147,side*18),11,.37)
     file(...qPoint(-54,side*12.64),...qPoint(154,side*12.64),12,.49)
     for(const [d] of qStops)file(...qPoint(d-16,side*4.62),...qPoint(d+16,side*4.62),8,.15)
   }

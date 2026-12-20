@@ -20,6 +20,8 @@ export function ordinary([x,z,w,d,h,yaw]){
   // Bourke and Collins. Their solid extrusions block the passenger paths.
   if((x===-238.31&&z===-106.61&&h===3.5)||(x===-225.06&&z===-101.13&&h===3)||
     (x===-3.55&&z===326.6&&h===3))return false
+  // The two decks of structure 800617 are open underneath.
+  if(x>360&&x<510&&z>600&&z<696&&((h===11&&yaw===-.2343)||(h===5&&yaw===-.1522)))return false
   // Structure 809752 is a continuous girder deck over the river.
   if(yaw===-.2699&&h===5.5&&x>317&&x<412&&z>285&&z<350)return false
   // Bridge 817391 spans the public path along the north bank.
