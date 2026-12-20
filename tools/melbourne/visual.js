@@ -281,8 +281,8 @@ async function simpleStage(){
 }
 
 async function init(){
-  const painted=new URLSearchParams(location.search).has('paint')
-  const ctx=painted?await (await import('./paint.js')).paintedStage(city):await simpleStage()
+  const options=new URLSearchParams(location.search),painted=options.has('paint')
+  const ctx=painted?await (await import('./paint.js')).paintedStage(city,options.has('low')):await simpleStage()
   const {camera,renderer}=ctx
   window.renderMap=name=>{
     const [x,y,z,a,h,c,time=12,fov=60]=views[name]

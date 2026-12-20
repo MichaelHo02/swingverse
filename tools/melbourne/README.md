@@ -27,7 +27,13 @@ uses the stationary 44° landscape lens. Other views keep their 60° test
 lens for direct comparisons. The optional eighth view value sets the
 vertical field of view in degrees.
 
-This mode builds the live Melbourne environment in the game's high-detail
+For the game’s low graphics tier, run
+`node tools/melbourne/visual.mjs --paint --low fedWest fedLane fedCrest`.
+The `-paint-low.jpg` suffix keeps the matching high-detail captures.
+Both tiers use the game renderer. Without `--paint`, the quick geometry
+check continues to use simplified materials.
+
+The default paint mode builds the live Melbourne environment in the game's high-detail
 WebGL stage with its paint materials, paper and swatch textures, lighting,
 shadow maps, traffic, pedestrians and final image pass. It uses the two
 tracked sky paintings from `art/`. The harness serves both locally and
@@ -576,6 +582,8 @@ Run `node tools/melbourne/fedFurniture.mjs /path/to/furniture.geojson` with the 
 ## Federation Square riverside pavilions
 
 The two southern pavilions share the [Fed Square pinwheel treatment](https://fedsquare.com/history-design) with the rest of the civic buildings. The City of Melbourne building footprints fix their setbacks. `build.mjs` exports the five profiles of 816815 (5.4, 7.9, 11.6, 14.3 and 18.3 m) and three of 812338 (16, 20.4 and 25.9 m) in `fedRoofs.json`. Duplicate 25.9 m records are merged. The motor checks each roof against the rendered surface and walks the deck between them in both directions. Check `fedSouth fedWest fedCrest fedLane`. The cladding divisions, storefronts and horizontal plaza grade remain estimates. The northern pavilions and atrium still use simplified envelopes.
+
+Both halves of each pinwheel share a diagonal trim. High detail draws open-ended joint strips. Low detail uses flat inlays of the same width. With both riverside pavilions the Federation Square batch measures 62,518 high-detail triangles (previously 91,126) and 29,886 low-detail triangles. These are geometry counts, not frame rates.
 
 ## Flinders Street entrance and platform elevation
 

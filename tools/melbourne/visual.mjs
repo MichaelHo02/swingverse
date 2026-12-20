@@ -5,6 +5,8 @@ import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
 
 const painted=process.argv.includes('--paint')
+const low=process.argv.includes('--low')
+const suffix=painted?(low?'-paint-low':'-paint'):''
 const bundle=await build({configFile:false,publicDir:false,logLevel:'error',
   build:{write:false,minify:false,target:'esnext',rollupOptions:{
     input:fileURLToPath(new URL('./visual.js',import.meta.url)),
@@ -25,16 +27,16 @@ try{
       await page.route('http://localhost/art/'+name+'.webp',route=>route.fulfill({path,contentType:'image/webp'}))
     }
   }
-  await page.goto('http://localhost/?map=melbourne'+(painted?'&paint':''))
+  await page.goto('http://localhost/?map=melbourne'+(painted?'&paint':'')+(low?'&low':''))
   await page.addScriptTag({type:'module',content:bundle.output.find(item=>item.isEntry).code})
   await page.waitForFunction(()=>window.renderMap||window.mapFailure,null,{timeout:painted?240000:90000})
   const failure=await page.evaluate(()=>window.mapFailure)
   assert.ok(!failure,failure)
-  const views=process.argv.slice(2).filter(arg=>arg!=='--paint')
+  const views=process.argv.slice(2).filter(arg=>arg!=='--paint'&&arg!=='--low')
   for(const name of views.length?views:['kings','quay','station']){
     const stats=await page.evaluate(view=>window.renderMap(view),name)
     assert.ok(stats.triangles>1000&&stats.range>20,JSON.stringify(stats))
-    await page.screenshot({path:'out/melbourne-'+name+(painted?'-paint':'')+'.jpg',quality:painted?94:90})
+    await page.screenshot({path:'out/melbourne-'+name+suffix+'.jpg',quality:painted?94:90})
     console.log(name,stats)
   }
 }finally{await browser.close()}

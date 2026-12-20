@@ -15,12 +15,12 @@ async function painting(name){
   return map
 }
 
-export async function paintedStage(city){
+export async function paintedStage(city,low=false){
   const canvas=document.createElement('canvas')
   document.body.append(canvas)
   const renderer=makeRenderer(canvas)
   const [sky,east]=await Promise.all(['sundown','east'].map(painting))
-  const ctx=makeStage(renderer,{sky,art:{east},low:false})
+  const ctx=makeStage(renderer,{sky,art:{east},low})
   ctx.resize(innerWidth,innerHeight)
   ctx.clockStart=11*3600+3590
   await city(ctx,()=>{})

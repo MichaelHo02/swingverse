@@ -4,7 +4,7 @@ import fedRoofs from './fedRoofs.json' with {type:'json'}
 import {fedEntrance} from './flinders.js'
 import {chamfer,edges,bands,fins,outline,rect} from '../island/landmarks/kit.js'
 import {rng} from '../world/batch.js'
-import {inset} from '../world/bridge/landing/relief.js'
+import {inset,slash} from '../world/bridge/landing/relief.js'
 
 const zinc={kind:'zinc',color:0x858793},glass={kind:'glass',color:0x285668}
 const metal={kind:'iron',color:0x293043},silver={kind:'zinc',color:0xc3c2b8}
@@ -12,18 +12,25 @@ const stone=[0xd8b49f,0x9e7267,0xd3a290,0xb27e71,0xe9baa2].map(color=>({kind:'st
 
 // Fed Square's pinwheel. Split a 2:1 right triangle into five smaller
 // similar triangles. Opposing panels share the long diagonal.
-function panel(b,x,y,w,h,random,glazed){
+function panel(b,x,y,w,h,random,glazed,low){
   const fill=()=>glazed?(random()<.72?glass:0x59818b):
     random()<.14?zinc:stone[Math.floor(random()*stone.length)]
   for(const s of [1,-1]){
     const pt=(u,v)=>[x+s*w*(u-.5),y+s*h*(v-.5),.06]
     const o=pt(0,0),a=pt(1,0),c=pt(0,1),p=pt(.2,.8),q=pt(.6,.4),m=pt(.5,0),n=pt(.1,.4)
     for(const [u,v,t] of [[o,p,c],[o,m,n],[n,q,p],[n,m,q],[m,a,q]])b.tri(u,v,t,fill())
-    for(const [u,v] of [[o,p],[n,q],[n,m],[q,m],[a,c]])b.rod(u,v,.049,glazed?silver:metal,4)
+    // The two triangles share the long seam. Joint ends meet at the
+    // vertices, so hidden end caps need no triangles.
+    for(const [u,v] of [[o,p],[n,q],[n,m],[q,m],[a,c]]){
+      if(u===a&&s<0)continue
+      const trim=glazed?silver:metal
+      if(low)slash(b,u[0],u[1],v[0],v[1],.082,.098,trim)
+      else b.rod(u,v,.049,trim,4,.049,false)
+    }
   }
 }
 
-function pavilion(b,solid,random,x,z,w,d,h,yaw,glazed=false,base=0){
+function pavilion(b,solid,random,low,x,z,w,d,h,yaw,glazed=false,base=0){
   b.push(x,base,z,yaw)
   const k=Math.min(w,d)*.16
   const rim=chamfer(0,0,w/2,d/2,k)
@@ -35,7 +42,7 @@ function pavilion(b,solid,random,x,z,w,d,h,yaw,glazed=false,base=0){
     const rows=Math.max(1,Math.round((h-4.7)/4.1)),cols=Math.max(1,Math.round(len/8))
     const u=len/cols,v=(h-4.7)/rows
     for(let a=0;a<cols;a++)for(let j=0;j<rows;j++)
-      panel(b,(a+.5)*u-len/2,4.7+(j+.5)*v,u,v,random,glazed||i%2===1||a%6===3)
+      panel(b,(a+.5)*u-len/2,4.7+(j+.5)*v,u,v,random,glazed||i%2===1||a%6===3,low)
   })
   bands(b,rim,[4.7,h],metal,{d:.28,h:.31})
   for(let i=0;i<rim.length;i+=2){
@@ -70,7 +77,7 @@ function riversidePavilions(b,solid,low){
         else{
           const rows=Math.max(1,Math.round(span/4)),cols=Math.max(1,Math.round(w/(low?10:7)))
           for(let j=0;j<rows;j++)for(let k=0;k<cols;k++)
-            panel(b,(k+.5)*w/cols,start+(j+.5)*span/rows,w/cols,span/rows,random,(i+k)%4===2)
+            panel(b,(k+.5)*w/cols,start+(j+.5)*span/rows,w/cols,span/rows,random,(i+k)%4===2,low)
         }
         b.box(w/2,top-.075,0,w,.15,.23,silver)
       })
@@ -88,7 +95,7 @@ export function square(b,block,solid,low){
     b.tri(p,q,r,stone[Math.floor(random()*5)])
     b.tri(p,r,s,stone[Math.floor(random()*5)])
   }
-  const hall=(...args)=>pavilion(b,solid,random,...args)
+  const hall=(...args)=>pavilion(b,solid,random,low,...args)
   fedEntrance(b,block,solid)
   hall(258,-331,15,34,18.8-5.88,-.09,true,5.88)
   hall(281,-399,54,33,22.5,.08)
