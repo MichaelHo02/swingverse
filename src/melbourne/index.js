@@ -1,3 +1,4 @@
+import {sightseeing} from './cruise.js'
 import {exhibition} from './exhibition.js'
 import {overTrack,trackBuilding} from './collinsDeck.js'
 import {fleetStrip,fleetDatum} from './olderfleet.js'
@@ -302,6 +303,7 @@ export async function city(ctx,progress){
   section8(ctx)
   trams(ctx,street)
   viaduct(ctx)
+  sightseeing(ctx)
   life(ctx)
   await progress(1)
   await ctx.step('baked')

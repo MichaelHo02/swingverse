@@ -1,3 +1,4 @@
+import {vessel,cruisePeriod} from '../../src/melbourne/cruise.js'
 import {stage} from '../../src/melbourne/exhibitionQuay.js'
 import {fleetDial} from '../../src/melbourne/olderfleet.js'
 import {signalPosts,signalLights} from '../../src/melbourne/signals.js'
@@ -75,7 +76,7 @@ for(const t of [0,12,44,110,192,205,222,247,311]){
   assert.equal(trams.length,tramCount)
   for(const name of trainNames)assert.equal(coaches.filter(m=>m.name===name).length,3)
   trams.push(...coaches)
-  assert.equal(ctx.movers(t).length,trams.length+(ctx.low?12:24))
+  assert.equal(ctx.movers(t).length,trams.length+2+(ctx.low?12:24))
   for(const [i,body] of ctx.movers(t).slice(0,trams.length).entries()){
     assert.equal(body.x,trams[i].position.x)
     assert.equal(body.z,trams[i].position.z)
@@ -434,10 +435,38 @@ console.log('North bank 29 bicycle rails, pier clearance and four aisles checked
   followPath(path.reverse(),-21.54,-19.2)
   for(const z of [9,17,32]){
     assert.equal(land(...atStage(0,z)),'ground')
-    assert.equal(land(...atStage(-4,z)),'swim')
+    assert.equal(land(...atStage(-10,z)),'swim')
   }
 }
 console.log('Exhibition Centre boarding stage, stair return and adjacent water checked')
+{
+  for(let t=0;t<cruisePeriod;t+=.4){
+    const boat=vessel(t),sn=Math.sin(boat.yaw),cs=Math.cos(boat.yaw)
+    const cabin=ctx.movers(t)[tramCount+coaches.length]
+    assert.equal(cabin.yaw,boat.yaw)
+    assert.ok(Math.abs(cabin.y+cabin.h/2-boat.y-boat.h/2)<.001)
+    for(const u of [-2.3,0,2.3])for(const d of [-9.5,-5,0,5,9.5]){
+      const x=boat.x+cs*u+sn*d,z=boat.z+cs*d-sn*u
+      assert.ok(z<1020&&x>bank(z,0)&&x<bank(z,1),'cruise channel '+[x,z])
+      for(const s of geo.query(x-1,z-1,x+1,z+1,[],-22.2,-17.69)){
+        if(!s.dynamic&&geo.overlap(s,x,z,.05))
+          assert.ok(geo.top(s,x,z)<=-22.2||s.minY>=-17.69,'cruise obstruction '+[s.tag,x,z,t,s.minY])
+      }
+    }
+  }
+}
+for(const start of [0,15,70,158,365,451,525]){
+  const boat=ctx.movers(start)[tramCount+coaches.length]
+  motor.reset([boat.x,boat.y+boat.h/2,boat.z],0,start)
+  for(let i=1;i<=600;i++){
+    const t=start+i/60
+    motor.step(t,1/60)
+    const p=motor.position,q=ctx.movers(t)[tramCount+coaches.length]
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'boat roof ride at '+t)
+  }
+}
+console.log('Yarra channel clearance, boarding stage and four bridge transits checked')
 const basinWalk=[[296,408],[301.4,408.8],[314.65,406.9],[327.2,405.1],[325.6,396],[323.4,381]]
 for(const path of [basinWalk,basinWalk.slice().reverse()])followPath(path,-19.2,-19.2)
 for(const [x,z] of [[307,409.4],[315,408.2],[325,406.4]]){

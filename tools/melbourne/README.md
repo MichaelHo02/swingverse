@@ -657,6 +657,18 @@ The footprint build splits six surveyed roof outlines into `aquarium.json`. Stru
 
 The ship silhouette and white sails follow [Peddle Thorp’s project photographs](https://static1.squarespace.com/static/64a79e73c95881241396b8bb/t/64ab552653861f516b8054b8/1688950077195/Credentials-Aquariums-2019.pdf#page=11). The masts, portholes and wave motif draw on [Jane Cameron’s architectural account](https://janecameronarchitects.com/blog/an-extract-from-the-melbourne-magazine-may-2012). Their dimensions and placement, the sign, entrance canopy and link under the tracks are approximations. This is an exterior landmark. Players can walk the perimeter, land on the roof and swing from the mast. The exhibit halls and tanks are closed.
 
+## Yarra sightseeing launch
+
+[Downstream sightseeing route A](https://yarrariversightseeing.com.au/sightseeing-cruises/)
+passes Crown, the aquarium and the Exhibition Centre. The long window
+band and low roof follow the launch in the architect’s river view below.
+The 19 m vessel, 2.5 m/s speed, 15 s pause and return loop are game
+estimates. The route ends inside the map and does not simulate a full
+hourly cruise, timetable, tides, wake or boarding passengers. A separate
+roof and hull use the train system’s moving collision support. Clearance
+samples cover a full circuit and roof rides cover both bridges each way.
+Check `visual.mjs --paint cruisePier cruiseSpencer cruiseKings`.
+
 ## Melbourne Exhibition Centre
 
 The 2023 footprint export contains ten overlapping levels across
@@ -1338,4 +1350,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and Spencer Street tram turns |
