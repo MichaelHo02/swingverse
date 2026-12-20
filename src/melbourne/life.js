@@ -135,6 +135,9 @@ export function walks(low,shapes){
   for(const s of [-1,1]){
     for(const [a,c] of [[331,590],[640,898],[939,1090]])add(a,-298+s*12.45,c,-298+s*12.45,9,.81)
   }
+  // Melbourne Park entrance plazas on the two arena axes.
+  add(848.84,-1001.27,903.21,-951.07,7,.81)
+  add(1091.58,-1038.3,1068.97,-995.96,7,.81)
   // Macarthur Street edge of Gordon Reserve.
   add(-116,-1076,-70,-1030,10,.52)
   add(447,-80.5,535,-80.5,6,1.05)

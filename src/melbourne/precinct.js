@@ -1,3 +1,4 @@
+import {arenas} from './melbournePark.js'
 import {tianjin} from './tianjin.js'
 import {chineseMuseum} from './chineseMuseum.js'
 import {aquarium} from './aquarium.js'
@@ -56,7 +57,8 @@ export const precinct=[
   mintYard,
   aquarium,
   chineseMuseum,
-  tianjin
+  tianjin,
+  ...arenas
 ]
 export function precinctLandmarks(ctx){
   waterWall(ctx)

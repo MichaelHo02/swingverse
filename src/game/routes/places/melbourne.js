@@ -1,4 +1,6 @@
 export const places=[
+  ['Rod Laver Arena',1000,-1060,'sight',1],
+  ['Margaret Court Arena',910.62,-1013.64,'sight',2],
   ['Enterprize Park',273,482,'area',2],
   ['Batman Park',366,760,'area',2],
   ['Melbourne Aquarium',326.4,580.9,'sight',2],

@@ -304,7 +304,8 @@ const landings=[
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
   [31,-325,9.76],[31,-363.5,59.5],
   [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
-  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795]
+  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795],
+  [1040.58,-1038.33,26.2],[910.62,-1013.64,19.25]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -315,6 +316,26 @@ for(const [i,[x,z,roof]] of landings.entries()){
   assert.equal(motor.action.mode,'ground',name)
   assert.ok(Math.abs(motor.position.y-(dy+roof-19.2))<.1,name)
 }
+// Enter through the roof opening, land on the court, then swing out.
+motor.reset([1003,19,-1060])
+for(let i=1;i<=240;i++)motor.step(i/60,1/60)
+assert.equal(motor.action.mode,'ground')
+assert.ok(Math.abs(motor.position.y+18.7)<.02)
+for(const yaw of [-1.6,1.6]){
+  motor.reset([1000-3*Math.sign(yaw),-18.69,-1060])
+  let frames=0,peak=-20
+  for(let i=1;i<=280;i++){
+    motor.step(i/60,1/60,{y:1,run:true,grip:i>=12&&i<49,gripDown:i===12,jump:i===5},yaw)
+    if(motor.action.mode==='swing')frames++
+    peak=Math.max(peak,motor.position.y)
+  }
+  assert.ok(frames>30&&peak>10&&Math.abs(motor.position.x-1000)>65,'arena exit '+[yaw,frames,peak,motor.position.x])
+}
+for(const route of [[[848.84,-1001.27],[903.21,-951.07]],[[1091.58,-1038.3],[1068.97,-995.96]]]){
+  followPath(route,-19.2,-19.2)
+  followPath(route.reverse(),-19.2,-19.2)
+}
+console.log('Melbourne Park court, two swing exits and both entrance plazas checked')
 assert.equal(land(305,-361),'ground')
 assert.equal(at(305,-18.9,-361).length,0,'square remains open')
 assert.equal(at(286.5,-18,-134).length,0,'platform has clearance')
