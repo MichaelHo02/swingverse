@@ -1,3 +1,4 @@
+import {outsideStairs} from './flagstaffSteps.js'
 import {evanWalker,walker} from './walker.js'
 import {sandridge,redStair} from './sandridge.js'
 import {pave,southEdge,southTerrain,deckRise} from './grade.js'
@@ -185,7 +186,7 @@ function terrain(ctx,b){
   // extending to x=350 would cover the inside bend of the Yarra.
   for(const [x,lo,hi] of [[southEdge,-3100,-520],[232,-520,985]]){
     const y=STREET-.001
-    pave(b,[[-3100,y,lo],[-3100,y,hi],[x,y,hi],[x,y,lo]],land)
+    outsideStairs(b,[[-3100,y,lo],[-3100,y,hi],[x,y,hi],[x,y,lo]],land)
   }
   function surface(ring,height,material){
     const outline=[]

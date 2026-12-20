@@ -1,3 +1,4 @@
+import {gardenSteps} from './flagstaffSteps.js'
 // William Street entrance under the courts podium. The tower behind
 // the arcade is still the council model. Stop at the surface gates.
 import {elevation,pave} from './grade.js'
@@ -8,6 +9,7 @@ const stone={kind:'stone',color:0xc2b2a1},steel={kind:'zinc',color:0x88949b}
 const blue={kind:'paint',color:0x1264ad},light={kind:'light',color:0xffefcd}
 function build(b,block,solid,low){
   const datum=elevation(...at),foot=(x,z)=>elevation(x,z)-datum
+  gardenSteps(b,block,solid,datum,low)
   function strip(x,z,w,d,h,color){
     const u=x-w/2,v=x+w/2,a=z-d/2,c=z+d/2,y=h-datum
     pave(b,[[u,y,a],[u,y,c],[v,y,c],[v,y,a]],color)

@@ -1,3 +1,4 @@
+import {number} from './platformSigns.js'
 // Spencer Street frontage and train hall, City of Melbourne structure 812676.
 // x follows the platforms. The back of the shed tapers towards Collins St.
 import {rect,bands} from '../island/landmarks/kit.js'
@@ -145,17 +146,6 @@ export function coach(b,end,regional=false){
   }
 }
 
-function number(b,n){
-  const digits=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg']
-  const segments=[[0,.4,.44,.07],[.2,.2,.07,.37],[.2,-.2,.07,.37],
-    [0,-.4,.44,.07],[-.2,-.2,.07,.37],[-.2,.2,.07,.37],[0,0,.44,.07]]
-  const label=String(n)
-  for(let i=0;i<label.length;i++)for(const key of digits[label[i]]){
-    const [x,y,w,h]=segments[key.charCodeAt(0)-97]
-    inset(b,x+(i-(label.length-1)/2)*.65,3.46+y,.12,w,h,white)
-  }
-}
-
 function platforms(b,block,solid,low){
   for(let i=0;i<7;i++){
     const z=915+i*16
@@ -172,7 +162,7 @@ function platforms(b,block,solid,low){
       for(const s of sides){
         b.push(x,0,z+s*.13,s<0?Math.PI:0)
         b.box(0,3.44,0,2.35,1.24,.18,blue)
-        number(b,i*2+(s<0?1:2))
+        number(b,i*2+(s<0?1:2),0,3.46,.12,1,white)
         b.pop()
       }
       b.box(x+3,1,z,3,.2,.84,steel)

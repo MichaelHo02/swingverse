@@ -45,14 +45,22 @@ export const lines=[
 // The fleet releases a car queue on each 30 s signal. Centre the tram in
 // the same green window, allowing room for both ends to clear the junction.
 // A platform on each side sits upstream of the crossing on its own track.
-export const stops=junctions.slice(1,-1)
+// Route 30 passes Russell, Queen and King without stopping. Keep the
+// traffic signal keys at every intersection, including those three.
+export const laTrobeStops=new Map([
+  [-760,'8  EXHIBITION ST'],[-296,'6  CENTRAL  STATE LIBRARY'],
+  [-64,'5  MELBOURNE CENTRAL'],[400,'3  FLAGSTAFF STATION'],[864,'1  SPENCER ST']
+])
+const inner=junctions.slice(1,-1)
+export const stops=x=>x===-696?[...laTrobeStops.keys()]:inner
 const cycle=600
 function schedule(x,side){
+  const served=stops(x)
   const route=side>0?junctions:junctions.slice().reverse()
   const keys=[]
   for(const [i,z] of route.entries()){
     const time=30*i+6-phase(x,z,true)
-    if(i>0&&i<route.length-1){
+    if(served.includes(z)){
       keys.push([time-9,z-57*side,0],[time-6,z-57*side,0])
     }
     keys.push([time,z,12*side])

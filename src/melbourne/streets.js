@@ -1,9 +1,9 @@
 import {footways} from './footways.js'
-import {lettering} from '../world/bridge/landing/relief.js'
+import {number,stopLabel} from './platformSigns.js'
 import {pave,drape,roadElevation} from './grade.js'
 import {Batch,rng} from '../world/batch.js'
 import {lanes} from './lanes.js'
-import {stops,lines,junctions,platforms,centre} from './trams.js'
+import {stops,laTrobeStops,lines,junctions,platforms,centre} from './trams.js'
 import trees from './trees.json' with {type:'json'}
 
 const road={kind:'asphalt',color:0x383748}
@@ -87,13 +87,33 @@ function canopy(ctx,street){
   }
 }
 
-function stop(b,z,side){
+function stop(b,z,side,name){
   b.push(side*4.9,0,z,side>0?0:Math.PI)
   b.box(0,.15,0,2.9,.3,33,stone)
   b.box(-1.34,.31,0,.19,.02,33,stripe)
   for(const v of [-6,0,6]){
-    b.box(1,1.65,v,.13,3.3,.12,iron)
+    if(!name||v!==0)b.box(1,1.65,v,.13,3.3,.12,iron)
     b.box(.4,.74,v,1,.12,3.4,iron)
+  }
+  if(name){
+    b.push(.76,2.66,0,-Math.PI/2)
+    b.box(0,0,0,9.9,.85,.16,iron)
+    for(const yaw of [0,Math.PI]){
+      b.push(0,0,0,yaw)
+      stopLabel(b,name,.096,.46,stripe)
+      b.pop()
+    }
+    b.pop()
+    for(const v of [-13,13]){
+      b.box(1,1.68,v,.12,2.93,.12,iron)
+      b.box(1,3,v,.94,1.04,.16,0x167d56)
+      b.box(1,3.39,v,.96,.12,.18,stripe)
+      for(const yaw of [0,Math.PI]){
+        b.push(1,2.93,v,yaw)
+        number(b,30,0,0,.1,.58,stripe)
+        b.pop()
+      }
+    }
   }
   b.box(.18,3.35,0,2.62,.17,14,{kind:'paint',color:0x1b846a})
   b.box(.18,3.19,0,2.5,.14,13.9,{kind:'light',color:0xffebba})
@@ -118,7 +138,7 @@ function swanston(b,street){
     b.box(0,2.96,.67,7,.73,.18,iron)
     for(const yaw of [0,Math.PI]){
       b.push(0,2.96,.67,yaw)
-      lettering(b,name,0,0,.1,.4,milk)
+      stopLabel(b,name,.1,.4,milk)
       b.pop()
     }
     for(const u of [-14,14]){
@@ -184,9 +204,10 @@ export function streets(ctx,street){
     for(const z of line===-232?[-939,811]:[-939]){
       const sign=z<0?1:-1
       for(const d of [-.7,.7])b.rod([-1.9*sign+d,.205,z],[1.9*sign+d,.205,z+36*sign],.08,rail,5)
-      stop(b,z,-sign)
+      stop(b,z,-sign,line===-696?'9  VICTORIA ST':null)
     }
-    for(const z of stops)for(const s of [-1,1])stop(b,z-s*57,s)
+    for(const z of stops(line))for(const s of [-1,1])
+      stop(b,z-s*57,s,line===-696?laTrobeStops.get(z):null)
     const end=line===-232?838:1020
     for(let z=-920;z<end;z+=46){
       if(crossings.some(v=>Math.abs(v-z)<15))continue

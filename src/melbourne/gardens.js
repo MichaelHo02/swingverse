@@ -1,3 +1,4 @@
+import {outsideStairs} from './flagstaffSteps.js'
 import {pave,elevation} from './grade.js'
 import {ShapeUtils,Vector2} from 'three'
 import {Batch,rng} from '../world/batch.js'
@@ -41,7 +42,7 @@ export function gardens(ctx,bank){
   for(const [a,c] of [[46,220],[-444,-286],[-177,-60]])
     grassAt([[a,-1191],[a,-1007],[c,-1007],[c,-1191]])
   // Flagstaff Gardens, Carlton Gardens and the eastern triangle.
-  grassAt([[-970,415],[-970,615],[-711,615],[-711,415]])
+  outsideStairs(b,[[-970,415],[-970,615],[-711,615],[-711,415]].map(([x,z])=>[x,STREET+.012,z]),grass)
   grassAt([[-970,-1190],[-970,-967],[-778,-775],[-711,-775],[-711,-1190]])
   grassAt([[-711,-1190],[-711,-1007],[-450,-1007],[-450,-1041]])
   for(const poly of data.paths){

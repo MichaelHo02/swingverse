@@ -1,3 +1,4 @@
+import {stopLabel} from '../../src/melbourne/platformSigns.js'
 import {walk} from '../../src/melbourne/walker.js'
 import {roadElevation} from '../../src/melbourne/grade.js'
 import {lanes} from '../../src/melbourne/shops.js'
@@ -349,6 +350,20 @@ assert.ok(northPaths>5000&&southPaths>1000&&slopedPaths>20,'footway counts '+[no
 console.log('Street footway triangles checked',northPaths,southPaths,slopedPaths)
 const terrain=scene.getObjectByName('Yarra and Southbank')
 terrain.material.side=DoubleSide
+const park=scene.getObjectByName('Melbourne park footways')
+park.material.side=DoubleSide
+const steps=scene.getObjectByName('Flagstaff Station')
+steps.material.side=DoubleSide
+for(let i=0;i<=22;i++){
+  const z=420+(i+.5)*.34,y=rise(-716,z)-19.2
+  probe.ray.origin.set(-716,50,z)
+  for(const mesh of [terrain,park])
+    assert.ok(probe.intersectObject(mesh).every(hit=>hit.point.y<y),'Flagstaff excavation '+z)
+  const hit=probe.intersectObject(steps)[0]
+  assert.ok(hit&&Math.abs(hit.point.y-y)<.025,'Flagstaff tread '+z)
+}
+assert.ok(Math.abs(rise(-716,420)-rise(-716,429)-3.63)<.001)
+console.log('Flagstaff garden stairs, terrain clearance and landing checked')
 for(const [x,z] of [[610,84],[722,205],[665,120],[710,186]]){
   probe.ray.origin.set(x,50,z)
   const ground=-19.201+rise(x,z)
@@ -403,6 +418,8 @@ for(const route of [
   [[-632,310.6],[-632,328],[-641,328],[-641,339],[-621,339],[-621,348]],
   [[-631.3,389],[-631.3,369.5]],
   [[-660,389],[-660,369.3],[-631.3,369.3],[-603,369.3],[-603,389]],
+  [[-708,418],[-716,418],[-716,429]],
+  [[-711.5,418],[-711.5,434],[-716,434]],
   [[-675,424],[-658,424],[-652,424],[-658,424],[-658,418],[-652,418]],
   [[-678,-216],[-658,-216],[-646,-216]],
   [[-710,-277],[-710,-206]]
@@ -490,8 +507,18 @@ for(const [t,x] of [[40,-635],[100,-176],[160,276],[220,678]]){
     assert.ok(Math.abs(stop.y+19.2-1.97-rise(stop.x,stop.z))<.01)
   }
 }
+// The capital lettering helper skips digits. Count the stop number's
+// seven-segment strokes separately, to the left of the station name.
+const strokes=[]
+stopLabel({quad:(a,b,c,d)=>strokes.push((a[0]+b[0]+c[0]+d[0])/4)},
+  '3  FLAGSTAFF STATION',.096,.46,0xffffff)
+assert.equal(strokes.filter(x=>x< -3.3).length,5,'Flagstaff stop number')
+const laTrobeDwells=[new Set(),new Set()]
 for(let t=0;t<600;t+=.25){
   const trams=ctx.movers(t).slice(0,tramCount)
+  const car=trams[16]
+  if(car.z> -930&&car.z<980&&ctx.movers(t+.25)[16].z===car.z)
+    laTrobeDwells[car.x< -696?0:1].add(car.z+57*Math.sign(car.x+696))
   for(const [i,a] of trams.entries()){
     if(a.z>1020)continue
     assert.ok(a.z>=-939,'eastern terminus')
@@ -506,6 +533,8 @@ for(let t=0;t<600;t+=.25){
     }
   }
 }
+for(const direction of laTrobeDwells)
+  assert.deepEqual([...direction].sort((a,b)=>a-b),[-760,-296,-64,400,864])
 console.log('Spring Street landmarks, roadway and 600 second tram cycle checked')
 
 for(const [x,z,n] of [[-236,-1024,24],[-5,-1026,23]]){
