@@ -57,6 +57,14 @@ function neighbours(rows){
 
 function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   if(wet(x,z))return
+  // Replace the solid Exhibition Street extension with a graded deck.
+  if(h===9.5&&yaw===.3311&&x>300&&x<420)return
+  // 815626 crosses Route 70 overhead at William Barak Bridge.
+  if(h===13&&yaw===-.4088&&x>540&&x<730){
+    b.box(x,street+12.4,z,w,1.2,d,{kind:'stone',color:0xb4a79a},yaw)
+    ctx.solid(x,street+12.4,z,w,1.2,d,{yaw,tag:'bridge'})
+    return
+  }
   // The City Road underpass and Princes Bridge parapet appear as full
   // extrusions. The road deck is at grade in the flat map.
   if(h===11.1&&x>590&&x<640&&z> -332&&z< -221)return
@@ -160,7 +168,7 @@ export async function city(ctx,progress){
   choose(course)
   const {x,y,z}=course.start
   ctx.summit={position:[x,y,z],yaw:Math.atan2(x,z-course.rings[0][2])}
-  ctx.edges=[['x',-745,1],['x',1100,-1],['z',-1120,1],['z',1020,-1]]
+  ctx.edges=[['x',-745,1],['x',1100,-1],['z',-1190,1],['z',1020,-1]]
   const cityBlocks=blocks.filter(row=>ordinary(row)&&!liftTower(row[0],row[1],row[4])&&!precinct.some(p=>p.contains(row[0],row[1],row[4])))
   waterfront(ctx,cityBlocks.concat(precinct.flatMap(p=>p.mirror),towers.map(t=>[t.x,t.z,t.w??43,t.d??25,t.top,t.yaw])))
   horizon(ctx)

@@ -1,3 +1,4 @@
+import {batmanAvenue} from './batman.js'
 import {outsideStairs} from './stationCuts.js'
 import {springBends,springZ} from './spring.js'
 import {routes,islands} from './tramStops.js'
@@ -242,18 +243,18 @@ export function streets(ctx,street){
   for(const x of avenues){
     b.push(x,street,0)
     if(x===-232)mallPaving(b)
-    avenue(b,1020,crossings,x!==-464,.115,-982,-965,x===-232?838:1020,strip(x,0,false))
+    avenue(b,1020,crossings,x!==-464,.115,-982,x===232?-720:-965,x===-232?838:1020,strip(x,0,false))
     b.pop()
   }
   for(const [line] of lines){
     b.push(line,street,0)
-    for(const z of line===-232?[-939,811]:[-939]){
+    for(const z of line===232?[]:line===-232?[-939,811]:[-939]){
       const sign=z<0?1:-1
       for(const d of [-.7,.7])b.rod([-1.9*sign+d,.205,z],[1.9*sign+d,.205,z+36*sign],.08,rail,5)
     }
     for(const island of islands(line))stop(ctx,b,paving,street,line,routes.get(line).number,...island)
     const end=line===-232?838:1020
-    for(let z=-920;z<end;z+=46){
+    for(let z=line===232?-690:-920;z<end;z+=46){
       if(crossings.some(v=>Math.abs(v-z)<15))continue
       for(const x of [-9.7,9.7]){
         b.rod([x,0,z],[x,8,z],.125,iron,6,.075)
@@ -265,7 +266,7 @@ export function streets(ctx,street){
     for(const x of [-1.9,1.9]){
       const last=line===232?-520:end
       if(last<end)b.box(x,6.96,(end+last)/2,.05,.05,end-last,iron)
-      for(let v=-965;v<last;v+=5){
+      for(let v=line===232?-720:-965;v<last;v+=5){
         const span=Math.min(5,last-v)
         b.box(x,6.96,v+span/2,.05,.05,span,iron)
       }
@@ -276,6 +277,7 @@ export function streets(ctx,street){
   footways(ctx)
   const transit=new Batch()
   swanston(transit,street)
+  batmanAvenue(ctx)
   transit.build(ctx,{name:'Swanston tram platforms and wires'})
   paving.build(ctx,{name:'Graded roads'})
   drape(b.build(ctx,{name:'Hoddle Grid'}))

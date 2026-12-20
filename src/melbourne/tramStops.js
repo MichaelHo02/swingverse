@@ -9,7 +9,7 @@ export const routes=new Map([
     ['3  WILLIAM ST',338,349,42],
     ['1  SOUTHERN CROSS',771,773,46]
   ]}],
-  [232,{number:70,east:'7A  BARAK BRIDGE',stops:[
+  [232,{number:70,stops:[
     ['6  RUSSELL ST',-585,-585,41],
     ['5  FLINDERS ST STATION',-234,-234,55],
     ['4  ELIZABETH ST',-21,-19,48],
@@ -35,7 +35,7 @@ export const routes=new Map([
 
 export function* islands(x){
   const line=routes.get(x)
-  yield [-939,-1,line.east,33]
+  if(line.east)yield [-939,-1,line.east,33]
   if(line.west)yield [811,1,line.west,39]
   for(const [name,east,west,length] of line.stops){
     yield [east,-1,name,length]

@@ -1,3 +1,4 @@
+import {parkCar,parkLength,parkStops} from './batman.js'
 import {routes} from './tramStops.js'
 import {number} from './platformSigns.js'
 import {roadElevation as elevation} from './grade.js'
@@ -91,7 +92,16 @@ function schedule(x,side){
     keys.push([time,z,12*side])
   }
   // Reverse short of Spring Street. Only the western terminus is off-map.
-  if(side>0)keys[0]=[keys[0][0]+4,-939,0]
+  if(x===232){
+    // Continue the longitudinal coordinate as negative chainage beyond
+    // the bend. Preserve the grid signal slots in both directions.
+    const [[barak],[arena]]=parkStops
+    const extension=[[218,-720,-9],[226,-789,-10],[251,-720-barak,0],[254,-720-barak,0],
+      [276,-720-arena,0],[279,-720-arena,0],[297,-720-parkLength,0]]
+    // Clear the park-side car lane ahead of the Flinders traffic wave.
+    if(side<0)keys.splice(-2,2,...extension.map(([t,p,v])=>[t<230?t-4:t,p,v]))
+    else keys.splice(0,2,...extension.reverse().map(([t,p,v])=>[264-t-(t<230?4:0),p,-v]))
+  }else if(side>0)keys[0]=[keys[0][0]+4,-939,0]
   else keys[keys.length-1]=[keys.at(-1)[0]-4,-939,0]
   if(x===-232){
     // Bourke ends at Southern Cross station, before Spencer Street.
@@ -167,11 +177,18 @@ export function trams(ctx,street){
     const inbound=schedule(x,-1),outbound=schedule(x,1)
     for(let i=0;i<count*2;i++){
       const mesh=car(ctx,name+' Street tram',routes.get(x).number)
-      const offset=30*(Math.floor(i*10/count)+lines.findIndex(line=>line[0]===x))
+      // Alternating four and six signal cycles keeps opposite cars off
+      // the tight Exhibition Street curve while the other one turns.
+      const offset=x===232?[30,150,330,450][i]:30*(Math.floor(i*10/count)+lines.findIndex(line=>line[0]===x))
       const at=t=>{
-        const time=((t+offset+5)%cycle+cycle)%cycle-5
-        const eastbound=time<270
-        const z=eastbound?inbound(time):outbound(time-270)
+        const time=x===232?(t+offset+cycle)%cycle:((t+offset+5)%cycle+cycle)%cycle-5
+        const eastbound=time<(x===232?297:270)
+        const z=eastbound?inbound(time):outbound(time-(x===232?330:270))
+        if(x===232){
+          const side=eastbound?-1:1
+          if(z<=-720)return parkCar(-720-z,side)
+          return [x+side*1.9,z]
+        }
         // Cross to the opposite track while rolling out of a terminus.
         const distance=eastbound?(x===-232?811-z:100):z+939
         const u=Math.min(1,Math.max(0,distance/36))
@@ -179,10 +196,10 @@ export function trams(ctx,street){
       }
       const move=doors(ctx,mesh)
       function board(t){
-        const time=((t+offset+5)%cycle+cycle)%cycle-5
-        const east=time<270
+        const time=x===232?(t+offset+cycle)%cycle:((t+offset+5)%cycle+cycle)%cycle-5
+        const east=time<(x===232?297:270)
         const near=!ctx.camera||ctx.camera.position.distanceTo(mesh.position)<(ctx.low?55:115)
-        move(east?-1:1,near?(east?inbound.open(time):outbound.open(time-270)):0)
+        move(east?-1:1,near?(east?inbound.open(time):outbound.open(time-(x===232?330:270))):0)
       }
       fleet.push({mesh,at,board})
     }
@@ -199,17 +216,17 @@ export function trams(ctx,street){
   }
   function update(t){
     for(const {mesh,at,across,board} of fleet){
-      const [x,z]=at(t)
-      mesh.position.set(x,street+.25+elevation(x,z),z)
-      mesh.rotation.set(-Math.atan(slope(x,z,across)),across?Math.PI/2:0,0,'YXZ')
+      const [x,z,height=elevation(x,z),yaw=across?Math.PI/2:0,grade=slope(x,z,across)]=at(t)
+      mesh.position.set(x,street+.25+height,z)
+      mesh.rotation.set(-Math.atan(grade),yaw,0,'YXZ')
       board?.(t)
     }
   }
   update(0)
   ctx.tick(update)
   ctx.movers=t=>fleet.map(({at,across})=>{
-    const [x,z]=at(t)
-    return {x,y:street+1.97+elevation(x,z),slope:slope(x,z,across),yaw:across?Math.PI/2:0,
+    const [x,z,height=elevation(x,z),yaw=across?Math.PI/2:0,grade=slope(x,z,across)]=at(t)
+    return {x,y:street+1.97+height,slope:grade,yaw,
       z,w:2.65,h:3.13,d:26.9,tag:'tram',grip:true,roof:true}
   })
 }

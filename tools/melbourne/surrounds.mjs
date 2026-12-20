@@ -27,7 +27,7 @@ for(const {geometry:g,properties:p} of JSON.parse(readFileSync(process.argv[2]))
     const cx=a*c+b*s,cz=b*c-a*s
     if(w*d>size*2.6||w>205||d>205)continue
     if(cx+Math.abs(c*w/2)+Math.abs(s*d/2)>-750&&cx-Math.abs(c*w/2)-Math.abs(s*d/2)<1105&&
-      cz+Math.abs(s*w/2)+Math.abs(c*d/2)>-1125&&cz-Math.abs(s*w/2)-Math.abs(c*d/2)<995)continue
+      cz+Math.abs(s*w/2)+Math.abs(c*d/2)>-1195&&cz-Math.abs(s*w/2)-Math.abs(c*d/2)<995)continue
     groups.set(key,{score,row:[cx,cz,w,d,height,yaw].map((n,i)=>+n.toFixed(i===5?3:1))})
   }
 }

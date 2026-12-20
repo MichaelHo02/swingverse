@@ -14,7 +14,7 @@ export const westernBanks=[
 // Shared by paving, foot traffic and the motor checks. Join the western
 // banks to the two show courts, then follow the front of Margaret Court
 // Arena and skirt the south side of Rod Laver Arena.
-// Council tram stop canopy 806905. Its far end lies outside the play area.
+// Council tram stop canopy 806905.
 export const shelterLine=[[621.7,-1035.6],[677.7,-1072.1],[692.2,-1081.6],
   [726,-1107.3],[746.5,-1123.3],[762.3,-1131.65],[808.7,-1167.6]]
 

@@ -15,7 +15,7 @@ for(const {geometry:g,properties:{streetname:name}} of JSON.parse(readFileSync(p
       return [Math.round((.341*e-.94*n+11)*10)/10,Math.round((600-.94*e-.341*n)*10)/10]
     })
     // Keep complete outlines at the playable boundary, including approaches.
-    if(ring.length<3||!ring.some(([x,z])=>x>=-745&&x<=240&&z>=-1120&&z<=1020))continue
+    if(ring.length<3||!ring.some(([x,z])=>x>=-745&&x<=240&&z>=-1190&&z<=1020))continue
     rows.push([asphalt.has(name)?1:0,name,ring.flat()])
   }
 }

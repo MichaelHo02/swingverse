@@ -1,6 +1,7 @@
 import {courtWalks} from './parkWalks.js'
 import {parliamentCuts} from './stationCuts.js'
 import {springBends,springLane} from './spring.js'
+import {parkStops,parkTrack} from './batman.js'
 import {boarding,platformRise} from './tramStops.js'
 import {walk,walker} from './walker.js'
 import {lanes} from './shops.js'
@@ -213,7 +214,22 @@ export function walks(low,shapes){
     const u=x-side*.43,d=length/2-3
     file(u,z-d,u,z+d,8,.12)
   }
+  for(const {x,z,dx,dz} of arenaWalks){
+    file(x-16*dx,z-16*dz,x+16*dx,z+16*dz,8,.12)
+  }
   return map
+}
+
+const arenaWalks=parkStops.flatMap(([d])=>[-1,1].map(side=>{
+  const [x,z,,yaw]=parkTrack(d,4.5*side)
+  return {x,z,dx:Math.sin(yaw),dz:Math.cos(yaw)}
+}))
+
+export function pedestrianRise(x,z){
+  if(x>530&&z< -940&&arenaWalks.some(p=>
+    Math.abs((x-p.x)*p.dx+(z-p.z)*p.dz)<20&&
+    Math.abs((x-p.x)*p.dz-(z-p.z)*p.dx)<.9))return .15
+  return Math.max(0,platformRise(x,z)-.15)
 }
 
 export function life(ctx){
@@ -225,7 +241,7 @@ export function life(ctx){
   // People and vehicles cross the deck. Ground physics stays independent
   // so players can also follow the promenade beneath Princes Bridge.
   const streets=Object.create(ctx,{elevation:{value:elevation}})
-  sidewalk(Object.create(ctx,{elevation:{value:(x,z)=>elevation(x,z)+Math.max(0,platformRise(x,z)-.15)}}))
+  sidewalk(Object.create(ctx,{elevation:{value:(x,z)=>elevation(x,z)+pedestrianRise(x,z)}}))
   const lights=optics()
   const cars=fleet(streets,[],lights)
   lights.build(ctx)

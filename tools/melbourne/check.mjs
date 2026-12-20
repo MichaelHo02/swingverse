@@ -1,3 +1,5 @@
+import {pedestrianRise} from '../../src/melbourne/life.js'
+import {parkTrack,parkStops,parkCar} from '../../src/melbourne/batman.js'
 import {westernBanks,parkPoint,courtWalks,shelterLine} from '../../src/melbourne/parkWalks.js'
 import {parliamentCuts} from '../../src/melbourne/stationCuts.js'
 import {springZ,springLane} from '../../src/melbourne/spring.js'
@@ -32,7 +34,7 @@ const ctx={scene,shapes,low:process.argv.includes("--low"),u:{},material:()=>new
   },ticks:[],tick(fn){this.ticks.push(fn)},advance(t){for(const tick of this.ticks)tick(t)},step(){},finish(){}}
 const tramCount=25
 await city(ctx,()=>{})
-for(const t of [0,12,44,110,205]){
+for(const t of [0,12,44,110,192,205,222,247,311]){
   ctx.advance(t)
   const trams=scene.children.filter(m=>m.name.endsWith(' Street tram'))
   assert.equal(trams.length,tramCount)
@@ -85,12 +87,12 @@ if(process.argv.includes('--stats')){
 }
 console.log({meshes:scene.children.length,solids:shapes.length,grips,checkpoints:course.rings.length})
 
-function checkRoute(x,z){
+function checkRoute(x,z,extra=0){
   assert.ok(Number.isFinite(x+z))
   // Check fixed obstacles along the entire route
   // and moving conflicts throughout the playable area.
-  const y=-18.9+roadElevation(x,z)
-  const hits=at(x,y,z).filter(s=>geo.top(s,x,z)>=y&&(!s.dynamic||z>=-1120&&z<=1020))
+  const y=-18.9+roadElevation(x,z)+extra
+  const hits=at(x,y,z).filter(s=>geo.top(s,x,z)>=y&&(!s.dynamic||z>=-1190&&z<=1020))
   assert.equal(hits.length,0,'blocked route at '+[x,z])
   if(ctx.waterAt(x,z))assert.ok(at(x,y-.6,z).some(s=>s.tag==='bridge'),'unbridged route at '+[x,z])
 }
@@ -126,7 +128,8 @@ assert.ok(ctx.mapBlocks.list.length>0)
 for(const {S:e} of ctx.mapBlocks.list){
   for(let i=-25;i<=25;i++){
     const d=i*e.length/50
-    checkRoute(e.x+Math.cos(e.yaw)*d,e.z-Math.sin(e.yaw)*d)
+    const x=e.x+Math.cos(e.yaw)*d,z=e.z-Math.sin(e.yaw)*d
+    checkRoute(x,z,pedestrianRise(x,z))
   }
 }
 console.log(ctx.mapBlocks.list.length,'walks')
@@ -381,7 +384,7 @@ for(const {geometry:g} of footways){
     const x=(p.getX(a)+p.getX(b)+p.getX(c))/3
     const z=(p.getZ(a)+p.getZ(b)+p.getZ(c))/3
     const y=(p.getY(a)+p.getY(b)+p.getY(c))/3
-    if(x< -745||x>1100||z< -1120||z>1020)continue
+    if(x< -745||x>1100||z< -1190||z>1020)continue
     assert.ok(!ctx.waterAt(x,z),'footway over water '+[x,z])
     assert.ok(Math.abs(y+19.2-.047-elevation(x,z))<.006,'footway grade '+[x,z,y,elevation(x,z)])
     if(x<310){
@@ -447,10 +450,17 @@ for(const x of [-696,-464,-232,0,232])for(let z=-945;z<920;z+=7.5){
   probe.ray.origin.set(x,50,z)
   const hit=probe.intersectObject(road)[0]
   assert.ok(hit&&Math.abs(hit.point.y-(-19.2+.125+rise(x,z)))<.005,'road mesh '+[x,z])
-  if(x===-464||x===-232&&z>838)continue
+  if(x===-464||x===-232&&z>838||x===232&&z<=-720)continue
   probe.ray.origin.x=x+1.2
   const rail=probe.intersectObject(road)[0]
   assert.ok(rail&&Math.abs(rail.point.y-(-19.2+.225+rise(x+1.2,z)))<.005,'rail mesh '+[x,z])
+}
+const tramway=scene.getObjectByName('Batman Avenue tramway')
+tramway.material.side=DoubleSide
+for(let d=1;d<810;d+=10)for(const u of [-2.6,-1.2,1.2,2.6]){
+  const [x,z,h]=parkTrack(d,u)
+  probe.ray.origin.set(x,50,z)
+  assert.ok(probe.intersectObject(tramway).some(hit=>Math.abs(hit.point.y+19.2-h-.218)<.018),'Batman rail '+[d,u])
 }
 // These outlines used to disappear if just one vertex crossed the import bounds.
 const paving=scene.getObjectByName('Lane paving')
@@ -641,7 +651,7 @@ assert.ok(motor.position.z>=-319,'library exit '+motor.position.toArray())
 assert.equal(motor.action.mode,'ground')
 console.log('Northern landmarks and reading room round trip checked')
 
-assert.ok(ctx.edges.some(([axis,n])=>axis==='z'&&n<=-1120))
+assert.ok(ctx.edges.some(([axis,n])=>axis==='z'&&n<=-1190))
 for(let x=-430;x<220;x++)assert.equal(at(x,-18.8+rise(x,-992),-992).length,0,'Spring St '+x)
 // The old grid line remains walkable. Check the actual curved rails too.
 for(let x=-439;x< -268;x+=2){
@@ -715,21 +725,39 @@ for(let t=0;t<600;t+=.25){
   const next=ctx.movers(t+.25)
   for(const [k,[i,x]] of through.entries()){
     const car=trams[i],side=Math.sign(car.x-x),set=visited[k][side<0?0:1]
-    if(car.z===-939||car.z>1000||x===-232&&car.z===811||next[i].z!==car.z)continue
+    if(i===8&&car.z<=-720||car.z===-939||car.z>1000||x===-232&&car.z===811||next[i].z!==car.z)continue
     if(!set.has(car.z))docked.push([i,t+1,side,car.z])
     set.add(car.z)
   }
   for(const [i,a] of trams.entries()){
     if(a.z>1020)continue
-    assert.ok(a.z>=-939,'eastern terminus')
-    for(const d of [-13,0,13]){
-      const x=a.x+(a.yaw?d:0),z=a.z+(a.yaw?0:d),y=-18.8+roadElevation(x,z)
-      assert.ok(!at(x,y,z).some(s=>!s.dynamic&&geo.top(s,x,z)>y),'tram blocked at '+[x,z])
+    const extension=i>=8&&i<12&&a.z<=-720
+    if(!extension)assert.ok(a.z>=-939,'eastern terminus')
+    for(const d of extension?[-13,-7,0,7,13]:[-13,0,13]){
+      for(const u of extension?[-1,0,1]:[0]){
+        const x=a.x+d*Math.sin(a.yaw)+u*Math.cos(a.yaw)
+        const z=a.z+d*Math.cos(a.yaw)-u*Math.sin(a.yaw)
+        if(!extension){
+          const surface=-18.8+roadElevation(x,z)
+          assert.ok(!at(x,surface,z).some(s=>!s.dynamic&&geo.top(s,x,z)>surface),'tram blocked at '+[x,z])
+          continue
+        }
+        const y=a.y+a.slope*d
+        const obstacles=geo.query(x-1,z-1,x+1,z+1,[],y-1.55,y+1.55)
+        assert.ok(!obstacles.some(s=>!s.dynamic&&geo.overlap(s,x,z,.45)&&geo.top(s,x,z)>y-1.55),
+          'tram blocked at '+[i,t,x,z])
+      }
     }
     for(const b of trams.slice(i+1)){
-      const w=((a.yaw?a.d:a.w)+(b.yaw?b.d:b.w))/2
-      const depth=((a.yaw?a.w:a.d)+(b.yaw?b.w:b.d))/2
-      assert.ok(Math.abs(a.x-b.x)>=w||Math.abs(a.z-b.z)>=depth,'tram conflict at '+[t,a.x,a.z,b.x,b.z])
+      if(Math.abs(a.x-b.x)>28||Math.abs(a.z-b.z)>28)continue
+      // Project both oriented cars onto each side and end normal.
+      const separated=[a,b].some(p=>{
+        const q=p===a?b:a,cos=Math.abs(Math.cos(p.yaw-q.yaw)),sin=Math.abs(Math.sin(p.yaw-q.yaw))
+        const dx=p.x-q.x,dz=p.z-q.z
+        return Math.abs(dx*Math.cos(p.yaw)-dz*Math.sin(p.yaw))*2>=p.w+q.w*cos+q.d*sin||
+          Math.abs(dx*Math.sin(p.yaw)+dz*Math.cos(p.yaw))*2>=p.d+q.d*cos+q.w*sin
+      })
+      assert.ok(separated,'tram conflict at '+[t,a.x,a.z,b.x,b.z])
     }
   }
 }
@@ -744,6 +772,43 @@ for(const [i,time,side,z] of docked){
   ctx.advance(time+3)
   assert.ok(!door.visible,'closed before departure '+[i,time,z])
 }
+for(const [index,[d,name]] of parkStops.entries()){
+  for(const side of [-1,1]){
+    const [x,z,,yaw]=parkTrack(d,side*4.5)
+    assert.ok(ctx.mapBlocks.list.some(({center:[a,b]})=>Math.hypot(a-x,b-z)<.01),name+' passengers')
+    const walk=[-18,18].map(v=>[x+v*Math.sin(yaw),z+v*Math.cos(yaw)])
+    followPath(walk,-18.9,-18.9)
+    followPath(walk.reverse(),-18.9,-18.9)
+    const start=index===0?251:276,time=(side<0?start:594-start-3)+1.5-30
+    const [u,v]=parkCar(d,side)
+    ctx.advance(time)
+    const body=ctx.movers(time)[8],door=streetTrams[8].getObjectByName('Tram door 1')
+    assert.ok(Math.hypot(body.x-u,body.z-v)<.01&&body.yaw===yaw,name+' position '+side)
+    assert.ok(door.visible&&door.scale.x===side&&door.position.z<-.6,name+' open')
+    ctx.advance(time+2)
+    assert.ok(!door.visible,name+' closed')
+  }
+}
+for(const u of [13.5,-13.5]){
+ const path=Array.from({length:28},(_,i)=>parkTrack(65+i*10,u).slice(0,2))
+ followPath(path,-19.03+parkTrack(65)[2],-19.03+parkTrack(335)[2])
+ followPath(path.reverse(),-19.03+parkTrack(335)[2],-19.03+parkTrack(65)[2])
+}
+// Ride both directions through the turn and down the grade. Beyond
+// 7B the map edge must stop the rider while the tram turns off-map.
+for(const start of [184,187,195,203,215,240,247,260,312,327,338,343]){
+  const car=ctx.movers(start)[8]
+  motor.reset([car.x,car.y+car.h/2,car.z],0,start)
+  for(let i=1;i<=120;i++)motor.step(start+i/60,1/60)
+  const p=motor.position,q=ctx.movers(start+2)[8]
+  if(q.z< -1190){
+    assert.ok(p.z>=-1190,'rider escaped map')
+    continue
+  }
+  assert.equal(motor.action.mode,'ground')
+  assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'tram roof ride '+start)
+}
+console.log('Route 70 platforms, dwells and doors checked in both directions')
 console.log(boarding.length,'platform walks and',docked.length,'directional stops with door motion checked')
 console.log('Spring Street landmarks, roadway and 600 second tram cycle checked')
 
