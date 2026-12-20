@@ -4,6 +4,10 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  collinsFront:[8,1,722,-16,2,731],
+  collinsSpine:[38,121,686,-34,112,728],
+  collinsCrest:[-11,230,757,-38,194,732],
+  collinsEntry:[-10,-15,736,-15,-15,730.8],
   centralGrade:[-690,-5,-207,-690,-13,-135],
   libraryGrade:[-694,3,-420,-695,-8,-311],
   centralSill:[-687,-7,-200,-676,-8,-184],

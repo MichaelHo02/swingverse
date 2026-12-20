@@ -58,6 +58,20 @@ Park paths and street footways are projected and clipped from [Footpaths](https:
 
 This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. Terrain covers much of the Hoddle Grid, the Arts Precinct and the gardens east of St Kilda Road. The quays and western Southbank remain level. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
 
+## 568 Collins Street
+
+Council structure 806158 has seven existing collision strips. The footprint
+import also keeps its three perimeter rings in `collins568.json`. They
+locate the podium at 40.5 m, the shoulders at 217.5 m and the central
+roof at 222.5 m above local ground. These heights follow the council
+extrusions. [The building profile](https://en.wikipedia.org/wiki/568_Collins_Street)
+lists 224 m and 69 levels. The [2025 City of Melbourne building register](https://data.melbourne.vic.gov.au/explore/dataset/buildings-with-name-age-size-accessibility-and-bicycle-facilities/)
+records 67 above-ground floors at 568–580 Collins Street. The [Collins Street elevation photograph](https://commons.wikimedia.org/wiki/File:568_Collins_Street,_in_May_2017_2.jpg)
+guides the recessed balcony strips, dark vertical glazing, light podium
+and repeated fins. Floor spacing, lights, entrance and signage are estimates.
+The lobby is closed. Inspect `collinsFront collinsEntry collinsSpine collinsCrest`.
+The harness checks four roof landings and grips, then the pavement in both directions.
+
 ## West Side Place
 
 City of Melbourne 2023 structures 900438 and 900368 supply the 22 podium,
@@ -659,4 +673,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Rialto twin towers and launch, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, park bicycle racks, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto twin towers and launch, 568 Collins Street, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, park bicycle racks, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

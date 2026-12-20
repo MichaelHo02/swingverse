@@ -655,6 +655,18 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+const collinsTower=scene.getObjectByName('568 Collins Street')
+for(const [x,z,h] of [[-36,730,222.5],[-37,739,217.5],[-37,722,217.5],[-16,732,40.5]]){
+  const y=h-19.2
+  probe.ray.origin.set(x,240,z)
+  assert.ok(Math.abs(probe.intersectObject(collinsTower)[0].point.y-y)<.01,'568 Collins roof '+z)
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'568 Collins roof grip '+z)
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.03,'568 Collins landing '+z)
+}
+for(const [a,c] of [[711,750],[750,711]])followPath([[-11.5,a],[-11.5,c]],-19.2,-19.2)
+console.log('568 Collins spine, both shoulders, podium and two-way footway checked')
 const premierRoof=scene.getObjectByName("Premier Tower")
 probe.ray.origin.set(-190,260,829)
 assert.ok(Math.abs(probe.intersectObject(premierRoof)[0].point.y-227)<.02,"Premier plant roof")
