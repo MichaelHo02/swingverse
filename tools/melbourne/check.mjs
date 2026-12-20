@@ -1,3 +1,4 @@
+import {petitionPoint} from '../../src/melbourne/burston.js'
 import mallSurvey from '../../src/melbourne/mallFurniture.json' with {type:'json'}
 import {terracePoint} from '../../src/melbourne/centrepiece.js'
 import {williamStops} from '../../src/melbourne/william.js'
@@ -868,6 +869,20 @@ for(const path of [[[-221,-149],[-221,-81]],[[-218,-76],[-179,-76]],
   followPath(path.reverse(),-19.2,-19.2)
 }
 console.log('South mall fourteen roofs, eight awnings and both corners checked')
+const petition=scene.getObjectByName('Great Petition')
+for(const d of [-8.25,.4,2.25,7.9]){
+  const [x,z]=petitionPoint(d)
+  probe.ray.origin.set(x,15,z)
+  const hit=probe.intersectObject(petition)[0]
+  motor.reset([x,hit.point.y+1.54,z])
+  for(let i=1;i<=90;i++)motor.step(i/60,1/60)
+  assert.ok(Math.abs(hit.point.y-motor.position.y)<.055,'Great Petition landing '+d)
+}
+for(const r of [[[-165.2,-1155.8],[-158.45,-1177.2]],...[-1,1].map(s=>[-11,0,11].map(d=>petitionPoint(d,s*2.6)))]){
+  followPath(r,4.8,4.8)
+  followPath(r.slice().reverse(),4.8,4.8)
+}
+console.log('Burston Reserve return walks and Great Petition landings checked')
 const lawn=scene.getObjectByName('Western Courts')
 for(const [u,v] of [[-124,-10],[-112,-11],[-136,-9],[-123,3],[-125,-23]]){
   const [x,z]=parkPoint(u,v)

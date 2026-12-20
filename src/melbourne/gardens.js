@@ -1,3 +1,4 @@
+import {burston} from './burston.js'
 import fedFurniture from './fedFurniture.json' with {type:'json'}
 import {redCentre} from './redCentre.js'
 import birrarung from './birrarung.json' with {type:'json'}
@@ -60,6 +61,7 @@ function palm(b,x,z,h,r,low){
 
 export function gardens(ctx,bank){
   gordonReserve(ctx)
+  burston(ctx)
   parliamentGardens(ctx)
   treasuryPond(ctx)
   victoriaLake(ctx)

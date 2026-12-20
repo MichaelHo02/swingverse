@@ -893,6 +893,20 @@ The council artwork points locate [Coles Fountain](https://citycollection.melbou
 
 The octagonal tubing, spray pattern and bluestone steps are estimates. The steps accommodate the local grade. The memorial uses a 2.7 m total height with simplified static figures. The detailed paving artwork is still missing. Six seats use the positions and long axes of small paved pads, with the furniture type inferred. Tests cover both approaches, level paving, support collisions, a seat, the memorial height and nearby and distant water effects.
 
+## Burston Reserve
+
+The [City outdoor artworks register](https://data.melbourne.vic.gov.au/explore/dataset/outdoor-artworks/)
+locates Susan Hewitt and Penelope Lee’s *Great Petition* at (−155.1, −1161.9)
+and gives a length of 20 m. The sculpture commemorates the 1891 petition
+and 1908 suffrage legislation. [An oblique photograph](https://commons.wikimedia.org/wiki/File:Great_Petition_Sculpture_001.JPG)
+guides the white rolled sheet and dark base. The folds, crest heights and
+orientation parallel to footway 1532707 are estimates. The internal openings
+are closed to the player. A sloping collision surface follows the upper sheet.
+The City furniture inventory supplies four seats and a bin. A pedestrian
+route follows the path. Inspect `petition petitionSide burston` and test
+four landings and three return walks. Verify the inscriptions and exact end
+profiles on site.
+
 ## Gordon Reserve
 
 Council public artwork points locate the [Stanford Fountain](https://citycollection.melbourne.vic.gov.au/stanford-fountain/) at (−97.21, −1027.11), the [Adam Lindsay Gordon Memorial](https://www.emelbourne.net.au/biogs/EM02023b.htm) at (−110.91, −1012.37) and the [General Charles Gordon Memorial](https://www.emelbourne.net.au/biogs/EM02037b.htm) at (−67.16, −1015). The 12 m basin and 5 m sculptural height interpret the two overall dimensions in the City Collection record. The birds, fish, figures, relief panels, plinth heights and jet trajectories are approximations. The memorials are static.
@@ -1102,5 +1116,5 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
-| Eastern CBD | Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
+| Eastern CBD | Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
 | Western CBD | Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

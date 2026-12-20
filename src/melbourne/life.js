@@ -171,6 +171,7 @@ export function walks(low,shapes){
   for(const path of [...gardenWalks,...treasuryWalks,...victoriaWalks])for(let i=1;i<path.length;i++)add(...path[i-1],...path[i],17,.61)
   for(const path of courtWalks)for(let i=1;i<path.length;i++)add(...path[i-1],...path[i],10,.64)
   add(1091.58,-1038.3,1068.97,-995.96,7,.81)
+  add(-165.2,-1155.8,-158.45,-1177.2,7,.22)
   // Macarthur Street edge of Gordon Reserve.
   add(-116,-1076,-70,-1030,10,.52)
   add(447,-80.5,535,-80.5,6,1.05)
