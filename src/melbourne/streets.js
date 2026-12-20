@@ -1,3 +1,4 @@
+import {planeTree} from './planeTree.js'
 import {mallFurniture} from './mallFurniture.js'
 import {bridgeStart,williamPoint,williamStops} from './william.js'
 import {Matrix4} from 'three'
@@ -57,53 +58,59 @@ function mallPaving(b){
 
 function canopy(ctx,street){
   const rand=rng(308)
-  // Neighbouring trees share a mesh. Distant blocks use a single crown.
-  for(let k=0;k<trees.length;k+=120){
-    const b=new Batch()
-    for(const [originalX,original,r] of trees.slice(k,k+120)){
-      // Keep trunks clear of the moving traffic and the track pair.
-      const row=russellTree(originalX,original)??crossStreetTree(originalX,original)
-      const [x,along,median]=row??lonsdaleTree(originalX,original)??
-        bourkeTree(originalX,original)??kerbTree(originalX,original)??[originalX,original]
-      let z=along
-      if(median){
-        b.push(x,0,z,row?Math.PI/2:0)
-        treePit(b,0,street+.125,0,ctx.low)
-        b.pop()
-      }
-      if(x> -440&&x< -268&&Math.abs(z+992)<14){
-        const side=Math.sign(z-springZ(x))
-        const edge=springZ(x,side*9.55)+side*.83
-        if(side*(z-edge)<0)z=edge
-      }
-      // The council honey locust row runs down the middle of Hardware
-      // Lane. Fork the trunks overhead to leave the walking level clear.
-      if(x>-342&&x< -246&&Math.abs(z-71)<1){
-        const y=street+5.95+rand()*.72
-        const wood={kind:'wood',color:0x694737}
-        b.rod([x,street,z],[x,y-1.4,z],.1,wood,6,.077)
-        for(const s of [-1,1]){
-          b.rod([x,y-2.1,z],[x+s*.61,y,z+s*.55],.069,wood,5,.027)
-          b.sphere(x+s*.61,y,z+s*.55,1.18,1.27,1.4,
-            {kind:'leaf',color:s===1?0x7c9346:0x536937},7,4)
-        }
-        continue
-      }
-      // Keep the surveyed tree beside the Block Arcade door but lift
-      // its canopy above the approach and the third-person camera.
-      const entrance=Math.hypot(x+10.3,z+130.2)<.5||Math.hypot(x+644.4,z+305.4)<.5
-      // Keep the chase camera clear of the lower foliage on sloping roads.
-      const y=street+(entrance?5.7:4.4)+r*1.12
-      b.rod([x,street,z],[x,y,z],.21,{kind:'wood',color:0x5a4142},5,.12)
-      const shade=rand()
-      b.sphere(x,y,z,r,r*1.12,r,{kind:'leaf',color:shade<.45?0x466450:0x707d43},6,4)
-      if(Math.abs(x)<135){
-        b.sphere(x-r*.48,y+r*.42,z+r*.28,r*.74,r*.72,r*.75,
-          {kind:'leaf',color:shade<.45?0x899852:0xb5a44d},6,3)
-      }
+  // Keep the survey order for colour variation but give each tile a
+  // tight bounding sphere. A street view can cull whole blocks behind it.
+  const tiles=new Map()
+  for(const [originalX,original,r] of trees){
+    const id=Math.floor(originalX/400)+','+Math.floor(original/400)
+    if(!tiles.has(id))tiles.set(id,new Batch())
+    const b=tiles.get(id)
+    // Keep trunks clear of the moving traffic and the track pair.
+    const row=russellTree(originalX,original)??crossStreetTree(originalX,original)
+    const [x,along,median]=row??lonsdaleTree(originalX,original)??
+      bourkeTree(originalX,original)??kerbTree(originalX,original)??[originalX,original]
+    let z=along
+    if(median){
+      b.push(x,0,z,row?Math.PI/2:0)
+      treePit(b,0,street+.125,0,ctx.low)
+      b.pop()
     }
-    drape(b.build(ctx,{name:'Melbourne street trees'}))
+    if(x> -440&&x< -268&&Math.abs(z+992)<14){
+      const side=Math.sign(z-springZ(x))
+      const edge=springZ(x,side*9.55)+side*.83
+      if(side*(z-edge)<0)z=edge
+    }
+    // The council honey locust row runs down the middle of Hardware
+    // Lane. Fork the trunks overhead to leave the walking level clear.
+    if(x>-342&&x< -246&&Math.abs(z-71)<1){
+      const y=street+5.95+rand()*.72
+      const wood={kind:'wood',color:0x694737}
+      b.rod([x,street,z],[x,y-1.4,z],.1,wood,6,.077)
+      for(const s of [-1,1]){
+        b.rod([x,y-2.1,z],[x+s*.61,y,z+s*.55],.069,wood,5,.027)
+        b.sphere(x+s*.61,y,z+s*.55,1.18,1.27,1.4,
+          {kind:'leaf',color:s===1?0x7c9346:0x536937},7,4)
+      }
+      continue
+    }
+    // Keep the surveyed tree beside the Block Arcade door but lift
+    // its canopy above the approach and the third-person camera.
+    const entrance=Math.hypot(x+10.3,z+130.2)<.5||Math.hypot(x+644.4,z+305.4)<.5
+    // Keep the chase camera clear of the lower foliage on sloping roads.
+    const shade=rand()
+    if(!entrance&&(Math.abs(x+232)<14||Math.abs(x)<14)&&r>=2.25&&z>=-977&&z<=848){
+      planeTree(b,x,street,z,r,shade,ctx.low)
+      continue
+    }
+    const y=street+(entrance?5.7:4.4)+r*1.12
+    b.rod([x,street,z],[x,y,z],.21,{kind:'wood',color:0x5a4142},5,.12)
+    b.sphere(x,y,z,r,r*1.12,r,{kind:'leaf',color:shade<.45?0x466450:0x707d43},6,4)
+    if(Math.abs(x)<135){
+      b.sphere(x-r*.48,y+r*.42,z+r*.28,r*.74,r*.72,r*.75,
+        {kind:'leaf',color:shade<.45?0x899852:0xb5a44d},6,3)
+    }
   }
+  for(const b of tiles.values())drape(b.build(ctx,{name:'Melbourne street trees'},true))
 }
 
 function stop(ctx,b,paving,street,line,route,z,side,name,length){

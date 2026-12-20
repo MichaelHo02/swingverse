@@ -897,6 +897,27 @@ for(const [u,v] of [[-124,-10],[-112,-11],[-136,-9],[-123,3],[-125,-23]]){
   assert.ok(surface&&Math.abs(surface.point.y+19.131)<.001,'Garden Square grass '+[x,z])
 }
 const treeMeshes=scene.children.filter(m=>m.name==='Melbourne street trees')
+assert.equal(treeMeshes.length,30,"street tree tiles")
+for(const mesh of treeMeshes){
+  mesh.geometry.computeBoundingBox()
+  const {min,max}=mesh.geometry.boundingBox
+  assert.ok(max.x-min.x<426&&max.z-min.z<426,"street tree tile bounds")
+}
+// Trace the fork above the camera on both sides of the tram track.
+for(const [line,z] of [[-232,-346.6],[-232,-399],[0,-430]]){
+  const row=streetTrees.filter(([,s,r])=>r>=2.25&&Math.abs(s-z)<24)
+    .map(p=>line?bourkeTree(...p):kerbTree(...p)).filter(p=>p&&Math.abs(p[0]-line)<14)
+    .sort((a,b)=>Math.abs(a[1]-z)-Math.abs(b[1]-z))
+  assert.ok(row.length,'missing avenue tree '+[line,z])
+  const [u,v]=row[0]
+  for(const dx of [-.85,.85]){
+    const ground=rise(u+dx,v)-19.2
+    probe.ray.origin.set(u+dx,ground+16,v)
+    const leaves=probe.intersectObjects(treeMeshes)
+    assert.ok(leaves.length&&leaves[0].point.y>ground+5,'avenue crown '+[u,v])
+    assert.ok(leaves.every(hit=>hit.point.y>ground+2.8||hit.point.y<ground+.4),'low branch '+[u,v])
+  }
+}
 for(const [x,z,median] of [...lonsdaleTrees,...russellTrees,...crossTrees]){
   if(!median)continue
   const y=rise(x+.5,z)-19.2+.125

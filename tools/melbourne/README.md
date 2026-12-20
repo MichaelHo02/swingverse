@@ -1123,6 +1123,15 @@ boarding islands. Keep the remaining trunks at least 10.8 m from the
 centreline. Check both traffic simulations and inspect `bourkeGrade
 bourkeRise bourkeWestHill littleBourkeGrade hardwareRise mallTrees mallWest`.
 
+On Bourke and Collins the larger trees use a forked trunk and asymmetric
+leaf clusters. The City Urban Forest data supplies positions and radii.
+The branch structure, leaf tones and heights are illustrative. Smaller
+trees and the two arcade approaches retain their original crowns.
+Keep the random colour sequence in survey order and batch into 400 m
+tiles so the renderer can reject blocks outside the camera frustum.
+The tests check tile bounds and sample branch clearance above the pavement.
+Use `visual.mjs --paint gameBourke gameCollins` for matching street views.
+
 The contour audit also covers the nine north–south streets from x −730
 to 225. Russell Street drops from 23.6 m AHD at Collins to 10.41 m at
 Flinders. East of Hosier Lane the level station approach now starts at
