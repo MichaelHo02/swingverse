@@ -1,3 +1,4 @@
+import {evanWalker,walker} from './walker.js'
 import {sandridge,redStair} from './sandridge.js'
 import {pave,southEdge,southTerrain,deckRise} from './grade.js'
 import {gardens} from './gardens.js'
@@ -22,7 +23,7 @@ export const wet=(x,z)=>Math.abs(z)<=half&&x>bank(z,0)&&x<bank(z,1)
 // Endpoints overlap the quay so bridge decks and the bank share a floor.
 export const bridges=[
   ['Princes Bridge',377,-298,522,-298,29],
-  ['Evan Walker Bridge',335,-30,451,-65,6],
+  walker,
   ['Sandridge Bridge',334,94,426,278,9],
   ['Queens Bridge',302,301,433,332,22],
   ['Kings Bridge',347,613,508,691,30],
@@ -200,7 +201,8 @@ function terrain(ctx,b){
   approach(b,310,632,347,613,27)
   approach(b,433,332,506,349,22)
   approach(b,548,864,607,864,28)
-  for(const r of bridges)bridge(ctx,b,r)
+  for(const r of bridges)if(r!==walker)bridge(ctx,b,r)
+  evanWalker(ctx)
 }
 
 export function waterfront(ctx,blocks){

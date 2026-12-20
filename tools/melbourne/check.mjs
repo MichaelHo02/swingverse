@@ -1,3 +1,4 @@
+import {walk} from '../../src/melbourne/walker.js'
 import {roadElevation} from '../../src/melbourne/grade.js'
 import {lanes} from '../../src/melbourne/shops.js'
 import {gates} from '../../src/melbourne/chinatown.js'
@@ -129,6 +130,46 @@ for(const [name,x,z,a,b] of bridges){
   assert.equal(land((x+a)/2,(z+b)/2),'ground',name)
 }
 console.log('Swimming and',bridges.length,'bridge decks checked')
+function followBridge(route,initial,final){
+  const [x,z]=route[0]
+  motor.reset([x,initial+.015,z])
+  let t=0
+  for(const [u,v] of route.slice(1)){
+    const p=motor.position
+    const distance=()=>Math.hypot(p.x-u,p.z-v)
+    for(let j=0;j<650&&distance()>.4;j++){
+      motor.step(++t/60,1/60,{y:1},Math.atan2(p.x-u,p.z-v))
+      assert.notEqual(motor.action.mode,'swim','off deck '+p.toArray())
+    }
+    assert.ok(distance()<.45,'walk to '+[u,v]+' blocked at '+p.toArray())
+  }
+  assert.ok(Math.abs(motor.position.y-final)<.05,'deck level '+motor.position.toArray())
+}
+for(const dir of [1,-1]){
+  const anchor=pick(new Vector3(390,-17,-26-dir*25),new Vector3(0,.3,dir),
+    new Vector3(0,0,20*dir),null,1,false,4)
+  assert.ok(anchor&&anchor.y> -12&&anchor.distanceTo(new Vector3(390,-7,-26))<15,
+    'Evan Walker arch grip '+anchor?.toArray())
+  motor.reset([390,-17,-26-dir*25])
+  motor.velocity.z=20*dir
+  let attached=0
+  for(let i=1;i<=65;i++){
+    motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},dir>0?Math.PI:0)
+    if(motor.action.mode==='swing'&&motor.action.anchor)attached++
+  }
+  assert.ok(attached>30&&dir*(motor.position.z+26)>0,'arch swing '+motor.position.toArray())
+  const route=dir>0?walk:walk.slice().reverse()
+  followBridge(route,-19.2,-19.2)
+  const stairs=[[404.5,-10],[404.5,-6.65],[404.5,2],[405,5.9]]
+  const approach=dir>0?[walk[0],walk[1],[404,-15]]:[walk[4],walk[3],[408,-7.4]]
+  const visit=[...approach,...stairs]
+  followBridge(visit,-19.2,-21.54)
+  followBridge(visit.reverse(),-21.54,-19.2)
+}
+assert.equal(land(394,4),'swim')
+assert.equal(land(405,4),'ground')
+assert.ok(Math.abs(motor.position.y+21.54)<.025)
+console.log('Evan Walker Bridge, Ponyfish stairs, island floor and adjacent water checked')
 assert.equal(rise(450,-298),0)
 assert.equal(roadElevation(450,-298),5)
 assert.ok(rise(1050,-550)>15,'gardens hill')
@@ -157,7 +198,7 @@ for(const {name,x,z,top,yaw,perch=[0,0]} of towers){
   assert.equal(motor.action.mode,'ground',name)
   assert.ok(Math.abs(motor.position.y-(high-19.2))<.1,name)
 }
-assert.equal(shapes.filter(s=>s.tag==='kiosk').length,8)
+assert.equal(shapes.filter(s=>s.tag==='kiosk').length,9)
 for(const dir of [1,-1]){
   const start=dir===1?883:958
   motor.reset([319,-19.18,start])

@@ -47,6 +47,12 @@ This is a single-player preview. The map supports local course links. Multiplaye
 The [Melbourne Skydeck guide](https://media.journeybeyond.com.au/wp-content/uploads/2022/02/00133MS-Skydeck-Experience-Guide-IN-HOUSE-PRINT.pdf) and [Multiplex project description and photos](https://www.multiplex.global/au/projects/australia-108/) informed the designs. No photography is bundled. The gold façades, starburst and glass room are stylised. Kiosks along the south bank are fictional, with solid kiosk bodies and roofs. Railings, furniture and lighting are decorative.
 
 
+## Evan Walker Bridge and Ponyfish Island
+
+Use the council Footpaths outlines and building structure 802351 for the two landings and the diagonal centre span. The building importer drops the closed survey extrusion. The [bridge design account](https://en.wikipedia.org/wiki/Evan_Walker_Bridge) describes the skew arch, triangular support, covered lookout and island tree. The [deck retrofit study](https://sisau.com.au/wp-content/uploads/2017/11/SIS-Featured-Case-Studies-WEB.pdf#page=13) provides a reference for the walking surface. The three spans share a level floor with the quays. The main span measures about 45 m in game. The bends, arch height and landing details are approximate.
+
+Follow the western stair at the Southbank end down 13 steps to [Ponyfish Island](https://www.yarrariver.melbourne/listings/35/ponyfish-island). The lower deck, [eight canopies](https://taitform.com.au/our-work/case-study-ponyfish-island/) and [arched bar and seating](https://www.broadsheet.com.au/melbourne/food-and-drink/article/now-open-new-look-ponyfish-island-slice-palm-springs-smack-bang-middle-yarra) are stylised. The deck sits 66 cm above the simulated water. Its supports and stair placement allow for the player and camera. No water mask is filled. The tests cover both approaches, the return ascent, the lower landing and open water.
+
 ## Western Southbank and Queensbridge Square
 
 Use a local 1 m AHD floor on the western floodplain. Cap contour samples at 3 m AHD to suppress elevated road decks and keep the quay and bridge approaches level. These are approximate grades. The road importer keeps eight additional boundary outlines and handles the two Queensbridge Square polygons as pedestrian paving. The [Red Stair](https://whatson.melbourne.vic.gov.au/things-to-do/queensbridge-square) has a walkable central aisle.
@@ -197,7 +203,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, square, cathedral, platforms, Young & Jackson and two metro entrances | Refine the heritage façades and station rail approaches |
-| Southbank and Yarra | Three custom towers, Princes and Sandridge bridges, Queensbridge Square, Crown terraces and sloping ground | Evan Walker Bridge, Ponyfish Island, wharves and current quay heights |
+| Southbank and Yarra | Three custom towers, Princes, Evan Walker and Sandridge bridges, Ponyfish Island, Queensbridge Square and Crown terraces | Southgate, wharves, current quay heights and road bridge profiles |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, rail approaches and Hamer Hall terraces |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |
