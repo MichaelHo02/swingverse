@@ -1,3 +1,4 @@
+import {collinsPlace,placeStrip,placeDatum} from './collinsPlace.js'
 import {collins101,datum101,strip101} from './collins101.js'
 import {collins120,datum120,strip120} from './collins120.js'
 import {melbourneSquare,squareDatum,squareStrip,squareDeck} from './bale.js'
@@ -126,6 +127,7 @@ function landmarkDatum(x,z,h){
   if(sapphireStrip(x,z,h))return sapphireDatum
   if(abodeStrip(x,z,h))return abodeDatum
   if(squareStrip(x,z,h))return squareDatum
+  if(placeStrip(x,z,h))return placeDatum
   if(strip120(x,z,h))return datum120
   if(strip101(x,z,h))return datum101
   if(aspireStrip(x,z,h))return aspireDatum
@@ -257,6 +259,7 @@ export async function city(ctx,progress){
   aspire(ctx)
   collins101(ctx)
   collins120(ctx)
+  collinsPlace(ctx)
   melbourneSquare(ctx)
   abode(ctx)
   sapphire(ctx)

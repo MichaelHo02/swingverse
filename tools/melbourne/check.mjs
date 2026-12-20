@@ -1108,6 +1108,22 @@ for(const u of [-1.65,0,1.35]){
 for(const path of [[[-676,-308],[-655,-308]],[[-655,-308],[-676,-308]]])
   followPath(path,elevation(...path[0])-19.2,elevation(...path[1])-19.2)
 console.log('Architectural Fragment sloped cornice and library pavement checked')
+const placeRoof=scene.getObjectByName('Collins Place')
+const placeGround=elevation(11,-837)-19.2
+for(const [x,z,h] of [[45,-870,184.5],[27,-870,180.5],[36,-801,160.5],[20,-801,157],[78,-846,23.5],[21,-836,12.5]]){
+  const y=placeGround+h
+  probe.ray.origin.set(x,y+2,z)
+  const hit=probe.intersectObject(placeRoof)[0]
+  assert.ok(hit&&Math.abs(hit.point.y-y)<.04,'Collins Place roof '+[x,z,h])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Collins Place grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Collins Place landing '+motor.position.toArray())
+}
+console.log('Collins Place hotel, office tower, plant rooms and podium landings checked')
+for(const [a,c] of [[-900,-780],[-780,-900]]){
+  followPath([[10,a],[10,c]],elevation(10,a)-19.2,elevation(10,c)-19.2)
+}
 const roof120=scene.getObjectByName('120 Collins Street')
 const base120=elevation(-83,-606)-19.2
 for(const [x,z,h] of [[-83.45,-605.75,265],[-81,-604,220],[-90,-605,217.1],[-72,-596,209.4],[-66,-606,202.9],[-102,-620,196.8],[-59,-622,88.4],[-58,-604,81.9],[-85,-583,64.8],[-108,-602,45.2],[-22,-606,15.7]]){
