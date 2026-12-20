@@ -102,6 +102,9 @@ southgate.sort((a,b)=>a[1]-b[1])
 writeFileSync(new URL('../../src/melbourne/southgate.json',import.meta.url),
   '[\n'+southgate.map(row=>JSON.stringify(row)).join(',\n')+'\n]\n')
 boxes.sort((a,b)=>b[4]-a[4]||a[0]-b[0]||a[1]-b[1])
-writeFileSync(new URL('../../src/melbourne/blocks.json',import.meta.url),'[\n'+boxes.map(b=>JSON.stringify(b)).join(',\n')+'\n]\n')
-console.log(boxes.length,'building solids')
+// The survey repeats some features. Remove only identical rounded
+// footprints, heights and rotations, preserving first-occurrence order.
+const unique=new Set(boxes.map(b=>JSON.stringify(b)))
+writeFileSync(new URL('../../src/melbourne/blocks.json',import.meta.url),'[\n'+[...unique].join(',\n')+'\n]\n')
+console.log(unique.size,'building solids,',boxes.length-unique.size,'duplicate strips omitted')
 writeFileSync(new URL('../../src/melbourne/decks.json',import.meta.url),JSON.stringify(decks)+'\n')

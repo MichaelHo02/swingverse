@@ -528,7 +528,9 @@ but only part of that platform is walkable. The motor checks the accessible
 sections in both directions, and the harness probes both ridge heights.
 Inspect `arenaGables arenaBoard arenaReturn` with visual.mjs.
 
-The custom deck replaces the solid survey strips of 817817. The extended survey includes 25,830 detailed solids and 2,815 distant envelopes before landmark substitutions.
+The custom deck replaces the solid survey strips of 817817. The extended survey includes 25,557 detailed solids and 2,815 distant envelopes before landmark substitutions.
+
+The exporter keeps the first copy of each identical rounded box, including rotation and height. Removing 273 repeat rows saved 267 active solids and 10,032 high or 8,412 low triangles across CBD shells and storefronts. Before and after JPEGs matched pixel for pixel at auroraSouth, auroraCrest, auroraStreet, clarendonStack and springMuseum during this change.
 ## William Barak Bridge and park approaches
 
 The [engineering description](https://trid.trb.org/View/1152233) locates a pedestrian plaza above a tram stop between the Batman Avenue and rail crossings. [JAC Surveyors](https://www.jacsurveyors.com/william_barak_bridge_victoria) describes two steel truss spans of 46 m and 54.3 m. The [City of Melbourne access guide](https://whatson.melbourne.vic.gov.au/article/melbournes-best-accessible-aboriginal-experiences) describes the slope, treetop connection, seating and sound installation.

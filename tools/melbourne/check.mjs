@@ -1,3 +1,4 @@
+import buildingStrips from '../../src/melbourne/blocks.json' with {type:'json'}
 import quay from '../../src/melbourne/quay.json' with {type:'json'}
 import {rampPeriod} from '../../src/melbourne/rampTraffic.js'
 import {lonsdaleTree} from '../../src/melbourne/lonsdale.js'
@@ -44,6 +45,7 @@ import {chosenMap,cityName} from '../../src/map.js'
 globalThis.localStorage={getItem:()=> 'melbourne'}
 assert.equal(chosenMap('',''),'melbourne')
 assert.equal(cityName('melbourne'),'Melbourne CBD')
+assert.equal(new Set(buildingStrips.map(row=>row.join())).size,buildingStrips.length,'duplicate building strips')
 const scene=new Scene(),shapes=[]
 const ctx={scene,shapes,low:process.argv.includes("--low"),u:{},material:()=>new MeshBasicMaterial(),
   solid:collectSolids(shapes),ticks:[],tick(fn){this.ticks.push(fn)},advance(t){for(const tick of this.ticks)tick(t)},step(){},finish(){}}

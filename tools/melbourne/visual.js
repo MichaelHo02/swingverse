@@ -4,6 +4,11 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  auroraSouth:[-659,123,-192,-732,139,-172],
+  auroraCrest:[-681,287,-207,-737,222,-176],
+  auroraStreet:[-693,-3,-211,-715,3,-165],
+  clarendonStack:[677,101,927,755,53,828],
+  springMuseum:[-31,37,-1103,-108,17,-1141],
   bourkeCrown:[-193,240,657,-272,202,589],
   bourkeKing:[-219,62,664,-278,80,580],
   bourkeRoof:[-318,246,552,-274,194,586],
