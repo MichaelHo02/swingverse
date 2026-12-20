@@ -1,4 +1,4 @@
-// Former Royal Mint, William Street. Keep the surveyed rear pavilion and
+// Former Royal Mint, William Street. Keep the surveyed service
 // outbuildings. Model the three street buildings and the open forecourt.
 import {both,brass,glass,inset,iron,lettering,milk,pitch,ring} from '../world/bridge/landing/relief.js'
 import {elevation,pave} from './grade.js'

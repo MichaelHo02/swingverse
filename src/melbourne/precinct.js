@@ -1,3 +1,4 @@
+import {mintYard} from './mintYard.js'
 import {mint} from './mint.js'
 import {flagstaff} from './flagstaff.js'
 import {southgate} from './southgate.js'
@@ -48,7 +49,8 @@ export const precinct=[
   libraryStation,
   ...southgate,
   flagstaff,
-  mint
+  mint,
+  mintYard
 ]
 export function precinctLandmarks(ctx){
   waterWall(ctx)

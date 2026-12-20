@@ -293,7 +293,7 @@ const landings=[
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
   [31,-325,9.76],[31,-363.5,59.5],
   [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
-  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5]
+  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -399,6 +399,8 @@ assert.ok(rise(-696,-350)>12.7&&rise(-696,-182)<8.5)
 assert.equal(rise(-657,-216),11.5)
 assert.equal(rise(-680,-350),11.5)
 for(const route of [
+  [[-676,292.6],[-632,292.6],[-632,310.6],[-586,310.6]],
+  [[-632,310.6],[-632,328],[-641,328],[-641,339],[-621,339],[-621,348]],
   [[-631.3,389],[-631.3,369.5]],
   [[-660,389],[-660,369.3],[-631.3,369.3],[-603,369.3],[-603,389]],
   [[-675,424],[-658,424],[-652,424],[-658,424],[-658,418],[-652,418]],
@@ -413,7 +415,23 @@ motor.velocity.set(0,0,-20)
 for(let i=1;i<=55&&!motor.action.anchor;i++)
   motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},0)
 assert.ok(motor.action.anchor?.z<=370,'Royal Mint swing from William Street')
-console.log('Royal Mint roof, three garden gates and William Street swing checked')
+assert.ok(at(-634.4,rise(-634.4,335.08)-18.63,335.08).length,'pavilion table')
+const parked=shapes.filter(s=>s.x> -658&&s.x< -592&&s.z>283&&s.z<320&&s.d===4.6)
+assert.ok(parked.length>40&&parked.length<92,'Mint car park occupancy')
+for(const car of parked){
+  assert.ok(Math.abs(car.y-car.h/2+19.2-rise(car.x,car.z)-.067)<.001,'parked car on grade')
+  assert.ok(!parked.some(c=>c!==car&&Math.abs(c.z-car.z)<4.6&&Math.abs(c.x-car.x)<1.87),
+    'parked car overlap')
+}
+const settings=scene.getObjectByName('Mint Garden Pavilion dining')
+ctx.camera={position:new Vector3(-631.3,2,339)}
+ctx.advance(0)
+assert.ok(settings.visible,'pavilion details at ground level')
+ctx.camera.position=spawn
+ctx.advance(0)
+assert.ok(!settings.visible,'pavilion details culled at Rialto')
+ctx.camera=null
+console.log('Mint parking aisles, pavilion crossing, roofs, gates and William Street swing checked')
 assert.equal(rise(-696,-296),11.5)
 assert.equal(rise(-696,-64),5)
 assert.equal(rise(-696,400),19)
