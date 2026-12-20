@@ -1,3 +1,4 @@
+import {barakBridge} from './barak.js'
 import {parliamentStation,liftTower} from './parliamentStation.js'
 import {platformRise} from './tramStops.js'
 import {stationGround} from './stationCuts.js'
@@ -59,12 +60,11 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   if(wet(x,z))return
   // Replace the solid Exhibition Street extension with a graded deck.
   if(h===9.5&&yaw===.3311&&x>300&&x<420)return
-  // 815626 crosses Route 70 overhead at William Barak Bridge.
-  if(h===13&&yaw===-.4088&&x>540&&x<730){
-    b.box(x,street+12.4,z,w,1.2,d,{kind:'stone',color:0xb4a79a},yaw)
-    ctx.solid(x,street+12.4,z,w,1.2,d,{yaw,tag:'bridge'})
-    return
-  }
+  // 815626, 810458 and 810459 have walkable spans above the park.
+  if(h===13&&yaw===-.4088&&x>540&&x<730)return
+  if(h===8&&yaw===.2665&&x>520&&x<525)return
+  if(h===5.5&&(yaw===.2649||yaw===.2644)&&x>630&&x<670)return
+  if(h===10.5&&yaw===-.7403&&x>630&&x<790)return
   // The City Road underpass and Princes Bridge parapet appear as full
   // extrusions. The road deck is at grade in the flat map.
   if(h===11.1&&x>590&&x<640&&z> -332&&z< -221)return
@@ -198,6 +198,7 @@ export async function city(ctx,progress){
     if(i%3000===0)await progress(i/cityBlocks.length)
   }
   streets(ctx,street)
+  barakBridge(ctx)
   precinctLandmarks(ctx)
   parliamentStation(ctx)
   shops(ctx)

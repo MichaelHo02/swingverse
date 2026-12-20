@@ -1,3 +1,4 @@
+import {barakWalk} from './barak.js'
 import {courtWalks} from './parkWalks.js'
 import {parliamentCuts} from './stationCuts.js'
 import {springBends,springLane} from './spring.js'
@@ -89,7 +90,7 @@ export function walks(low,shapes){
     const g=walkway(x,z,(a-x)/length,(b-z)/length,length,count)
     if(room)for(const e of g.edges)e.room=room
     const sphere=new Sphere()
-    sphere.center.set(g.center[0],walkY+elevation(...g.center)+.907,g.center[1])
+    sphere.center.set(g.center[0],walkY+elevation(...g.center)+pedestrianRise(...g.center)+.907,g.center[1])
     sphere.radius=g.sphere.radius
     g.sphere=sphere
     map.file(g,Math.min(x,a)-3,Math.min(z,b)-3,Math.max(x,a)+3,Math.max(z,b)+3)
@@ -217,8 +218,15 @@ export function walks(low,shapes){
   for(const {x,z,dx,dz} of arenaWalks){
     file(x-16*dx,z-16*dz,x+16*dx,z+16*dz,8,.12)
   }
+  for(const [x,z,a,b] of highWalks)file(x,z,a,b,8,.59)
   return map
 }
+
+// Keep the two elevated loops away from the tram platforms below.
+const highWalks=[[2,3],[5,8]].map(([i,j])=>{
+  const [x,z]=barakWalk[i],[a,b]=barakWalk[j]
+  return [x,z,a,b,Math.atan2(a-x,b-z)]
+})
 
 const arenaWalks=parkStops.flatMap(([d])=>[-1,1].map(side=>{
   const [x,z,,yaw]=parkTrack(d,4.5*side)
@@ -226,6 +234,12 @@ const arenaWalks=parkStops.flatMap(([d])=>[-1,1].map(side=>{
 }))
 
 export function pedestrianRise(x,z){
+  if(x>545&&x<681&&z< -850&&z> -1187){
+    for(const [a,b,c,d,yaw] of highWalks){
+      if(z<=b+3&&z>=d-3&&Math.abs((x-a)*Math.cos(yaw)-(z-b)*Math.sin(yaw))<2.6)
+        return barakWalk[2][2]-.15
+    }
+  }
   if(x>530&&z< -940&&arenaWalks.some(p=>
     Math.abs((x-p.x)*p.dx+(z-p.z)*p.dz)<20&&
     Math.abs((x-p.x)*p.dz-(z-p.z)*p.dx)<.9))return .15

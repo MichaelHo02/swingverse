@@ -216,7 +216,7 @@ The motor checks land on both roofs and the court, swing in both directions from
 
 Structure 900225 has a 65 × 50 m outer ring around an approximately 45 × 29 m opening. It matches [Show Court 3](https://mapcarta.com/37782670) within a metre. Its 42 extruded strips are replaced by stepped stands and a playable court. [Show Court 2](https://mapcarta.com/37782668) sits west of Margaret Court Arena on the shared survey site. The west plaza is narrower here so spectators can pass between the arena and the stands.
 
-The [AO26 map](https://ausopen.com/sites/default/files/2026-01/ao26_transport-map.pdf) locates the Western Courts in rows. The labels for Courts 3 and 2 lie near (483, 255) and (421, 302) in PDF points. On the local court axes anchored at Rod Laver these become (−147, 55) and (−75, 153) metres. Each PDF point down the page adds approximately 1.55 m along the court, and each point left adds 1.58 m across it. The ten court centres in `parkWalks.js` are rounded to fit this layout and the older grandstand positions. The [precinct map](https://www.melbournepark.com.au/wp-content/uploads/2025/03/MOP07-Precinct-Map-v9.pdf) guides the approaches. The gates, paths, seating, kiosks, planting and tunnels are illustrative. The ground-level walks do not yet model the raised concourse system.
+The [AO26 map](https://ausopen.com/sites/default/files/2026-01/ao26_transport-map.pdf) locates the Western Courts in rows. The labels for Courts 3 and 2 lie near (483, 255) and (421, 302) in PDF points. On the local court axes anchored at Rod Laver these become (−147, 55) and (−75, 153) metres. Each PDF point down the page adds approximately 1.55 m along the court, and each point left adds 1.58 m across it. The ten court centres in `parkWalks.js` are rounded to fit this layout and the older grandstand positions. The [precinct map](https://www.melbournepark.com.au/wp-content/uploads/2025/03/MOP07-Precinct-Map-v9.pdf) guides the approaches. The gates, paths, seating, kiosks, planting and tunnels are illustrative. The Western Courts now have a raised approach from Birrarung Marr. The arena concourses still need work.
 
 Council structure 806905 is classified as a tram stop. Its 12 extruded strips are replaced by an open 3 m shelter. The centreline follows the bends of the footprint. The approach connects to the western walk. [Route 70](https://transport.vic.gov.au/route/timetable/940/70-waterfront-city-docklands-wattle-park) serves the precinct. The shelter treatment and supports are estimates.
 
@@ -226,7 +226,15 @@ The [Exhibition Street extension history](https://www.sydneytramwaymuseum.com.au
 
 In `batman.js`, distances start at the Flinders Street tangent. The rails, cars, moving collision boxes and passenger walks share the same curve. Stop [7A](https://mapcarta.com/N252588293) sits at 435 m under William Barak Bridge. The [two](https://mapcarta.com/N4148845979) [7B platforms](https://mapcarta.com/N4148845980) are staggered in Melbourne. They share a midpoint at 720 m in the game to keep both walks inside the boundary. The car reverses beyond the stop.
 
-The custom deck replaces the solid survey strips of 817817. Structure 815626 has a clear underside so the trams can pass below. Its approaches and pedestrian connections still need work. The extended survey includes 25,856 detailed solids and 2,815 distant envelopes before landmark substitutions.
+The custom deck replaces the solid survey strips of 817817. The extended survey includes 25,856 detailed solids and 2,815 distant envelopes before landmark substitutions.
+## William Barak Bridge and park approaches
+
+The [engineering description](https://trid.trb.org/View/1152233) locates a pedestrian plaza above a tram stop between the Batman Avenue and rail crossings. [JAC Surveyors](https://www.jacsurveyors.com/william_barak_bridge_victoria) describes two steel truss spans of 46 m and 54.3 m. The [City of Melbourne access guide](https://whatson.melbourne.vic.gov.au/article/melbournes-best-accessible-aboriginal-experiences) describes the slope, treetop connection, seating and sound installation.
+
+`barak.js` follows the centre of 2023 footprint 815626 from (552.65, −855.55) through the widened plaza to the eastern map edge. The height of 9.6 m is an estimate that clears the tram wires. The game uses two roughly 51 m spans on the railway side. The park approaches follow 810458 and 810459, with an inferred junction and a paved walk to the Western Courts. Deck profiles, supports, stair flights, railings, signs and furnishings are illustrative. The stairs have visible treads over smooth movement surfaces. Park trees whose crowns would block the decks are omitted.
+
+The motor checks cover five walks in both directions, three swing approaches and rail clearance. Rays check the visible deck at three places per span. The eastern ramp towards Yarra Park extends beyond play. Remaining work includes the lift, the sound installation, the railway cutting, the full Batman Avenue roadway and matching the upper and lower park terraces to surveyed levels.
+
 
 The motion checks walk the sheltered approach, shared path network, both show court tunnels and both side openings of all ten Western Courts in each direction. A separate check confirms the nets have collision. Recheck the walks when changing the court spacing or the posts beside the gates.
 
@@ -304,7 +312,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, square, cathedral, platforms, Young & Jackson and two metro entrances | Refine the heritage façades and station rail approaches |
 | Southbank and Yarra | Three custom towers, Princes, Evan Walker and Sandridge bridges, Ponyfish Island, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
-| Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas and Route 70 | Connecting decks, exact stand profiles, Garden Square landscaping and eastern boundary |
+| Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas, Barak Bridge, treetop approach and Route 70 | Arena concourses, exact stand profiles, Garden Square landscaping and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, rail approaches and Hamer Hall forecourt |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |

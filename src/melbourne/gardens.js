@@ -1,3 +1,4 @@
+import {beneathWalk} from './barak.js'
 import {parliamentGardens} from './parliamentGardens.js'
 import {gordonReserve} from './gordon.js'
 import {outsideStairs} from './stationCuts.js'
@@ -83,6 +84,7 @@ export function gardens(ctx,bank){
   // Group the crowns by park cell so off-screen groves can be culled.
   const cells=new Map()
   for(const [x,z,r,isPalm] of data.trees){
+    if(beneathWalk(x,z,r))continue
     const key=Math.floor(x/180)*100+Math.floor(z/180)
     if(!cells.has(key))cells.set(key,new Batch())
     const batch=cells.get(key)

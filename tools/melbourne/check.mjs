@@ -1,3 +1,4 @@
+import {barakWalk,treetopWalk,courtLink,stopAccess} from '../../src/melbourne/barak.js'
 import {pedestrianRise} from '../../src/melbourne/life.js'
 import {parkTrack,parkStops,parkCar} from '../../src/melbourne/batman.js'
 import {westernBanks,parkPoint,courtWalks,shelterLine} from '../../src/melbourne/parkWalks.js'
@@ -808,6 +809,40 @@ for(const start of [184,187,195,203,215,240,247,260,312,327,338,343]){
   assert.equal(motor.action.mode,'ground')
   assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'tram roof ride '+start)
 }
+const barakStairs=[[545.9,-961.93,0],...stopAccess]
+const barakDeck=scene.getObjectByName('William Barak Bridge')
+barakDeck.material.side=DoubleSide
+for(const path of [barakWalk.slice(0,-1),treetopWalk,
+  [...treetopWalk.slice(0,3),...courtLink,[832,-978,0]],
+  barakStairs.concat(barakWalk.slice(5,-1)),barakStairs.concat(barakWalk.slice(0,4).reverse())]){
+  for(const way of [path,path.slice().reverse()]){
+    followPath(way.map(p=>p.slice(0,2)),way[0][2]-19.2,way.at(-1)[2]-19.2)
+  }
+}
+for(const path of [barakWalk,treetopWalk,courtLink,stopAccess]){
+  for(let i=1;i<path.length;i++){
+    const [x,z,h]=path[i-1],[a,c,k]=path[i]
+    for(const t of [.25,.5,.75]){
+      const u=x+t*(a-x),v=z+t*(c-z),top=-19.2+h+t*(k-h)
+      probe.ray.origin.set(u,45,v)
+      assert.ok(probe.intersectObject(barakDeck).some(hit=>Math.abs(hit.point.y-top)<(path===stopAccess ? .17 : .025)),
+        'footbridge mesh '+[u,v])
+    }
+  }
+}
+for(const [x,z,dir] of [[551,-925,1],[600,-977,-1],[554,-1010,1]]){
+  motor.reset([x,-15,z])
+  motor.velocity.set(dir*20,0,0)
+  let attached=0
+  for(let i=1;i<=45;i++){
+    motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},-dir*Math.PI/2)
+    const anchor=motor.action.anchor
+    if(motor.action.mode==='swing'&&anchor&&anchor.x>560&&anchor.x<594&&
+      anchor.z< -910&&anchor.z> -1015&&anchor.y> -9)attached++
+  }
+  assert.ok(attached>25,'Barak swing '+[x,z,dir,attached])
+}
+console.log('Barak Bridge, treetop crossing, stop stairs and Western Courts link checked')
 console.log('Route 70 platforms, dwells and doors checked in both directions')
 console.log(boarding.length,'platform walks and',docked.length,'directional stops with door motion checked')
 console.log('Spring Street landmarks, roadway and 600 second tram cycle checked')
