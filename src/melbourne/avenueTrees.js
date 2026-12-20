@@ -48,3 +48,30 @@ export function russellTree(x,z){
   }
   return [x,-528+Math.sign(side)*Math.min(13,Math.max(10.7,Math.abs(side))),false]
 }
+
+// Midpoints of the two Road Segment polygons per block, from La Trobe
+// to Flinders. Preserve the median only where the tree survey has a row.
+const crossStreets=[
+  [-760,[-759.65,-759.85,-759.9,-760.3,-759.9,-760.2,-760.8,-761.2]],
+  [-64,[-64.45,-64.9,-64.6,-64.8,-65.2,-64.9,-65.1,-65.65]],
+  [168,[166.35,167.2,167.05,167.15,167.45,167.15,166.35,166.85]],
+  [400,[398.8,399.3,398.85,399.2,399.05,398.9,398.5,398.15]],
+  [632,[632,631.35,631,630.8,630.85,631.15,630.85,630.3]]
+]
+export function crossStreetTree(x,z){
+  if(x< -681||x>217||Math.abs(x-232*Math.round(x/232))<15)return
+  const i=Math.floor((x+696)/116)
+  for(const [line,centres] of crossStreets){
+    if(Math.abs(z-line)>=10.25)continue
+    const side=z-centres[i]
+    if(Math.abs(side)<3&&line!==-64){
+      const block=Math.floor((x+696)/232)*232-696
+      // Move the full seven-tree William row back from the turn so its
+      // southern grates keep the surveyed spacing.
+      if(line===400&&x>180)return [x-5,line,true]
+      const u=Math.max(-662,block+21,Math.min(204,block+211,x))
+      return [u,line,true]
+    }
+    return [x,line+Math.sign(side)*Math.max(10.7,Math.abs(side)),false]
+  }
+}

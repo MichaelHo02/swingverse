@@ -1,5 +1,5 @@
 import {platforms,centre as swanCentre} from '../../src/melbourne/trams.js'
-import {bourkeTree,kerbTree,russellTree} from '../../src/melbourne/avenueTrees.js'
+import {bourkeTree,kerbTree,russellTree,crossStreetTree} from '../../src/melbourne/avenueTrees.js'
 import bikeRails from '../../src/melbourne/bicycleRails.json' with {type:'json'}
 import buildingStrips from '../../src/melbourne/blocks.json' with {type:'json'}
 import quay from '../../src/melbourne/quay.json' with {type:'json'}
@@ -198,6 +198,21 @@ for(const [x,z] of bourkeTrees){
   assert.ok(Math.abs(x+232)>=(mall?8.39:10.79),'Bourke tree clearance '+[x,z])
   assert.ok(bourkeTrees.filter(([u,v])=>Math.hypot(x-u,z-v)<1.5).length===1)
 }
+const crossTrees=streetTrees.map(p=>crossStreetTree(...p)).filter(Boolean)
+const crossBins=new Map()
+for(const [line,count,grates] of [[-760,61,52],[-64,11,0],[168,45,45],[400,16,7],[632,25,23]]){
+  const row=crossTrees.filter(([,z])=>Math.abs(z-line)<15)
+  assert.equal(row.length,count)
+  assert.equal(row.filter(p=>p[2]).length,grates)
+  for(const [x,z,median] of row){
+    assert.ok(median?z===line:Math.abs(z-line)>=10.69)
+    assert.equal(row.filter(([a,b])=>Math.hypot(x-a,z-b)<(median?2.75:1.5)).length,1)
+    for(let j=Math.floor((x-3.8)/8);j<=Math.floor((x+3.8)/8);j++){
+      if(!crossBins.has(j))crossBins.set(j,[])
+      crossBins.get(j).push([x,z,median])
+    }
+  }
+}
 const russellTrees=streetTrees.map(p=>russellTree(...p)).filter(Boolean)
 assert.equal(russellTrees.length,83)
 assert.equal(russellTrees.filter(t=>t[2]).length,32)
@@ -227,6 +242,11 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
       const near=kerbBins.get(Math.floor(z/8))
       if(near)for(const [a,b] of near){
         if(Math.abs(z-b)<3.8)assert.ok(Math.abs(x-a)>1.45,'tree in traffic '+[a,b,x,z])
+      }
+      const adjacent=crossBins.get(Math.floor(x/8))
+      if(adjacent)for(const [a,b,median] of adjacent){
+        if(Math.abs(x-a)>3.8)continue
+        assert.ok(Math.abs(z-b)>(median?2:1.45),'cross street tree clearance '+[x,z,a,b])
       }
       if(Math.abs(z+528)<15&&x>=-690&&x<=224){
         for(const [a,b,median] of russellTrees){
@@ -776,14 +796,14 @@ for(const [u,v] of [[-124,-10],[-112,-11],[-136,-9],[-123,3],[-125,-23]]){
   assert.ok(surface&&Math.abs(surface.point.y+19.131)<.001,'Garden Square grass '+[x,z])
 }
 const treeMeshes=scene.children.filter(m=>m.name==='Melbourne street trees')
-for(const [x,z,median] of [...lonsdaleTrees,...russellTrees]){
+for(const [x,z,median] of [...lonsdaleTrees,...russellTrees,...crossTrees]){
   if(!median)continue
   const y=rise(x+.5,z)-19.2+.125
   probe.ray.origin.set(x+.5,y+1,z)
   const hit=probe.intersectObjects(treeMeshes)[0]
   assert.ok(hit&&hit.point.y>y+.045&&hit.point.y<y+.135,'Street tree grate '+z)
 }
-console.log('Lonsdale median grates and both traffic settings checked')
+console.log('Median grates and both traffic settings checked')
 const westRoof=scene.getObjectByName('West Side Place')
 for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,742,230.6]]){
   const y=h+elevation(-524,z>784?818:750)-19.2

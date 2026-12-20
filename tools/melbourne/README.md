@@ -904,6 +904,14 @@ The eight Russell Road Segment bounds (20153 down to 20146) guide
 Russell Street, with the last tree clear of the traffic turnaround.
 Check `russellHill russellDescent russellGrates hosierGrade rutledgeBend`.
 
+A further 158 trees align with Exhibition, Elizabeth, Queen, William and
+King streets. Road Segment IDs 20138–20145, 20162–20169, 20170–20177,
+20178 and 20181–20187, and 20188–20195 locate the original carriageways.
+Rows beyond the traffic lanes retain their survey coordinates. The 127
+centre trees have decorative grates. The final seven on William shift
+5 m north as a group for the vehicle turnaround. Inspect `exhibitionRow
+queenMedian williamTurn kingTrees elizabethKerb`.
+
 The eight Lonsdale Street Road Segment bounds locate the Urban Forest
 rows relative to the surveyed street. The local centre ranges from
 x −468.55 to −463.35. The playable road runs at x −464, so 186 trees
