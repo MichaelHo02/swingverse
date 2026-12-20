@@ -106,11 +106,7 @@ function pavilion(b,block,solid,low){
   for(const s of both){
     const a=s<0?21.6:40.36
     b.push(a,0,z,s*turn)
-    b.box(0,4.17,0,12,1.19,.22,pitch)
-    for(const s of both)b.rod([s*5.5,4.72,0],[s*5.5,9,0],.06,iron,5)
-    lettering(b,'TOWN HALL',.7,4.17,.15,.72,milk,1)
-    inset(b,-4.75,4.17,.15,1.06,1.06,ochre)
-    lettering(b,'T',-4.75,4.17,.18,.7,pitch)
+    stationBlade(b,9)
     b.pop()
     solid(a,4.17,z,.22,1.19,12)
   }
@@ -192,3 +188,11 @@ export const citySquare=[
     contains:(x,z)=>x>14&&x<111&&z< -344&&z> -375.35,
     mirror:[[62.5,-359.5,95,31,53,0],[31,-363.5,20,23,59.5,0],[95,-363.5,20,23,59.5,0]]}
 ]
+
+export function stationBlade(b,ceiling){
+  b.box(0,4.17,0,12,1.19,.22,pitch)
+  for(const s of both)b.rod([s*5.5,4.72,0],[s*5.5,ceiling,0],.06,iron,5)
+  lettering(b,'TOWN HALL',.7,4.17,.15,.72,milk,1)
+  inset(b,-4.75,4.17,.15,1.06,1.06,ochre)
+  lettering(b,'T',-4.75,4.17,.18,.7,pitch)
+}

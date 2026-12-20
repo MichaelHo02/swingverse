@@ -144,7 +144,10 @@ export function walks(low,shapes){
   // State Library forecourt inside the Swanston pavement.
   add(-679,-317,-590,-317,6)
   // From the station crossing to the square, stage and atrium.
-  add(250,-312,330,-367,4)
+  add(268,-321,330,-367,4)
+  add(122,-244,215,-244,7,.58)
+  add(122,-232,196,-232,7,.58)
+  add(180,-281,180,-252,7,.5)
   add(279,-368,362,-371,5)
   add(309,-322,327,-409,5)
   add(330,-318,331,-367,6)

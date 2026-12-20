@@ -125,19 +125,27 @@ The [Nicholas Building](https://assets.heritagecouncil.vic.gov.au/assets/HCV-Det
 
 The motor checks cover the theatre round trip, Capitol Arcade crossings, both Cathedral Arcade arms, the Howey roof, both building landings and Swanston swing approaches. The two new interiors are culled independently of the exterior meshes.
 
+## Flinders Street corner and Town Hall Station
+
+Young & Jackson uses the surveyed corner and roof height of structure 815722. The two street elevations take their arches, paint and lettering from [Storey of Melbourne](https://storeyofmelbourne.org/2024/02/02/young-jacksons/). The [rooftop advertising](https://victoriancollections.net.au/stories/young-and-jackson-hotel) inspired a new hotel sign. The ground-floor bar is an illustrative layout with doors onto both streets. Only nearby cameras draw its interior fittings.
+
+The [Town Hall Station precinct plan](https://bigbuild.vic.gov.au/__data/assets/pdf_file/0019/1016038/CBD-South-Precinct-Development-Plan_Rev-L_1.pdf) guides the pedestrian links between Swanston Street, Cocker Alley and Scott Alley. The [Swanston entrance](https://transport.vic.gov.au/news-and-resources/news/new-town-hall-station-entrance-open) replaces construction-era massing. The [Federation Square entrance](https://transport.vic.gov.au/news-and-resources/news/town-hall-station-new-fed-square-entrance) sits below the raised glass shard. Both use the City Square station sign and stop at the surface gates. Entrance dimensions and retail frontages are approximate. The model omits underground platforms, tunnels and the proposed [Town Hall Place](https://www.lendlease.com/projects/town-hall-place/) office tower.
+
+Movement tests cover both pub doors, the footpath, alley connections, canopy and hotel landings, gate approaches and nearby swing anchors.
+
 ## Map fidelity goal
 
 Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
 
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
-| Flinders and Swanston | Station, square, cathedral and platforms | Refine the heritage façades and station rail approaches |
+| Flinders and Swanston | Flinders Street Station, square, cathedral, platforms, Young & Jackson and two metro entrances | Refine the heritage façades and station rail approaches |
 | Southbank and Yarra | Two custom towers, bridges, quays and cafés | Riverside terraces and wharves |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, gardens and Birrarung Marr | Waterwall motion, sculpture, rail approaches and paths at different elevations |
 | Central grid | Council street outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and street gradients |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |
-| Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Other station entrances and finer façade details |
-| Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Lift lobbies, fine glazing, Manchester Unity through route and the Flinders Street end |
+| Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station interiors and finer façade details |
+| Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Lift lobbies, fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
 | Northern CBD | State Library, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Forecourt sculpture, finer dome details and shopfronts |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |

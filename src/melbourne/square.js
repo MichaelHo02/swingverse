@@ -1,3 +1,4 @@
+import {fedEntrance} from './flinders.js'
 import {chamfer,edges,bands,fins,outline,rect} from '../island/landmarks/kit.js'
 import {rng} from '../world/batch.js'
 import {inset} from '../world/bridge/landing/relief.js'
@@ -19,12 +20,12 @@ function panel(b,x,y,w,h,random,glazed){
   }
 }
 
-function pavilion(b,solid,random,x,z,w,d,h,yaw,glazed=false){
-  b.push(x,0,z,yaw)
+function pavilion(b,solid,random,x,z,w,d,h,yaw,glazed=false,base=0){
+  b.push(x,base,z,yaw)
   const k=Math.min(w,d)*.16
   const rim=chamfer(0,0,w/2,d/2,k)
-  solid(x,h/2,z,w-2*k,h,d,yaw)
-  solid(x,h/2,z,w,h,d-2*k,yaw)
+  solid(x,base+h/2,z,w-2*k,h,d,yaw)
+  solid(x,base+h/2,z,w,h,d-2*k,yaw)
   edges(b,rim,(b,len,i)=>{
     inset(b,0,2.36,0,len,4.72,glass)
     for(let j=.5;j<len;j+=2.4)b.box(j-len/2,2.35,.14,.17,4.7,.26,metal)
@@ -52,7 +53,8 @@ export function square(b,block,solid){
     b.tri(p,r,s,stone[Math.floor(random()*5)])
   }
   const hall=(...args)=>pavilion(b,solid,random,...args)
-  hall(258,-331,15,34,18.8,-.09,true)
+  fedEntrance(b,block,solid)
+  hall(258,-331,15,34,18.8-5.88,-.09,true,5.88)
   hall(281,-399,54,33,22.5,.08)
   hall(280,-436,55,23,21,-.05)
   hall(319,-486,134,48,24,-.14)

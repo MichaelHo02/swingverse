@@ -133,7 +133,7 @@ const landings=[
   [-212,-131,14],[-25,-130,29],[-20,-320,32.5],
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
   [31,-325,9.76],[31,-363.5,59.5],
-  [-55,-267,43],[135.5,-271,49.5]
+  [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -258,7 +258,19 @@ console.log('Western commuter clearance, mesh alignment and roof rides checked')
 
 // Test the same pedestrian corridors with the actual movement controller.
 // Start and finish just inside the junction to avoid the crossing traffic.
+assert.ok(at(170,-18.9,-273.7).length)
+assert.ok(at(258.3,-18.9,-330).length)
 const mallPaths=[
+  ['Hotel Swanston door',208.5,-285,208.5,-265],
+  ['Hotel Flinders door',220,-267,208,-267],
+  ['Swanston footpath',150,-285,218,-285],
+  ['Cocker Alley link',120,-244,220,-244],
+  ['Scott Alley link',120,-232,196,-232],
+  ['Station piazza',170,-232,170,-252],
+  ['Swanston to Cocker',180,-287,180,-244],
+  ['Swanston metro',170,-286,170,-276],
+  ['Fed Square metro',246,-330,255,-330],
+  ['Fed Square link',268.5,-349,268.5,-312],
   ['Elizabeth colonnade',-339,-84,-250,-84],
   ['Bourke colonnade',-250,-84,-250,-117],
   ['Royal Arcade',-221,-131,-116,-131],
@@ -307,13 +319,19 @@ assert.ok(Math.abs(motor.position.x+74)<.55,'return stair approach')
 for(let j=1;j<=450&&motor.position.z> -284;j++)motor.step(28+j/60,1/60,{y:1},0)
 assert.ok(motor.position.z<=-284,'theatre exit '+motor.position.toArray())
 assert.equal(motor.action.mode,'ground')
-for(const x of [-65.5,135.5]){
+for(const x of [-65.5,135.5,170,208.5]){
   motor.reset([x,-10,-304])
   motor.velocity.set(0,0,21)
   for(let j=1;j<=55&&!motor.action.anchor;j++)
     motor.step(j/60,1/60,{y:1,grip:true,gripDown:j===1},Math.PI)
   assert.ok(motor.action.anchor,'Swanston approach '+x)
 }
+motor.reset([227,-10,-330])
+motor.velocity.set(21,0,0)
+for(let j=1;j<=55&&!motor.action.anchor;j++)
+  motor.step(j/60,1/60,{y:1,grip:true,gripDown:j===1},-Math.PI/2)
+assert.ok(motor.action.anchor,'Federation Square entrance approach')
+console.log('Hotel doors, metro entrances, lane links and swing approaches checked')
 console.log('Cathedral Arcade, Capitol cross passages, return theatre trip and swing approaches checked')
 // Drop directly onto the curved glass roofs, then inspect the interior
 // culling from outside the district and from both pedestrian junctions.
@@ -326,9 +344,9 @@ for(const [x,z,height] of [[-181,-131,10.25],[-45,-132,10.25],[-63,-132,12.8],[-
 ctx.camera={position:spawn}
 ctx.advance(0)
 const interiors=scene.children.filter(m=>m.name.endsWith(' interior'))
-assert.equal(interiors.length,4)
+assert.equal(interiors.length,5)
 assert.ok(interiors.every(m=>!m.visible))
-for(const [name,x,z] of [['Royal Arcade',-173,-131],['Block Arcade',-63,-132],['The Capitol',-69,-240],['Nicholas Building',135,-263]]){
+for(const [name,x,z] of [['Royal Arcade',-173,-131],['Block Arcade',-63,-132],['The Capitol',-69,-240],['Nicholas Building',135,-263],['Young & Jackson',208.5,-267]]){
   ctx.camera.position=new Vector3(x,-17,z)
   ctx.advance(0)
   assert.ok(scene.getObjectByName(name+' interior').visible)
