@@ -1,3 +1,4 @@
+import {mallFurniture} from './mallFurniture.js'
 import {bridgeStart,williamPoint,williamStops} from './william.js'
 import {Matrix4} from 'three'
 import {bourkeTree,kerbTree,russellTree,crossStreetTree} from './avenueTrees.js'
@@ -51,11 +52,6 @@ function mallPaving(b){
       b.box(s*3.3,.217,z,.18,.01,4,stripe)
       b.box(s*9.7,.219,z,.33,.01,4,iron)
     }
-  }
-  for(const s of [-1,1])for(const z of [-265,-204,-160,-101]){
-    const x=s*9.7
-    for(const d of [-1,1])b.box(x,.38,z+d*1.27,.58,.46,.16,iron)
-    for(const d of [-.22,0,.22])b.box(x+d,.63,z,.18,.1,3.1,{kind:'wood',color:0xb66b43})
   }
 }
 
@@ -339,6 +335,7 @@ export function streets(ctx,street){
   }
   lanes(ctx,avenues,crossings)
   footways(ctx)
+  mallFurniture(ctx)
   const transit=new Batch()
   trackPlatforms(ctx,transit,street,platforms,centre,1120)
   const william=new Batch()

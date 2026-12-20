@@ -1,3 +1,4 @@
+import mallSurvey from '../../src/melbourne/mallFurniture.json' with {type:'json'}
 import {terracePoint} from '../../src/melbourne/centrepiece.js'
 import {williamStops} from '../../src/melbourne/william.js'
 import fedFurniture from '../../src/melbourne/fedFurniture.json' with {type:'json'}
@@ -801,6 +802,23 @@ assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
 const road=scene.getObjectByName('Graded roads')
 road.material.side=DoubleSide
 const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+const mallFixtures=scene.getObjectByName('Bourke Street Mall furniture')
+assert.equal(mallSurvey.items.length,152)
+for(const [x,z,kind,length] of mallSurvey.items){
+  probe.ray.origin.set(x,-16,kind==='bins'?z+.34:z)
+  const hit=probe.intersectObject(mallFixtures)[0]
+  assert.ok(hit&&hit.point.y> -18.61,'Mall fixture '+[kind,x,z])
+  assert.ok(Math.abs(x+232)>=5&&Math.abs(x+232)<=9.7,'Mall aisle '+[x,z])
+  assert.ok(!boarding.some(p=>Math.abs(p.x-x)<2.1&&Math.abs(p.z-z)<p.length/2+2+length/2),'Mall platform '+[x,z])
+}
+const [purseX,purseZ]=mallSurvey.purse
+probe.ray.origin.set(purseX,-16,purseZ)
+const purseTop=probe.intersectObject(scene.getObjectByName('The Public Purse'))[0]
+motor.reset([purseX,-16,purseZ])
+for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+assert.ok(purseTop&&Math.abs(purseTop.point.y-motor.position.y)<.085,'Public Purse landing '+motor.position.toArray())
+for(const x of [purseX-1.45,purseX+1.45])followPath([[x,-94],[x,-88]],-19.2,-19.2)
+console.log('Bourke Street inventory, boarding clearance and Public Purse landing checked')
 for(const [x,z] of [[304,412],[309,413],[306,400]]){
   probe.ray.origin.set(x,0,z)
   assert.equal(probe.intersectObject(road).length,0,"William Street beyond Flinders "+[x,z])
@@ -2410,6 +2428,13 @@ assert.ok(!signs.visible,'distant museum detail')
 assert.ok(shops.every(m=>!m.visible),'distant lane decorations')
 const fronts=scene.children.filter(m=>m.name==='Grid storefronts')
 assert.ok(fronts.length>10&&fronts.every(m=>!m.visible),'hide street detail at launch')
+const mallDetail=scene.getObjectByName('Bourke Street Mall furniture')
+assert.ok(!mallDetail.visible,'distant mall furniture')
+ctx.camera.position=new Vector3(-242,-17,-90)
+ctx.advance(0)
+assert.ok(mallDetail.visible,'near mall furniture')
+ctx.camera.position=spawn
+ctx.advance(0)
 const upperShops=scene.getObjectByName('Upper West Side retail')
 assert.ok(!upperShops.visible,'hide Upper West Side retail at launch')
 ctx.camera.position=new Vector3(-459,-13,734)

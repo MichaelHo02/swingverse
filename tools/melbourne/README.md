@@ -656,6 +656,27 @@ clocks still show illustrative service times. Inspect `gpoDial gpoQuarter`
 The motor harness compares all 28 moving hands to Melbourne Central at
 four elapsed times, including a complete 12-hour cycle.
 
+### Mall seats, security posts and The Public Purse
+
+Run `node tools/melbourne/mallFurniture.mjs /path/to/furniture.geojson /path/to/art.geojson`
+using the City street furniture inventory linked under Flagstaff Gardens and
+[Outdoor Artworks](https://data.melbourne.vic.gov.au/explore/dataset/outdoor-artworks/)
+(CC BY 4.0). Of 268 furniture records, 152 positions remain after reserving
+the tram islands, pedestrian aisles, trees, poles and sculpture. These include
+80 posts, 38 individual seats, 13 illuminated benches, 13 planting crates,
+five bin pairs and three drinking fountains. Paired waste and recycling
+records share a position. Tree surrounds, bike hoops and seating walls are
+omitted. Furniture is decorative and fades from view beyond the block.
+The [mall looking east](https://commons.wikimedia.org/wiki/File:Bourke_Street_Mall_looking_east,_Melbourne_(47711786921).jpg)
+shows the overhead grid. Its spacing and sag are illustrative.
+
+The inventory places Simon Perry’s 1994 granite and steel sculpture at
+348 Bourke Street. The model approximates the gathered profile and clasp
+from a [2014 photograph](https://commons.wikimedia.org/wiki/File:The_Public_Purse,_Bourke_Street_Mall,_Melbourne,_November_2014.jpg).
+A small solid supports landings. Check `publicPurse mallPosts mallFlowers
+mallSeats mallWires` and test both sides of the sculpture. The test suite
+also checks every furniture position and platform clearance.
+
 ### Elizabeth Street corner and the Causeway
 
 The 2023 City footprints 804782 and 807472 and the street addresses linked
