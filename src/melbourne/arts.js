@@ -1,8 +1,8 @@
 // Roy Grounds' three buildings on St Kilda Road. Survey structures
 // 813491, 810427 and 802766 in the City of Melbourne 2023 extract.
-import {edges,ngon,outline,rect,bands} from '../island/landmarks/kit.js'
+import {STREET,edges,ngon,outline,rect,bands} from '../island/landmarks/kit.js'
 import {inset,lettering} from '../world/bridge/landing/relief.js'
-import {rng} from '../world/batch.js'
+import {Batch,rng} from '../world/batch.js'
 
 const concrete={kind:'stone',color:0xb39b86},bronze={kind:'zinc',color:0xb87538}
 const glass={kind:'glass',color:0x28566a},iron={kind:'iron',color:0x282836}
@@ -54,6 +54,7 @@ function hamer(b,block,solid){
 
 function theatres(b,block,solid){
   const x=679,z=-228
+  drum(b,solid,x,z,38,-5.5,0,concrete)
   drum(b,solid,x,z,38,0,7.5,glass)
   drum(b,solid,x,z,34,7.5,19,concrete)
   const skirt=ngon(x,z,38,48)
@@ -109,7 +110,7 @@ function theatres(b,block,solid){
 function gallery(b,block,solid){
   const random=rng(1968)
   // Recess the central entry. The outer arch is a real opening.
-  block(818,8,-218,160,16,64,blue)
+  block(818,5.5,-218,160,21,64,blue)
   for(const s of [-1,1])block(818+44*s,8,-254,72,16,8,blue)
   block(818,14.5,-254,16,3,8,blue)
   const rim=rect(818,-222,80,36)
@@ -146,25 +147,66 @@ function gallery(b,block,solid){
     b.box(s*8.3,.31,4,.5,.62,8,blue)
     b.box(s*9.5,2.3,12,.92,4.6,.84,iron)
   }
-  // Waterwall behind the arch, with a curtain of narrow reflective lines.
+  // Glass panels and bronze channels behind the running water.
   inset(b,0,5.6,-7.9,14,11,glass)
-  for(let i=-55;i<=55;i++){
-    const y=4+random()*7
-    inset(b,i*.12,y/2,-7.78,.065,y,i%4?0x578a9f:0x94c9cd)
+  for(let i=-7;i<=7;i++)inset(b,i,5.6,-7.82,.033,11,bronze)
+  for(let i=-68;i<=68;i++){
+    inset(b,i*.1,5.58,-7.8,.025+random()*.04,10.94,i%4?0x477488:0x94c9cd)
   }
+  b.box(0,11.15,-7.67,14.3,.22,.62,bronze)
+  b.box(0,.12,-7.6,14.4,.24,.72,blue)
   b.box(0,14.4,.22,4.5,1.95,.46,bronze)
   lettering(b,'NGV',0,14.4,.5,1.27,ivory)
   b.pop()
 }
 
+// Cycle highlights down the glass, with a different phase on each run.
+// Only update the position buffer within sight of the arch.
+export function waterwall(ctx){
+  const b=new Batch(),random=rng(1968),runs=[]
+  const base=STREET+ctx.elevation(818,-258)+.25
+  const n=ctx.low?70:140
+  for(let i=0;i<n;i++){
+    const x=811.1+13.8*(i+.5)/n
+    const phase=random(),speed=.32+random()*.17
+    for(let j=0;j<3;j++){
+      const length=.21+random()*1.44
+      runs.push([phase+j/3,speed,length])
+      inset(b,x,base+5.4,-250.27,.018+random()*.043,length,
+        j===0?{kind:'light',color:0xb2e8e7}:j===1?0x8fbbcc:0x6893ad)
+    }
+  }
+  const mesh=b.build(ctx,{name:'NGV Waterwall',dynamic:true,shadow:false})
+  const pos=mesh.geometry.attributes.position
+  mesh.geometry.computeBoundingSphere()
+  const sphere=mesh.geometry.boundingSphere
+  sphere.radius+=6
+  ctx.tick(t=>{
+    const p=ctx.camera?.position
+    mesh.visible=!p||p.distanceTo(sphere.center)<(ctx.low?70:135)
+    if(!mesh.visible)return
+    for(let i=0;i<runs.length;i++){
+      const [phase,speed,length]=runs[i]
+      const u=phase+t*speed
+      const y=10.75-(u-Math.floor(u))*(10.75+length)
+      const a=base+Math.max(0,y),c=base+Math.min(10.75,y+length)
+      pos.setY(i*4,a)
+      pos.setY(i*4+1,a)
+      pos.setY(i*4+2,c)
+      pos.setY(i*4+3,c)
+    }
+    pos.needsUpdate=true
+  })
+}
+
 export const arts=[
-  {name:'Hamer Hall',at:[527,-241],build:hamer,
+  {name:'Hamer Hall',at:[527,-241],entry:[490,-241],build:hamer,
     contains:(x,z,h)=>x>484&&x<565&&z> -278&&z< -190&&[5.8,15.7,18.8].includes(h),
     mirror:[[527,-241,58,58,18.8,0]]},
-  {name:'Arts Centre Melbourne',at:[679,-228],build:theatres,
+  {name:'Arts Centre Melbourne',at:[679,-228],entry:[679,-267],build:theatres,
     contains:(x,z)=>x>632&&x<726&&z> -268&&z< -188,
     mirror:[[679,-228,65,60,24,0],[679,-228,12,12,52,0],[679,-228,4,4,155,0]]},
-  {name:'NGV International',at:[818,-222],build:gallery,
+  {name:'NGV International',at:[818,-222],entry:[818,-258],build:gallery,
     contains:(x,z)=>x>=738&&x<=898&&z> -259&&z< -185,
     mirror:[[818,-222,160,72,19.5,0]]}
 ]

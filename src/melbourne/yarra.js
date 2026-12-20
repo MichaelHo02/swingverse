@@ -1,4 +1,4 @@
-import {pave,southEdge} from './grade.js'
+import {pave,southEdge,southTerrain,deckRise} from './grade.js'
 import {gardens} from './gardens.js'
 import {promenade} from './promenade.js'
 import {ShapeUtils,Vector2} from 'three'
@@ -31,40 +31,89 @@ export const bridges=[
 function bridge(ctx,b,[name,x,z,endX,endZ,width]){
   const dx=endX-x,dz=endZ-z,len=Math.hypot(dx,dz)
   const {frame,world,yaw}=crossing([x,z],[dx,dz])
+  const princes=name==='Princes Bridge'
+  const lift=princes?deckRise:0,deck=STREET+lift
   const walk=width<12
   b.push(frame)
-  b.box(0,STREET-.54,len/2,width,1.08,len,walk?planks:asphalt)
-  ctx.solid(...world(0,STREET-.54,len/2),width,1.08,len,{yaw,tag:'bridge'})
+  b.box(0,deck-.54,len/2,width,1.08,len,walk?planks:asphalt)
+  ctx.solid(...world(0,deck-.54,len/2),width,1.08,len,{yaw,tag:'bridge'})
   for(const sign of [-1,1]){
     const edge=sign*(width/2-.2)
-    b.box(edge,STREET-.58,len/2,.6,1.2,len,ashlar)
-    b.box(edge,STREET+1.13,len/2,.16,.16,len,steel)
-    ctx.solid(...world(edge,STREET+.58,len/2),.25,1.16,len,{yaw,tag:'rail'})
+    b.box(edge,deck-.58,len/2,.6,1.2,len,ashlar)
+    b.box(edge,deck+1.13,len/2,.16,.16,len,steel)
+    ctx.solid(...world(edge,deck+.58,len/2),.25,1.16,len,{yaw,tag:'rail'})
     if(!walk){
-      b.box(sign*(width/2-1.8),STREET+.05,len/2,3,.1,len,granite)
-      for(let d=4;d<len;d+=9)b.box(sign*1.4,STREET+.024,d,.14,.04,4,0xffe2a1)
+      b.box(sign*(width/2-1.8),deck+.05,len/2,3,.1,len,granite)
+      for(let d=4;d<len;d+=9)b.box(sign*1.4,deck+.024,d,.14,.04,4,0xffe2a1)
     }
     for(let d=0;d<len;d+=2.5){
       const lit=d%20===0
       const h=lit?5:1.1
-      b.box(edge,STREET+h/2,d,.15,h,.15,steel)
-      if(lit)b.sphere(edge,STREET+h,d,.32,.49,.32,lamp,7,5)
+      b.box(edge,deck+h/2,d,.15,h,.15,steel)
+      if(lit)b.sphere(edge,deck+h,d,.32,.49,.32,lamp,7,5)
     }
     // The iron arches of Princes Bridge, in three spans.
-    if(name==='Princes Bridge')for(let i=0;i<3;i++){
+    if(princes)for(let i=0;i<3;i++){
       const arc=[]
       for(let j=0;j<=18;j++){
         const t=j/18
-        const y=STREET-3.7+10.8*t*(1-t),s=len*(i+t)/3
+        const y=deck-3.7+10.8*t*(1-t),s=len*(i+t)/3
         arc.push([edge,y,s])
-        b.box(edge,(y+STREET)/2,s,.22,STREET-y,.25,steel)
+        if(j<18){
+          const u=(j+1)/18,v=deck-3.7+10.8*u*(1-u)
+          b.rod([edge,y,s],[edge,deck-.32,s+len/54],.1,steel,5)
+          b.rod([edge,deck-.32,s],[edge,v,s+len/54],.1,steel,5)
+        }
+        b.box(edge,(y+deck)/2,s,.22,deck-y,.25,steel)
       }
       b.line(arc,.35,steel,6)
     }
   }
+  if(princes){
+    for(const side of [-1,1]){
+      for(const r of [1.2,2.6])b.box(side*r,deck+.08,len/2,.13,.075,len,steel)
+      for(const t of [0,1/3,2/3,1]){
+        const edge=side*(width/2-.2),d=t*len
+        b.box(edge,deck+.61,d,1.23,1.45,1.6,granite)
+        b.box(edge,deck+1.41,d,1.46,.21,1.89,ashlar)
+        b.rod([edge,deck+1.51,d],[edge,deck+6.4,d],.14,steel,8,.08)
+        for(const u of [-.68,0,.68]){
+          b.rod([edge,deck+5.5,d],[edge,deck+6.32,d+u],.055,steel,5)
+          b.sphere(edge,deck+6.55+(u===0?.4:0),d+u,.28,.34,.28,lamp,7,5)
+        }
+      }
+    }
+  }
   for(const t of [1/3,2/3]){
-    b.box(0,WATER-1,len*t,width+1.2,6,3.6,granite)
-    ctx.solid(...world(0,WATER-1,len*t),width+1.2,6,3.6,{yaw,tag:'pier'})
+    b.box(0,WATER-1+lift/2,len*t,width+1.2,6+lift,3.6,granite)
+    ctx.solid(...world(0,WATER-1+lift/2,len*t),width+1.2,6+lift,3.6,{yaw,tag:'pier'})
+  }
+  b.pop()
+}
+
+// Sloped northern approach between Swanston Street and the bridge.
+// Keep this independent of the flat station and square either side.
+function ramp(ctx,b){
+  const length=67,slope=deckRise/length
+  const {frame,yaw,world}=crossing([310,-298],[1,0])
+  b.push(frame)
+  const strip=(u,w,y,style)=>{
+    const a=u-w/2,c=u+w/2,h=STREET+y
+    b.quad([a,h,0],[a,h+deckRise,length],[c,h+deckRise,length],[c,h,0],style)
+  }
+  strip(0,29,.02,asphalt)
+  ctx.solid(...world(0,STREET+deckRise/2-.35,length/2),29,.7,length,{yaw,slope,tag:'bridge'})
+  for(const sign of [-1,1]){
+    strip(sign*12.8,3,.08,granite)
+    for(const r of [1.2,2.6]){
+      const rail=sign*r
+      b.rod([rail-2,STREET+.12,0],[rail,STREET+deckRise+.12,length],.065,steel,5)
+    }
+    const u=sign*14.4
+    b.tri([u,STREET,0],[u,STREET+deckRise,length],[u,STREET,length],granite)
+    b.rod([u,STREET+1,0],[u,STREET+deckRise+1,length],.09,steel,6)
+    for(let d=0;d<length;d+=2.5)b.box(u,STREET+d*slope+.5,d,.11,1,.11,steel)
+    ctx.solid(...world(u,STREET+deckRise/2+.5,length/2),.2,1,length,{yaw,slope,tag:'rail'})
   }
   b.pop()
 }
@@ -125,11 +174,11 @@ function terrain(ctx,b){
     const points=outline.map(p=>[p.x,STREET+.03,p.y])
     for(const [i,j,k] of ShapeUtils.triangulateShape(outline,[]))pave(b,[points[k],points[j],points[i]],asphalt)
   }
-  approach(b,310,-296,377,-298,29)
+  southTerrain(b,STREET-.001,land)
+  ramp(ctx,b)
   approach(b,310,864,394,864,30)
   approach(b,310,632,347,613,27)
   approach(b,433,332,506,349,22)
-  approach(b,522,-298,570,-298,29)
   approach(b,548,864,607,864,28)
   for(const r of bridges)bridge(ctx,b,r)
 }

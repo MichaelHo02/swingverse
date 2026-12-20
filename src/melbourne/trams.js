@@ -1,4 +1,4 @@
-import {elevation} from './grade.js'
+import {roadElevation as elevation} from './grade.js'
 import {phase} from '../world/street/fleet.js'
 import {Batch} from '../world/batch.js'
 
@@ -66,6 +66,10 @@ function schedule(x,side){
     else keys[keys.length-1]=[keys.at(-1)[0]-4,811,0]
   }else if(side<0)keys.unshift([keys[0][0]-15,route[0]-185*side,12*side])
   else keys.push([keys.at(-1)[0]+15,route.at(-1)+185*side,12*side])
+  return interpolate(keys)
+}
+
+function interpolate(keys){
   return t=>{
     if(t<keys[0][0])return keys[0][1]
     for(let i=1;i<keys.length;i++){
@@ -78,7 +82,32 @@ function schedule(x,side){
   }
 }
 
-const slope=(x,z)=>(elevation(x,z+13)-elevation(x,z-13))/26
+// The same Hermite timetable in the other direction through the grid.
+// Each through movement takes the opposing signal window at a crossing.
+export const platforms=[
+  [-635,'8  STATE LIBRARY'],[-176,'BOURKE ST'],[276,'13  FED SQUARE'],[678,'14  ARTS PRECINCT']
+]
+function swanston(side){
+  const keys=[]
+  function point(slot,x,speed,signal=false){
+    const time=(side>0?slot:cycle-slot)+(signal?6-phase(x,x>310?-298:-296,false):0)
+    keys.push([time,x,side*speed])
+  }
+  for(const [slot,x] of [[0,-894],[30,-696],[60,-464],[90,-232],[120,0],[150,232],
+    [171,330],[210,618],[240,921],[256,1130],[270,1190]]){
+    const junction=slot>0&&slot<270&&slot%30===0
+    point(slot,x,slot>0&&slot<270?10:0,junction)
+    const stop=platforms.find(([u])=>u>x&&u<x+70)
+    if(stop){
+      point(slot+8,stop[0],0)
+      point(slot+12,stop[0],0)
+    }
+  }
+  return interpolate(side>0?keys:keys.reverse())
+}
+export const centre=x=>-296-2*Math.min(1,Math.max(0,(x-310)/67))
+const slope=(x,z,across)=>across?(elevation(x+13,z)-elevation(x-13,z))/26:
+  (elevation(x,z+13)-elevation(x,z-13))/26
 export function trams(ctx,street){
   const fleet=[]
   for(const [x,name,count] of lines){
@@ -95,22 +124,31 @@ export function trams(ctx,street){
         const u=Math.min(1,Math.max(0,distance/36))
         return [x+(eastbound?-1:1)*1.9*(2*u*u*(3-2*u)-1),z]
       }
-      const [a,z]=at(0)
-      mesh.position.set(a,street+.25+elevation(a,z),z)
       fleet.push({mesh,at})
     }
   }
-  ctx.tick(t=>{
-    for(const {mesh,at} of fleet){
-      const [x,z]=at(t)
-      mesh.position.x=x
-      mesh.position.z=z
-      mesh.position.y=street+.25+elevation(x,z)
-      mesh.rotation.x=-Math.atan(slope(x,z))
+  const south=swanston(1),north=swanston(-1)
+  for(let i=0;i<5;i++){
+    const mesh=car(ctx,'Swanston Street tram')
+    const at=t=>{
+      const time=(t+120*i+cycle)%cycle,down=time<300
+      const x=down?south(time):north(time)
+      return [x,centre(x)+(down?-1.9:1.9)]
     }
-  })
-  ctx.movers=t=>fleet.map(({at})=>{
+    fleet.push({mesh,at,across:true})
+  }
+  function update(t){
+    for(const {mesh,at,across} of fleet){
+      const [x,z]=at(t)
+      mesh.position.set(x,street+.25+elevation(x,z),z)
+      mesh.rotation.set(-Math.atan(slope(x,z,across)),across?Math.PI/2:0,0,'YXZ')
+    }
+  }
+  update(0)
+  ctx.tick(update)
+  ctx.movers=t=>fleet.map(({at,across})=>{
     const [x,z]=at(t)
-    return {x,y:street+1.97+elevation(x,z),slope:slope(x,z),z,w:2.65,h:3.13,d:26.9,tag:'tram',grip:true,roof:true}
+    return {x,y:street+1.97+elevation(x,z),slope:slope(x,z,across),yaw:across?Math.PI/2:0,
+      z,w:2.65,h:3.13,d:26.9,tag:'tram',grip:true,roof:true}
   })
 }

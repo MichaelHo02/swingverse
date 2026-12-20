@@ -16,7 +16,7 @@ import {Batch} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
 import {station} from './station.js'
 import {cathedral} from './cathedral.js'
-import {arts} from './arts.js'
+import {arts,waterwall as galleryWaterwall} from './arts.js'
 import {square} from './square.js'
 
 export const precinct=[
@@ -46,6 +46,7 @@ export const precinct=[
 ]
 export function precinctLandmarks(ctx){
   waterWall(ctx)
+  galleryWaterwall(ctx)
   centralWatch(ctx)
   for(const {name,build,at,entry=at} of precinct){
     const level=STREET+ctx.elevation(...entry)

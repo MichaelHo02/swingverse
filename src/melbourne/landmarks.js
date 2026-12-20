@@ -12,6 +12,8 @@ export const towers=[
   {name:'Australia 108',x:722,z:205,yaw:.4732,top:319,build:australia}
 ]
 export function ordinary([x,z,w,d,h]){
+  // A 3 m survey strip crosses the replacement Princes Bridge ramp.
+  if(h===3&&x>300&&x<350&&Math.abs(z+298)<10)return false
   return h<40||!towers.some(t=>Math.hypot(t.x-x,t.z-z)<32)
 }
 

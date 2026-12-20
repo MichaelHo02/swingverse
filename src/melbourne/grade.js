@@ -1,6 +1,7 @@
 // Local metres. Rows run north to south and columns east to west.
 // Use the same triangular facets for road paving and physical support.
 import survey from './levels.json' with {type:'json'}
+import river from './river.json' with {type:'json'}
 const {columns,levels}=survey
 export const southEdge=350
 const rows=levels.map(([x])=>x).concat(southEdge)
@@ -38,6 +39,41 @@ function limit(axis,read,write){
 for(const row of heights)limit(columns,j=>row[j],(j,y)=>row[j]=y)
 for(const j of columns.keys())limit(rows,i=>heights[i][j],(i,y)=>heights[i][j]=y)
 
+const north={rows,columns,heights}
+const south={columns:survey.south.columns,rows:survey.south.levels.map(([x])=>x)}
+export const deckRise=5
+// Each raised vertex affects the adjoining cells. Keep even their outer
+// corners inland, so no triangle can bridge over the river on the bend.
+const margin=south.columns.map((z,j)=>{
+  const mid=(river.banks.length-1)/2
+  const start=mid+(south.columns[j-1]??z)/5,end=mid+(south.columns[j+1]??z)/5
+  return Math.max(...river.banks.slice(start,end+1).map(p=>p[1]))
+})
+south.heights=survey.south.levels.map(([x,data],i)=>data.map((h,j)=>{
+  const z=south.columns[j]
+  if(!i||!j||south.rows[i-1]<margin[j]||z>=-70)return 0
+  // The promenade is the local datum. Keep the bridge landing, tram
+  // reservation and gallery pools level across their width.
+  if(x<=565&&z>=-314&&z<=-282)return deckRise
+  if(x===522)return 0
+  if(x>=735&&x<=900&&z>=-282&&z<=-230)return 5
+  if(z>=-314&&z<=-282)h=data[south.columns.indexOf(-298)]
+  return Math.max(0,h-3)
+}))
+// Limit park slopes away from the retaining wall at the bridge abutment.
+for(const [i,row] of south.heights.entries()){
+  if(i<2)continue
+  limit(south.columns,j=>row[j],(j,y)=>row[j]=y)
+}
+for(const [j,z] of south.columns.entries()){
+  if(z>=-330)continue
+  limit(south.rows,i=>south.heights[i][j],(i,y)=>south.heights[i][j]=y)
+}
+
+// Return distant scenery to the base plane beyond the playable limit.
+south.rows.push(1400)
+south.heights.push(south.columns.map(()=>0))
+
 function interval(axis,p){
   let a=0,b=axis.length-1
   while(b-a>1){
@@ -49,7 +85,10 @@ function interval(axis,p){
 }
 
 export function elevation(x,z){
-  if(x>=southEdge||z>=985)return 0
+  if(z>=985)return 0
+  if(x>=southEdge&&(x<=south.rows[0]||z<=south.columns[0]||z>=-70))return 0
+  const {rows,columns,heights}=x>=southEdge?south:north
+  x=Math.min(x,rows.at(-1))
   const i=interval(rows,x),j=interval(columns,z)
   const u=Math.max(0,(x-rows[i])/(rows[i+1]-rows[i]))
   const v=Math.max(0,(z-columns[j])/(columns[j+1]-columns[j]))
@@ -78,13 +117,30 @@ function split(vertices,f){
   return [left,right]
 }
 
+// The player can also pass underneath, so only road traffic and walkers
+// use the deck height directly. The motor uses the actual deck colliders.
+export function roadElevation(x,z){
+  if(x>=310&&x<=522&&Math.abs(z+298)<=14.5)
+    return deckRise*Math.min(1,(x-310)/67)
+  return elevation(x,z)
+}
+
 export function pave(b,points,style){
+  if(points.every(p=>p[0]<=southEdge))return surface(b,points,style,north)
+  if(points.every(p=>p[0]>=southEdge))return surface(b,points,style,south)
+  const [a,c]=split(points,p=>p[0]-southEdge)
+  surface(b,a,style,north)
+  surface(b,c,style,south)
+}
+
+function surface(b,points,style,grid){
+  const {rows,columns}=grid
   function face(poly){
     if(poly.length<3)return
     const v=poly.map(([x,y,z])=>[x,y+elevation(x,z),z])
     for(let i=2;i<v.length;i++)b.tri(v[0],v[i-1],v[i],style)
   }
-  if(points.every(p=>p[0]>=southEdge)||points.every(p=>p[2]>=985))return face(points)
+  if(points.every(p=>p[2]>=985)||grid===south&&points.every(p=>p[2]>=-70))return face(points)
   // Split only at the grid lines crossed by this polygon. Outside the
   // survey rectangle elevation is constant along the outlying axis.
   function strips(poly,axis,k,emit){
@@ -107,6 +163,17 @@ export function pave(b,points,style){
     if(cell.every(p=>diagonal(p)>=0)||cell.every(p=>diagonal(p)<=0))return face(cell)
     for(const triangle of split(cell,diagonal))face(triangle)
   }))
+}
+
+export function southTerrain(b,y,style){
+  const {rows,columns,heights}=south
+  for(let i=1;i<rows.length;i++)for(let j=1;j<columns.length;j++){
+    if(!heights[i-1][j-1]&&!heights[i][j-1]&&!heights[i][j]&&!heights[i-1][j])continue
+    const p=(r,c)=>[rows[r],y+heights[r][c],columns[c]]
+    const a=p(i-1,j-1),d=p(i,j)
+    b.tri(a,p(i-1,j),d,style)
+    b.tri(a,d,p(i,j-1),style)
+  }
 }
 
 // Short pieces (street signs, tram shelters, kerbs and tree trunks).

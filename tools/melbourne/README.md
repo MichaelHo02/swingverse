@@ -37,7 +37,7 @@ Park paths are projected and clipped from [Footpaths](https://data.melbourne.vic
 
 ## Scope
 
-This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. Terrain covers much of the Hoddle Grid. The riverfront and Southbank remain level. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
+This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. Terrain covers much of the Hoddle Grid, the Arts Precinct and the gardens east of St Kilda Road. The quays and western Southbank remain level. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
 
 ## Southbank landmarks
 
@@ -59,6 +59,14 @@ The [Melbourne Skydeck guide](https://media.journeybeyond.com.au/wp-content/uplo
 `arts.js` uses the landmark kit for the [Arts Centre spire](https://www.artscentremelbourne.com.au/-/media/acm/files/learn/resources/2019/laser_beak_man_visualstory_web.ashx?hash=B088A1356353CCE284CB8EDD34C90AF1376E06E9&la=en#page=7), [Hamer Hall](https://armarchitecture.com.au/projects/hamer-hall/) and the [NGV Waterwall](https://www.ngv.vic.gov.au/exhibition/waterwall/). The spire lattice and terraces are simplified and the waterwall is static. Park lawns are illustrative. The paths and trees use council locations.
 
 `north.js` models the [State Library reading room](https://www.slv.vic.gov.au/visit/our-magnificent-spaces/la-trobe-reading-room), [Melbourne Central](https://www.melbournecentral.com.au/centre-info/our-heritage) and [RMIT Storey Hall](https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/dec/storey-hall-thirty-years). Roof and wall collisions use simplified volumes.
+
+## Princes Bridge and the Arts Precinct
+
+The southern terrain uses a local 3 m AHD floor. The Yarra bank masks out cells over water. Bridge, gallery and theatre levels are gameplay approximations. St Kilda Road rises 5 m above the quay at Princes Bridge, reaches 6 m near the Arts Centre and drops to 5 m at the NGV. The surrounding park slopes use the contour grid, with a flat strip along the water. Recheck paths, steps and access around Hamer Hall against current surveys. The [NGV Waterwall](https://www.ngv.vic.gov.au/exhibition/waterwall/) uses a continuously moving curtain of highlights, culled beyond the forecourt.
+
+The deck and its northern ramp have separate collision so the promenade can pass underneath. Road vehicles and bridge pedestrians use the upper surface. A short survey extrusion in the ramp lane is suppressed. The three iron arches, piers, lamps and lattice are simplified.
+
+Five articulated trams share the 600 second signal cycle of the four cross-city lines. The Swanston and St Kilda Road corridor has paired platforms at State Library, Bourke Street, Federation Square and the Arts Precinct. The [Yarra Trams stop map](https://yarratrams.com.au/media/wdio1zny/yt-ftz-levelaccess-tramstops-final-sep2020.pdf) and [Arts Centre travel information](https://www.artscentremelbourne.com.au/visit/accessibility/plan-your-visit/accessible-travel) guide the stops. Spacing, dwell times, turnarounds and route coverage are illustrative.
 
 ## Spring Street and Treasury Gardens
 
@@ -155,9 +163,9 @@ The [centre history](https://www.melbournecentral.com.au/centre-info/our-heritag
 
 ## CBD grades and street coverage
 
-Download the [Vicmap WFS extract](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:el_contour_1to5m&outputFormat=application/json&srsName=EPSG:4326&bbox=144.946,-37.83,144.983,-37.801,EPSG:4326) and run `node tools/melbourne/levels.mjs /path/to/contours.geojson`. Each of the 18 rows cuts the contour lines along local z. The importer interpolates between consecutive crossings at 31 positions per row and writes heights in metres AHD. The [original Melbourne Water surveys](https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-elevation) date to the 1970s and 1980s. They describe broad hills and valleys. Kerbs, station works and current roads need newer measurements.
+Download the [Vicmap WFS extract](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:el_contour_1to5m&outputFormat=application/json&srsName=EPSG:4326&bbox=144.946,-37.83,144.983,-37.801,EPSG:4326) and run `node tools/melbourne/levels.mjs /path/to/contours.geojson`. The importer interpolates between contour crossings along local z and writes heights in metres AHD. The CBD grid has 18 rows of 31 samples and the southern grid adds 16 rows of 33 samples. The [original Melbourne Water surveys](https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-elevation) date to the 1970s and 1980s. They describe broad hills and valleys. Kerbs, station works and current roads need newer measurements.
 
-The playable grid uses a 10 m AHD floor. On La Trobe, the model descends 6.5 m from Swanston to Elizabeth and rises 14 m towards William. Elizabeth falls a further 5 m to Bourke. Flinders rises east from Federation Square. Horizontal landings protect entrances, arcade floors, railway decks and the Rialto start. Slopes are capped at 8 percent along each grid axis. Southbank and the riverfront remain level. Terrain, roads, tracks, traffic and movement share a triangulated surface. Run `check.mjs` to verify two-way traversals of all five avenues and Elizabeth, road and rail elevations, exposed river water and edge paving.
+The playable CBD grid uses a 10 m AHD floor. On La Trobe, the model descends 6.5 m from Swanston to Elizabeth and rises 14 m towards William. Elizabeth falls a further 5 m to Bourke. Flinders rises east from Federation Square. Horizontal landings protect entrances, arcade floors, railway decks and the Rialto start. Slopes are capped at 8 percent along each grid axis. Terrain, roads, tracks, traffic and movement share a triangulated surface. Run `check.mjs` to verify two-way traversals of all five avenues and Elizabeth, road and rail elevations, exposed river water and edge paving.
 
 Run `node tools/melbourne/lanes.mjs /path/to/road-segment.geojson` with the council Road Segment export. Keep complete outlines with a vertex inside the playable CBD, including approaches from beyond the boundary. This restores 24 segments for a total of 393. Major grid roads, Southern Cross rail infrastructure and Southbank use separate geometry. A paved outline alone does not guarantee a clear route through adjacent buildings.
 
@@ -172,8 +180,8 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, square, cathedral, platforms, Young & Jackson and two metro entrances | Refine the heritage façades and station rail approaches |
-| Southbank and Yarra | Two custom towers, bridges, quays and cafés | Riverside terraces and wharves |
-| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, gardens and Birrarung Marr | Waterwall motion, sculpture, rail approaches and paths at different elevations |
+| Southbank and Yarra | Two custom towers, elevated Princes Bridge, quays and cafés | Western Southbank terrain, riverside terraces and wharves |
+| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, rail approaches and Hamer Hall terraces |
 | Central grid | Council street outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |

@@ -1,7 +1,8 @@
-import {pave,drape} from './grade.js'
+import {lettering} from '../world/bridge/landing/relief.js'
+import {pave,drape,roadElevation} from './grade.js'
 import {Batch,rng} from '../world/batch.js'
 import {lanes} from './lanes.js'
-import {stops,lines,junctions} from './trams.js'
+import {stops,lines,junctions,platforms,centre} from './trams.js'
 import trees from './trees.json' with {type:'json'}
 
 const road={kind:'asphalt',color:0x383748}
@@ -98,6 +99,52 @@ function stop(b,z,side){
   b.pop()
 }
 
+// Narrow island platforms leave the outer lanes clear for traffic.
+function swanston(b,street){
+  const green={kind:'paint',color:0x087252}
+  const amber={kind:'paint',color:0xfbb648}
+  const milk={kind:'light',color:0xffefce}
+  for(const [x,name] of platforms)for(const side of [-1,1]){
+    b.push(x,street+roadElevation(x,centre(x)+4.28*side),centre(x)+4.28*side,side===1?0:Math.PI)
+    b.box(0,.18,0,34,.36,1.84,stone)
+    b.box(0,.37,-.78,34,.03,.18,amber)
+    for(const u of [-7,0,7]){
+      b.box(u,1.8,.66,.12,3,.13,iron)
+      b.box(u,.78,.34,2.6,.12,.43,iron)
+    }
+    b.box(0,3.45,0,16,.19,1.95,green)
+    b.box(0,3.32,0,14,.06,.18,milk)
+    b.box(0,2.96,.67,7,.73,.18,iron)
+    for(const yaw of [0,Math.PI]){
+      b.push(0,2.96,.67,yaw)
+      lettering(b,name,0,0,.1,.4,milk)
+      b.pop()
+    }
+    for(const u of [-14,14]){
+      b.box(u,1.87,.53,.13,3.2,.13,iron)
+      b.box(u,3.31,.53,.89,.82,.13,green)
+      b.box(u,3.65,.53,.92,.12,.15,amber)
+      b.box(u,1.79,.53,.63,.96,.15,stripe)
+    }
+    b.pop()
+  }
+  // Wires cross above Princes Bridge and follow the ramp independently
+  // of the ground beneath. Do not run support poles through tram crossings.
+  for(const side of [-1,1]){
+    for(let x=-780;x<1120;x+=5){
+      const point=v=>[v,street+6.96+roadElevation(v,centre(v)),centre(v)+side*1.9]
+      b.rod(point(x),point(x+5),.034,iron,4)
+    }
+  }
+  for(let x=-760;x<1110;x+=40){
+    if(avenues.some(v=>Math.abs(x-v)<16))continue
+    const z=centre(x),y=street+roadElevation(x,z)
+    const w=x>310&&x<522?13.9:9.75
+    for(const d of [-w,w])b.rod([x,y,z+d],[x,y+7.5,z+d],.1,iron,6,.06)
+    b.box(x,y+7.06,z,.06,.065,2*w,iron)
+  }
+}
+
 export function streets(ctx,street){
   const b=new Batch()
   const paving=new Batch()
@@ -108,11 +155,12 @@ export function streets(ctx,street){
   }
   // Continue Swanston Street across Princes Bridge to St Kilda Road.
   b.push(821,street,-298,Math.PI/2)
-  b.box(0,.04,0,49,.045,598,road)
-  avenue(b,299,[-206,99],true,.10)
+  const south=strip(821,-298,true)
+  south(0,.04,0,49,.045,598,road)
+  avenue(b,299,[-206,99],true,.10,-299,-299,299,south)
   for(const s of [-1,1]){
-    b.box(s*17,.085,0,1.4,.12,598,stone)
-    b.box(s*25,.075,0,5,.1,598,stone)
+    south(s*17,.085,0,1.4,.12,598,stone)
+    south(s*25,.075,0,5,.1,598,stone)
     for(let i=-281;i<=281;i+=36){
       b.rod([s*17,0,i],[s*17,8,i],.13,iron,6)
       b.box(s*17,7.9,i,.72,.45,.72,{kind:'light',color:0xffedaa})
@@ -159,6 +207,9 @@ export function streets(ctx,street){
     b.pop()
   }
   lanes(ctx,avenues,crossings)
+  const transit=new Batch()
+  swanston(transit,street)
+  transit.build(ctx,{name:'Swanston tram platforms and wires'})
   paving.build(ctx,{name:'Graded roads'})
   drape(b.build(ctx,{name:'Hoddle Grid'}))
   canopy(ctx,street)

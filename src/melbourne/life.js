@@ -8,7 +8,7 @@ import {blocks,walkway,CROWD} from '../island/traffic/people.js'
 import {sidewalk} from '../world/sidewalk.js'
 import {fleet,convoys,drive,separate} from '../world/street/fleet.js'
 import {optics} from '../world/street/light.js'
-import {elevation} from './grade.js'
+import {roadElevation as elevation} from './grade.js'
 import {walkY} from '../world/street/map.js'
 import {rng} from '../world/batch.js'
 import {avenues,crossings} from './streets.js'
@@ -64,7 +64,8 @@ export function traffic(low){
   // City Road follows the bend inland past the Southbank towers.
   add([[619,-120],[632,-16],[652,86],[671,190],[726,300],
     [774,390],[820,480],[846,531]],4)
-  add([[360,-298],[455,-298],[618,-298],[778,-298],[921,-298],[1098,-298]],6.6)
+  // The turnarounds clear the rail pair between tram passes.
+  add([[330,-298],[455,-298],[618,-298],[778,-298],[921,-298],[1130,-298]],6.6)
   return {cars,positions:drive(paths),parked:[]}
 }
 
@@ -89,7 +90,7 @@ export function walks(low,shapes){
     const solids=geo.query(x-3,z-3,x+3,z+3,near,y-1,y+2)
     let dry=!wet(x,z)
     for(const shape of solids){
-      if(shape.tag==='bridge'&&shape.maxY<=y){
+      if(shape.tag==='bridge'&&geo.top(shape,x,z)<=y){
         if(geo.overlap(shape,x,z,0))dry=true
       }else if(shape.maxY>y&&geo.overlap(shape,x,z,radius))return false
     }
@@ -114,7 +115,7 @@ export function walks(low,shapes){
     }
   }
   for(const s of [-1,1]){
-    for(const [a,c] of [[331,590],[640,898],[939,1090]])add(a,-298+s*11.1,c,-298+s*11.1,9)
+    for(const [a,c] of [[331,590],[640,898],[939,1090]])add(a,-298+s*12.45,c,-298+s*12.45,9,.81)
   }
   add(736,-269,896,-269,6)
   add(563,-259,624,-259,7)
@@ -176,9 +177,12 @@ export function life(ctx){
   ctx.mapTraffic=traffic(ctx.low)
   // The headless map checks exercise routes without the canvas atlases.
   if(!ctx.renderer)return
-  sidewalk(ctx)
+  // People and vehicles cross the deck. Ground physics stays independent
+  // so players can also follow the promenade beneath Princes Bridge.
+  const streets=Object.create(ctx,{elevation:{value:elevation}})
+  sidewalk(streets)
   const lights=optics()
-  const cars=fleet(ctx,[],lights)
+  const cars=fleet(streets,[],lights)
   lights.build(ctx)
   const trams=ctx.movers
   ctx.movers=(t,p)=>{

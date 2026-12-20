@@ -28,7 +28,7 @@ export function gardens(ctx,bank){
     const x=Math.min(2200,bank(z,1)+9),u=Math.min(2200,bank(z+5,1)+9)
     if(x===2200&&u===2200)continue
     const y=STREET+.012
-    b.quad([x,y,z],[u,y,z+5],[2200,y,z+5],[2200,y,z],grass)
+    pave(b,[[x,y,z],[u,y,z+5],[2200,y,z+5],[2200,y,z]],grass)
   }
   // Birrarung Marr on the opposite bank, between the rail line and river.
   for(let z=-1020;z< -530;z+=5){

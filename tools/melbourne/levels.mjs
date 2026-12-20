@@ -3,7 +3,10 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 const rows=[-745,-696,-636,-580,-520,-464,-408,-350,-296,-232,-174,-116,-58,0,58,115,175,232]
 const columns=[-1100,-1000,-900,-830,-760,-690,-620,-570,-520,-405,-350,-296,-240,-182,-120,-64,0,84,168,230,300,350,400,460,515,570,632,696,760,864,985]
-const cuts=rows.map(()=>[])
+const southRows=[500,522,565,610,650,690,735,780,820,860,900,950,1000,1050,1100,1150]
+const southColumns=[-900,-830,-760,-700,-650,-600,-550,-500,-450,-405,-360,-330,-314,-298,-282,-265,-250,-230,-185,-145,-110,-70,0,84,168,230,300,400,515,632,760,864,985]
+const all=rows.concat(southRows)
+const cuts=all.map(()=>[])
 const {features,numberMatched}=JSON.parse(readFileSync(process.argv[2]))
 if(numberMatched!==undefined&&numberMatched!==features.length)throw Error('Truncated WFS response')
 for(const {geometry:g,properties:{altitude:h}} of features){
@@ -14,22 +17,25 @@ for(const {geometry:g,properties:{altitude:h}} of features){
     const x=.341*e-.94*n+11,z=600-.94*e-.341*n
     if(last){
       const [a,b]=last
-      for(const [i,v] of rows.entries())if((a<=v)!==(x<=v))
+      for(const [i,v] of all.entries())if((a<=v)!==(x<=v))
         cuts[i].push([b+(z-b)*(v-a)/(x-a),h])
     }
     last=[x,z]
   }
 }
-const levels=rows.map((x,i)=>{
+const samples=all.map((x,i)=>{
+  const axis=i<rows.length?columns:southColumns
   const line=cuts[i].sort(([a],[b])=>a-b)
-  if(line.length<30)throw Error('Insufficient contour coverage at '+x)
-  return [x,columns.map(z=>{
+  if(line.length<(i<rows.length?30:20))throw Error('Insufficient contour coverage at '+x)
+  return [x,axis.map(z=>{
     const k=line.findIndex(([v])=>v>=z)
     if(k<=0)throw Error('Missing contour bracket at '+[x,z])
     const [a,h]=line[k-1],[b,t]=line[k]
     return Math.round(10*(h+(t-h)*(z-a)/(b-a)))/10
   })]
 })
-console.log(levels.length*columns.length,'samples from',cuts.flat().length,'crossings')
+const levels=samples.slice(0,rows.length)
+const south={columns:southColumns,levels:samples.slice(rows.length)}
+console.log(levels.length*columns.length+southRows.length*southColumns.length,'samples from',cuts.flat().length,'crossings')
 writeFileSync(new URL('../../src/melbourne/levels.json',import.meta.url),
-  JSON.stringify({columns,levels})+'\n')
+  JSON.stringify({columns,levels,south})+'\n')
