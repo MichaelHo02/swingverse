@@ -100,7 +100,8 @@ if(early?.drawn)report?.early(early.on?'on':'off')
 // early, the island's workers start as soon as it has come, to be ready for
 // its build.
 const islandModule=island?import('./island/index.js').then(m=>{if(early.on)m.hire(low);return m}):null
-const builder=island?islandModule.then(m=>m.island):import('./world.js').then(m=>m.city)
+const builder=mapName==='melbourne' ? import('./melbourne/index.js').then(m=>m.city) :
+  island?islandModule.then(m=>m.island):import('./world.js').then(m=>m.city)
 
 function progress(value){
   const v=Math.max(Number(dial.getAttribute('aria-valuenow')),Math.round(value*100))

@@ -1,0 +1,89 @@
+import {Batch,rng} from '../world/batch.js'
+import {stops} from './trams.js'
+import trees from './trees.json' with {type:'json'}
+
+const road={kind:'asphalt',color:0x383748}
+const stripe={kind:'paint',color:0xffeba6}
+const rail={kind:'iron',color:0xc3c3cd}
+const iron={kind:'iron',color:0x353347}
+const stone={kind:'stone',color:0xb29991}
+const crossings=[-992,-760,-528,-296,-64,168,400,632,864]
+const avenues=[-696,-464,-232,0,232]
+
+// Rotate each street into its own frame so the grid shares the same markings.
+function avenue(b,half,intersections,tracks,level){
+  b.box(0,level,0,19,.02,2*half,road)
+  for(const side of [-1,1]){
+    b.box(side*12.1,level+.02,0,5,.045,2*half,stone)
+    b.box(side*9.55,level+.05,0,.22,.08,2*half,stripe)
+    if(tracks)for(const x of [1.2,2.6])b.box(side*x,level+.09,0,.13,.04,2*half,rail)
+    for(let z=-half+4;z<half;z+=9){
+      if(intersections.every(v=>Math.abs(v-z)>21))b.box(4.1*side,level+.04,z,.14,.02,4,stripe)
+    }
+    for(const z of intersections){
+      for(let i=-8;i<=8;i+=2)b.box(i,level+.065,z+side*16,.94,.02,3.5,stripe)
+      b.box(side*6.5,level+.055,z+side*19,5.3,.02,.28,stripe)
+    }
+  }
+}
+
+function canopy(ctx,street){
+  const rand=rng(308)
+  // Neighbouring trees share a mesh. Distant blocks use a single crown.
+  for(let k=0;k<trees.length;k+=120){
+    const b=new Batch()
+    for(const [x,z,r] of trees.slice(k,k+120)){
+      const y=street+2.5+r
+      b.rod([x,street,z],[x,y,z],.21,{kind:'wood',color:0x5a4142},5,.12)
+      const shade=rand()
+      b.sphere(x,y,z,r,r*1.12,r,{kind:'leaf',color:shade<.45?0x466450:0x707d43},6,4)
+      if(Math.abs(x)<135){
+        b.sphere(x-r*.48,y+r*.42,z+r*.28,r*.74,r*.72,r*.75,
+          {kind:'leaf',color:shade<.45?0x899852:0xb5a44d},6,3)
+      }
+    }
+    b.build(ctx,{name:'Melbourne street trees'})
+  }
+}
+
+function stop(b,z,side){
+  b.push(side*4.9,0,z,side>0?0:Math.PI)
+  b.box(0,.15,0,2.9,.3,33,stone)
+  b.box(-1.34,.31,0,.19,.02,33,stripe)
+  for(const v of [-6,0,6]){
+    b.box(1,1.65,v,.13,3.3,.12,iron)
+    b.box(.4,.74,v,1,.12,3.4,iron)
+  }
+  b.box(.18,3.35,0,2.62,.17,14,{kind:'paint',color:0x1b846a})
+  b.box(.18,3.19,0,2.5,.14,13.9,{kind:'light',color:0xffebba})
+  b.pop()
+}
+
+export function streets(ctx,street){
+  const b=new Batch()
+  for(const z of crossings){
+    b.push(-235,street,z,Math.PI/2)
+    avenue(b,545,avenues.map(x=>x+235),[-296,-64,864].includes(z),.018)
+    b.pop()
+  }
+  for(const x of avenues){
+    b.push(x,street,0)
+    avenue(b,1020,crossings,x!==-464,.115)
+    b.pop()
+  }
+  b.push(0,street,0)
+  for(const z of stops)for(const s of [-1,1])stop(b,z+s*19,s)
+  for(let z=-920;z<920;z+=46){
+    if(crossings.some(v=>Math.abs(v-z)<15))continue
+    for(const x of [-9.7,9.7]){
+      b.rod([x,0,z],[x,8,z],.125,iron,6,.075)
+      b.box(x*.92,6.5,z,1.68,.1,.14,iron)
+      b.box(x*.85,6.39,z,.79,.18,.37,{kind:'light',color:0xffcd75})
+    }
+    b.box(0,7,z,19.4,.045,.045,iron)
+  }
+  for(const x of [-1.9,1.9])b.box(x,6.96,0,.05,.05,1930,iron)
+  b.pop()
+  b.build(ctx,{name:'Hoddle Grid'})
+  canopy(ctx,street)
+}

@@ -1,0 +1,85 @@
+import {Batch} from '../world/batch.js'
+import {choose} from '../game/routes/chosen.js'
+import * as course from './course.js'
+import {streets} from './streets.js'
+import {trams} from './trams.js'
+import {station,drum} from './station.js'
+import blocks from './blocks.json' with {type:'json'}
+
+const street=-19.2
+const walls=[0x626483,0x487487,0xa57064,0xd6aa86,0x875e6b,0x7a89a7]
+const glazing={kind:'glass',color:0x334366}
+const lamp={kind:'glass',color:0xffc47e}
+
+function building(ctx,b,[x,z,w,d,h,yaw]){
+  if(drum(x,z,h))h=23
+  const seed=Math.abs(Math.round(x*7+z*11))
+  const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
+  ctx.solid(x,street+h/2,z,w,h,d,{yaw})
+  b.push(x,street,z,yaw)
+  b.box(0,h/2,0,w,h,d,style)
+  // Larger roof sections take plant and parapets. Keep the launch clear.
+  if(w>9&&d>9&&h>14&&Math.hypot(x-course.start.x,z-course.start.z)>25){
+    const trim={kind:'zinc',color:0xb5a7a0}
+    for(const sign of [-1,1]){
+      b.box(0,h+.19,sign*(d/2-.12),w,.38,.24,trim)
+      b.box(sign*(w/2-.12),h+.19,0,.24,.38,d,trim)
+    }
+    b.box(0,h+.64,0,4,1.28,3,trim)
+    ctx.solid(x,street+h+.64,z,4,1.28,3,{tag:'duct',yaw,grip:false})
+    for(const u of [-1,1])b.rod([u,h+1.28,0],[u,h+1.37,0],.8,glazing,8)
+  }
+  if(h>9&&(Math.abs(x)<180||Math.min(w,d)>7)){
+    for(let i=0;i<4;i++){
+      const a=(i%2?d:w)/2-.3,front=(i%2?w:d)/2+.03
+      if(a<1.2)continue
+      b.push(0,0,0,i*Math.PI/2)
+      const close=Math.abs(x)<120&&a>2.5
+      if(close){
+        // Stone piers on the older blocks, slim mullions on curtain walls.
+        const metal=h>55?{kind:'iron',color:0x242940}:{kind:'stone',color:0xc19883}
+        const bays=Math.min(22,Math.ceil(a/1.9))
+        for(let j=0;j<=bays;j++){
+          const u=a*(2*j/bays-1),r=h>55?.09:.23
+          b.quad([u-r,0,front+.06],[u+r,0,front+.06],[u+r,h,front+.06],[u-r,h,front+.06],metal)
+        }
+        if(h<65&&a>3){
+          const awning={kind:'cloth',color:[0x19776a,0xa54c3a,0x38364e][seed%3]}
+          b.box(0,1.85,front,2*a,3.7,.14,glazing)
+          b.box(0,3.85,front+.68,2*a,.25,1.6,awning)
+          b.box(0,3.62,front+1.4,2*a,.44,.14,awning)
+          b.box(0,3.39,front+.2,1.7*a,.12,.12,lamp)
+        }
+      }
+      for(let y=close?5:3;y<h-3;y+=4){
+        b.quad([-a,y,front],[a,y,front],[a,y+2,front],[-a,y+2,front],
+          (seed+y)%13===0?lamp:glazing)
+      }
+      b.pop()
+    }
+  }
+  b.pop()
+}
+
+export async function city(ctx,progress){
+  choose(course)
+  const {x,y,z}=course.start
+  ctx.summit={position:[x,y,z],yaw:Math.atan2(x,z-course.rings[0][2])}
+  ctx.edges=[['x',-745,1],['x',280,-1],['z',-990,1],['z',990,-1]]
+  const ground=new Batch()
+  ground.box(-235,street-1,0,1170,2,2160,{kind:'asphalt',color:0x565161})
+  ctx.solid(-235,street-1,0,1170,2,2160,{tag:'street',grip:false})
+  ground.build(ctx,{name:'Collins Street'})
+  for(let i=0;i<blocks.length;i+=600){
+    const b=new Batch()
+    for(const block of blocks.slice(i,i+600))building(ctx,b,block)
+    b.build(ctx,{name:'Melbourne CBD'})
+    if(i%3000===0)await progress(i/blocks.length)
+  }
+  streets(ctx,street)
+  station(ctx,street)
+  trams(ctx,street)
+  await progress(1)
+  await ctx.step('baked')
+  ctx.finish()
+}
