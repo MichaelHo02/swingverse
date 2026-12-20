@@ -1,3 +1,4 @@
+import {lanes} from './shops.js'
 // The island's path solver handles phase changes, cornering and queues.
 // Melbourne drives on the left. Keep the inner lanes clear for the trams.
 import {geometry} from '../game/motion/geometry.js'
@@ -68,10 +69,11 @@ export function traffic(low){
 
 export function walks(low,shapes){
   const map=blocks({blocks:[]})
-  function file(x,z,a,b,spacing){
+  function file(x,z,a,b,spacing,room){
     const length=Math.hypot(x-a,z-b)
     const count=Math.max(3,Math.round(length/(low?spacing*1.7:spacing)))
     const g=walkway(x,z,(a-x)/length,(b-z)/length,length,count)
+    if(room)for(const e of g.edges)e.room=room
     const sphere=new Sphere()
     sphere.center.set(g.center[0],walkY+.907,g.center[1])
     sphere.radius=g.sphere.radius
@@ -81,22 +83,22 @@ export function walks(low,shapes){
   // Split walks around encroaching buildings and the bends in the water.
   // Only static shapes take part, before the game adds moving vehicles.
   const geo=geometry({shapes}),near=[]
-  function clear(x,z){
+  function clear(x,z,radius){
     const solids=geo.query(x-3,z-3,x+3,z+3,near,walkY-1,walkY+2)
     let dry=!wet(x,z)
     for(const shape of solids){
       if(shape.tag==='bridge'&&shape.maxY<=walkY){
         if(geo.overlap(shape,x,z,0))dry=true
-      }else if(shape.maxY>walkY&&geo.overlap(shape,x,z,2.6))return false
+      }else if(shape.maxY>walkY&&geo.overlap(shape,x,z,radius))return false
     }
     return dry
   }
-  function add(x,z,a,b,spacing){
+  function add(x,z,a,b,spacing,room){
     const n=Math.ceil(Math.hypot(x-a,z-b)),dx=(a-x)/n,dz=(b-z)/n
     let start=0
     for(let i=0;i<=n;i++){
-      if(i!==n&&clear(x+i*dx,z+i*dz))continue
-      if(i-start>21)file(x+(start+3)*dx,z+(start+3)*dz,x+(i-4)*dx,z+(i-4)*dz,spacing)
+      if(i!==n&&clear(x+i*dx,z+i*dz,room?room+.66:2.6))continue
+      if(i-start>21)file(x+(start+3)*dx,z+(start+3)*dz,x+(i-4)*dx,z+(i-4)*dz,spacing,room)
       start=i+1
     }
   }
@@ -115,6 +117,12 @@ export function walks(low,shapes){
   add(736,-269,896,-269,6)
   add(563,-259,624,-259,7)
   add(-274,-1006,-186,-1006,7)
+  // Allow for the width of the island crowd loop and its corner turns.
+  for(const [,x,z,a,b,kind] of lanes){
+    if(kind==='coffee')continue
+    const wide=kind==='china'||kind==='hill'
+    add(x,z,a,b,wide?7:9,wide?2.08:1.05)
+  }
   // Southern Cross concourse and the Spencer Street entrance.
   add(-214,889,-20,889,5)
   add(-208,896,-26,896,7)

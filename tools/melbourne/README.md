@@ -77,6 +77,16 @@ The same `build.mjs` footprint command also emits `decks.json` with ten-metre cr
 
 The map check walks both axes of the wave roof, tests the swing grip and entrance, ascends the concourse ramp and descends to a platform. It samples train clearance and alignment over a cycle and checks that a stationary rider travels with the roof of the centre carriage. Cross-braces, poles, wires, signs and seats are decorative. Sloped strips approximate the doubly curved roof.
 
+## Chinatown and central laneways
+
+The [Chinatown district history](https://chinatownmelbourne.com.au/about-chinatown/) describes the five archways, neon columns and Cohen Place plaza. The model places four street gates at the ends of the two central Little Bourke blocks and a separate double-roofed Facing Heaven gate at Cohen Place. Exact gate coordinates, profiles, inscriptions and colours are illustrative. The sign lettering uses local geometry.
+
+The City of Melbourne’s [laneways walk](https://whatson.melbourne.vic.gov.au/things-to-do/walks/arcades-and-lanes) and [street art walk](https://whatson.melbourne.vic.gov.au/things-to-do/walks/street-art) informed the cafés, dining terraces and painted walls. All shop signs are fictional. Hosier and Rutledge use original generated artwork. Hardware Lane preserves the council tree positions with estimated crown heights.
+
+The twelve segments in `shops.js` follow the projected road polygons in `lanes.json`. Five wall probes per shop bay reject large gaps or intersecting side lanes. Recheck those lines and the gate positions after changing the projection. Decorative detail draws within 235 m on high and 130 m on low. The five gateways, counter façades and café seating have simplified collision. Lights, poles, signs and trees are decorative. Pedestrians use narrower versions of the existing island walks where space allows. Centre Place is left clear for the player.
+
+The headless check traverses all twelve runs on foot, lands on each gate and checks swing acquisition on its approach. A grip may attach to a taller adjacent building. The check also exercises near and distant camera visibility.
+
 ## Map fidelity goal
 
 Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
@@ -86,7 +96,8 @@ Make the playable map recognisable from street level, in a swing and on the atla
 | Flinders and Swanston | Station, square, cathedral and platforms | Refine the heritage façades and station rail approaches |
 | Southbank and Yarra | Two custom towers, bridges, quays and cafés | Riverside terraces and wharves |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, gardens and Birrarung Marr | Waterwall motion, sculpture, rail approaches and paths at different elevations |
-| Central grid | Council lanes and building massing, street signs, trams and crowds | Arcades, individual shopfronts, laneway art and street gradients |
+| Central grid | Council street outlines, Degraves, Centre Place, Hardware, Hosier and Rutledge | Block and Royal arcades, Bourke Street Mall, more shopfronts and street gradients |
+| Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
 | Northern CBD | State Library, Melbourne Central, RMIT Storey Hall and La Trobe tram corridor | Forecourt sculpture, finer dome details and shopfronts |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
 | Western CBD | Rialto start, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and tram approaches |

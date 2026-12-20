@@ -1,3 +1,5 @@
+import {lanes} from '../../src/melbourne/shops.js'
+import {gates} from '../../src/melbourne/chinatown.js'
 import {shedHeight} from '../../src/melbourne/southern.js'
 import {coverage} from './coverage.mjs'
 import {precinct} from '../../src/melbourne/precinct.js'
@@ -248,3 +250,37 @@ for(const start of [0,16,45,82,115]){
   assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'train roof ride')
 }
 console.log('Western commuter clearance, mesh alignment and roof rides checked')
+
+// Test the same pedestrian corridors with the actual movement controller.
+// Start and finish just inside the junction to avoid the crossing traffic.
+for(const [name,x,z,u,v] of lanes){
+  const length=Math.hypot(u-x,v-z),yaw=Math.atan2(x-u,z-v)
+  motor.reset([x,-19.18,z])
+  let tick=0
+  const remaining=()=>Math.hypot(motor.position.x-u,motor.position.z-v)
+  while(tick<length*10&&remaining()>1.5)motor.step(++tick/60,1/60,{y:1},yaw)
+  assert.ok(remaining()<=1.5,name+' obstructed')
+  assert.equal(motor.action.mode,'ground',name)
+}
+assert.equal(scene.children.filter(m=>m.name==='Little Bourke Street gateway').length,4)
+assert.ok(scene.getObjectByName('Facing Heaven Archway'))
+for(const [x,z,yaw] of gates){
+  assert.equal(at(x,-18.8,z).length,0,'gate passage')
+  motor.reset([x,-6,z])
+  for(let i=1;i<=95;i++)motor.step(i/60,1/60)
+  assert.equal(motor.action.mode,'ground')
+  assert.ok(Math.abs(motor.position.y+19.2-(yaw?8.215:7.75))<.05,'gateway landing')
+  motor.reset([x+11*Math.sin(yaw),-16,z+11*Math.cos(yaw)])
+  motor.velocity.set(-20*Math.sin(yaw),0,-20*Math.cos(yaw))
+  for(let i=1;i<=55&&!motor.action.anchor;i++)motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},yaw)
+  assert.ok(motor.action.anchor,'swing approach at '+[x,z])
+}
+const shops=scene.children.filter(m=>m.name.endsWith(' shopfronts'))
+assert.equal(shops.length,lanes.length)
+ctx.camera={position:spawn}
+ctx.advance(0)
+assert.ok(shops.every(m=>!m.visible),'distant lane decorations')
+ctx.camera.position=new Vector3(155,-18,-474.5)
+ctx.advance(0)
+assert.ok(scene.getObjectByName('Hosier Lane shopfronts').visible,'street details')
+console.log(lanes.length,'laneway runs, five gate landings and near/far detail checked')

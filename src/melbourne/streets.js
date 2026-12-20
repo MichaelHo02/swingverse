@@ -35,6 +35,19 @@ function canopy(ctx,street){
   for(let k=0;k<trees.length;k+=120){
     const b=new Batch()
     for(const [x,z,r] of trees.slice(k,k+120)){
+      // The council honey locust row runs down the middle of Hardware
+      // Lane. Fork the trunks overhead to leave the walking level clear.
+      if(x>-342&&x< -246&&Math.abs(z-71)<1){
+        const y=street+5.95+rand()*.72
+        const wood={kind:'wood',color:0x694737}
+        b.rod([x,street,z],[x,y-1.4,z],.1,wood,6,.077)
+        for(const s of [-1,1]){
+          b.rod([x,y-2.1,z],[x+s*.61,y,z+s*.55],.069,wood,5,.027)
+          b.sphere(x+s*.61,y,z+s*.55,1.18,1.27,1.4,
+            {kind:'leaf',color:s===1?0x7c9346:0x536937},7,4)
+        }
+        continue
+      }
       const y=street+2.5+r
       b.rod([x,street,z],[x,y,z],.21,{kind:'wood',color:0x5a4142},5,.12)
       const shade=rand()

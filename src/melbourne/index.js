@@ -1,3 +1,4 @@
+import {shops} from './shops.js'
 import {viaduct} from './viaduct.js'
 import {ordinary,landmarks,towers} from './landmarks.js'
 import {Batch} from '../world/batch.js'
@@ -164,6 +165,7 @@ export async function city(ctx,progress){
   }
   streets(ctx,street)
   precinctLandmarks(ctx)
+  shops(ctx)
   trams(ctx,street)
   viaduct(ctx)
   life(ctx)
