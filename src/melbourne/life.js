@@ -1,3 +1,4 @@
+import {williamStops} from './william.js'
 import {platforms,centre,elizabethStops} from './trams.js'
 import {hallLevel} from './hamerWalk.js'
 import {rampTraffic} from './rampTraffic.js'
@@ -87,7 +88,8 @@ export function traffic(low){
   for(const z of crossings.slice(0,-1)){
     if(z===-296)continue // Swanston Street
     // Stay outside the Elizabeth platforms and turn before the crossover.
-    if(z===-64)add([-669,...avenues.slice(1,-1),72].map(x=>[x,z]),7.25)
+    if(z===400)add([-669,...avenues.slice(1,-1),70].map(x=>[x,z]),7.25)
+    else if(z===-64)add([-669,...avenues.slice(1,-1),72].map(x=>[x,z]),7.25)
     else add([-669,...avenues.slice(1,-1),205].map(x=>[x,z]),5.8)
   }
   // Clarendon Street via Spencer Street Bridge.
@@ -201,6 +203,8 @@ export function walks(low,shapes){
     const wide=kind==='china'||kind==='hill'
     add(x,z,a,b,wide?7:9,wide?2.08:1.05)
   }
+  for(const [x] of williamStops)for(const s of [-1,1])
+    file(x-13,400+s*4.17,x+13,400+s*4.17,6,.23)
   for(const [x] of elizabethStops)for(const s of x===180?[-1]:[-1,1])
     file(x-13,-64+s*4.17,x+13,-64+s*4.17,6,.23)
   for(const [x] of platforms)for(const s of [-1,1])
@@ -298,6 +302,7 @@ const arenaWalks=[...parkStops,[755]].flatMap(([d])=>[-1,1].map(side=>{
 }))
 
 export function pedestrianRise(x,z){
+  if(Math.abs(Math.abs(z-400)-4.17)<.83&&williamStops.some(([u])=>Math.abs(x-u)<17))return .21
   if(Math.abs(Math.abs(z+64)-4.17)<.83&&elizabethStops.some(([u])=>Math.abs(x-u)<17&&(u!==180||z< -64)))return .21
   if(Math.abs(Math.abs(z-centre(x))-4.17)<.83&&platforms.some(([u])=>Math.abs(x-u)<17))
     return .21

@@ -18,13 +18,3 @@ export function queensGround(x,z){
 }
 export const qPoint=(d,u=0)=>[319+qx*d+qz*u,302+qz*d-qx*u]
 export const qStops=[[-36,'1  FLINDERS ST'],[137,'115  CASINO']]
-export function queensTram(t,side){
-  const time=((t+(side<0?40:0))%80+80)%80
-  const leg=time>=40?time-40:time
-  const from=time>=40?1:0
-  const f=Math.max(0,(leg-6)/34)
-  const d=qStops[from][0]+(qStops[1-from][0]-qStops[from][0])*f*f*(3-2*f)
-  const [x,z]=qPoint(d,side*1.9)
-  const a=qLevel(d-13),b=qLevel(d+13)
-  return [x,z,(a+b)/2,qYaw,(b-a)/26,Math.max(0,Math.min(1,leg*2,(6-leg)*2))]
-}

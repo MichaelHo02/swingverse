@@ -26,7 +26,16 @@ export function queensBridge(ctx){
   patch([-15,-74],[15,-74],local(246,266),local(246,293),.072,asphalt)
   const end=[local(489.6,386.1),local(506.7,361.2)]
   patch([-15,164],end[0],end[1],[15,164],.072,asphalt)
+  // Both tracks lead to a shared short-working pocket beyond Casino.
+  const [sx,sz]=qPoint(164),turn=Math.atan2(498.15-sx,373.65-sz)-qYaw
+  const pocket=(u,y,d)=>[u*Math.cos(turn)+d*Math.sin(turn),y,d*Math.cos(turn)-u*Math.sin(turn)+164]
+  for(const u of [-.72,.72])
+    b.beam(pocket(u,.137,31),pocket(u,.137,46),.145,.052,zinc)
+  b.rod(pocket(0,6.94,31),pocket(0,6.94,46),.034,black,4)
   for(const s of sides){
+    for(const u of [-.72,.72])
+      b.beam([s*1.9+u,.137,164],pocket(u,.137,31),.145,.052,zinc)
+    b.rod([s*1.9,6.94,164],pocket(0,6.94,31),.034,black,4)
     const point=(x,z,u,y)=>{
       const [a,d]=local(x,z)
       return [a+.96*s*u,y,d+.27*s*u]
@@ -35,7 +44,6 @@ export function queensBridge(ctx){
       const a=point(498.15,373.65,u,.137)
       b.beam([s*u,.137,164],a,.145,.052,zinc)
       b.beam(a,point(618.8,456.7,u,.137),.145,.052,zinc)
-      b.beam([s*u,.137,-74],point(246,279.5,u,.137),.145,.052,zinc)
     }
     for(const u of [10.7,14.9]){
       const a=point(498.15,373.65,u,.113)
@@ -46,7 +54,7 @@ export function queensBridge(ctx){
     b.rod(wire,point(618.8,456.7,1.9,6.94),.034,black,4)
   }
   // Each half-span shares endpoints with its collider and the tram profile.
-  const sections=[[-74,0],...qSpans,[164,0]]
+  const sections=[[-74,0],[-58,0],...qSpans,[164,0]]
   for(let i=1;i<sections.length;i++){
     const [a,h]=sections[i-1],[c,k]=sections[i],len=c-a,slope=(k-h)/len
     const over=a>=0&&c<=96
@@ -60,9 +68,9 @@ export function queensBridge(ctx){
       strip(12.86*s,4.26,.122,ashlar)
       strip(10.71*s,.16,.13,cream)
       strip(3.43*s,.12,.104,yellow)
-      for(const u of [1.18,2.62])strip(u*s,.145,.138,zinc)
+      if(a>=-58)for(const u of [1.18,2.62])strip(u*s,.145,.138,zinc)
       for(let d=a+1;d<c-2;d+=5)b.beam([s*7,qLevel(d)+.101,d],[s*7,qLevel(d+2)+.101,d+2],.105,.015,cream)
-      b.rod([s*1.9,h+6.93,a],[s*1.9,k+6.93,c],.034,black,4)
+      if(a>=-58)b.rod([s*1.9,h+6.93,a],[s*1.9,k+6.93,c],.034,black,4)
       if(!over)continue
       const edge=s*14.84
       b.beam([edge,h-.45,a],[edge,k-.45,c],.42,1.07,iron)

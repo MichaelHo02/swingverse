@@ -1,3 +1,4 @@
+import {williamStops} from '../../src/melbourne/william.js'
 import fedFurniture from '../../src/melbourne/fedFurniture.json' with {type:'json'}
 import {elizabethStops,platforms,centre as swanCentre} from '../../src/melbourne/trams.js'
 import {bourkeTree,kerbTree,russellTree,crossStreetTree} from '../../src/melbourne/avenueTrees.js'
@@ -56,7 +57,7 @@ assert.equal(new Set(buildingStrips.map(row=>row.join())).size,buildingStrips.le
 const scene=new Scene(),shapes=[]
 const ctx={scene,shapes,low:process.argv.includes("--low"),u:{},material:()=>new MeshBasicMaterial(),
   solid:collectSolids(shapes),ticks:[],tick(fn){this.ticks.push(fn)},advance(t){for(const tick of this.ticks)tick(t)},step(){},finish(){}}
-const tramCount=32
+const tramCount=34
 const trainNames=['Western commuter train','Glen Waverley train','Frankston train']
 await city(ctx,()=>{})
 const coaches=scene.children.filter(m=>trainNames.includes(m.name))
@@ -1576,7 +1577,7 @@ stopLabel({quad:(a,b,c,d)=>strokes.push((a[0]+b[0]+c[0]+d[0])/4)},
 assert.equal(strokes.filter(x=>x< -3.3).length,5,'Flagstaff stop number')
 const through=[
   [0,0,[-678,-252,-23,338,771],[-687,-251,-20,349,773]],
-  [8,232,[-585,-234,-21,253,581,814],[-585,-234,-19,259,588,814]],
+  [8,232,[-585,-234,-21,245,581,814],[-585,-234,-19,247,588,814]],
   [12,-232,[-619,-239,-107,231,437],[-568,-239,-101,235,439]],
   [16,-696,[-703,-239,-7,457,921],[-817,-353,-121,343,807]]
 ]
@@ -1601,20 +1602,22 @@ for(const p of boarding){
     assert.equal(at(u,rise(u,v)-19.19,v).filter(s=>!s.dynamic).length,0,'platform clearance '+[u,v])
   }
 }
-for(let t=0;t<600;t+=.25){
+// Route 58 runs on a 480 s loop. Check the joint cycle with 600 s services.
+const route58=[25,26,32,33]
+for(let t=0;t<2400;t+=.25){
   const trams=ctx.movers(t).slice(0,tramCount)
   const next=ctx.movers(t+.25)
-  for(const [k,[i,x]] of through.entries()){
+  if(t<600)for(const [k,[i,x]] of through.entries()){
     const car=trams[i],side=Math.sign(car.x-x),set=visited[k][side<0?0:1]
     if(i===8&&car.z<=-720||car.z===-939||car.z>1000||x===-232&&car.z===811||next[i].z!==car.z)continue
     if(!set.has(car.z))docked.push([i,t+1,side,car.z])
     set.add(car.z)
   }
   for(const [i,a] of trams.entries()){
-    if(a.z>1020)continue
-    const extension=i>=8&&i<12&&a.z<=-720
+    if(a.z>1020||t>=600&&!route58.includes(i))continue
+    const extension=i>=8&&i<12&&a.z<=-720||route58.includes(i)&&a.x>75&&a.x<225
     if(!extension)assert.ok(a.z>=-939,'eastern terminus')
-    for(const d of extension?[-13,-7,0,7,13]:[-13,0,13]){
+    if(t<600)for(const d of extension?[-13,-7,0,7,13]:[-13,0,13]){
       for(const u of extension?[-1,0,1]:[0]){
         const x=a.x+d*Math.sin(a.yaw)+u*Math.cos(a.yaw)
         const z=a.z+d*Math.cos(a.yaw)-u*Math.sin(a.yaw)
@@ -1629,7 +1632,8 @@ for(let t=0;t<600;t+=.25){
           'tram blocked at '+[i,t,x,z])
       }
     }
-    for(const b of trams.slice(i+1)){
+    for(const b of t<600?trams.slice(i+1):trams){
+      if(a===b)continue
       if(Math.abs(a.x-b.x)>28||Math.abs(a.z-b.z)>28)continue
       // Project both oriented cars onto each side and end normal.
       const separated=[a,b].some(p=>{
@@ -1705,10 +1709,32 @@ for(const [i,side] of [-1,1].entries()){
   }
 }
 console.log('Route 96 Batman Park and Casino stops, doors and roof rides checked')
+for(const [x,,mid] of williamStops)for(const side of [-1,1]){
+  const t=side>0?mid:480-mid
+  ctx.advance(t)
+  const tram=ctx.movers(t)[25],door=streetTrams[25].getObjectByName('Tram door 1')
+  assert.ok(Math.hypot(tram.x-x,tram.z-400+side*1.9)<.01,'William stop '+x)
+  assert.ok(door.visible&&door.scale.x===side&&door.position.z<-.6,'William door '+x)
+  ctx.advance(t+3)
+  assert.ok(!door.visible)
+  const z=400-side*4.15,path=[-22,-15,0,15,22].map(d=>[x+d,z])
+  const y=d=>roadElevation(x+d,z)-19.2
+  followPath(path,y(-22),y(22))
+  followPath(path.reverse(),y(22),y(-22))
+}
+for(const start of [48,93,132,136,142,151,157,165,177,182,294,325,344,416]){
+  const car=ctx.movers(start)[25]
+  motor.reset([car.x,car.y+car.h/2,car.z],0,start)
+  for(let j=1;j<=120;j++)motor.step(start+j/60,1/60)
+  const p=motor.position,q=ctx.movers(start+2)[25]
+  assert.equal(motor.action.mode,'ground')
+  assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.16,'William roof ride '+start+' '+p.toArray())
+}
+console.log('William Street six platforms, both turns and Market Street roof rides checked')
 const queensMesh=scene.getObjectByName('Queens Bridge and Route 58')
 queensMesh.material.side=DoubleSide
 for(const [i,s] of [-1,1].entries()){
-  const index=25+i
+  const index=26-i
   const path=[-55,0,24,48,72,96,154].map(d=>[...qPoint(d,s*12.64),qLevel(d)+.04])
   followPath(path,-19.16,-19.16)
   followPath(path.slice().reverse(),-19.16,-19.16)
@@ -1722,7 +1748,7 @@ for(const [i,s] of [-1,1].entries()){
     const way=[d-23,d-16,d+16,d+23].map(t=>qPoint(t,s*4.62))
     followPath(way,-19.16,-19.16)
     followPath(way.reverse(),-19.16,-19.16)
-    const t=3+40*(s<0?1-stop:stop),[x,z]=qPoint(d,s*1.9)
+    const t=s>0?193+stop*30:47-stop*30,[x,z]=qPoint(d,s*1.9)
     ctx.advance(t)
     const body=ctx.movers(t)[index],door=streetTrams[index].getObjectByName('Tram door 1')
     assert.ok(Math.hypot(body.x-x,body.z-z)<.01,label+' tram position')
@@ -1730,7 +1756,7 @@ for(const [i,s] of [-1,1].entries()){
     ctx.advance(t+4)
     assert.ok(!door.visible,label+' door closed')
   }
-  for(const start of [16,21,27,56,61,67]){
+  for(const start of (s>0?[199,202,205,208,211,214]:[23,26,29,32,35,38])){
     const car=ctx.movers(start)[index]
     motor.reset([car.x,car.y+car.h/2,car.z],0,start)
     for(let j=1;j<=120;j++)motor.step(start+j/60,1/60)

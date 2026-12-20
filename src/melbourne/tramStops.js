@@ -13,7 +13,7 @@ export const routes=new Map([
     ['6  RUSSELL ST',-585,-585,41],
     ['5  FLINDERS ST STATION',-234,-234,55],
     ['4  ELIZABETH ST',-21,-19,48],
-    ['3  MARKET ST',253,259,50],
+    ['3  MARKET ST',245,247,50],
     ['2  MELBOURNE AQUARIUM',581,588,49],
     ['1  SPENCER ST',814,814,46]
   ]}],

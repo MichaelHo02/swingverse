@@ -1,3 +1,4 @@
+import {bridgeStart,williamPoint,williamStops} from './william.js'
 import {Matrix4} from 'three'
 import {bourkeTree,kerbTree,russellTree,crossStreetTree} from './avenueTrees.js'
 import {lonsdaleTree,treePit} from './lonsdale.js'
@@ -223,7 +224,10 @@ function trackPlatforms(ctx,b,street,stops,centre,end){
   // of the ground beneath. Do not run support poles through tram crossings.
   for(const side of [-1,1]){
     for(let x=-780;x<end;x+=5){
-      const point=v=>[v,street+6.96+roadElevation(v,centre(v)),centre(v)+side*1.9]
+      const point=v=>{
+        const u=Math.min(v,end)
+        return [u,street+6.96+roadElevation(u,centre(u)),centre(u)+side*1.9]
+      }
       b.rod(point(x),point(x+5),.034,iron,4)
     }
   }
@@ -233,6 +237,31 @@ function trackPlatforms(ctx,b,street,stops,centre,end){
     const w=x>310&&x<522?13.9:9.75
     for(const d of [-w,w])b.rod([x,y,z+d],[x,y+7.5,z+d],.1,iron,6,.06)
     b.box(x,y+7.06,z,.06,.065,2*w,iron)
+  }
+}
+
+// Above the William Street crest, bend along Flinders Lane then return
+// to the Market Street alignment. Terminate at the bridge platform rails.
+function marketRails(b,street){
+  const end=bridgeStart-58
+  const at=(d,u,h)=>{
+    const [x,z]=williamPoint(d,u)
+    return [x,street+roadElevation(x,z)+h,z]
+  }
+  const bed={kind:'asphalt',color:0x514d54}
+  for(let a=92;a<end;a+=2){
+    const c=Math.min(a+2,end)
+    const y=d=>.092+.062*Math.max(0,Math.min(1,(d-270)/15,(end-d)/15))
+    b.quad(at(a,-3.45,y(a)),at(c,-3.45,y(c)),at(c,3.45,y(c)),at(a,3.45,y(a)),bed)
+    for(const s of [-1,1]){
+      for(const u of [1.18,2.62])
+        b.beam(at(a,s*u,y(a)+.056),at(c,s*u,y(c)+.056),.145,.052,rail)
+      b.rod(at(a,s*1.9,6.96),at(c,s*1.9,6.96),.034,iron,4,.034,false)
+    }
+  }
+  for(const d of [108,139,172,206,230,264,301]){
+    for(const s of [-1,1])b.rod(at(d,s*5.6,0),at(d,s*5.6,7.4),.096,iron,6,.065)
+    b.rod(at(d,-5.6,7.05),at(d,5.6,7.05),.05,iron,4)
   }
 }
 
@@ -272,7 +301,7 @@ export function streets(ctx,street){
     // William terminates at Flinders. Extending this strip through
     // Enterprize Park put the west footway over the turning basin.
     const end=z===400?485:z===-760?500:z===-64?480:545
-    avenue(b,end,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018,-545,-545,z===864?500:z===-64?435:545,strip(-235,z,true),z===-992)
+    avenue(b,end,avenues.map(x=>x+235),[-992,-296,-64,400,864].includes(z),.018,-545,-545,z===864?500:z===-64?435:z===400?327:545,strip(-235,z,true),z===-992)
     b.pop()
   }
   for(const x of avenues){
@@ -312,6 +341,10 @@ export function streets(ctx,street){
   footways(ctx)
   const transit=new Batch()
   trackPlatforms(ctx,transit,street,platforms,centre,1120)
+  const william=new Batch()
+  trackPlatforms(ctx,william,street,williamStops,()=>400,92)
+  marketRails(william,street)
+  william.build(ctx,{name:'William Street tram platforms and wires'})
   const elizabeth=new Batch()
   trackPlatforms(ctx,elizabeth,street,elizabethStops,()=>-64,200)
   // A northbound car leaves the terminal on the arrival track and

@@ -1,5 +1,5 @@
 import {spencerTram} from './spencer.js'
-import {queensTram} from './queensProfile.js'
+import {williamSchedule,williamCar,williamDwell} from './william.js'
 import {parkCar,parkLength,parkStops} from './batman.js'
 import {routes} from './tramStops.js'
 import {number} from './platformSigns.js'
@@ -261,13 +261,22 @@ export function trams(ctx,street){
     }
     fleet.push({mesh,at,across:true,board})
   }
-  // Model the local bridge segment only. One car shuttles on each
-  // track and opens the platform-side doors during the six-second dwell.
-  for(const side of [-1,1]){
+  const william=williamSchedule(interpolate)
+  function route58(offset){
     const mesh=car(ctx,'Queens Bridge Street tram',58),move=doors(ctx,mesh)
-    const at=t=>queensTram(t,side)
-    fleet.push({mesh,at,board:t=>move(side,at(t)[5])})
+    const time=t=>((t+offset)%480+480)%480
+    const at=t=>williamCar(william(t+offset),time(t)<240?1:-1)
+    function board(t){
+      const v=time(t),local=Math.min(v,480-v)
+      let open=0
+      if(!ctx.camera||ctx.camera.position.distanceTo(mesh.position)<(ctx.low?55:115))
+        for(const [,mid,wait] of williamDwell)open=Math.max(open,Math.min(1,(wait-Math.abs(local-mid))/.65))
+      move(v<240?1:-1,open)
+    }
+    fleet.push({mesh,at,board})
   }
+  route58(0)
+  route58(240)
   for(const side of [-1,1]){
     const mesh=car(ctx,'Spencer Street tram',96),move=doors(ctx,mesh)
     const at=t=>spencerTram(t,side)
@@ -289,6 +298,8 @@ export function trams(ctx,street){
     }
     fleet.push({mesh,at,across:true,board})
   }
+  route58(90)
+  route58(330)
   function update(t){
     for(const {mesh,at,across,board} of fleet){
       const [x,z,height=elevation(x,z),yaw=across?Math.PI/2:0,grade=slope(x,z,across)]=at(t)
