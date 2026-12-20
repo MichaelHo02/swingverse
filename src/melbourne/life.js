@@ -269,7 +269,7 @@ const highWalks=[[2,3],[5,8]].map(([i,j])=>{
   return [x,z,a,b,Math.atan2(a-x,b-z)]
 })
 
-const arenaWalks=parkStops.flatMap(([d])=>[-1,1].map(side=>{
+const arenaWalks=[...parkStops,[755]].flatMap(([d])=>[-1,1].map(side=>{
   const [x,z,,yaw]=parkTrack(d,4.5*side)
   return {x,z,dx:Math.sin(yaw),dz:Math.cos(yaw)}
 }))

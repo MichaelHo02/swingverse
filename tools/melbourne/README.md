@@ -428,7 +428,19 @@ Council structure 806905 is classified as a tram stop. Its 12 extruded strips ar
 
 The [Exhibition Street extension history](https://www.sydneytramwaymuseum.com.au/tramway/wp-content/uploads/2023/07/278-Trolley-Wire-Aug-1999.pdf#page=3) and [Melbourne Park access guide](https://www.melbournepark.com.au/plan-your-visit/getting-here/) guide the route. Four Flinders Street trams continue around the bend. The running times fit the existing game signals. The bridge has footways on both sides and unsimulated car lanes. The grade, bends, poles, shelters and turnaround are approximations.
 
-In `batman.js`, distances start at the Flinders Street tangent. The rails, cars, moving collision boxes and passenger walks share the same curve. Stop [7A](https://mapcarta.com/N252588293) sits at 435 m under William Barak Bridge. The [two](https://mapcarta.com/N4148845979) [7B platforms](https://mapcarta.com/N4148845980) are staggered in Melbourne. They share a midpoint at 720 m in the game to keep both walks inside the boundary. The car reverses beyond the stop.
+In `batman.js`, distances start at the Flinders Street tangent. The rails, cars, moving collision boxes and passenger walks share the same curve. Stop [7A](https://mapcarta.com/N252588293) sits at 435 m under William Barak Bridge. The [two](https://mapcarta.com/N4148845979) [7B platforms](https://mapcarta.com/N4148845980) are staggered in Melbourne. The simulation retains a common boarding point at 720 m, inside the boundary. The car changes tracks from 780 m, beyond the eastern platform ends.
+
+The 2023 council extract identifies gabled shelters 900771 and 900772
+(captured January 2022). Their footprint lengths are about 6.4 and 6.1 m,
+with ridge heights of 3.8 and 3.9 m above their bases. The roofs follow
+the simulated track tangent at 767.4 and 768.2 m. The southern roof is
+shifted about 0.46 m away from the track for tram clearance. The platforms
+continue to 775 m with two additional passenger walks. Their lengths,
+rear aprons, seats, screens, colours and gable pitches are estimates.
+The railway-side shelter straddles the eastern limit. Both roofs are visible,
+but only part of that platform is walkable. The motor checks the accessible
+sections in both directions, and the harness probes both ridge heights.
+Inspect `arenaGables arenaBoard arenaReturn` with visual.mjs.
 
 The custom deck replaces the solid survey strips of 817817. The extended survey includes 25,856 detailed solids and 2,815 distant envelopes before landmark substitutions.
 ## William Barak Bridge and park approaches
@@ -577,7 +589,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, square, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
 | Southbank and Yarra | Three custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
-| Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 | Arena concourses, exact stand profiles, Garden Square landscaping and eastern boundary |
+| Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Garden Square landscaping and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane and The Causeway | Remaining south frontage outside Melbourne Walk, bell strikers, finer roof ornament and platform layouts |

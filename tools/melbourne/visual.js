@@ -4,6 +4,9 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  arenaGables:[806,-12,-1172,818,-17,-1186,246],
+  arenaBoard:[824,-17,-1185,789,-17,-1164,247],
+  arenaReturn:[831,-11,-1189,798,-18,-1173,255],
   walkFront:[-246,-3,-170,-217,-2,-170],
   walkDoor:[-228,-17,-179,-217,-15,-176],
   walkGallery:[-201,-17,-175,-154,-14,-175],

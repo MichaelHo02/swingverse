@@ -1172,6 +1172,24 @@ for(const [index,[d,name]] of parkStops.entries()){
     assert.ok(!door.visible,name+' closed')
   }
 }
+// The northern gable straddles the map edge. Raycast both, then
+// traverse only the playable part of each platform.
+for(const [side,d,offset,h] of [[-1,767.4,6.4,3.8],[1,768.2,5.1,3.9]]){
+  const [x,z]=parkTrack(d,side*offset)
+  probe.ray.origin.set(x,10,z)
+  const hit=probe.intersectObject(tramway)[0]
+  assert.ok(hit&&Math.abs(hit.point.y+19.2-h)<.01,'7B ridge '+side)
+  const walk=[720,739,746,755,side<0?764:774].map(v=>parkTrack(v,side*4.5).slice(0,2))
+  followPath(walk,-18.9,-18.9)
+  followPath(walk.reverse(),-18.9,-18.9)
+  const [a,b]=parkTrack(755,side*4.5)
+  assert.ok(ctx.mapBlocks.list.some(({center:[u,v]})=>Math.hypot(u-a,v-b)<.01),'7B eastern passengers')
+  for(let pos=740;pos<=775;pos++){
+    const [u,v]=parkCar(pos,side),[a,b]=parkTrack(pos,side*3.48)
+    assert.ok(Math.hypot(u-a,v-b)>1.54,'7B car clearance '+pos)
+  }
+}
+console.log('Both Rod Laver Arena gables and extended platform walks checked')
 for(const u of [13.5,-13.5]){
  const path=Array.from({length:28},(_,i)=>parkTrack(65+i*10,u).slice(0,2))
  followPath(path,-19.03+parkTrack(65)[2],-19.03+parkTrack(335)[2])
