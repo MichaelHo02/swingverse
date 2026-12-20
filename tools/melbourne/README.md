@@ -58,6 +58,27 @@ Park paths and street footways are projected and clipped from [Footpaths](https:
 
 This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. Terrain covers much of the Hoddle Grid, the Arts Precinct and the gardens east of St Kilda Road. The quays and western Southbank remain level. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
 
+## Bourke Place
+
+The City of Melbourne 2025 building register identifies Bourke Place at
+578–606 Bourke Street. Structure 807222 in the 2023 footprint survey
+has two office tiers ending at 54.1 and 202.6 m. Both appear twice,
+with coordinates differing by centimetres. The converter keeps one of
+each, retaining both lower corner ledges and dropping 26 duplicate
+solid strips. All 26 remaining strips share a single terrain datum.
+Four supplemental solids support the two corner ledges and two narrow
+roof bands omitted by the general strip fitter.
+
+[King Street façade](https://commons.wikimedia.org/wiki/File:AUS_Melbourne,_Central_Business_District,_King_Street_001.jpg)
+and [skyline photographs](https://commons.wikimedia.org/wiki/File:Bourke_Place_2008.jpg)
+guide the rounded corner bays, stone bands, recessed service floors,
+diagonal crown and lattice frame. The [building profile](https://en.wikipedia.org/wiki/Bourke_Place)
+gives the 224 m roof and 254 m antenna. The slope, frame spacing and
+antenna position are estimates. Test the stepped roof, both ends of the
+incline, the mast grip and the maintenance platform. Inspect `bourkeCrown
+bourkeRoof bourkeKing bourkeStreet`. The refurbished foyer and exact
+retail podium elevations remain open.
+
 ## 568 Collins Street
 
 Council structure 806158 has seven existing collision strips. The footprint
@@ -507,7 +528,7 @@ but only part of that platform is walkable. The motor checks the accessible
 sections in both directions, and the harness probes both ridge heights.
 Inspect `arenaGables arenaBoard arenaReturn` with visual.mjs.
 
-The custom deck replaces the solid survey strips of 817817. The extended survey includes 25,856 detailed solids and 2,815 distant envelopes before landmark substitutions.
+The custom deck replaces the solid survey strips of 817817. The extended survey includes 25,830 detailed solids and 2,815 distant envelopes before landmark substitutions.
 ## William Barak Bridge and park approaches
 
 The [engineering description](https://trid.trb.org/View/1152233) locates a pedestrian plaza above a tram stop between the Batman Avenue and rail crossings. [JAC Surveyors](https://www.jacsurveyors.com/william_barak_bridge_victoria) describes two steel truss spans of 46 m and 54.3 m. The [City of Melbourne access guide](https://whatson.melbourne.vic.gov.au/article/melbournes-best-accessible-aboriginal-experiences) describes the slope, treetop connection, seating and sound installation.
@@ -673,4 +694,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Rialto twin towers and launch, 568 Collins Street, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, park bicycle racks, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto twin towers and launch, Bourke Place, 568 Collins Street, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, park bicycle racks, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

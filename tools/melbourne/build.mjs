@@ -9,6 +9,7 @@ function local([lon,lat]){
   const e=(lon-144.957)*88040, n=(lat+37.81835)*111000
   return [.341*e-.94*n+11,600-.94*e-.341*n]
 }
+const bourkePlace={}
 const collins568=[],westSide=[],premier=[],rialto=[],boxes=[],decks=[],southgate=[],aquarium=[]
 // Keep the actual office outlines for the landmark kit, including roof plant.
 // Retain the hotel setbacks above the retail podium and its service lane.
@@ -25,6 +26,17 @@ for(const {geometry:g,properties:p} of features){
       continue
     }
     if(rings[0].length<6||Math.abs(area(rings[0]))<16)continue
+    // Each tower tier appears twice with centimetre-level differences.
+    // Retain both different corner profiles, once per elevation.
+    if(p.structure_id==='807222'&&height>50){
+      const key=height.toFixed(1),rim=rings[0].map(n=>+n.toFixed(2)),prev=bourkePlace[key]
+      if(prev){
+        if(prev.length!==rim.length||rim.some((v,i)=>Math.abs(v-prev[i])>.02))
+          throw Error('Review Bourke Place outlines')
+        continue
+      }
+      bourkePlace[key]=rim
+    }
     if(p.structure_id==='806158')collins568.push([+height.toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==='900438'||p.structure_id==='900368')
       westSide.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
@@ -68,6 +80,8 @@ for(const {geometry:g,properties:p} of features){
 if(!boxes.length)throw Error('No CBD footprints found')
 if(decks.length!==68)throw Error('Expected both Flinders Street viaducts')
 if(southgate.length!==19)throw Error('Missing Southgate tower outlines')
+if(Object.keys(bourkePlace).sort().join()!=='202.6,54.1')throw Error('Missing Bourke Place tower')
+writeFileSync(new URL('../../src/melbourne/bourkePlace.json',import.meta.url),JSON.stringify(bourkePlace)+'\n')
 collins568.sort((a,b)=>a[0]-b[0])
 if(collins568.map(row=>row[0]).join()!=='40.5,217.5,222.5')throw Error('Unexpected 568 Collins sections')
 writeFileSync(new URL('../../src/melbourne/collins568.json',import.meta.url),JSON.stringify(collins568)+'\n')

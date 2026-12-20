@@ -667,6 +667,21 @@ for(const [x,z,h] of [[-36,730,222.5],[-37,739,217.5],[-37,722,217.5],[-16,732,4
 }
 for(const [a,c] of [[711,750],[750,711]])followPath([[-11.5,a],[-11.5,c]],-19.2,-19.2)
 console.log('568 Collins spine, both shoulders, podium and two-way footway checked')
+const bp=scene.getObjectByName('Bourke Place')
+bp.material.side=DoubleSide
+for(const [x,z,h] of [[-281,568,202.6],[-268,576,207.95],[-268,588,218.65],
+  [-270.4,596,224],[-291,606,54.1],[-253,567,54.1],
+  [-266,606,202.6],[-278,566,202.6]]){
+  const roof=rise(-272,587)-19.2+h
+  probe.ray.origin.set(x,265,z)
+  assert.ok(Math.abs(probe.intersectObject(bp)[0].point.y-roof)<.09,'Bourke Place roof '+[x,z])
+  assert.ok(at(x,roof-.03,z).some(s=>s.grip),'Bourke Place grip '+[x,z])
+  motor.reset([x,roof+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-roof)<.08,'Bourke Place landing '+motor.position.toArray())
+}
+assert.ok(at(-272,230,596).some(s=>s.tag==='mast'&&s.grip))
+console.log('Bourke Place lower shoulder, diagonal crown, antenna grip and service platform checked')
 const premierRoof=scene.getObjectByName("Premier Tower")
 probe.ray.origin.set(-190,260,829)
 assert.ok(Math.abs(probe.intersectObject(premierRoof)[0].point.y-227)<.02,"Premier plant roof")

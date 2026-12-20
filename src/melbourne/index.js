@@ -1,3 +1,4 @@
+import {bourkePlace,bourkeStrip,bourkeDatum} from './bourkePlace.js'
 import {collins568,strip568} from './collins568.js'
 import {westSide,westSideStrip,westDatum} from './westSide.js'
 import {premier,premierStrip} from './premier.js'
@@ -102,11 +103,11 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   const seed=Math.abs(Math.round(x*7+z*11))
   const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
   // Keep roofs level and extend the plinth to the downhill edge.
-  const west=westSideStrip(x,z,h)
-  const rise=west?westDatum(z):elevation(x,z),base=street+rise
-  const skirt=west?rise:Math.min(rise,Math.hypot(w,d)*.065)
+  const west=westSideStrip(x,z,h),bourke=bourkeStrip(x,z,h)
+  const rise=west?westDatum(z):bourke?bourkeDatum:elevation(x,z),base=street+rise
+  const skirt=west||bourke?rise:Math.min(rise,Math.hypot(w,d)*.065)
   ctx.solid(x,base+(h-skirt)/2,z,w,h+skirt,d,{yaw})
-  if(west||strip568(x,z,h)||rialtoStrip(x,z,h)||premierStrip(x,z,h))return
+  if(west||bourke||strip568(x,z,h)||rialtoStrip(x,z,h)||premierStrip(x,z,h))return
   b.push(x,base,z,yaw)
   b.box(0,(h-skirt)/2,0,w,h+skirt,d,style)
   // Larger roof sections take plant and parapets. Keep the launch clear.
@@ -202,6 +203,7 @@ export async function city(ctx,progress){
   premier(ctx)
   westSide(ctx)
   collins568(ctx)
+  bourkePlace(ctx)
   southWay(ctx)
   cityMarkings(ctx)
   // Group by position, not height. The camera can then cull whole blocks.
