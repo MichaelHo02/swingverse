@@ -1021,6 +1021,20 @@ for(const [x,z,h] of [[-664,-839,213.2],[-664,-794,226.3],[-661,-818,169.6],[-66
 for(const h of [47,90,159])for(let x=-685;x<=-642;x++)
   assert.equal(at(x,sapphireY+h,-818).length,0,'Sapphire clearance '+[x,h])
 console.log('Sapphire twin towers, podium and level 46 bridge checked')
+const abodeRoof=scene.getObjectByName('Abode318')
+const abodeY=elevation(-639,-554)-19.2
+for(const [x,z,h] of [[-639,-554,188.5],[-648,-555,185.5],[-658,-553,179.5],[-619,-545,36.5]]){
+  const y=abodeY+h
+  probe.ray.origin.set(x,y+3,z)
+  assert.ok(Math.abs(probe.intersectObject(abodeRoof)[0].point.y-y)<.04,'Abode318 roof '+[x,z,h])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Abode318 grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Abode318 landing '+motor.position.toArray())
+}
+for(const path of [[[-660,-541],[-618,-541]],[[-618,-541],[-660,-541]]])
+  followPath(path,elevation(...path[0])-19.2,elevation(...path[1])-19.2)
+console.log('Abode318 podium, upper tiers and Russell frontage checked')
 const aspireRoof=scene.getObjectByName('Aspire Melbourne')
 for(const [x,z,h] of [[-600,666,213.7],[-604,666,210.2],[-612,668,206.9],
   [-600,677,206.9],[-617,664,41.2],[-606,649,34.2],[-586,665,34.2],[-587,678,30.1]]){

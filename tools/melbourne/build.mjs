@@ -11,8 +11,8 @@ function local([lon,lat]){
 }
 const fedWest={},fedEast={},aspire={},bourkePlace={},aurora={},grand={},prima={},freshwater={}
 const upperWest={'818417':{},'809143':{},'813286':{},'810128':{}}
-const sapphire={}
-const outlines={...upperWest,'900672':sapphire,'816815':fedWest,'812338':fedEast,'900668':aspire,'810264':freshwater,'815445':prima,'819274':aurora,'900669':grand}
+const sapphire={},abode={}
+const outlines={...upperWest,'805891':abode,'900672':sapphire,'816815':fedWest,'812338':fedEast,'900668':aspire,'810264':freshwater,'815445':prima,'819274':aurora,'900669':grand}
 const collins568=[],westSide=[],premier=[],rialto=[],boxes=[],decks=[],southgate=[],aquarium=[]
 // Keep the actual office outlines for the landmark kit, including roof plant.
 // Retain the hotel setbacks above the retail podium and its service lane.
@@ -91,6 +91,8 @@ writeFileSync(new URL('../../src/melbourne/fedRoofs.json',import.meta.url),JSON.
 for(const [id,count] of [['818417',7],['809143',4],['813286',3],['810128',3]])
   if(Object.keys(upperWest[id]).length!==count)throw Error('Missing Upper West Side tier '+id)
 writeFileSync(new URL('../../src/melbourne/upperWest.json',import.meta.url),JSON.stringify(upperWest)+'\n')
+if(Object.keys(abode).sort().join()!=='179.5,185.5,188.5,36.5')throw Error('Missing Abode318 tiers')
+writeFileSync(new URL('../../src/melbourne/abode.json',import.meta.url),JSON.stringify(abode)+'\n')
 if(Object.keys(sapphire).length!==9)throw Error('Missing Sapphire tiers')
 writeFileSync(new URL('../../src/melbourne/sapphire.json',import.meta.url),JSON.stringify(sapphire)+'\n')
 if(Object.keys(aspire).sort().join()!=='206.9,210.2,213.7,30.1,34.2,41.2')throw Error('Missing Aspire tier')

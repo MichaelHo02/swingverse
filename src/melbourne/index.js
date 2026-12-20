@@ -1,3 +1,4 @@
+import {abode,abodeStrip,abodeDatum} from './abode.js'
 import {sapphire,sapphireStrip,sapphireDatum,skyBase} from './sapphire.js'
 import {southMall,mallShell} from './southMall.js'
 import {centreStrip} from './centrepiece.js'
@@ -120,6 +121,7 @@ function landmarkDatum(x,z,h){
   if(centreStrip(x,z,h))return 0
   if(upperStrip(x,z,h))return upperDatum
   if(sapphireStrip(x,z,h))return sapphireDatum
+  if(abodeStrip(x,z,h))return abodeDatum
   if(aspireStrip(x,z,h))return aspireDatum
   if(freshwaterStrip(x,z,h))return 0
   if(primaStrip(x,z,h))return 0
@@ -246,6 +248,7 @@ export async function city(ctx,progress){
   aurora(ctx)
   prima(ctx)
   aspire(ctx)
+  abode(ctx)
   sapphire(ctx)
   upperWest(ctx)
   southMall(ctx)
