@@ -25,3 +25,9 @@ Street trees are adapted from the [City of Melbourne Urban Forest](https://data.
 ## Scope
 
 This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. Streets use flat terrain, and the tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
+
+## Southbank landmarks
+
+`src/melbourne/landmarks.js` replaces the upper survey slices at Eureka Tower and Australia 108 while retaining their low podiums. It uses the Manhattan landmark kit for façade edges, bands and fins. The towers have simplified stepped collision volumes, roof landings and mirror silhouettes. Edit the local geometry there, keeping the atlas coordinates in sync. The map checks exercise both roof landings.
+
+The [Melbourne Skydeck guide](https://media.journeybeyond.com.au/wp-content/uploads/2022/02/00133MS-Skydeck-Experience-Guide-IN-HOUSE-PRINT.pdf) and [Multiplex project description and photos](https://www.multiplex.global/au/projects/australia-108/) informed the designs. No photography is bundled. The gold façades, starburst and glass room are stylised. Kiosks along the south bank are fictional, with solid kiosk bodies and roofs. Railings, furniture and lighting are decorative.

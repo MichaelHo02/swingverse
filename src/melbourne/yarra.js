@@ -1,3 +1,4 @@
+import {promenade} from './promenade.js'
 import {ShapeUtils,Vector2} from 'three'
 import {Batch,STREET,WATER,crossing,steel,ashlar,granite,planks,lamp,asphalt} from '../island/water/kit.js'
 import {river} from '../island/water/river.js'
@@ -96,7 +97,12 @@ function terrain(ctx,b){
         if(side){
           // Keep trunks on the inland edge, clear of the promenade walk.
           b.rod([a+9,STREET,z],[a+9,STREET+5,z],.22,0x614735,7)
-          b.sphere(a+9,STREET+5.4,z,3.1,3.6,3.1,i%2?0x426444:0x627f48,7,5)
+          for(let j=0;j<3;j++){
+            const u=a+9+1.22*Math.cos(i+2*j),v=z+1.22*Math.sin(i+2*j)
+            const h=STREET+5.4+.6*j
+            b.rod([a+9,STREET+3.2,z],[u,h,v],.13,0x614735,5)
+            b.sphere(u,h,v,2,2.18,2.14,[0x426444,0x627f48,0x779246][j],7,5)
+          }
           b.box(a+2,STREET+.44,z+3,.78,.14,3,planks)
           for(const k of [2,4])b.box(a+2,STREET+.2,z+k,.62,.42,.25,steel)
         }
@@ -123,6 +129,7 @@ export function waterfront(ctx,blocks){
   ctx.waterAt=wet
   const b=new Batch()
   terrain(ctx,b)
+  promenade(ctx,bank,bridges)
   b.build(ctx,{name:'Yarra and Southbank'})
   const boxes=[]
   for(const [x,z,w,d,h,yaw] of blocks){

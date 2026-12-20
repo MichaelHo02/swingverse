@@ -1,3 +1,4 @@
+import {ordinary,landmarks,towers} from './landmarks.js'
 import {Batch} from '../world/batch.js'
 import {choose} from '../game/routes/chosen.js'
 import * as course from './course.js'
@@ -76,12 +77,14 @@ export async function city(ctx,progress){
   const {x,y,z}=course.start
   ctx.summit={position:[x,y,z],yaw:Math.atan2(x,z-course.rings[0][2])}
   ctx.edges=[['x',-745,1],['x',1100,-1],['z',-990,1],['z',990,-1]]
-  waterfront(ctx,blocks)
-  for(let i=0;i<blocks.length;i+=600){
+  const cityBlocks=blocks.filter(ordinary)
+  waterfront(ctx,cityBlocks.concat(towers.map(t=>[t.x,t.z,43,25,t.top,t.yaw])))
+  landmarks(ctx)
+  for(let i=0;i<cityBlocks.length;i+=600){
     const b=new Batch()
-    for(const block of blocks.slice(i,i+600))building(ctx,b,block)
+    for(const block of cityBlocks.slice(i,i+600))building(ctx,b,block)
     b.build(ctx,{name:'Melbourne CBD'})
-    if(i%3000===0)await progress(i/blocks.length)
+    if(i%3000===0)await progress(i/cityBlocks.length)
   }
   streets(ctx,street)
   station(ctx,street)

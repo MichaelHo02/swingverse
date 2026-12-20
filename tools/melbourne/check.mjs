@@ -1,3 +1,4 @@
+import {towers} from '../../src/melbourne/landmarks.js'
 import {createMotor} from "../../src/game/motor.js"
 import {traffic} from "../../src/melbourne/life.js"
 import {bridges} from "../../src/melbourne/yarra.js"
@@ -80,3 +81,15 @@ for(const [name,x,z,a,b] of bridges){
   assert.equal(land((x+a)/2,(z+b)/2),'ground',name)
 }
 console.log('Swimming and',bridges.length,'bridge decks checked')
+for(const {name,x,z,top} of towers){
+  const mesh=scene.getObjectByName(name)
+  assert.ok(mesh,name)
+  mesh.geometry.computeBoundingBox()
+  assert.ok(Math.abs(mesh.geometry.boundingBox.max.y-(top-19.2))<.5,name)
+  motor.reset([x,top-15,z])
+  for(let i=1;i<=120;i++)motor.step(i/60,1/60)
+  assert.equal(motor.action.mode,'ground',name)
+  assert.ok(Math.abs(motor.position.y-(top-19.2))<.1,name)
+}
+assert.equal(shapes.filter(s=>s.tag==='kiosk').length,12)
+console.log('Both Southbank rooftops and promenade kiosks checked')

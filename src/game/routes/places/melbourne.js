@@ -1,8 +1,8 @@
 export const places=[
   ['Southbank',800,20,'area',1],
   ['Yarra River',391,390,'water',1],
-  ['Eureka Tower',555,98,'sight',2],
-  ['Australia 108',718,196,'sight',2],
+  ['Eureka Tower',574,98,'sight',2],
+  ['Australia 108',722,205,'sight',2],
   ['Princes Bridge',450,-298,'sight',2],
   ['Sandridge Bridge',375,185,'sight',3],
   ['Queens Bridge',370,316,'sight',3],
