@@ -1,3 +1,4 @@
+import {sapphire,sapphireStrip,sapphireDatum,skyBase} from './sapphire.js'
 import {southMall,mallShell} from './southMall.js'
 import {centreStrip} from './centrepiece.js'
 import {upperWest,upperStrip,upperDatum} from './upperWest.js'
@@ -78,6 +79,10 @@ function neighbours(rows){
 }
 
 function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
+  if(h===169.6&&sapphireStrip(x,z,h)){
+    ctx.solid(x,street+sapphireDatum+(h+skyBase)/2,z,w,h-skyBase,d,{yaw})
+    return
+  }
   if(wet(x,z)||houseStrip(x,z,h)||rotundaStrip(x,z,h))return
   // Square off the two overlapping podium corners beside the west footway.
   if((x===534.15&&z===885.04)||(x===537.14&&z===884.18)){
@@ -114,6 +119,7 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
 function landmarkDatum(x,z,h){
   if(centreStrip(x,z,h))return 0
   if(upperStrip(x,z,h))return upperDatum
+  if(sapphireStrip(x,z,h))return sapphireDatum
   if(aspireStrip(x,z,h))return aspireDatum
   if(freshwaterStrip(x,z,h))return 0
   if(primaStrip(x,z,h))return 0
@@ -240,6 +246,7 @@ export async function city(ctx,progress){
   aurora(ctx)
   prima(ctx)
   aspire(ctx)
+  sapphire(ctx)
   upperWest(ctx)
   southMall(ctx)
   freshwater(ctx)

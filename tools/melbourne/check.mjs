@@ -1007,6 +1007,20 @@ for(const path of [[[-425,764],[-402,764],[-383,764],[-383,794]],[[-445,798],[-3
   followPath(path.reverse(),y,y)
 }
 console.log('Upper West Side fourteen landings and both garden walks checked')
+const sapphireRoof=scene.getObjectByName('Sapphire by the Gardens')
+const sapphireY=elevation(-664,-818)-19.2
+for(const [x,z,h] of [[-664,-839,213.2],[-664,-794,226.3],[-661,-818,169.6],[-661,-818,45]]){
+  const y=sapphireY+h
+  probe.ray.origin.set(x,y+3,z)
+  assert.ok(Math.abs(probe.intersectObject(sapphireRoof)[0].point.y-y)<.04,'Sapphire roof '+[x,z,h])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Sapphire grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Sapphire landing '+motor.position.toArray())
+}
+for(const h of [47,90,159])for(let x=-685;x<=-642;x++)
+  assert.equal(at(x,sapphireY+h,-818).length,0,'Sapphire clearance '+[x,h])
+console.log('Sapphire twin towers, podium and level 46 bridge checked')
 const aspireRoof=scene.getObjectByName('Aspire Melbourne')
 for(const [x,z,h] of [[-600,666,213.7],[-604,666,210.2],[-612,668,206.9],
   [-600,677,206.9],[-617,664,41.2],[-606,649,34.2],[-586,665,34.2],[-587,678,30.1]]){

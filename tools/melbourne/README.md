@@ -963,6 +963,20 @@ The [dome history](https://guides.slv.vic.gov.au/slvhistory/dome) describes a 11
 
 The movement checks walk both diagonal paths, cross the plaza and take the stairs to the central desk and back. They also check the desk and monument collisions, roof landing and interior visibility.
 
+## Sapphire by the Gardens
+
+City of Melbourne 2023 building footprints, structure 900672 at 318
+Exhibition Street, supply nine outlines. The 169.6 m outline connects
+the towers. Treating it as a ground extrusion closed the gap above
+the 45 m podium. The [COX project description](https://www.coxarchitecture.com.au/project/sapphire-by-the-gardens/)
+places the glazed bridge at level 46. Use the separate 213.2 and
+226.3 m profiles below and above it, with an estimated 6.8 m link depth
+including the soffit. Glass divisions and colour follow the
+[project imagery](https://www.sapphirebythegardens.com.au/) approximately.
+The porte cochère, exact slab elevations and roof equipment still need detail.
+Check both tower landings, the podium under the link and the bridge roof.
+Use `visual.mjs --paint sapphirePair sapphireBridge sapphireVoid`.
+
 ## Melbourne Central
 
 The [centre history](https://www.melbournecentral.com.au/centre-info/our-heritage) gives the 50 m Shot Tower and glass cone. The two simplified ground-floor passages connect Swanston and La Trobe streets through Shot Tower Square. The first gallery has stair access. The upper galleries and individual shops are closed. The gold watch starts at Melbourne time and runs on elapsed game time, without the hourly show. The motor tests cover both approaches, a circuit around the tower, a balcony round trip and all three watch hands.
