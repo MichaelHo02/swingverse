@@ -361,6 +361,19 @@ Hoop dimensions and the nine parked bicycles are illustrative. Check
 pier clearance and run four aisles both ways. Inspect `bikeLock bikeHoops
 bikeAisle bikePier`.
 
+### Turning basin
+
+Council Footways feature RPSP0813138 runs out to (329.7, 406.6), then
+back to (300.4, 410.8). The last 29.6 m extend up to about 1.6 m past
+the game shoreline sampled every 5 m. A timber return carries the motor
+over that gap. The boards, piles and 3.6 m width are approximations.
+Road Segment 22495 records the Flinders Street and Queens Bridge junction.
+End the William Street grid strip at Flinders to keep pavement and lane
+markings off the water. The check runs both ways from the park to the
+wharf, lands at three points above water and checks swimming beyond them.
+Inspect `basinPlan basinEdge basinTurn basinWalk`. The datasets do not
+resolve individual steps or tide-dependent levels.
+
 ## Melbourne Aquarium
 
 The footprint build splits six surveyed roof outlines into `aquarium.json`. Structure 812243 includes both the railway and the halls, so the generator extracts the ten-metre rail deck first. Structure 812244 supplies the smaller [Flinders and King Street entrance](https://www.visitsealife.com/melbourne/plan-your-day/before-you-visit/directions-parking/). The landmark kit follows the original curves with glass bays, roof bands and a separate collision surface for each tier. The river walk follows the north bank past the rounded end.
@@ -732,4 +745,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Rialto twin towers and launch, Bourke Place, 568 Collins Street, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto twin towers and launch, Bourke Place, 568 Collins Street, Premier Tower, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

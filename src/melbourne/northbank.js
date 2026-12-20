@@ -1,5 +1,5 @@
 import {bicycleRails} from './bicycleRails.js'
-import {Batch,STREET,WATER,planks,steel,dark,rng} from '../island/water/kit.js'
+import {Batch,STREET,WATER,crossing,planks,steel,dark,rng} from '../island/water/kit.js'
 import {lettering} from '../world/bridge/landing/relief.js'
 import {gardenFurniture} from './gardenFurniture.js'
 import quay from './quay.json' with {type:'json'}
@@ -62,10 +62,33 @@ function poles(ctx,b){
   }
 }
 
+// Footway RPSP0813138 turns back along the basin. Its edge is up to
+// 1.6 m beyond the river mesh here, so carry the motor on a real deck.
+function basinReturn(ctx,b){
+  const {frame,world,yaw}=crossing([300.4,410.8],[29.3,-4.2])
+  const length=Math.hypot(29.3,4.2),width=3.6,top=.078
+  b.push(frame)
+  b.box(width/2,top-.27,length/2,width,.54,length,planks)
+  ctx.solid(...world(width/2,STREET+top-.27,length/2),width,.54,length,{yaw,tag:'bridge'})
+  b.box(-.035,-.31,length/2,.12,.58,length,pine)
+  b.box(.08,top+.02,length/2,.16,.04,length,metal)
+  const boards=ctx.low?50:105
+  for(let j=1;j<boards;j++)
+    b.box(width/2,top+.004,j*length/boards,width-.24,.009,.021,dark)
+  for(let j=0;j<6;j++){
+    const d=.69+j*(length-1.38)/5
+    b.rod([-.16,WATER-STREET-.35,d],[-.16,.38,d],.21,planks,9)
+    b.rod([-.16,.32,d],[-.16,.43,d],.226,steel,9)
+    b.box(-.23,-.5,d,.34,.8,.34,dark)
+    ctx.solid(...world(-.16,STREET-.3,d),.44,1.46,.44,{yaw,r:.22,grip:false,tag:'pier'})
+  }
+  b.pop()
+}
+
 // Five nautical figureheads in copper, steel and pine. Keep the wide
 // passage between the wharf posts and the river clear for runners.
 function wharf(ctx,b,bank){
-  for(let z=320;z<395;z+=5){
+  for(let z=320;z<405;z+=5){
     const a=bank(z,0),c=bank(z+5,0),y=.068
     b.quad([a-12,y,z],[c-12,y,z+5],[c,y,z+5],[a,y,z],planks)
     b.quad([a+.03,y,z],[c+.03,y,z+5],[c+.03,-.64,z+5],[a+.03,-.64,z],pine)
@@ -146,6 +169,7 @@ export function northbank(ctx,bank){
   b.push(0,STREET,0,0)
   poles(ctx,b)
   wharf(ctx,b,bank)
+  basinReturn(ctx,b)
   gardenFurniture(ctx,{items:quay},'North bank park furniture')
   bicycleRails(ctx)
   for(const [x,z,type,yaw] of quay){

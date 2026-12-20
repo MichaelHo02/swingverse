@@ -251,6 +251,7 @@ export function walks(low,shapes){
     file(x-16*dx,z-16*dz,x+16*dx,z+16*dz,8,.12)
   }
   for(const [x,z,a,b] of terraceWalks)file(x,z,a,b,5,.32)
+  add(301.4,408.8,327.9,405,8,.41)
   for(let z=100;z<260;z+=40)add(bank(z,0)-2.45,z,bank(z+40,0)-2.45,z+40,9,.26)
   for(let z=-28;z<62;z+=30)file(bank(z,0)-2.3,z,bank(z+30,0)-2.3,z+30,10,.22)
   file(347.5,-49,347.5,-105,12,.25)

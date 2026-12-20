@@ -301,6 +301,16 @@ for(const route of [
   followPath(route.slice().reverse(),-19.2,-19.2)
 }
 console.log('North bank 29 bicycle rails, pier clearance and four aisles checked')
+// Cross the transition where the survey deck projects over game water.
+const basinWalk=[[296,408],[301.4,408.8],[314.65,406.9],[327.2,405.1],[325.6,396],[323.4,381]]
+for(const path of [basinWalk,basinWalk.slice().reverse()])followPath(path,-19.2,-19.2)
+for(const [x,z] of [[307,409.4],[315,408.2],[325,406.4]]){
+  assert.ok(ctx.waterAt(x,z),'projecting deck '+[x,z])
+  assert.equal(land(x,z),'ground')
+  assert.ok(Math.abs(motor.position.y+19.122)<.035,'wharf return '+motor.position.toArray())
+  assert.equal(land(x,z+2.1),'swim')
+}
+console.log('Turning basin return, over-water landings and open channel checked')
 for(const dir of [1,-1]){
   const anchor=pick(new Vector3(390,-17,-26-dir*25),new Vector3(0,.3,dir),
     new Vector3(0,0,20*dir),null,1,false,4)
@@ -659,6 +669,10 @@ assert.ok(scene.getObjectByName('Greater Melbourne skyline'))
 const road=scene.getObjectByName('Graded roads')
 road.material.side=DoubleSide
 const probe=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+for(const [x,z] of [[304,412],[309,413],[306,400]]){
+  probe.ray.origin.set(x,0,z)
+  assert.equal(probe.intersectObject(road).length,0,"William Street beyond Flinders "+[x,z])
+}
 const lawn=scene.getObjectByName('Western Courts')
 for(const [u,v] of [[-124,-10],[-112,-11],[-136,-9],[-123,3],[-125,-23]]){
   const [x,z]=parkPoint(u,v)

@@ -30,7 +30,7 @@ function avenue(b,half,intersections,tracks,level,start=-half,trackStart=start,t
       if((!spring||z-235< -440||z-235> -268)&&intersections.every(v=>Math.abs(v-z)>21))b.box(4.1*side,level+.04,z,.14,.02,4,stripe)
     }
     for(const z of intersections){
-      if(z+side*19<start)continue
+      if(z+side*19<start||z+side*19>half)continue
       for(let i=-8;i<=8;i+=2)b.box(i,level+.065,z+side*16,.94,.02,3.5,stripe)
       b.box(side*6.5,level+.055,z+side*19,5.3,.02,.28,stripe)
     }
@@ -240,7 +240,10 @@ export function streets(ctx,street){
   b.pop()
   for(const z of crossings){
     b.push(-235,street,z,Math.PI/2)
-    avenue(b,z===-760?500:z===-64?480:545,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018,-545,-545,z===864?500:545,strip(-235,z,true),z===-992)
+    // William terminates at Flinders. Extending this strip through
+    // Enterprize Park put the west footway over the turning basin.
+    const end=z===400?485:z===-760?500:z===-64?480:545
+    avenue(b,end,avenues.map(x=>x+235),[-992,-296,-64,864].includes(z),.018,-545,-545,z===864?500:545,strip(-235,z,true),z===-992)
     b.pop()
   }
   for(const x of avenues){
