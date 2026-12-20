@@ -734,6 +734,15 @@ the eastern turnaround. Grate dimensions and setback distances are
 estimates. The harness checks each grate height and both fleets over
 600 simulated seconds. Inspect `median springTurn lonsdaleKerb`.
 
+On La Trobe, Collins and Flinders, retain trees already behind the kerb.
+For the remaining 27, 93 and 28 trunks respectively, use Road Segment
+midpoints (20016–20030, 20106–20120 and 20208–20224 with the split blocks
+22612 and 22615) and clamp the offset to 10.8–12.65 m. At the western
+end of Flinders the road reserve includes railway land. Use the playable
+kerb there. Both fleets pass the corrected trunks and the first 80 m of
+the Route 70 curve keep at least 5.4 m between centreline and trunk.
+Inspect `latrobeKerb collinsKerb flindersKerb flindersEast blockTree`.
+
 Run `node tools/melbourne/lanes.mjs /path/to/road-segment.geojson` with the council Road Segment export. Keep complete outlines with a vertex inside the playable CBD, including approaches from beyond the boundary. The extended boundary includes 397 segments. Major grid roads, Southern Cross rail infrastructure and Southbank use separate geometry. A paved outline alone does not guarantee a clear route through adjacent buildings.
 
 The street footway importer adds 1,717 council outlines after removing park duplicates, river crossings and strips already covered by the main street kit. It simplifies rings within 14 cm where the area changes by less than 3 percent. The renderer keeps polygon holes, cuts back paving that crosses traffic lanes and splits triangles to follow the ground. Bluestone and concrete colours are illustrative. Kerbs are visual and share the road movement surface. Narrow storefronts follow the road polygons on Little Lonsdale, Little Bourke, Little Collins and Flinders Lane, with bespoke frontages retained through Chinatown. These bays do not identify real tenants.

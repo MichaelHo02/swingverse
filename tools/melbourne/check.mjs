@@ -1,4 +1,4 @@
-import {bourkeTree} from '../../src/melbourne/bourkeTrees.js'
+import {bourkeTree,kerbTree} from '../../src/melbourne/avenueTrees.js'
 import bikeRails from '../../src/melbourne/bicycleRails.json' with {type:'json'}
 import buildingStrips from '../../src/melbourne/blocks.json' with {type:'json'}
 import quay from '../../src/melbourne/quay.json' with {type:'json'}
@@ -166,6 +166,26 @@ function checkRoute(x,z,extra=0){
   assert.equal(hits.length,0,'blocked route at '+[x,z])
   if(ctx.waterAt(x,z))assert.ok(at(x,y-.6,z).some(s=>s.tag==='bridge'),'unbridged route at '+[x,z])
 }
+const kerbTrees=streetTrees.map(p=>kerbTree(...p)).filter(Boolean)
+const kerbBins=new Map()
+for(const [line,count] of [[-696,27],[0,93],[232,28]]){
+  const row=kerbTrees.filter(([x])=>Math.abs(x-line)<14)
+  assert.equal(row.length,count)
+  for(const [x,z] of row){
+    assert.ok(Math.abs(x-line)>=10.79)
+    assert.ok(!ctx.waterAt(x,z))
+    for(let j=Math.floor((z-3.8)/8);j<=Math.floor((z+3.8)/8);j++){
+      if(!kerbBins.has(j))kerbBins.set(j,[])
+      kerbBins.get(j).push([x,z])
+    }
+  }
+}
+for(let d=0;d<=80;d+=.25){
+  const [x,z]=parkTrack(d)
+  for(const [u,v] of kerbTrees)
+    assert.ok(Math.hypot(x-u,z-v)>5.4,'tree on Batman Avenue curve '+[u,v])
+}
+console.log('La Trobe, Collins and Flinders kerbs and curved tram clearance checked')
 const bourkeTrees=streetTrees.map(p=>bourkeTree(...p)).filter(Boolean)
 assert.equal(bourkeTrees.length,153)
 assert.equal(bourkeTrees.filter(([,z])=>z> -296&&z< -64).length,12)
@@ -193,6 +213,10 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
     for(let i=0;i<pos.length;i+=4){
       const x=pos[i],z=pos[i+1]
       checkRoute(x,z)
+      const near=kerbBins.get(Math.floor(z/8))
+      if(near)for(const [a,b] of near){
+        if(Math.abs(z-b)<3.8)assert.ok(Math.abs(x-a)>1.45,'tree in traffic '+[a,b,x,z])
+      }
       if(Math.abs(x+232)<14&&z>=-980&&z<=852){
         for(const [a,b] of bourkeTrees){
           if(Math.abs(z-b)>3.8)continue
