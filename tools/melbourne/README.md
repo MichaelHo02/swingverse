@@ -67,6 +67,20 @@ The statistics report generic building and nearby shopfront geometry within six 
 
 `life.js` builds left-hand circuits for the island traffic solver and supplies the shared fleet and sidewalk renderers. Walking routes split around obstacles. `yarra.js` uses the same bank samples for the quays and swimming boundary. The island river shader reflects Melbourne building silhouettes. Bridge decks provide a solid floor over the water.
 
+### Upper windows and roof trim
+
+The street-facing test uses the projected road network and exposed
+2023 building strips. [Bourke Street at Swanston](https://commons.wikimedia.org/wiki/File:Bourke_Street_Swanston_Street_intersection_2018-04-08.jpg)
+and [Collins Street at Olderfleet](https://grimshaw.global/projects/workplace/olderfleet/)
+inform the mix of vertical stone bays and narrow office mullions.
+These are illustrative exteriors. Individual cladding colours, bay widths,
+upper windows, floor counts and plant positions remain approximate.
+Short strips and side walls retain simpler glazing. Near sashes and sills
+share the storefront distance limit. Mitred coping omits hidden faces
+and rooftop fan covers sit flush on the original mechanical enclosures.
+Check `visual.mjs --paint bourkeWindows lonsdaleWindows flindersWindows gridRoof`.
+The `elizabethWindows` view checks that the GPO keeps its own façade.
+
 ### Tram track slabs and crossings
 
 The [Bourke and Swanston photograph](https://commons.wikimedia.org/wiki/File:Bourke_Street_Swanston_Street_intersection_2018-04-08.jpg)

@@ -1,5 +1,6 @@
 // Generic exterior shop bays for exposed survey walls along the Hoddle Grid.
 // Keep these separate from the named laneway shops and landmark entrances.
+import {inset} from '../world/bridge/landing/relief.js'
 import {inside} from '../island/polygon.js'
 import segments from './lanes.json' with {type:'json'}
 import {avenues,crossings} from './streets.js'
@@ -67,5 +68,75 @@ export function storefront(b,x,z,angle,front,a,seed,low){
     }
     panel(l,r,e-.41,e+.02,depth,tone)
     if(!low)panel(l,r,e-.39,e-.34,depth+.01,brass)
+  }
+}
+
+// Stagger bay widths and materials along the shopping streets. Use long
+// intersecting strips instead of a quad per pane. The small sash bars,
+// sills and shaded windows share the storefront distance cut-off.
+const trims=[0xdebc90,0x945d49,0xd4bda1,0x917971,0xb7927a,0xb5abaa].map(color=>({kind:'stone',color}))
+const iron={kind:'iron',color:0x474654}
+const lintel={kind:'stone',color:0xe7d0ac}
+const dusk={kind:'glass',color:0xc59367}
+
+export function windowBays(b,detail,a,front,h,base,seed,low){
+  const stone=h<=55,kind=seed%6,start=Math.max(base+.12,4.35)
+  const n=Math.max(2,Math.min(24,Math.round(a*2/(stone?2.5+kind*.27:3.4))))
+  const rows=Math.max(1,Math.round((h-start-.6)/(stone?3.62:4.06)))
+  const dx=2*a/n,dy=(h-start-.6)/rows
+  const finish=stone?trims[kind]:frames
+  const width=stone?dx*(kind%2?.28:.19):.14
+  const top=Math.min(h-.6,start+8*dy,38)
+  const shade=panes[(kind+1)%panes.length]
+  // One continuous recess. Partial floors on narrow parapets are avoided.
+  inset(b,0,(start+h-.6)/2,front,2*a,h-start-.6,shade)
+  for(let i=0;i<=n;i++){
+    const x=i*dx-a
+    const edge=i===0||i===n
+    const w=edge?Math.min(.53,width):width
+    const u=edge?x+(i===0?1:-1)*w/2:x
+    inset(b,u,(h+start)/2,front+.064,w,h-start,finish)
+    if(i===n||low||top<=start)continue
+    const mid=x+dx*.5
+    inset(detail,mid,(top+start)/2,front+.045,.082,top-start,iron)
+    const j=(seed+7*i)%Math.min(8,rows)
+    if((i+kind)%3===0)inset(detail,mid,start+(j+.5)*dy,front+.019,dx-width,dy-.22,(seed+i)%7?panes[(kind+3)%5]:dusk)
+    if(stone)inset(detail,x+width*.5,(start+top)/2,front+.085,.09,top-start,sill)
+  }
+  for(let j=0;j<rows;j++){
+    const y=start+j*dy
+    const cap=stone?.93:.63
+    inset(b,0,y+cap*.5,front+.074,2*a,cap,finish)
+    if(y>=top||low)continue
+    inset(detail,0,y+cap,front+.103,2*a,.16,stone?lintel:iron)
+    inset(detail,0,y+dy*.77,front+.053,2*a,.086,iron)
+  }
+  inset(b,0,h-.42,front+.085,2*a+.32,.63,stone?lintel:iron)
+  if(stone&&!low&&start<38)inset(detail,0,start-.22,front+.112,2*a+.32,.38,lintel)
+}
+// A continuous mitred parapet has no buried bottom or end caps. One
+// outward face, coping and inward face per edge replace four closed boxes.
+const zinc={kind:'zinc',color:0xb5a7a0}
+export function roofTrim(b,w,d,h,low){
+  for(let i=0;i<4;i++){
+    b.push(0,h,0,i*Math.PI/2)
+    const a=(i%2?d:w)/2,z=(i%2?w:d)/2
+    const c=a-.24,l=z-.24
+    b.quad([-a,0,z],[a,0,z],[a,.38,z],[-a,.38,z],zinc)
+    b.quad([-a,.38,z],[a,.38,z],[c,.38,l],[-c,.38,l],zinc)
+    b.quad([c,0,l],[-c,0,l],[-c,.38,l],[c,.38,l],zinc)
+    b.pop()
+  }
+  b.box(0,h+.64,0,4,1.28,3,zinc)
+  if(low)return
+  // Inset octagonal grilles flush with the top of each air handling unit.
+  const y=h+1.298
+  for(const x of [-1,1]){
+    const p=(u,v)=>[x+u,y,v]
+    for(const sign of [-1,1]){
+      const a=sign*.33,z=sign*.8
+      b.quad(p(-z,a),p(-a,z),p(a,z),p(z,a),frames)
+    }
+    b.quad(p(-.8,-.33),p(-.8,.33),p(.8,.33),p(.8,-.33),frames)
   }
 }

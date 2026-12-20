@@ -1109,6 +1109,24 @@ for(const u of [-1.65,0,1.35]){
 for(const path of [[[-676,-308],[-655,-308]],[[-655,-308],[-676,-308]]])
   followPath(path,elevation(...path[0])-19.2,elevation(...path[1])-19.2)
 console.log('Architectural Fragment sloped cornice and library pavement checked')
+// Survey strip on the north-east corner of Bourke and Swanston.
+{
+  const [x,z,w,d,h,yaw]=buildingStrips.find(([x,z])=>x===-274&&z===-327.88)
+  const tiles=scene.children.filter(m=>m.name==='Melbourne CBD')
+  const y=elevation(x,z)-19.2
+  const c=Math.cos(yaw),s=Math.sin(yaw)
+  for(const [u,v,level] of [[1,0,ctx.low?1.28:1.298],[0,d/2-.12,.38],[w/2-.12,0,.38],[4,4,0]]){
+    probe.ray.origin.set(x+c*u+s*v,y+h+3,z-s*u+c*v)
+    const hit=probe.intersectObjects(tiles)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-y-h-level)<.005,'Bourke rooftop '+[u,v,level,hit?.point.y])
+  }
+  probe.ray.direction.set(-c,0,s)
+  probe.ray.origin.set(x+c*(w/2+1),y+h-.42,z-s*(w/2+1))
+  const cap=probe.intersectObjects(tiles)[0]
+  assert.ok(cap&&Math.abs(cap.distance-.885)<.005,'Bourke window cap '+cap?.distance)
+  probe.ray.direction.set(0,-1,0)
+}
+console.log('Bourke Street window cap, coping, roof deck and plant grille checked')
 const fleetRoof=scene.getObjectByName('Olderfleet')
 const fleetY=elevation(16,474)-19.2
 for(const [x,z,h] of [[62,480,167.7],[54,468,163.3],[40,485,158],[89,472,150.1],[104,473,129.9],[21,489,38.5],[21,478,32],[19,458,28.9],[20.6,463.4,43.6]]){

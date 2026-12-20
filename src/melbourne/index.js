@@ -30,7 +30,7 @@ import {barakBridge} from './barak.js'
 import {parliamentStation,liftTower} from './parliamentStation.js'
 import {platformRise} from './tramStops.js'
 import {stationGround} from './stationCuts.js'
-import {facesStreet,storefront} from './frontage.js'
+import {facesStreet,storefront,windowBays,roofTrim} from './frontage.js'
 import {elevation} from './grade.js'
 import {shops} from './shops.js'
 import {section8,yardStrip} from './section8.js'
@@ -167,14 +167,8 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   b.box(0,(h-skirt)/2,0,w,h+skirt,d,style)
   // Larger roof sections take plant and parapets. Keep the launch clear.
   if(w>9&&d>9&&h>14&&Math.hypot(x-course.start.x,z-course.start.z)>25){
-    const trim={kind:'zinc',color:0xb5a7a0}
-    for(const sign of [-1,1]){
-      b.box(0,h+.19,sign*(d/2-.12),w,.38,.24,trim)
-      b.box(sign*(w/2-.12),h+.19,0,.24,.38,d,trim)
-    }
-    b.box(0,h+.64,0,4,1.28,3,trim)
+    roofTrim(b,w,d,h,ctx.low)
     ctx.solid(x,base+h+.64,z,4,1.28,3,{tag:'duct',yaw,grip:false})
-    if(!ctx.low)for(const u of [-1,1])b.rod([u,h+1.28,0],[u,h+1.37,0],.8,glazing,8)
   }
   const detailed=h>9&&(Math.abs(x)<180||Math.min(w,d)>7)
   if(detailed||h>5&&x<=310){
@@ -190,7 +184,8 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
       const avenueFront=(Math.abs(x+696)<68||Math.abs(x+464)<58)&&Math.cos(yaw+i*Math.PI/2)**2<.15&&
         (x+(x< -580?696:464))*Math.sin(yaw+i*Math.PI/2)<0
       const close=(avenueFront||Math.abs(x)<120||x>400&&x<600)&&a>2.5
-      if(close){
+      const baysFront=frontage&&a>2.5&&h>=Math.max(10,base+6)
+      if(close&&!baysFront){
         // Stone piers on the older blocks, slim mullions on curtain walls.
         const metal=h>55?{kind:'iron',color:0x242940}:{kind:'stone',color:0xc19883}
         const bays=Math.min(ctx.low?10:22,Math.ceil(a/1.9))
@@ -207,12 +202,13 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
         }
       }
       const shop=frontage&&base===0&&a>1.7&&!hidden(x,z,angle,front+1.5,a*.7)
-      if(shop){
+      if(shop||baysFront){
         detail.push(x,street+rise,z,angle)
-        storefront(detail,x,z,angle,front,a,seed,ctx.low)
+        if(baysFront)windowBays(b,detail,a,front,h,base,seed,ctx.low)
+        if(shop)storefront(detail,x,z,angle,front,a,seed,ctx.low)
         detail.pop()
       }
-      for(let y=close||shop?5:3;y<h-3;y+=4){
+      if(!baysFront)for(let y=close||shop?5:3;y<h-3;y+=4){
         if(y+2<=base)continue
         b.quad([-a,y,front],[a,y,front],[a,y+2,front],[-a,y+2,front],
           (seed+y)%13===0?lamp:glazing)
