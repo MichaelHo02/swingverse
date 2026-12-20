@@ -1,3 +1,4 @@
+import {spencerTram} from './spencer.js'
 import {queensTram} from './queensProfile.js'
 import {parkCar,parkLength,parkStops} from './batman.js'
 import {routes} from './tramStops.js'
@@ -220,6 +221,11 @@ export function trams(ctx,street){
   for(const side of [-1,1]){
     const mesh=car(ctx,'Queens Bridge Street tram',58),move=doors(ctx,mesh)
     const at=t=>queensTram(t,side)
+    fleet.push({mesh,at,board:t=>move(side,at(t)[5])})
+  }
+  for(const side of [-1,1]){
+    const mesh=car(ctx,'Spencer Street tram',96),move=doors(ctx,mesh)
+    const at=t=>spencerTram(t,side)
     fleet.push({mesh,at,board:t=>move(side,at(t)[5])})
   }
   function update(t){

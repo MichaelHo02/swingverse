@@ -50,7 +50,7 @@ The river and roads are adapted from [Vicmap Hydro](https://discover.data.vic.go
 
 [2023 Building Footprints](https://data.melbourne.vic.gov.au/explore/dataset/2023-building-footprints/), City of Melbourne, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The derived blocks retain that attribution. The tool crops, rotates and projects footprints into local metres, subtracts structure base elevations and approximates outlines with oriented rectangular solids. Small features are omitted. Each row stores x, z, width, depth, height and yaw in radians. Art direction, track positions and the course are illustrative. Code follows the repository MIT licence.
 
-Park paths and street footways are projected and clipped from [Footpaths](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/), City of Melbourne, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Park and street trees are adapted from the [City of Melbourne Urban Forest](https://data.melbourne.vic.gov.au/explore/dataset/trees-with-species-and-dimensions-urban-forest/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The map keeps street locations and estimates crown radii using trunk diameters. Download the [bounded JSON extract](https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/trees-with-species-and-dimensions-urban-forest/exports/json?select=longitude%2Clatitude%2Cdiameter_breast_height%2Ccommon_name%2Clocated_in&where=longitude%3E144.94%20AND%20longitude%3C144.99%20AND%20latitude%3E%20-37.83%20AND%20latitude%3C%20-37.8) and run `node tools/melbourne/trees.mjs /path/to/trees.json`. The Hoddle Grid, station, stops and 25 articulated trams are stylised. Trams on Collins, Flinders, Bourke and La Trobe use a fictional timetable tied to the fleet signal cycle.
+Park paths and street footways are projected and clipped from [Footpaths](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/), City of Melbourne, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Park and street trees are adapted from the [City of Melbourne Urban Forest](https://data.melbourne.vic.gov.au/explore/dataset/trees-with-species-and-dimensions-urban-forest/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The map keeps street locations and estimates crown radii using trunk diameters. Download the [bounded JSON extract](https://data.melbourne.vic.gov.au/api/explore/v2.1/catalog/datasets/trees-with-species-and-dimensions-urban-forest/exports/json?select=longitude%2Clatitude%2Cdiameter_breast_height%2Ccommon_name%2Clocated_in&where=longitude%3E144.94%20AND%20longitude%3C144.99%20AND%20latitude%3E%20-37.83%20AND%20latitude%3C%20-37.8) and run `node tools/melbourne/trees.mjs /path/to/trees.json`. The Hoddle Grid, station, stops and 29 articulated trams are stylised. Trams on Collins, Flinders, Bourke and La Trobe use a fictional timetable tied to the fleet signal cycle.
 
 ## Scope
 
@@ -110,9 +110,14 @@ describe three steel spans, two concrete piers and 3.7 m footways.
 The raised crossing leaves both Vicmap banks open. Its grades, pier
 positions, parapets and overhead fittings are approximate. The western
 landing trims two overlapping podium corners. Traffic uses the existing
-Clarendon Street circuit. Both footways carry pedestrians. The tracks
-are decorative pending tram turns and service modelling. Inspect with
-`node tools/melbourne/visual.mjs spencer spencerWalk`. Verify actual
+Clarendon Street circuit. Both footways carry pedestrians. Two trams shuttle between
+Batman Park (124) and Casino/MCEC (124A) on a fictional 100 s cycle.
+[Route 96](https://en.wikipedia.org/wiki/Melbourne_tram_route_96)
+supplies the crossing and stop sequence. The council footprints around
+806920–806922 and bridge 806853 constrain the approaches. Platform
+centres at x 314 and 504 are estimates. Through turns and signal timing
+remain open. Inspect with
+`node tools/melbourne/visual.mjs spencerTram spencerRail batmanStop casinoStop spencerWalk`. Verify actual
 pier facing, stops, quay levels and approach gradients in a future pass.
 
 ## Kings Bridge
@@ -501,4 +506,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden and pedestrians | More side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Parliament Gardens and part of Treasury Gardens | Nicholls memorial paving, Treasury Gardens monuments, rear chambers and detailed rooflines |
-| Western CBD | Rialto twin towers and launch, Premier Tower, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown carpark portals, Kings Way ramp traffic, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Rialto twin towers and launch, Premier Tower, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage to Whiteman Street, Melbourne Aquarium, Enterprize Wharf and Batman Park | Crown carpark portals, Kings Way ramp traffic, Spencer Street Bridge quay levels, turning basin steps, park furniture survey, through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

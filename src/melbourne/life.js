@@ -1,3 +1,4 @@
+import {spencerStops} from './spencer.js'
 import {cityRoad,cityWalks,cityPoint} from './cityRoad.js'
 import {kPoint,wayPoint} from './kingsProfile.js'
 import {qx,qz,qPoint,qStops} from './queensProfile.js'
@@ -38,7 +39,11 @@ function circuit(nodes,lane){
       const length=Math.hypot(a-x,b-z)
       const sign=i===ordered.length-1?-1:1
       const dx=sign*(a-x)/length,dz=sign*(b-z)/length
-      const u=x+dz*lane,v=z-dx*lane
+      const u=x+dz*lane,v=z===864&&(x===396||x===552)?862-dx*8.6:z-dx*lane
+      // Widen before the Batman Park boarding islands, clear of the
+      // Flinders junction. Retain the original traffic signal nodes.
+      if(z===864&&ordered[i-1]?.[1]===864&&Math.min(x,ordered[i-1][0])===232)
+        points.push(285,862-direction*8.6)
       if(i&&z===-992&&ordered[i-1][1]===-992){
         // Insert bend vertices between junctions without adding signals.
         const bends=direction===1?springBends:springBends.slice().reverse()
@@ -217,6 +222,7 @@ export function walks(low,shapes){
   add(219,-315,219,-377,5)
   for(let z=-400;z<800;z+=40)add(bank(z,1)+5,z,bank(z+40,1)+5,z+40,6)
   for(const [a,c] of cityWalks)for(const t of [-13,13])add(...cityPoint(a,t),...cityPoint(c,t),9,.38)
+  for(const [d] of spencerStops)for(const z of [857.3,866.7])file(d-13,z,d+13,z,7,.24)
   for(const z of [848,876])file(352,z,581,z,14,.29)
   for(const bridge of bridges){
     if(bridge===walker){
@@ -265,6 +271,7 @@ const arenaWalks=parkStops.flatMap(([d])=>[-1,1].map(side=>{
 }))
 
 export function pedestrianRise(x,z){
+  if(Math.abs(Math.abs(z-862)-4.7)<1&&spencerStops.some(([d])=>Math.abs(x-d)<15))return .19
   if(x>255&&x<470&&z>267&&z<366){
     for(const [d] of qStops){
       const [a,b]=qPoint(d)

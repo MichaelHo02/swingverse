@@ -42,7 +42,7 @@ const ctx={scene,shapes,low:process.argv.includes("--low"),u:{},material:()=>new
   solid(x,y,z,w,h,d,{yaw=0,r=0,slope=0,grip=true,tag='building'}={}){
     shapes.push({x,y,z,w,h,d,yaw,r,slope,grip,tag,player:true,camera:true,roof:true})
   },ticks:[],tick(fn){this.ticks.push(fn)},advance(t){for(const tick of this.ticks)tick(t)},step(){},finish(){}}
-const tramCount=27
+const tramCount=29
 const trainNames=['Western commuter train','Glen Waverley train','Frankston train']
 await city(ctx,()=>{})
 const coaches=scene.children.filter(m=>trainNames.includes(m.name))
@@ -123,6 +123,8 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
     for(let i=0;i<pos.length;i+=4){
       const x=pos[i],z=pos[i+1]
       checkRoute(x,z)
+      if(x>=292&&x<=536&&Math.abs(z-862)<12)
+        assert.ok(Math.abs(z-862)>7.5,"Spencer boarding island clearance "+[x,z])
       if(x> -440&&x< -268&&Math.abs(z+992)<14){
         const side=Math.sign(z-springZ(x))
         assert.ok(Math.abs(z-springLane(x,side))<.002,'Spring Street lane '+[x,z])
@@ -1030,6 +1032,32 @@ for(let t=0;t<600;t+=.25){
 for(const [k,[,,east,west]] of through.entries())for(const [i,expected] of [east,west].entries())
   assert.deepEqual([...visited[k][i]].sort((a,b)=>a-b),expected)
 const streetTrams=scene.children.filter(m=>m.name.endsWith(' Street tram'))
+for(const [i,side] of [-1,1].entries()){
+  const index=27+i,tram=streetTrams[index]
+  assert.equal(tram.name,'Spencer Street tram')
+  for(const [stop,x] of [314,504].entries()){
+    const time=3+50*(side>0?stop:1-stop)
+    ctx.advance(time)
+    const body=ctx.movers(time)[index],door=tram.getObjectByName('Tram door 1')
+    assert.ok(Math.abs(body.x-x)<.01&&Math.abs(body.z-862+side*1.66)<.01)
+    assert.ok(door.visible&&door.scale.x===side&&door.position.z<-.6,'Spencer boarding side')
+    ctx.advance(time+4)
+    assert.ok(!door.visible)
+    const z=862-side*4.7,path=[-21,-15,0,15,21].map(d=>[x+d,z])
+    const y=d=>-19.2+roadElevation(x+d,z)+(x===504?.04:0)
+    followPath(path,y(-21),y(21))
+    followPath(path.reverse(),y(21),y(-21))
+  }
+  for(const start of [13,21,29,37,63,71,79,87]){
+    const car=ctx.movers(start)[index]
+    motor.reset([car.x,car.y+car.h/2,car.z],0,start)
+    for(let j=1;j<=120;j++)motor.step(start+j/60,1/60)
+    const p=motor.position,q=ctx.movers(start+2)[index]
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'Spencer roof ride '+start)
+  }
+}
+console.log('Route 96 Batman Park and Casino stops, doors and roof rides checked')
 const queensMesh=scene.getObjectByName('Queens Bridge and Route 58')
 queensMesh.material.side=DoubleSide
 for(const [i,s] of [-1,1].entries()){

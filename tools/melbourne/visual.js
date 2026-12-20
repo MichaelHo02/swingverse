@@ -16,6 +16,10 @@ const views={
   cityUnder:[864,-16,564,913,-15,670],
   rampMerge:[969,20,597,814,-12,637],
   crownSouth:[786,49,744,747,-11,662],
+  spencerRail:[432,-9,847,469,-13,863,33],
+  spencerTram:[382,-7,843,410,-13,862,28],
+  casinoStop:[484,-11,850,505,-12,861,3],
+  batmanStop:[327,-15,851,301,-17,865,3],
   spencer:[465,25,766,468,-15,865],
   spencerWalk:[413,-17.4,835,412,-17,884],
   crownRamp:[449,24,675,543,-15,683],
@@ -52,10 +56,10 @@ async function init(){
     if(obj.isMesh)obj.material=obj.geometry.attributes.color?surface:water
   })
   window.renderMap=name=>{
-    const [x,y,z,a,h,c]=views[name]
+    const [x,y,z,a,h,c,time=12]=views[name]
     camera.position.set(x,y,z)
     camera.lookAt(a,h,c)
-    for(const tick of ticks)tick(12)
+    for(const tick of ticks)tick(time)
     renderer.render(scene,camera)
     const gl=renderer.getContext(),pixel=new Uint8Array(4)
     let lo=255,hi=0
