@@ -821,6 +821,21 @@ for(const [x,z,h] of [[-510,833,266.5],[-551,817,205.4],[-498,747,237.5],[-549,7
 for(const [a,c] of [[-476,-572],[-572,-476]])
   followPath([[a,784],[c,784]],rise(a,784)-19.2,rise(c,784)-19.2)
 console.log('Four West Side Place roof landings and both lane directions checked')
+const parliamentRoof=scene.getObjectByName('Parliament House')
+for(const [x,z,h] of [[-251.6,-1098,25.6],[-223.6,-1096,25.7],[-245,-1090,25.6],
+  [-237,-1095,22],[-277,-1101,18.7],[-262,-1093,18.7],[-215,-1092,10.2]]){
+  const y=rise(-236,-1053)-19.2+h
+  probe.ray.origin.set(x,45,z)
+  const hit=probe.intersectObject(parliamentRoof)[0]
+  assert.ok(hit&&Math.abs(hit.point.y-y)<.12,'Library roof '+[x,z,hit?.point.y,y])
+  assert.ok(at(x,y-.07,z).some(s=>s.grip),'Library grip '+[x,z])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Library landing '+motor.position.toArray())
+}
+const eastYard=[[-190,-1087],[-209,-1087],[-209,-1107.6],[-269,-1107.6]]
+for(const path of [eastYard,eastYard.slice().reverse()])followPath(path,4.8,4.8)
+console.log('Parliament library pavilions, eastern roof landings and south service yard checked')
 const annexeY=rise(-251,-1119)-19.2
 const gardenPath=[[-265,-1174],[-273,-1164],[-279,-1152],[-276,-1139],[-273,-1123],
   [-267,-1118],[-255,-1119],[-242,-1117],[-230,-1119],[-226,-1125],

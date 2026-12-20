@@ -775,6 +775,12 @@ The motor checks cover five walks in both directions, three swing approaches and
 
 The motion checks walk the sheltered approach, shared path network, both show court tunnels and both side openings of all ten Western Courts in each direction. A separate check confirms the nets have collision. Recheck the walks when changing the court spacing or the posts beside the gates.
 
+## Parliamentary Library and east yard
+
+The rear of the Spring Street model uses the outline breaks in structure 812895. The east-facing library has a recessed five-bay centre at 22 m flanked by 25.6 and 25.7 m pavilions. The adjoining north wing steps back to 18.7 m and the 10.2 m service block leaves the south yard open. [Peter Elliott Architecture’s East Wing refurbishment](https://www.peterelliott.com.au/projects/parliament-of-victoria-east-wing-refurbishment) provides aerial and parking court views. The Members’ Annexe photographs show the library elevation across the garden. Piers, window spacing, roof seams and parking bays are approximate. Chamber interiors, roof plant, link bridges and the exact court surface remain unresolved.
+
+Use `eastLibrary libraryPlant eastYard annexePath annexeBend`. The motor checks seven landings and both directions from the south yard through the lane between the library and roof garden.
+
 ## Parliament of Victoria Members’ Annexe
 
 The roof edge and two service structures follow the City of Melbourne 2023 footprint 819307. [Peter Elliott Architecture’s project photographs and site axonometric](https://www.peterelliott.com.au/projects/parliament-of-victoria-members-annexe) show the two tiers of deep windows, bent northern wing, central lawn and planted roof. The court stays open to the east. Seven support boxes replace the strip approximation under the 8.6 m roof. The two upper landings reach 12.7 and 13.5 m.

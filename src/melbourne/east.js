@@ -65,18 +65,64 @@ function wings(b,x,z,w,d,h,floors,front){
   })
 }
 
+// The library projects beyond the two chamber roofs. Its centre is
+// recessed between two taller pavilions. Survey 812895, east elevation.
+function libraryWing(b,block){
+  block(-268.85,9.35,-1090.65,25.7,18.7,14.3,sandstone)
+  block(-277.05,9.35,-1101.1,9.3,18.7,6.6,sandstone)
+  wings(b,-268.85,-1090.65,25.7,14.3,18.7,3,0)
+  wings(b,-277.05,-1101.1,9.3,6.6,18.7,3,0)
+  const centre=-237.65
+  block(centre,11,-1092.95,19.1,22,18.9,sandstone)
+  block(-251.6,12.8,-1096,8.8,25.6,16.8,sandstone)
+  block(-245.35,12.8,-1090.05,3.7,25.6,4.9,sandstone)
+  block(-223.6,12.85,-1095.9,9,25.7,16.8,sandstone)
+  for(const [x,z,w,h,d] of [[-251.6,-1096,8.8,25.6,16.8],[-223.6,-1095.9,9,25.7,16.8],
+    [centre,-1092.95,19.1,22,18.9]]){
+    const ring=rect(x,z,w/2,d/2)
+    bands(b,ring,[.66,5.43,15.14,16.3,h-1.07,h-.24],cream,{h:.3,d:.48})
+    b.box(x,h-.04,z,w-.76,.15,d-.74,roof)
+    for(let i=-3;i<=3;i++)b.box(x+i*(w-1.4)/7,h+.05,z,.09,.1,d-1.1,base)
+    b.push(x,0,z-d/2,Math.PI)
+    const tower=h>23
+    for(const u of tower?[0]:[-6.8,-3.4,0,3.4,6.8]){
+      arch(b,u,1.05,1.85,3.69,doors)
+      arch(b,u,6.93,1.94,6)
+      inset(b,u,18.49,.064,1.85,2.2,glass)
+      inset(b,u,18.49,.075,.12,2.2,cream)
+      b.box(u,6.64,.24,2.6,.28,.52,cream)
+      b.box(u,17.32,.25,2.45,.18,.5,cream)
+      for(const side of sides){
+        const v=u+side*1.33
+        b.rod([v,6.8,.34],[v,14.4,.34],.27,cream,8,.22)
+        b.box(v,14.56,.34,.72,.44,.72,cream)
+      }
+    }
+    if(tower){
+      inset(b,0,22.03,.085,2.2,2.11,glass)
+      for(const s of sides){
+        b.box(s*3.23,10,.16,.89,9.44,.53,cream)
+        b.box(s*3.23,20.38,.18,.89,7.66,.57,cream)
+      }
+    }
+    b.pop()
+  }
+  // The service wing ends short of the library, leaving the south yard open.
+  block(-215.55,5.1,-1090.1,7.1,10.2,13.2,base)
+  wings(b,-215.55,-1090.1,7.1,13.2,10.2,2,0)
+  for(let i=0;i<8;i++)b.box(-210+i*2.7,.058,-1086.5,.105,.025,5.6,cream)
+}
+
 function parliament(b,block,solid){
   const x=-236
   block(x,10.95,-1038,96,21.9,18,sandstone)
-  block(x,9.35,-1094,94,18.7,21,sandstone)
-  wings(b,x,-1094,94,21,18.7,3,0)
+  libraryWing(b,block)
   block(x,12.55,-1065,17,25.1,39,sandstone)
   for(const s of sides){
     const u=x+s*28
     block(u,10.5,-1065,22,21,36,sandstone)
     wings(b,u,-1065,22,36,21,3,0)
     block(u,22.7,-1065,15,3.4,26,roof)
-    block(x+s*13,22.2,-1095,10,7,17,roof)
     block(x+s*42,10.95,-1026.5,12,21.9,5,sandstone)
     for(const v of [-4,0,4]){
       b.push(x+s*42+v,0,-1024)
