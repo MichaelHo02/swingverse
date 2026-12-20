@@ -1,3 +1,5 @@
+import {routes} from './tramStops.js'
+import {number} from './platformSigns.js'
 import {roadElevation as elevation} from './grade.js'
 import {phase} from '../world/street/fleet.js'
 import {Batch} from '../world/batch.js'
@@ -8,8 +10,36 @@ const glass={kind:'glass',color:0x203449}
 const trim={kind:'iron',color:0x393541}
 const light={kind:'light',color:0xffde8e}
 
+// Only the platform side moves. The fixed dark recess on the body
+// substitutes for the sliding leaves beyond the platform viewing radius.
+function doors(ctx,mesh){
+  const recess=new Batch(),leaves=[new Batch(),new Batch()]
+  for(const z of [-11.9,-2.9,6.1]){
+    recess.box(1.38,1.55,z,.035,2.03,1.36,0x795e47)
+    recess.box(1.41,2.48,z,.04,.09,1.33,light)
+    recess.box(1.41,.58,z,.04,.11,1.33,cream)
+    recess.box(1.41,1.52,z,.035,1.88,.047,0xffc545)
+    for(const [i,s] of [-1,1].entries()){
+      const b=leaves[i],v=z+s*.34
+      b.box(1.445,1.55,v,.03,2.04,.66,jade)
+      b.box(1.468,1.77,v,.024,1.26,.53,glass)
+      b.box(1.47,.7,v,.025,.06,.65,cream)
+    }
+  }
+  const parts=[recess,...leaves].map((b,i)=>b.build(ctx,{
+    parent:mesh,name:'Tram door '+i,dynamic:true,shadow:false
+  }))
+  return (side,open)=>{
+    for(const [i,part] of parts.entries()){
+      part.visible=open>0
+      part.scale.x=side
+      part.position.z=(i===1?-1:i===2?1:0)*.65*open
+    }
+  }
+}
+
 // Articulated low-floor car with a pantograph reaching the Collins St wire.
-function car(ctx,name){
+function car(ctx,name,route){
   const b=new Batch()
   for(const z of [-9,0,9]){
     b.box(0,.48,z,2.3,.6,9,trim)
@@ -26,7 +56,11 @@ function car(ctx,name){
   }
   for(const end of [-1,1]){
     b.box(0,2.86,end*13.42,1.76,.43,.08,trim)
-    b.box(0,2.85,end*13.47,1.27,.13,.04,light)
+    if(route){
+      b.push(0,2.86,end*13.48,end===1?0:Math.PI)
+      number(b,route,0,0,0,.39,light)
+      b.pop()
+    }else b.box(0,2.85,end*13.47,1.27,.13,.04,light)
     for(const side of [-1,1]){
       b.box(side*.89,1.01,end*13.4,.42,.19,.1,light)
       b.box(side*1.14,2.1,end*13.4,.18,1.3,.1,cream)
@@ -44,25 +78,16 @@ export const lines=[
 ]
 // The fleet releases a car queue on each 30 s signal. Centre the tram in
 // the same green window, allowing room for both ends to clear the junction.
-// A platform on each side sits upstream of the crossing on its own track.
-// Route 30 passes Russell, Queen and King without stopping. Keep the
-// traffic signal keys at every intersection, including those three.
-export const laTrobeStops=new Map([
-  [-760,'8  EXHIBITION ST'],[-296,'6  CENTRAL  STATE LIBRARY'],
-  [-64,'5  MELBOURNE CENTRAL'],[400,'3  FLAGSTAFF STATION'],[864,'1  SPENCER ST']
-])
-const inner=junctions.slice(1,-1)
-export const stops=x=>x===-696?[...laTrobeStops.keys()]:inner
+// Keep every signal key and insert each platform dwell between adjacent
+// crossings. Multiple stops can share a block in Bourke Street Mall.
 const cycle=600
 function schedule(x,side){
-  const served=stops(x)
+  const served=routes.get(x).stops.map(row=>row[side<0?1:2])
+  if(side<0)served.reverse()
   const route=side>0?junctions:junctions.slice().reverse()
   const keys=[]
   for(const [i,z] of route.entries()){
     const time=30*i+6-phase(x,z,true)
-    if(served.includes(z)){
-      keys.push([time-9,z-57*side,0],[time-6,z-57*side,0])
-    }
     keys.push([time,z,12*side])
   }
   // Reverse short of Spring Street. Only the western terminus is off-map.
@@ -74,7 +99,27 @@ function schedule(x,side){
     else keys[keys.length-1]=[keys.at(-1)[0]-4,811,0]
   }else if(side<0)keys.unshift([keys[0][0]-15,route[0]-185*side,12*side])
   else keys.push([keys.at(-1)[0]+15,route.at(-1)+185*side,12*side])
-  return interpolate(keys)
+  const timetable=[keys[0]]
+  for(let i=1;i<keys.length;i++){
+    const [a,p]=keys[i-1],[b,q]=keys[i]
+    const between=served.filter(z=>(z-p)*side>0&&(q-z)*side>0)
+    const travel=b-a-3*between.length
+    for(const [j,z] of between.entries()){
+      const arrival=a+travel*(z-p)/(q-p)+3*j
+      timetable.push([arrival,z,0],[arrival+3,z,0])
+    }
+    timetable.push(keys[i])
+  }
+  const position=interpolate(timetable)
+  const dwells=timetable.filter((k,i)=>timetable[i+1]?.[1]===k[1])
+  position.open=time=>{
+    for(const [arrival] of dwells){
+      const t=time-arrival
+      if(t>0&&t<3)return Math.min(1,t*2,(3-t)*2)
+    }
+    return 0
+  }
+  return position
 }
 
 function interpolate(keys){
@@ -121,7 +166,7 @@ export function trams(ctx,street){
   for(const [x,name,count] of lines){
     const inbound=schedule(x,-1),outbound=schedule(x,1)
     for(let i=0;i<count*2;i++){
-      const mesh=car(ctx,name+' Street tram')
+      const mesh=car(ctx,name+' Street tram',routes.get(x).number)
       const offset=30*(Math.floor(i*10/count)+lines.findIndex(line=>line[0]===x))
       const at=t=>{
         const time=((t+offset+5)%cycle+cycle)%cycle-5
@@ -132,7 +177,14 @@ export function trams(ctx,street){
         const u=Math.min(1,Math.max(0,distance/36))
         return [x+(eastbound?-1:1)*1.9*(2*u*u*(3-2*u)-1),z]
       }
-      fleet.push({mesh,at})
+      const move=doors(ctx,mesh)
+      function board(t){
+        const time=((t+offset+5)%cycle+cycle)%cycle-5
+        const east=time<270
+        const near=!ctx.camera||ctx.camera.position.distanceTo(mesh.position)<(ctx.low?55:115)
+        move(east?-1:1,near?(east?inbound.open(time):outbound.open(time-270)):0)
+      }
+      fleet.push({mesh,at,board})
     }
   }
   const south=swanston(1),north=swanston(-1)
@@ -146,10 +198,11 @@ export function trams(ctx,street){
     fleet.push({mesh,at,across:true})
   }
   function update(t){
-    for(const {mesh,at,across} of fleet){
+    for(const {mesh,at,across,board} of fleet){
       const [x,z]=at(t)
       mesh.position.set(x,street+.25+elevation(x,z),z)
       mesh.rotation.set(-Math.atan(slope(x,z,across)),across?Math.PI/2:0,0,'YXZ')
+      board?.(t)
     }
   }
   update(0)

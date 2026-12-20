@@ -1,3 +1,4 @@
+import {boarding,platformRise} from './tramStops.js'
 import {walk,walker} from './walker.js'
 import {lanes} from './shops.js'
 // The island's path solver handles phase changes, cornering and queues.
@@ -179,6 +180,11 @@ export function walks(low,shapes){
     if(w>12)continue
     add(x,z,a,b,8)
   }
+  // Two narrow streams of people between the yellow edge and the seats.
+  for(const {x,z,side,length} of boarding){
+    const u=x-side*.43,d=length/2-3
+    file(u,z-d,u,z+d,8,.12)
+  }
   return map
 }
 
@@ -191,7 +197,7 @@ export function life(ctx){
   // People and vehicles cross the deck. Ground physics stays independent
   // so players can also follow the promenade beneath Princes Bridge.
   const streets=Object.create(ctx,{elevation:{value:elevation}})
-  sidewalk(streets)
+  sidewalk(Object.create(ctx,{elevation:{value:(x,z)=>elevation(x,z)+Math.max(0,platformRise(x,z)-.15)}}))
   const lights=optics()
   const cars=fleet(streets,[],lights)
   lights.build(ctx)

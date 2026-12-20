@@ -1,6 +1,7 @@
+import {boarding,platformRise} from '../../src/melbourne/tramStops.js'
 import {stopLabel} from '../../src/melbourne/platformSigns.js'
 import {walk} from '../../src/melbourne/walker.js'
-import {roadElevation} from '../../src/melbourne/grade.js'
+import {elevation,roadElevation} from '../../src/melbourne/grade.js'
 import {lanes} from '../../src/melbourne/shops.js'
 import {gates} from '../../src/melbourne/chinatown.js'
 import {shedHeight} from '../../src/melbourne/southern.js'
@@ -337,7 +338,7 @@ for(const {geometry:g} of footways){
     const y=(p.getY(a)+p.getY(b)+p.getY(c))/3
     if(x< -745||x>1100||z< -1120||z>1020)continue
     assert.ok(!ctx.waterAt(x,z),'footway over water '+[x,z])
-    assert.ok(Math.abs(y+19.2-.047-rise(x,z))<.006,'footway grade '+[x,z,y,rise(x,z)])
+    assert.ok(Math.abs(y+19.2-.047-elevation(x,z))<.006,'footway grade '+[x,z,y,elevation(x,z)])
     if(x<310){
       northPaths++
       if(Math.abs(x+696)<20&&Math.abs(p.getY(a)-p.getY(c))>.1)slopedPaths++
@@ -513,12 +514,42 @@ const strokes=[]
 stopLabel({quad:(a,b,c,d)=>strokes.push((a[0]+b[0]+c[0]+d[0])/4)},
   '3  FLAGSTAFF STATION',.096,.46,0xffffff)
 assert.equal(strokes.filter(x=>x< -3.3).length,5,'Flagstaff stop number')
-const laTrobeDwells=[new Set(),new Set()]
+const through=[
+  [0,0,[-678,-252,-23,338,771],[-687,-251,-20,349,773]],
+  [8,232,[-585,-234,-21,253,581,814],[-585,-234,-19,259,588,814]],
+  [12,-232,[-619,-239,-107,231,437],[-568,-239,-101,235,439]],
+  [16,-696,[-703,-239,-7,457,921],[-817,-353,-121,343,807]]
+]
+const visited=through.map(()=>[new Set(),new Set()])
+const docked=[]
+for(const p of boarding){
+  const u=p.x-.43*p.side
+  assert.ok(ctx.mapBlocks.list.some(g=>Math.abs(g.center[0]-u)<.01&&Math.abs(g.center[1]-p.z)<.01),
+    'missing platform walkers '+p.name)
+  assert.equal(platformRise(u,p.z),.3)
+  for(const delta of [-.4,0,.4]){
+    const v=p.z+delta*p.length
+    probe.ray.origin.set(u,50,v)
+    const top=probe.intersectObject(road)[0]
+    assert.ok(top&&Math.abs(top.point.y+19.2-rise(u,v))<.005,'platform mesh '+[u,v])
+  }
+  assert.equal(platformRise(p.x-3*p.side,p.z),0)
+  const l=p.z-p.length/2-2.6,r=p.z+p.length/2+2.6
+  followPath([[u,l],[u,r]],rise(u,l)-19.2,rise(u,r)-19.2)
+  followPath([[u,r],[u,l]],rise(u,r)-19.2,rise(u,l)-19.2)
+  for(let v=p.z-p.length/2+1;v<p.z+p.length/2;v++){
+    assert.equal(at(u,rise(u,v)-19.19,v).filter(s=>!s.dynamic).length,0,'platform clearance '+[u,v])
+  }
+}
 for(let t=0;t<600;t+=.25){
   const trams=ctx.movers(t).slice(0,tramCount)
-  const car=trams[16]
-  if(car.z> -930&&car.z<980&&ctx.movers(t+.25)[16].z===car.z)
-    laTrobeDwells[car.x< -696?0:1].add(car.z+57*Math.sign(car.x+696))
+  const next=ctx.movers(t+.25)
+  for(const [k,[i,x]] of through.entries()){
+    const car=trams[i],side=Math.sign(car.x-x),set=visited[k][side<0?0:1]
+    if(car.z===-939||car.z>1000||x===-232&&car.z===811||next[i].z!==car.z)continue
+    if(!set.has(car.z))docked.push([i,t+1,side,car.z])
+    set.add(car.z)
+  }
   for(const [i,a] of trams.entries()){
     if(a.z>1020)continue
     assert.ok(a.z>=-939,'eastern terminus')
@@ -533,8 +564,18 @@ for(let t=0;t<600;t+=.25){
     }
   }
 }
-for(const direction of laTrobeDwells)
-  assert.deepEqual([...direction].sort((a,b)=>a-b),[-760,-296,-64,400,864])
+for(const [k,[,,east,west]] of through.entries())for(const [i,expected] of [east,west].entries())
+  assert.deepEqual([...visited[k][i]].sort((a,b)=>a-b),expected)
+const streetTrams=scene.children.filter(m=>m.name.endsWith(' Street tram'))
+for(const [i,time,side,z] of docked){
+  const tram=streetTrams[i],door=tram.getObjectByName('Tram door 1')
+  ctx.advance(time)
+  assert.equal(tram.position.z,z)
+  assert.ok(door.visible&&door.scale.x===side&&door.position.z<-.6,'boarding side '+[i,time,z])
+  ctx.advance(time+3)
+  assert.ok(!door.visible,'closed before departure '+[i,time,z])
+}
+console.log(boarding.length,'platform walks and',docked.length,'directional stops with door motion checked')
 console.log('Spring Street landmarks, roadway and 600 second tram cycle checked')
 
 for(const [x,z,n] of [[-236,-1024,24],[-5,-1026,23]]){

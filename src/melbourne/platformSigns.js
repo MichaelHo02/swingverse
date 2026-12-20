@@ -11,11 +11,11 @@ export function number(b,n,u,v,z,scale,color){
   }
 }
 
-// The landmark lettering kit handles capitals. Use the same seven
-// segments as the Southern Cross platforms for the numeric prefix.
+// Overlay numbers wherever they occur, including "7A" and "101 COLLINS".
 export function stopLabel(b,name,z,height,color){
-  if(!name.includes('  '))return lettering(b,name,0,0,z,height,color)
-  const [id,...rest]=name.split('  ')
-  number(b,id,-(name.length-id.length)*height*.42,0,z,height/.8,color)
-  lettering(b,rest.join('  '),(id.length+2)*height*.42,0,z,height,color)
+  lettering(b,name,0,0,z,height,color)
+  for(const {index,0:digits} of name.matchAll(/[0-9]+/g)){
+    const middle=index+(digits.length-name.length)/2
+    number(b,digits,middle*height*.84,0,z,height/.8,color)
+  }
 }

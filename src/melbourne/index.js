@@ -1,3 +1,4 @@
+import {platformRise} from './tramStops.js'
 import {stationGround} from './flagstaffSteps.js'
 import {facesStreet,storefront} from './frontage.js'
 import {elevation} from './grade.js'
@@ -154,7 +155,7 @@ function horizon(ctx){
 }
 
 export async function city(ctx,progress){
-  ctx.elevation=stationGround
+  ctx.elevation=(u,v)=>stationGround(u,v)+platformRise(u,v)
   choose(course)
   const {x,y,z}=course.start
   ctx.summit={position:[x,y,z],yaw:Math.atan2(x,z-course.rings[0][2])}

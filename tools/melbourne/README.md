@@ -89,6 +89,14 @@ The deck and its northern ramp have separate collision so the promenade can pass
 
 Five articulated trams share the 600 second signal cycle of the four cross-city lines. The Swanston and St Kilda Road corridor has paired platforms at State Library, Bourke Street, Federation Square and the Arts Precinct. The [Yarra Trams stop map](https://yarratrams.com.au/media/wdio1zny/yt-ftz-levelaccess-tramstops-final-sep2020.pdf) and [Arts Centre travel information](https://www.artscentremelbourne.com.au/visit/accessibility/plan-your-visit/accessible-travel) guide the stops. Spacing, dwell times, turnarounds and route coverage are illustrative.
 
+## Cross-city tram platforms
+
+The four game corridors use stop sequences from Transport Victoria [Route 11 on Collins](https://transport.vic.gov.au/route/3343/11-west-preston-victoria-harbour-docklands), [Route 86 on Bourke](https://transport.vic.gov.au/route/1881/86-bundoora-rmit-waterfront-city-docklands), [Route 70 on Flinders](https://transport.vic.gov.au/route/940/70-waterfront-city-docklands-wattle-park) and [Route 30 on La Trobe](https://transport.vic.gov.au/route/timetable/1880/30). Each corridor depicts one representative service. The network ends at the game boundaries, with simplified turnaround platforms and no connecting branches. The eastern Flinders turnaround stands in for the Melbourne Park approach.
+
+The centres in `tramStops.js` use projected City of Melbourne Footpaths strips where identifiable, rounded to local metres. Examples include 1388344 and 1387768 at Town Hall, 1389416 and 1390300 at Southern Cross on Collins, 1387439 and 1389501 at Market Street and 1389568 and 1387729 at the Aquarium. Other centres use the 2023 Tram Stop footprints or estimated offsets. The model keeps the straightened tracks, adjusts platform lengths to fit the grid and replaces solid shelters 804299, 804300 and 813000 with open structures. The La Trobe offsets remain illustrative.
+
+Between signal crossings, through services pause three seconds at each platform. Door motion is visual only and appears at close range. The island pedestrian system supplies independent walking loops. The game does not simulate passenger boarding. Test both directions with `check.mjs` to check platform ramps, walking clearance, stop positions, doors and the 600 second signal cycle.
+
 ## Spring Street and Treasury Gardens
 
 The eastern boundary extends to z = −1120 to include the Spring Street frontages and the roofs behind the parliamentary colonnade. The building and street tree exports include a margin to −1150. Gardens use projected council footways and park trees. Fine stonework, metalwork, flags, roof profiles and stair counts are interpretations. The roof and stair checks in `check.mjs` use the game motor.
@@ -228,4 +236,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Five gates, lanterns, shopfronts, Cohen Place and pedestrians | Tianjin Garden, Chinese Museum frontage, more side lanes and heritage upper storeys |
 | Northern CBD | Library forecourt, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, La Trobe tram corridor, both Flagstaff Station entrances, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and refine Flagstaff garden paths and furniture |
 | Eastern CBD | Parliament, Princess Theatre, Old Treasury, Hotel Windsor and part of Treasury Gardens | Parliament station entrances, garden monuments, rear chambers and detailed rooflines |
-| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and tram approaches |
+| Western CBD | Rialto start, North Wharf towers, Southern Cross train hall, twin viaducts and moving commuter train | Through tracks under Collins Street, Docklands connection, western towers and Spencer Street tram turns |

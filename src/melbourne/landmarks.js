@@ -16,6 +16,10 @@ const southbank=[
 ]
 export const towers=[...southbank,...wharf]
 export function ordinary([x,z,w,d,h]){
+  // Surveyed shelters 804300, 804299 and 813000 are open platforms on
+  // Bourke and Collins. Their solid extrusions block the passenger paths.
+  if((x===-238.31&&z===-106.61&&h===3.5)||(x===-225.06&&z===-101.13&&h===3)||
+    (x===-3.55&&z===326.6&&h===3))return false
   // A 3 m survey strip crosses the replacement Princes Bridge ramp.
   if(h===3&&x>300&&x<350&&Math.abs(z+298)<10)return false
   // Former structure 903393 sits inside the replacement office podium.

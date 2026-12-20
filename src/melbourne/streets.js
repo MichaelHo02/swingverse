@@ -1,9 +1,10 @@
+import {routes,islands} from './tramStops.js'
 import {footways} from './footways.js'
 import {number,stopLabel} from './platformSigns.js'
 import {pave,drape,roadElevation} from './grade.js'
 import {Batch,rng} from '../world/batch.js'
 import {lanes} from './lanes.js'
-import {stops,laTrobeStops,lines,junctions,platforms,centre} from './trams.js'
+import {lines,junctions,platforms,centre} from './trams.js'
 import trees from './trees.json' with {type:'json'}
 
 const road={kind:'asphalt',color:0x383748}
@@ -87,32 +88,59 @@ function canopy(ctx,street){
   }
 }
 
-function stop(b,z,side,name){
-  b.push(side*4.9,0,z,side>0?0:Math.PI)
-  b.box(0,.15,0,2.9,.3,33,stone)
-  b.box(-1.34,.31,0,.19,.02,33,stripe)
-  for(const v of [-6,0,6]){
-    if(!name||v!==0)b.box(1,1.65,v,.13,3.3,.12,iron)
-    b.box(.4,.74,v,1,.12,3.4,iron)
+function stop(ctx,b,paving,street,line,route,z,side,name,length){
+  const x=line+side*4.9
+  function solid(u,y,v,w,h,d){
+    const a=x+side*u,c=z+side*v
+    const l=roadElevation(a,c-d/2),r=roadElevation(a,c+d/2)
+    ctx.solid(a,street+y+(l+r)/2,c,w,h,d,{slope:(r-l)/d})
   }
-  if(name){
-    b.push(.76,2.66,0,-Math.PI/2)
-    b.box(0,0,0,9.9,.85,.16,iron)
-    for(const yaw of [0,Math.PI]){
-      b.push(0,0,0,yaw)
-      stopLabel(b,name,.096,.46,stripe)
-      b.pop()
+  // Split the surface and safety stripe at every change of grade.
+  function top(u,w,h,style){
+    const a=x+side*u-w/2,c=a+w,l=z-length/2,r=z+length/2,y=street+h
+    pave(paving,[[a,y,l],[a,y,r],[c,y,r],[c,y,l]],style)
+  }
+  top(0,2.9,.3,stone)
+  top(-1.34,.19,.32,stripe)
+  solid(.18,3.35,0,2.62,.17,14)
+  b.push(side*4.9,0,z,side>0?0:Math.PI)
+  for(const s of [-1,1])b.box(s*1.43,.15,0,.04,.29,length,stone)
+  for(const v of [-6,0,6]){
+    solid(.97,.54,v,.64,.55,3.4)
+    if(v!==0){
+      b.box(1.18,1.65,v,.13,3.3,.12,iron)
+      solid(1.18,1.65,v,.13,3.3,.12)
     }
+    for(const k of [-1,1])b.box(.98,.54,v+k*1.3,.48,.5,.09,iron)
+    for(let k=0;k<4;k++)b.box(.72+k*.15,.78,v,.13,.09,3.4,stone)
+    b.box(1.22,1.08,v,.08,.49,3.4,iron)
+  }
+  for(const s of [-1,1]){
+    // Short ramp from the track paving to each end of the boarding strip.
+    const l=length/2
+    b.quad([-1.45,.3,s*l],[1.45,.3,s*l],[1.45,.13,s*(l+2)],[-1.45,.13,s*(l+2)],stone)
+    b.box(.03,.31,s*(l-.52),2.58,.018,.44,stripe)
+    for(let v=7;v<l-2;v+=2)b.box(1.36,.87,s*v,.06,1.14,.08,iron)
+    solid(1.36,.86,s*(l+4)/2,.08,1.16,l-8)
+    b.box(1.36,1.4,s*(l+4)/2,.08,.08,l-8,iron)
+    b.box(1.36,.6,s*(l+4)/2,.08,.08,l-8,iron)
+  }
+  b.push(.76,2.66,0,-Math.PI/2)
+  b.box(0,0,0,9.9,.85,.16,iron)
+  for(const yaw of [0,Math.PI]){
+    b.push(0,0,0,yaw)
+    stopLabel(b,name,.096,.46,stripe)
     b.pop()
-    for(const v of [-13,13]){
-      b.box(1,1.68,v,.12,2.93,.12,iron)
-      b.box(1,3,v,.94,1.04,.16,0x167d56)
-      b.box(1,3.39,v,.96,.12,.18,stripe)
-      for(const yaw of [0,Math.PI]){
-        b.push(1,2.93,v,yaw)
-        number(b,30,0,0,.1,.58,stripe)
-        b.pop()
-      }
+  }
+  b.pop()
+  for(const v of [3.5-length/2,length/2-3.5]){
+    b.box(1,1.68,v,.12,2.93,.12,iron)
+    b.box(1,3,v,.94,1.04,.16,0x167d56)
+    b.box(1,3.39,v,.96,.12,.18,stripe)
+    for(const yaw of [0,Math.PI]){
+      b.push(1,2.93,v,yaw)
+      number(b,route,0,0,.1,.58,stripe)
+      b.pop()
     }
   }
   b.box(.18,3.35,0,2.62,.17,14,{kind:'paint',color:0x1b846a})
@@ -204,10 +232,8 @@ export function streets(ctx,street){
     for(const z of line===-232?[-939,811]:[-939]){
       const sign=z<0?1:-1
       for(const d of [-.7,.7])b.rod([-1.9*sign+d,.205,z],[1.9*sign+d,.205,z+36*sign],.08,rail,5)
-      stop(b,z,-sign,line===-696?'9  VICTORIA ST':null)
     }
-    for(const z of stops(line))for(const s of [-1,1])
-      stop(b,z-s*57,s,line===-696?laTrobeStops.get(z):null)
+    for(const island of islands(line))stop(ctx,b,paving,street,line,routes.get(line).number,...island)
     const end=line===-232?838:1020
     for(let z=-920;z<end;z+=46){
       if(crossings.some(v=>Math.abs(v-z)<15))continue
