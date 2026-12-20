@@ -1,3 +1,4 @@
+import {cityRoad,cityWalks,cityPoint} from './cityRoad.js'
 import {kPoint,wayPoint} from './kingsProfile.js'
 import {qx,qz,qPoint,qStops} from './queensProfile.js'
 import {afloatRise,terraceWalks} from './afloat.js'
@@ -80,7 +81,7 @@ export function traffic(low){
   add([-669,...avenues.slice(1),396,552,742,945].map(x=>[x,864]),5.6)
   // City Road follows the bend inland past the Southbank towers.
   add([[619,-120],[632,-16],[652,86],[671,190],[726,300],
-    [774,390],[820,480],[846,531]],4)
+    [774,390],[820,480],...cityRoad],4)
   // The turnarounds clear the rail pair between tram passes.
   add([[330,-298],[455,-298],[618,-298],[778,-298],[921,-298],[1130,-298]],6.6)
   // Outside the two tram islands, with turns beyond the terminal cars.
@@ -215,6 +216,7 @@ export function walks(low,shapes){
   add(330,-318,331,-367,6)
   add(219,-315,219,-377,5)
   for(let z=-400;z<800;z+=40)add(bank(z,1)+5,z,bank(z+40,1)+5,z+40,6)
+  for(const [a,c] of cityWalks)for(const t of [-13,13])add(...cityPoint(a,t),...cityPoint(c,t),9,.38)
   for(const z of [848,876])file(352,z,581,z,14,.29)
   for(const bridge of bridges){
     if(bridge===walker){

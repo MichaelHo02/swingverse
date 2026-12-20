@@ -1,3 +1,5 @@
+import {cityRoad} from '../../src/melbourne/cityRoad.js'
+import {southPoint,access} from "../../src/melbourne/southWay.js"
 import {routes as footTraffic} from '../../src/world/sidewalk/routes.js'
 import {kPoint,kLevel,upper,lower,wayPoint,way} from '../../src/melbourne/kingsProfile.js'
 import {qPoint,qLevel,qStops} from '../../src/melbourne/queensProfile.js'
@@ -569,6 +571,19 @@ for(const side of [0,1]){
   followPath(path.reverse(),-19.2,-19.2)
 }
 console.log("Spencer Street Bridge deck, footways and river walks checked")
+for(const side of [-1,1]){
+  const main=[-205,-175,-75,0,75,155,200].map(d=>southPoint(d,7.1*side))
+  followPath(main,-6.2,-6.2)
+  followPath(main.reverse(),-6.2,-6.2)
+  const ramp=access(side).map(([d])=>southPoint(d,17.1*side))
+  ramp.push(southPoint(76,15*side),southPoint(105,7.1*side))
+  followPath(ramp,-19.2,-6.2)
+  followPath(ramp.reverse(),-6.2,-19.16)
+}
+const throughCity=cityRoad.slice()
+followPath(throughCity,-19.2+rise(846,531),-19.2+rise(995,824))
+followPath(throughCity.reverse(),-19.2+rise(995,824),-19.2+rise(846,531))
+console.log("Both southern access ramps, Kings Way and City Road checked")
 const kingsMesh=scene.getObjectByName('Kings Bridge split decks')
 kingsMesh.material.side=DoubleSide
 for(const s of [-1,0,1]){

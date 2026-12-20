@@ -1,3 +1,5 @@
+import {cityMarkings} from './cityRoad.js'
+import {southWay} from './southWay.js'
 import {crownPassage} from './crownPassage.js'
 import {railFloor,subwayFloor} from './cutting.js'
 import {barakBridge} from './barak.js'
@@ -80,9 +82,10 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   // extrusions. The road deck is at grade in the flat map.
   if(h===11.1&&x>590&&x<640&&z> -332&&z< -221)return
   if(h===9.5&&x>480&&x<520&&z> -316&&z< -309)return
-  // Keep the Kings Way viaduct (806142) and rail crossings open below.
-  if((h===13&&yaw===.3209&&x>640&&z>520&&z<740)||
-     (h===10&&x>215&&x<290&&Math.abs(z-864)<40)||
+  // Replace the flat survey strips of 806142 and the small ramp obstruction.
+  if(h===13&&yaw===.3209&&x>640&&z>520&&z<740)return
+  if(h===3&&yaw===-.6552&&x>739&&x<746&&z>638&&z<643)return
+  if((h===10&&x>215&&x<290&&Math.abs(z-864)<40)||
      (h===8&&Math.abs(x+696)<18&&z>970)){
     b.box(x,street+h-1,z,w,2,d,{kind:'iron',color:0x584856},yaw)
     ctx.solid(x,street+h-1,z,w,2,d,{yaw,tag:'bridge'})
@@ -189,6 +192,8 @@ export async function city(ctx,progress){
   waterfront(ctx,cityBlocks.concat(precinct.flatMap(p=>p.mirror),towers.map(t=>[t.x,t.z,t.w??43,t.d??25,t.top,t.yaw])))
   horizon(ctx)
   landmarks(ctx)
+  southWay(ctx)
+  cityMarkings(ctx)
   // Group by position, not height. The camera can then cull whole blocks.
   // Preserve survey order for collider IDs and release each finished batch.
   const hidden=neighbours(cityBlocks),last=new Map(),tiles=new Map()

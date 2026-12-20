@@ -4,6 +4,10 @@ import {city} from '../../src/melbourne/index.js'
 
 const views={
   kings:[465,33,555,425,-14,652],
+  cityRoad:[825,65,499,899,-14,610],
+  cityUnder:[864,-16,564,913,-15,670],
+  rampMerge:[969,20,597,814,-12,637],
+  crownSouth:[786,49,744,747,-11,662],
   spencer:[465,25,766,468,-15,865],
   spencerWalk:[413,-17.4,835,412,-17,884],
   crownRamp:[449,24,675,543,-15,683],
