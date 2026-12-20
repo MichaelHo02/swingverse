@@ -1,3 +1,4 @@
+import {eastLines,eastRail} from './eastRail.js'
 import {Batch} from '../world/batch.js'
 import {STREET} from '../island/landmarks/kit.js'
 import {coach} from './southern.js'
@@ -78,6 +79,10 @@ function track(points){
     const dx=b[0]-a[0],dz=b[1]-a[1],r=2.5/Math.hypot(dx,dz)
     return [x-r*dz,z+r*dx,h]
   })]
+  return timetable(line)
+}
+
+function timetable(line){
   const distances=[0]
   for(let i=1;i<line.length;i++){
     const [x,z]=line[i-1],[u,v]=line[i]
@@ -100,13 +105,20 @@ function track(points){
 
 export function viaduct(ctx){
   rails(ctx,1)
-  const at=track(rails(ctx,2)),trams=ctx.movers
+  commuter(ctx,track(rails(ctx,2)),'Western commuter train',0)
+  eastRail(ctx)
+  commuter(ctx,timetable(eastLines.waverley),'Glen Waverley train',38)
+  commuter(ctx,timetable(eastLines.frankston),'Frankston train',129)
+}
+
+function commuter(ctx,position,name,offset){
+  const at=(t,j)=>position(t+offset,j),previous=ctx.movers
   const cars=[-1,0,1].map(j=>{
     const b=new Batch()
     b.push(0,-1.86,0)
     coach(b,j)
     b.pop()
-    return b.build(ctx,{name:'Western commuter train',dynamic:true,shadow:false})
+    return b.build(ctx,{name,dynamic:true,shadow:false})
   })
   function update(t){
     cars.forEach((mesh,i)=>{
@@ -117,5 +129,5 @@ export function viaduct(ctx){
   }
   update(0)
   ctx.tick(update)
-  ctx.movers=t=>[...trams(t),at(t,-1),at(t,0),at(t,1)]
+  ctx.movers=t=>[...previous(t),at(t,-1),at(t,0),at(t,1)]
 }

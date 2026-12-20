@@ -1,6 +1,7 @@
 // Route 70, measured from the tangent on Flinders Street. The +z axis
 // of the car points back towards the CBD even when travelling east.
 import {CatmullRomCurve3,Vector3} from 'three'
+import {railFloor} from './cutting.js'
 import {elevation} from './grade.js'
 import {Batch,STREET} from '../island/water/kit.js'
 import {stopLabel} from './platformSigns.js'
@@ -107,10 +108,11 @@ export function batmanAvenue(ctx){
         strip(s*8.45,.13,.184,rail)
         b.rod(point(d,s*half,1.21),point(end,s*half,1.21),.06,steel,5)
         b.rod(point(d,s*half,.55),point(d,s*half,1.21),.055,steel,5)
-        if(d%30===0&&d<270){
+        if([60,95,120,155,180,210,240].includes(d)){
           const [u,v,w]=point(d,s*10,-.72)
-          b.rod([u,STREET,w],[u,v,w],.64,concrete,8)
-          ctx.solid(u,(v+STREET)/2,w,1.28,v-STREET,1.28,{r:.64,tag:'pier'})
+          const base=STREET+(railFloor(u,w)??0)
+          b.rod([u,base,w],[u,v,w],.64,concrete,8)
+          ctx.solid(u,(v+base)/2,w,1.28,v-base,1.28,{r:.64,tag:'pier'})
         }
       }
     }

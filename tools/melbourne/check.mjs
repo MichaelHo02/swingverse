@@ -1,3 +1,4 @@
+import {eastLines} from '../../src/melbourne/eastRail.js'
 import {barakWalk,treetopWalk,courtLink,stopAccess} from '../../src/melbourne/barak.js'
 import {pedestrianRise} from '../../src/melbourne/life.js'
 import {parkTrack,parkStops,parkCar} from '../../src/melbourne/batman.js'
@@ -34,14 +35,16 @@ const ctx={scene,shapes,low:process.argv.includes("--low"),u:{},material:()=>new
     shapes.push({x,y,z,w,h,d,yaw,r,slope,grip,tag,player:true,camera:true,roof:true})
   },ticks:[],tick(fn){this.ticks.push(fn)},advance(t){for(const tick of this.ticks)tick(t)},step(){},finish(){}}
 const tramCount=25
+const trainNames=['Western commuter train','Glen Waverley train','Frankston train']
 await city(ctx,()=>{})
+const coaches=scene.children.filter(m=>trainNames.includes(m.name))
+
 for(const t of [0,12,44,110,192,205,222,247,311]){
   ctx.advance(t)
   const trams=scene.children.filter(m=>m.name.endsWith(' Street tram'))
   assert.equal(trams.length,tramCount)
-  const train=scene.children.filter(m=>m.name==='Western commuter train')
-  assert.equal(train.length,3)
-  trams.push(...train)
+  for(const name of trainNames)assert.equal(coaches.filter(m=>m.name===name).length,3)
+  trams.push(...coaches)
   assert.equal(ctx.movers(t).length,trams.length)
   for(const [i,body] of ctx.movers(t).entries()){
     assert.equal(body.x,trams[i].position.x)
@@ -895,16 +898,56 @@ for(const [yaw,count,level] of [[Math.PI/2,270,6.25],[Math.PI,116,6.25],[-Math.P
 }
 console.log('Southern Cross roof, entrance, footbridge and platform checked')
 
+const yarra=scene.getObjectByName('Island · rivers')
+yarra.updateMatrixWorld()
+for(let z=-1178;z<1010;z+=13){
+  const [a,c]=[bank(z,0),bank(z,1)]
+  for(const x of [a-1,a+1,(a+c)/2,c-1,c+1]){
+    probe.ray.origin.set(x,30,z)
+    assert.equal(probe.intersectObject(yarra).length>0,ctx.waterAt(x,z),'Yarra edge '+[x,z])
+  }
+}
+const rails=scene.children.filter(m=>m.name==='Richmond approach rails')
+const floor=scene.getObjectByName('Jolimont railway cutting')
+for(const m of [...rails,floor])m.material.side=DoubleSide
+for(const line of Object.values(eastLines)){
+  for(let i=1;i<line.length;i++){
+    const [x,z,y]=line[i-1],[a,c,h]=line[i]
+    const len=Math.hypot(x-a,z-c)
+    for(let d=1;d<len;d+=8){
+      const u=x+(a-x)*d/len,v=z+(c-z)*d/len,level=y+(h-y)*d/len
+      if(v< -1190)continue
+      assert.ok(Math.abs(rise(u,v)-level)<.01,'rail floor '+[u,v,rise(u,v),level])
+      probe.ray.origin.set(u,30,v)
+      assert.equal(probe.intersectObject(yarra).length,0,'water over railway '+[u,v])
+      if(v>=-932)assert.ok(probe.intersectObject(floor).some(hit=>Math.abs(hit.point.y+19.2-level)<.01),'cutting floor '+[u,v])
+      for(const s of [-.8,.8]){
+        probe.ray.origin.set(u+s*(c-z)/len,30,v-s*(a-x)/len)
+        assert.ok(probe.intersectObjects(rails).some(hit=>Math.abs(hit.point.y+19.2-level-.267)<.02),'rail head '+[u,v])
+      }
+    }
+  }
+}
+for(const [index,times] of [[tramCount+4,[5,15,21,35,80,94,110]],[tramCount+7,[0,14,86,99,109,134,169]]]){
+  for(const start of times){
+    const c=ctx.movers(start)[index]
+    motor.reset([c.x,c.y+c.h/2,c.z],0,start)
+    for(let i=1;i<=120;i++)motor.step(start+i/60,1/60)
+    const p=motor.position,q=ctx.movers(start+2)[index]
+    assert.ok(motor.action.mode==='ground'&&Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'roof '+[index,start,p.toArray(),q.x,q.z])
+  }
+}
+console.log('Richmond tracks, cutting levels and east train roof rides checked')
+
 // Check both ends and sides of each coach against the fixed survey,
 // including platform edges, on the full outbound and return journey.
-const coaches=scene.children.filter(m=>m.name==='Western commuter train')
 for(let t=0;t<180;t+=.25){
   ctx.advance(t)
   for(const [i,car] of ctx.movers(t).slice(tramCount).entries()){
     const mesh=coaches[i]
     assert.equal(mesh.position.y,car.y)
     assert.equal(mesh.rotation.y,car.yaw)
-    for(const d of [-9,0,9])for(const u of [-1.5,1.5]){
+    for(const d of [-9,-4.5,0,4.5,9])for(const u of [-1.5,0,1.5]){
       const x=car.x+d*Math.sin(car.yaw)+u*Math.cos(car.yaw)
       const z=car.z+d*Math.cos(car.yaw)-u*Math.sin(car.yaw)
       const y=car.y+car.slope*d

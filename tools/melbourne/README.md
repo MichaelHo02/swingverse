@@ -140,6 +140,14 @@ The same `build.mjs` footprint command also emits `decks.json` with ten-metre cr
 
 The map check walks both axes of the wave roof, tests the swing grip and entrance, ascends the concourse ramp and descends to a platform. It samples train clearance and alignment over a cycle and checks that a stationary rider travels with the roof of the centre carriage. Cross-braces, poles, wires, signs and seats are decorative. Sloped strips approximate the doubly curved roof.
 
+## Jolimont railway cutting and Richmond approaches
+
+The six paths in `rail.json` are adapted from [Vicmap Transport Railway Line](https://discover.data.vic.gov.au/en_AU/dataset/vicmap-transport-railway-line), © State of Victoria, Department of Transport and Planning, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Download the [TR_RAIL GeoJSON extract](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:tr_rail&outputFormat=application/json&srsName=EPSG:4326&bbox=144.966,-37.825,144.982,-37.814,EPSG:4326) and run `node tools/melbourne/rail.mjs /path/to/east-rail.json` from the repository root. The importer joins the selected persistent feature IDs and projects their vertices into local metres. Check these IDs if a later export changes the segment boundaries.
+
+The data describes routes. The game draws a representative track along each selected alignment from the eastern edge of Federation Square towards Richmond. It does not resolve every pair of running tracks, switch, siding or tunnel. The cross-sections in `cutting.js` set an estimated floor 3.35 m below street datum under the Exhibition Street extension. It rises back to park level before the William Barak Bridge crossing. Gantries, lights, sleepers, signals, the western portal and retaining walls are illustrative. The two additional three-car trains use the same movement and collision model as the western commuter train. They reverse on a 180-second loop without a through service under Federation Square.
+
+Use `check.mjs` to compare the floor, rail heads and rolling stock with the motion model, test roof rides and check the Yarra surface against its bank samples. The water uses the shared river shader on a Melbourne-specific strip so the sunken railway stays dry. The gantries and bridge columns must clear both the railway and Route 70. The next survey pass should resolve the Clifton Hill approach, rail junctions, and the tunnel beneath the square.
+
 ## Chinatown and central laneways
 
 The [Chinatown district history](https://chinatownmelbourne.com.au/about-chinatown/) describes the five archways, neon columns and Cohen Place plaza. The model places four street gates at the ends of the two central Little Bourke blocks and a separate double-roofed Facing Heaven gate at Cohen Place. Exact gate coordinates, profiles, inscriptions and colours are illustrative. The sign lettering uses local geometry.
@@ -233,7 +241,7 @@ The [engineering description](https://trid.trb.org/View/1152233) locates a pedes
 
 `barak.js` follows the centre of 2023 footprint 815626 from (552.65, −855.55) through the widened plaza to the eastern map edge. The height of 9.6 m is an estimate that clears the tram wires. The game uses two roughly 51 m spans on the railway side. The park approaches follow 810458 and 810459, with an inferred junction and a paved walk to the Western Courts. Deck profiles, supports, stair flights, railings, signs and furnishings are illustrative. The stairs have visible treads over smooth movement surfaces. Park trees whose crowns would block the decks are omitted.
 
-The motor checks cover five walks in both directions, three swing approaches and rail clearance. Rays check the visible deck at three places per span. The eastern ramp towards Yarra Park extends beyond play. Remaining work includes the lift, the sound installation, the railway cutting, the full Batman Avenue roadway and matching the upper and lower park terraces to surveyed levels.
+The motor checks cover five walks in both directions, three swing approaches and rail clearance. Rays check the visible deck at three places per span. The eastern ramp towards Yarra Park extends beyond play. Remaining work includes the lift, the sound installation, the full Batman Avenue roadway and matching the upper and lower park terraces to surveyed levels.
 
 
 The motion checks walk the sheltered approach, shared path network, both show court tunnels and both side openings of all ten Western Courts in each direction. A separate check confirms the nets have collision. Recheck the walks when changing the court spacing or the posts beside the gates.
@@ -312,8 +320,8 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | --- | --- | --- |
 | Flinders and Swanston | Flinders Street Station, square, cathedral, platforms, Young & Jackson and two metro entrances | Refine the heritage façades and station rail approaches |
 | Southbank and Yarra | Three custom towers, Princes, Evan Walker and Sandridge bridges, Ponyfish Island, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
-| Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas, Barak Bridge, treetop approach and Route 70 | Arena concourses, exact stand profiles, Garden Square landscaping and eastern boundary |
-| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, rail approaches and Hamer Hall forecourt |
+| Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, spectator paths, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 | Arena concourses, exact stand profiles, Garden Square landscaping and eastern boundary |
+| Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall, St Kilda Road trams, sloped gardens and Birrarung Marr | Sculpture, railway landscaping and Hamer Hall forecourt |
 | Central grid | Council street and footway outlines, Degraves, Centre Place, Hardware, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades | Remaining south frontage, clock animation, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |

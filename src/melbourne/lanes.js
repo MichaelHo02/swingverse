@@ -1,3 +1,4 @@
+import {railFloor} from './cutting.js'
 import {outsideStairs} from './stationCuts.js'
 import {drape,southEdge} from './grade.js'
 import {ShapeUtils,Vector2} from 'three'
@@ -41,7 +42,10 @@ export function lanes(ctx,avenues,crossings){
       if(length>3){
         const n=Math.min(p[0],q[0])<southEdge?Math.ceil(length/5):1
         const at=t=>p.map((x,i)=>x+(q[i]-x)*t/n)
-        for(let j=0;j<n;j++)b.rod(at(j),at(j+1),.095,rim,4)
+        for(let j=0;j<n;j++){
+          const [x,,z]=at(j+.5)
+          if(railFloor(x,z)===undefined)b.rod(at(j),at(j+1),.095,rim,4)
+        }
       }
     }
   }

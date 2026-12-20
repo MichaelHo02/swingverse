@@ -1,3 +1,4 @@
+import {outsideRail,railFloor} from './cutting.js'
 import {beneathWalk} from './barak.js'
 import {parliamentGardens} from './parliamentGardens.js'
 import {gordonReserve} from './gordon.js'
@@ -59,7 +60,9 @@ export function gardens(ctx,bank){
   for(let z=-1020;z< -530;z+=5){
     const edge=v=>Math.max(344,344+(-v-530)*.37)
     const y=STREET+.012
-    b.quad([edge(z),y,z],[edge(z+5),y,z+5],[bank(z+5,0)-5,y,z+5],[bank(z,0)-5,y,z],grass)
+    outsideRail([[edge(z),y,z],[edge(z+5),y,z+5],[bank(z+5,0)-5,y,z+5],[bank(z,0)-5,y,z]],part=>{
+      for(let i=2;i<part.length;i++)b.tri(part[0],part[i-1],part[i],grass)
+    })
   }
   // Treasury Gardens and the reserves along Spring Street.
   const grassAt=points=>outsideStairs(b,points.map(([x,z])=>[x,STREET+.012,z]),grass)
@@ -84,7 +87,7 @@ export function gardens(ctx,bank){
   // Group the crowns by park cell so off-screen groves can be culled.
   const cells=new Map()
   for(const [x,z,r,isPalm] of data.trees){
-    if(beneathWalk(x,z,r))continue
+    if(railFloor(x,z)!==undefined||beneathWalk(x,z,r))continue
     const key=Math.floor(x/180)*100+Math.floor(z/180)
     if(!cells.has(key))cells.set(key,new Batch())
     const batch=cells.get(key)

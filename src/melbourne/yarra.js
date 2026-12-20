@@ -1,3 +1,4 @@
+import {outsideRail} from './cutting.js'
 import {northbank} from './northbank.js'
 import {outsideStairs} from './stationCuts.js'
 import {evanWalker,walker} from './walker.js'
@@ -5,7 +6,7 @@ import {sandridge,redStair} from './sandridge.js'
 import {pave,southEdge,southTerrain,deckRise} from './grade.js'
 import {gardens} from './gardens.js'
 import {promenade} from './promenade.js'
-import {ShapeUtils,Vector2} from 'three'
+import {BufferGeometry,Float32BufferAttribute,ShapeUtils,Vector2} from 'three'
 import {Batch,STREET,WATER,crossing,steel,ashlar,granite,planks,lamp,asphalt} from '../island/water/kit.js'
 import {river} from '../island/water/river.js'
 import {mirror} from '../island/water/mirror.js'
@@ -158,7 +159,11 @@ function terrain(ctx,b){
     for(const side of [0,1]){
       const a=banks[i][side],c=banks[i+1][side],s=side?1:-1
       const outer=side?3100:-3100
-      b.quad([a,STREET,z],[c,STREET,z+step],[outer,STREET,z+step],[outer,STREET,z],land)
+      const base=[[a,STREET,z],[c,STREET,z+step],[outer,STREET,z+step],[outer,STREET,z]]
+      if(side||z>=-545||z< -935)b.quad(...base,land)
+      else outsideRail(base,part=>{
+        for(let j=2;j<part.length;j++)b.tri(part[0],part[j-1],part[j],land)
+      })
       b.quad([a,WATER-3,z],[c,WATER-3,z+step],[c,STREET,z+step],[a,STREET,z],granite)
       if(Math.abs(z)>1020)continue
       const width=side?10:5
@@ -223,5 +228,17 @@ export function waterfront(ctx,blocks){
     boxes.push(x,z,w,d,yaw*100,h)
   }
   const glass=mirror(ctx,{boxes,sites:[],towers:[]})
-  river(ctx,aerial,[180,-half,2050,half],{margin:0,cell:5,glass})
+  // A rectangular sea shows through the sunken tracks at Jolimont.
+  // Keep the island shader but follow the same bank edges as swimming.
+  const water=river(ctx,aerial,[180,-half,2050,half],{margin:0,cell:5,glass})
+  const vertices=[],indices=[]
+  for(const [i,row] of banks.entries()){
+    for(const x of row)vertices.push(x-water.position.x,0,i*step-half-water.position.z)
+    const k=i*2
+    if(i)indices.push(k-2,k,k-1,k-1,k,k+1)
+  }
+  water.geometry.dispose()
+  water.geometry=new BufferGeometry()
+  water.geometry.setAttribute('position',new Float32BufferAttribute(vertices,3))
+  water.geometry.setIndex(indices)
 }
