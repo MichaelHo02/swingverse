@@ -130,17 +130,22 @@ for(const [name,x,z,a,b] of bridges){
   assert.equal(land((x+a)/2,(z+b)/2),'ground',name)
 }
 console.log('Swimming and',bridges.length,'bridge decks checked')
-function followBridge(route,initial,final){
+function followPath(route,initial,final){
   const [x,z]=route[0]
   motor.reset([x,initial+.015,z])
-  let t=0
-  for(const [u,v] of route.slice(1)){
+  let t=0,previousLevel=route[0][2]
+  for(const [u,v,level] of route.slice(1)){
     const p=motor.position
     const distance=()=>Math.hypot(p.x-u,p.z-v)
-    for(let j=0;j<650&&distance()>.4;j++){
+    const ticks=Math.ceil(100+distance()*10)
+    for(let j=0;j<ticks&&distance()>.4;j++){
       motor.step(++t/60,1/60,{y:1},Math.atan2(p.x-u,p.z-v))
       assert.notEqual(motor.action.mode,'swim','off deck '+p.toArray())
+      if(level!==undefined&&previousLevel===level)
+        assert.ok(Math.abs(p.y+19.2-level)<.04,'gallery contact '+p.toArray())
     }
+    if(level!==undefined)assert.ok(Math.abs(p.y+19.2-level)<.04,'gallery height '+p.toArray())
+    previousLevel=level
     assert.ok(distance()<.45,'walk to '+[u,v]+' blocked at '+p.toArray())
   }
   assert.ok(Math.abs(motor.position.y-final)<.05,'deck level '+motor.position.toArray())
@@ -159,13 +164,33 @@ for(const dir of [1,-1]){
   }
   assert.ok(attached>30&&dir*(motor.position.z+26)>0,'arch swing '+motor.position.toArray())
   const route=dir>0?walk:walk.slice().reverse()
-  followBridge(route,-19.2,-19.2)
+  followPath(route,-19.2,-19.2)
   const stairs=[[404.5,-10],[404.5,-6.65],[404.5,2],[405,5.9]]
   const approach=dir>0?[walk[0],walk[1],[404,-15]]:[walk[4],walk[3],[408,-7.4]]
   const visit=[...approach,...stairs]
-  followBridge(visit,-19.2,-21.54)
-  followBridge(visit.reverse(),-21.54,-19.2)
+  followPath(visit,-19.2,-21.54)
+  followPath(visit.reverse(),-21.54,-19.2)
 }
+// Return from Hamer Hall's stairs along the elevated Southgate gallery.
+const galleryWalk=[[490.2,-222],[490.2,-241],[484,-241],[484,-207],[490,-201],
+  [490,-166],[474,-166],[474,-126],[463,-126],[463,-53],[460.2,-51],[460.2,-45],[457.7,-43],
+  [457.7,-23],[453.5,-22],[453.5,-3]].map(([x,z],i,path)=>[x,z,i>0&&i<path.length-1?5.8:0])
+for(const path of [galleryWalk,[[469,-183],[507,-183]],[[448,-80.5],[536,-80.5]],[[505,-172],[504,-7]]]){
+  const a=rise(...path[0])-19.2,b=rise(...path.at(-1))-19.2
+  followPath(path,a,b)
+  followPath(path.slice().reverse(),b,a)
+}
+for(const [x,y,z] of [[524,47,-45],[524,32,-104],[431,7,-25]]){
+  motor.reset([x,y,z])
+  motor.velocity.set(22,0,0)
+  let attached=0
+  for(let i=1;i<=50;i++){
+    motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},-Math.PI/2)
+    if(motor.action.mode==='swing'&&motor.action.anchor)attached++
+  }
+  assert.ok(attached>10,'Southgate swing '+[x,y,z,attached])
+}
+console.log('Hamer Hall gallery, Southgate footbridge, underpass, atrium and swing approaches checked')
 assert.equal(land(394,4),'swim')
 assert.equal(land(405,4),'ground')
 assert.ok(Math.abs(motor.position.y+21.54)<.025)
@@ -198,7 +223,7 @@ for(const {name,x,z,top,yaw,perch=[0,0]} of towers){
   assert.equal(motor.action.mode,'ground',name)
   assert.ok(Math.abs(motor.position.y-(high-19.2))<.1,name)
 }
-assert.equal(shapes.filter(s=>s.tag==='kiosk').length,9)
+assert.equal(shapes.filter(s=>s.tag==='kiosk').length,5)
 for(const dir of [1,-1]){
   const start=dir===1?883:958
   motor.reset([319,-19.18,start])
@@ -267,7 +292,8 @@ const landings=[
   [-212,-131,14],[-25,-130,29],[-20,-320,32.5],
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
   [31,-325,9.76],[31,-363.5,59.5],
-  [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14]
+  [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
+  [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -636,6 +662,11 @@ ctx.advance(0)
 const interiors=scene.children.filter(m=>m.name.endsWith(' interior'))
 assert.equal(interiors.length,7)
 assert.ok(interiors.every(m=>!m.visible))
+const dining=scene.getObjectByName('Southgate terrace dining')
+assert.ok(!dining.visible)
+ctx.camera.position=new Vector3(449,-17,-80)
+ctx.advance(0)
+assert.ok(dining.visible)
 for(const [name,x,z] of [['Royal Arcade',-173,-131],['Block Arcade',-63,-132],['The Capitol',-69,-240],['Nicholas Building',135,-263],['Young & Jackson',208.5,-267],['State Library Victoria',-634.5,-400],['Melbourne Central',-642,-220]]){
   ctx.camera.position=new Vector3(x,-17,z)
   ctx.advance(0)

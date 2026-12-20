@@ -9,15 +9,21 @@ function local([lon,lat]){
   const e=(lon-144.957)*88040, n=(lat+37.81835)*111000
   return [.341*e-.94*n+11,600-.94*e-.341*n]
 }
-const boxes=[],decks=[]
+const boxes=[],decks=[],southgate=[]
+// Keep the actual office outlines for the landmark kit, including roof plant.
+// Retain the hotel setbacks above the retail podium and its service lane.
+const custom=new Set(['816936','800304','802351','804083','816305'])
 for(const {geometry:g,properties:p} of features){
-  // Replaced by the oval hotel tower and the two open footbridges.
-  if(p.structure_id==='816936'||p.structure_id==='800304'||p.structure_id==='802351')continue
   const height=p.footprint_max_elevation-p.structure_min_elevation
+  if(custom.has(p.structure_id)||p.structure_id==='809212'&&height<=14.51)continue
   if(!g||!Number.isFinite(height)||height<3)continue
   for(const polygon of g.type==='Polygon'?[g.coordinates]:g.coordinates){
     if(!detailed(polygon[0].map(local),p))continue
     const rings=polygon.map(r=>clean(r.slice(0,-1).flatMap(local)))
+    if(['804609','812639','809212'].includes(p.structure_id)){
+      southgate.push([p.structure_id,+height.toFixed(1),rings[0].map(x=>+x.toFixed(1))])
+      continue
+    }
     if(rings[0].length<6||Math.abs(area(rings[0]))<16)continue
     // Resolve the two separate deck centrelines before converting the
     // other components to rectangular building strips.
@@ -49,6 +55,10 @@ for(const {geometry:g,properties:p} of features){
 }
 if(!boxes.length)throw Error('No CBD footprints found')
 if(decks.length!==68)throw Error('Expected both Flinders Street viaducts')
+if(southgate.length!==19)throw Error('Missing Southgate tower outlines')
+southgate.sort((a,b)=>a[1]-b[1])
+writeFileSync(new URL('../../src/melbourne/southgate.json',import.meta.url),
+  '[\n'+southgate.map(row=>JSON.stringify(row)).join(',\n')+'\n]\n')
 boxes.sort((a,b)=>b[4]-a[4]||a[0]-b[0]||a[1]-b[1])
 writeFileSync(new URL('../../src/melbourne/blocks.json',import.meta.url),'[\n'+boxes.map(b=>JSON.stringify(b)).join(',\n')+'\n]\n')
 console.log(boxes.length,'building solids')

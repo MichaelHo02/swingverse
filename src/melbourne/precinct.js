@@ -1,3 +1,4 @@
+import {southgate} from './southgate.js'
 import {centralWatch} from './central.js'
 import {libraryStation} from './libraryStation.js'
 import {flinders} from './flinders.js'
@@ -42,7 +43,8 @@ export const precinct=[
   ...citySquare,
   ...swanston,
   ...flinders,
-  libraryStation
+  libraryStation,
+  ...southgate
 ]
 export function precinctLandmarks(ctx){
   waterWall(ctx)
@@ -61,12 +63,12 @@ export function precinctLandmarks(ctx){
     }
     // Interior ornament can disappear at distance while the roof, outer
     // shell and the complete collision model remain in the world.
-    function interior(draw){
+    function interior(draw,label='interior'){
       const detail=new Batch()
       detail.push(0,level,0)
       draw(detail)
       detail.pop()
-      const mesh=detail.build(ctx,{name:name+' interior'})
+      const mesh=detail.build(ctx,{name:name+' '+label})
       mesh.geometry.computeBoundingSphere()
       const {center,radius}=mesh.geometry.boundingSphere
       ctx.tick(()=>{

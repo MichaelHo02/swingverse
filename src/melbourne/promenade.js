@@ -55,7 +55,7 @@ export function promenade(ctx,bank,bridges){
       for(let i=0;i<16;i++)b.rod(ring(i),ring(i+1),.092,i%4?enamel:cream,6)
     }
   }
-  for(const [i,z] of [-232,-182,-132,-52,43,118,168,393].entries()){
+  for(const [i,z] of [43,118,168,393].entries()){
     const x=bank(z,1),yaw=Math.atan2(bank(z+10,1)-bank(z-10,1),20)
     b.push(x,STREET,z,yaw)
     terrace(b,canvas[i%canvas.length])
