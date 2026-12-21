@@ -49,17 +49,6 @@ const apples=['iphone','ipad']
 // Where Auto chose its own start (graphics.js): from the step kept in this
 // browser, from a measure that started lower, or one that left the top.
 export const starts=['kept','lower','top']
-// How Manhattan drew its squares (island/perf/runs.js), where chosen at
-// random.
-export const splits=['view','reach']
-// Whether Manhattan started its workers with the page (island/perf/early.js),
-// where chosen at random: counted as drawn the moment it is chosen, before
-// any module or graphics context (its GPU family 'none'), so that a page
-// lost before its context opens is counted too; as chosen (sent once the
-// GPU family is known, with the page stage, so that the next counts share
-// it), again at world (the city built) and again at the first frame, with
-// its load-time bucket.
-export const earlies=['on','off']
 // The main thread's own milliseconds per drawn frame of that half minute,
 // from the start of the game's frame callback to its end, in bands named
 // by their lower edge: set against the frame's length, how much of it the
@@ -192,7 +181,7 @@ export function tally({send,allowed=()=>true,device='desktop',city=null,now=()=>
   const urgent=new Set(['frame','input','failed'])
   let gpu='none',queue=[],pending=false
   // Drawn frames of play and the seconds they took, until the rate is sent.
-  let frames=0,seconds=0,busy=0,rate=cities.includes(city),start=null,split=null,view=null,viewKind='view'
+  let frames=0,seconds=0,busy=0,rate=cities.includes(city),start=null,view=null,viewKind='view'
   // What to ask for the bytes the page holds on the graphics card, once
   // there is a renderer.
   let held=null
@@ -209,10 +198,8 @@ export function tally({send,allowed=()=>true,device='desktop',city=null,now=()=>
     told=true
     send({version:1,device,gpu,events:[['gone',life.died.split(' ')[0]+' '+which]]})
   }
-  // The early arm this page drew, if it drew one, and whether the GPU
-  // family is known.
-  let arm=null,known=false
-  const early=(detail,family=gpu)=>{if(arm&&allowed())send({version:1,device,gpu:family,events:[['early',arm+' '+detail]]})}
+  // Whether the GPU family is known.
+  let known=false
   // Whether this page's first graphics context was lost as it was made, and
   // a later try gave it one.
   let saved=false
@@ -249,7 +236,6 @@ export function tally({send,allowed=()=>true,device='desktop',city=null,now=()=>
     // The GPU family is known once the renderer exists.
     gpu(gl){
       gpu=family(gl)
-      if(!known&&arm)early('chosen')
       // The page before this one in the tab, ended by the browser: in a
       // request of its own, as above.
       if(!known&&life?.died&&allowed())send({version:1,device,gpu,events:[['died',life.died]]})
@@ -262,7 +248,6 @@ export function tally({send,allowed=()=>true,device='desktop',city=null,now=()=>
       if(name==='failed')life?.end()
       else life?.stage(name)
       add('stage',name,urgent.has(name))
-      if(name==='world')early('world')
       if(name==='frame'){
         drawn=now()
         const seconds=drawn/1000
@@ -271,7 +256,6 @@ export function tally({send,allowed=()=>true,device='desktop',city=null,now=()=>
         spent[phase]+=drawn-since
         if(cities.includes(city)&&allowed())send({version:1,device,gpu,events:hidden?[['took',city+' '+band+' hidden']]:
           phases.map(p=>['took',city+' '+band+' '+p+' '+spans.findLast(edge=>spent[p]/1000>=Number(edge))])})
-        early('frame '+band)
         // In a request of its own, for the same reason.
         if(means&&cities.includes(city)&&allowed())send({version:1,device,gpu,events:[['budget',city+' '+means]]})
         // An iPhone or iPad, with its screen and browser: the same way.
@@ -399,18 +383,6 @@ export function tally({send,allowed=()=>true,device='desktop',city=null,now=()=>
     // How Auto started, if it chose: sent with the rate, in a request of
     // its own after it, as the rate and that start together.
     started(how){if(starts.includes(how))start=how},
-    // How Manhattan drew its squares, if chosen at random: sent with the
-    // rate the same way.
-    split(how){if(splits.includes(how)&&city==='manhattan')split=how},
-    // Which early arm this page drew (on or off), in Manhattan: counted as
-    // drawn at once, with no GPU family, and as chosen once the family is
-    // known, each count in a request of its own for the same reason.
-    early(how){
-      if(arm||!earlies.includes(how)||city!=='manhattan')return
-      arm=how
-      early('drawn','none')
-      if(known)early('chosen')
-    },
     // {ms, fixed} from probe.js, or null; at: 'bottom' where it was taken
     // at Auto's last level and lowest scale, sent as the kind `floor`.
     probe(how,at='start'){
@@ -438,7 +410,6 @@ export function tally({send,allowed=()=>true,device='desktop',city=null,now=()=>
       if(!allowed())return
       send({version:1,device,gpu,events:[['rate',city+' '+band]]})
       if(start)send({version:1,device,gpu,events:[['start',city+' '+start+' '+band]]})
-      if(split)send({version:1,device,gpu,events:[['split',split+' '+band]]})
       if(view)send({version:1,device,gpu,events:[[viewKind,view+' '+band]]})
       // With the rate again, the main thread's average time per frame.
       const own=busies.findLast(edge=>busy/frames>=Number(edge))

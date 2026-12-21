@@ -34,7 +34,7 @@ import {multiplayerPanel} from './crowd/panel.js'
 import {invited} from './crowd/rooms.js'
 import {armOf,budget,TRIAL} from './budget.js'
 import {splitMode,wideMode} from './island/perf/runs.js'
-import {earlyMode,androidPhone} from './island/perf/early.js'
+import {earlyMode} from './island/perf/early.js'
 import {livePill,courseButton,mapPanel,hold} from './game/live.js'
 import {controlsPanel} from './game/input/guide.js'
 import {dancer} from './game/dances.js'
@@ -89,17 +89,13 @@ const report=proof?null:vitals()
 // A step of the level of detail is told before anything is made again for
 // it (alive.js, acts): this hears of it first.
 quality.on(()=>report?.act('size'))
-// Whether the island starts its workers with the page (island/perf/early.js):
-// chosen once, here, before they could be: always on an Android phone, else
-// half of pages each way, counted.
-const early=island?earlyMode(params.get('early'),androidPhone({agent:navigator.userAgent,
-  coarse:matchMedia('(pointer:coarse)').matches,width:window.screen.width,height:window.screen.height}),proof):null
-if(early?.drawn)report?.early(early.on?'on':'off')
+// Whether the island starts its workers with the page (island/perf/early.js).
+const early=island&&earlyMode(params.get('early'),proof)
 // Each city's builder is a module of its own, and a page loads only its
 // city's, asked for as the page starts: it arrives beside the scene. Started
 // early, the island's workers start as soon as it has come, to be ready for
 // its build.
-const islandModule=island?import('./island/index.js').then(m=>{if(early.on)m.hire(low);return m}):null
+const islandModule=island?import('./island/index.js').then(m=>{if(early)m.hire(low);return m}):null
 const builder=mapName==='melbourne' ? import('./melbourne/index.js').then(m=>m.city) :
   island?islandModule.then(m=>m.island):import('./world.js').then(m=>m.city)
 
@@ -917,11 +913,9 @@ async function start(){
     ctx.step=look
     report.begin('made')
   }
-  // How the island draws its squares; half of pages each way, counted.
-  const split=splitMode(params.get('split'),!!opened.renderer.getContext().getExtension('WEBGL_multi_draw'),proof?0:Math.random(),
+  // How the island draws its squares (island/perf/runs.js).
+  ctx.split=splitMode(params.get('split'),!!opened.renderer.getContext().getExtension('WEBGL_multi_draw'),apple,
     matchMedia('(pointer:coarse)').matches)
-  ctx.split=split.mode
-  if(split.drawn)report?.split(split.mode)
   // And its wide scenery and the far blocks round the player: on a computer
   // with Apple graphics as they were drawn before (island/perf/runs.js).
   ctx.wide=wideMode(params.get('wide'),apple,matchMedia('(pointer:coarse)').matches)
@@ -932,7 +926,7 @@ async function start(){
   progress(built+downloaded)
   mark=perf.span('stage',mark)
   await checkpoint()
-  ctx.early=!!early?.on
+  ctx.early=early
   report?.phase('city')
   const build=await builder
   await build(ctx,async n=>{
