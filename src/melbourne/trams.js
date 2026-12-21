@@ -279,7 +279,7 @@ export function trams(ctx,street){
   route58(240)
   for(const side of [-1,1]){
     const mesh=car(ctx,'Spencer Street tram',96),move=doors(ctx,mesh)
-    const at=t=>spencerTram(t,side)
+    const at=t=>spencerTram(t,side,elevation)
     fleet.push({mesh,at,board:t=>move(side,at(t)[5])})
   }
   for(const [i,route] of [19,57,59].entries()){

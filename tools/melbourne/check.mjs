@@ -1,3 +1,4 @@
+import {junctionPoint,junctionStop} from '../../src/melbourne/normanbyProfile.js'
 import {forumDatum,forumDial} from '../../src/melbourne/forum.js'
 import {vessel,cruisePeriod} from '../../src/melbourne/cruise.js'
 import {stage} from '../../src/melbourne/exhibitionQuay.js'
@@ -250,6 +251,13 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
     const northSouth=ctx.movers(t).filter(s=>s.tag==='tram'&&s.yaw)
     for(let i=0;i<pos.length;i+=4){
       const x=pos[i],z=pos[i+1]
+      if(x>580&&x<820&&z>840&&z<970)for(const car of northSouth){
+        const dx=x-car.x,dz=z-car.z
+        if(Math.abs(dx)>18||Math.abs(dz)>18)continue
+        const s=Math.sin(car.yaw),c=Math.cos(car.yaw)
+        assert.ok(Math.abs(dx*s+dz*c)>13.45+2.5*s+c||
+          Math.abs(dx*c-dz*s)>1.325+2.5*c+s,'Clarendon turn conflict '+[x,z,t])
+      }
       checkRoute(x,z)
       const near=kerbBins.get(Math.floor(z/8))
       if(near)for(const [a,b] of near){
@@ -2226,7 +2234,7 @@ for(const [i,side] of [-1,1].entries()){
   const index=27+i,tram=streetTrams[index]
   assert.equal(tram.name,'Spencer Street tram')
   for(const [stop,x] of [320.2,523.5].entries()){
-    const time=3+50*(side>0?stop:1-stop)
+    const time=3+50*stop+(side<0?150:0)
     ctx.advance(time)
     const body=ctx.movers(time)[index],door=tram.getObjectByName('Tram door 1')
     assert.ok(Math.abs(body.x-x)<.01&&Math.abs(body.z-862+side*1.66)<.01)
@@ -2255,6 +2263,39 @@ for(const [i,side] of [-1,1].entries()){
   }
 }
 console.log('Route 96 Batman Park and Casino stops, doors and roof rides checked')
+const junctionMesh=scene.getObjectByName('Clarendon Street Junction')
+for(const [index,side] of [[27,-1],[28,1]]){
+  const time=129+(side<0?150:0)
+  ctx.advance(time)
+  const body=ctx.movers(time)[index],door=streetTrams[index].getObjectByName('Tram door 1')
+  const [x,z,yaw]=junctionPoint(junctionStop,side*1.66)
+  assert.ok(Math.hypot(body.x-x,body.z-z)<.01&&Math.abs(body.yaw-yaw)<.001)
+  assert.ok(door.visible&&door.scale.x===side&&door.position.z<-.6,'Normanby doors')
+  ctx.advance(time+4)
+  assert.ok(!door.visible)
+  const path=[-25,-19,0,19,25].map(k=>junctionPoint(junctionStop+k,side*4.41).slice(0,2))
+  const a=rise(...path[0])-19.2,c=rise(...path.at(-1))-19.2
+  followPath(path,a,c)
+  followPath(path.reverse(),c,a)
+  for(const k of [-11,11]){
+    const [u,v]=junctionPoint(junctionStop+k,side*4.85),y=-19.2+elevation(u,v)+3.42
+    probe.ray.origin.set(u,y+2,v)
+    const hit=probe.intersectObject(junctionMesh)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-y)<.04,'Normanby roof')
+    motor.reset([u,y+2,v])
+    for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+    assert.ok(Math.abs(motor.position.y-y)<.04,'Normanby shelter landing')
+  }
+  for(const t of [73,99,103,162,167,194]){
+    const start=t+(side<0?150:0),car=ctx.movers(start)[index]
+    motor.reset([car.x,car.y+car.h/2,car.z],0,start)
+    for(let j=1;j<=120;j++)motor.step(start+j/60,1/60)
+    const p=motor.position,q=ctx.movers(start+2)[index]
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'Normanby tram ride '+start)
+  }
+}
+console.log('Route 96 junction, boarding, four shelters and roof rides through both turns checked')
 for(const [x,,mid] of williamStops)for(const side of [-1,1]){
   const t=side>0?mid:480-mid
   ctx.advance(t)

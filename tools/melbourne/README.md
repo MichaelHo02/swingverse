@@ -463,8 +463,8 @@ describe three steel spans, two concrete piers and 3.7 m footways.
 The raised crossing leaves both Vicmap banks open. Its grades, pier
 positions, parapets and overhead fittings are approximate. The western
 landing keeps the Exhibition Centre canopy clear of the footway. Traffic uses the existing
-Clarendon Street circuit. Both footways carry pedestrians. Two trams shuttle between
-Batman Park (124) and Casino/MCEC (124A) on a fictional 100 s cycle.
+Clarendon Street circuit. Both footways carry pedestrians. Two trams run 150 seconds apart on a simulated 300 second cycle from
+Batman Park (124) via Casino/MCEC (124A) to Clarendon Street Junction (125).
 [Route 96](https://en.wikipedia.org/wiki/Melbourne_tram_route_96)
 supplies the crossing and stop sequence. The council footprints around
 806920–806922 and bridge 806853 constrain the approaches. The [DTP Public Transport Lines and Stops](https://opendata.transport.vic.gov.au/dataset/public-transport-lines-and-stops)
@@ -475,8 +475,13 @@ two-track alignment. These are shared simulation centres. Individual
 platform ends, stagger and entrance paths remain estimates. The Casino
 platform follows the deck break at 523. Check the approaches and eight
 shelter landings with `visual.mjs --paint casinoBoard batmanBoard spencerShelter`.
-Through turns and signal timing
-remain open. Inspect with
+The DTP line turns onto Normanby Road, represented here by a 52 m radius
+bend. The paired platforms at (778.47, 941.66) follow the midpoint of
+records 18184 and 19304. The two tracks use separate arc lengths for
+vehicle headings and rider movement. Check boarding, the overhead wires
+and the crossing with `visual.mjs --paint routeBoard routeTurn normanbyRail
+normanbyBend normanbyStop casinoTrack`. Through running beyond the simulated
+endpoints, the north turn and junction signal timing remain open. Inspect with
 `node tools/melbourne/visual.mjs spencerTram spencerRail batmanStop casinoStop spencerWalk`. Verify actual
 pier facing, stops, quay levels and approach gradients in a future pass.
 
@@ -1477,4 +1482,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and Spencer Street tram turns |
+| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 to Normanby Road, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and the tram turn north of Batman Park |

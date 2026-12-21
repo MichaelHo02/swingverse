@@ -1,3 +1,4 @@
+import {junctionPoint,junctionStop} from './normanbyProfile.js'
 // Council 806853. The footprint is centred at z=861.84. Ease the
 // approach grades into the level streets on either side of the Yarra.
 import {stopLabel} from './platformSigns.js'
@@ -19,13 +20,27 @@ export function spencerRise(x){
 // DTP directional stop pairs 18186/18196 and 18197/18185. A common
 // midpoint keeps both directions alongside the same in-game platform.
 export const spencerStops=[[320.2,'124  BATMAN PARK'],[523.5,'124A  CASINO MCEC']]
-export function spencerTram(t,side){
-  const time=((t+(side<0?50:0))%100+100)%100
-  const leg=time%50,from=time>=50?1:0
-  const f=Math.max(0,(leg-6)/44)
-  const x=spencerStops[from][0]+(spencerStops[1-from][0]-spencerStops[from][0])*f*f*(3-2*f)
-  const a=spencerRise(x-13),b=spencerRise(x+13)
-  return [x,862-side*1.66,(a+b)/2,Math.PI/2,(b-a)/26,Math.max(0,Math.min(1,leg*2,(6-leg)*2))]
+// A 300 s round trip keeps both turns in gaps in Clarendon traffic.
+// Travel is measured along the rail centre, including the Normanby bend.
+const casino=spencerStops[1][0]-596,batman=spencerStops[0][0]-596
+const legs=[[0,6,batman],[50,56,casino],[126,144,junctionStop],
+  [214,220,casino],[264,300,batman]]
+export function spencerTram(t,side,ground){
+  const time=((t+(side<0?150:0))%300+300)%300
+  let i=0
+  while(i+1<legs.length&&time>=legs[i+1][0])i++
+  const [arrival,leave,start]=legs[i]
+  const f=time>leave?(time-leave)/(legs[i+1][0]-leave):0
+  const d=f?start+(legs[i+1][2]-start)*f*f*(3-2*f):start
+  const point=u=>junctionPoint(u,side*1.66)
+  const level=u=>{
+    if(u<=0)return spencerRise(u+596)
+    const [a,b]=point(u)
+    return ground(a,b)
+  }
+  const [x,z,yaw]=point(d),a=level(d-13),b=level(d+13)
+  const open=Math.max(0,Math.min(1,(time-arrival)*2,(Math.min(leave,arrival+6)-time)*2))
+  return [x,z,(a+b)/2,yaw,(b-a)/26,open]
 }
 
 export function spencerBridge(ctx){

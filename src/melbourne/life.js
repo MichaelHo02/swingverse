@@ -1,3 +1,4 @@
+import {junctionPoint,junctionRise,junctionStop} from './normanbyProfile.js'
 import {signalPosts,signals,signalLights} from './signals.js'
 import {williamStops} from './william.js'
 import {platforms,centre,elizabethStops} from './trams.js'
@@ -47,7 +48,7 @@ function circuit(nodes,lane){
       const length=Math.hypot(a-x,b-z)
       const sign=i===ordered.length-1?-1:1
       const dx=sign*(a-x)/length,dz=sign*(b-z)/length
-      const u=x+dz*lane,v=z===864&&(x===396||x===552)?862-dx*8.6:z-dx*lane
+      const u=x+dz*lane,v=z===864&&(x===396||x===552||x===742)?862-dx*8.6:z-dx*lane
       // Widen before the Batman Park boarding islands, clear of the
       // Flinders junction. Retain the original traffic signal nodes.
       if(z===864&&ordered[i-1]?.[1]===864&&Math.min(x,ordered[i-1][0])===232)
@@ -267,6 +268,10 @@ export function walks(low,shapes){
   add(546,904,580.8,1014,7,.41)
   add(536,911,534,1009,12,.52)
   for(const [d] of spencerStops)for(const z of [857.3,866.7])file(d-13,z,d+13,z,7,.24)
+  for(const s of [-1,1]){
+    const [x,z]=junctionPoint(junctionStop-17,s*4.48),[a,c]=junctionPoint(junctionStop+17,s*4.48)
+    file(x,z,a,c,6,.13)
+  }
   for(const z of [848,876])file(352,z,581,z,14,.29)
   for(const bridge of bridges){
     if(bridge===walker){
@@ -316,6 +321,7 @@ const arenaWalks=[...parkStops,[755]].flatMap(([d])=>[-1,1].map(side=>{
 }))
 
 export function pedestrianRise(x,z){
+  if(junctionRise(x,z))return .17
   if(Math.abs(Math.abs(z-400)-4.17)<.83&&williamStops.some(([u])=>Math.abs(x-u)<17))return .21
   if(Math.abs(Math.abs(z+64)-4.17)<.83&&elizabethStops.some(([u])=>Math.abs(x-u)<17&&(u!==180||z< -64)))return .21
   if(Math.abs(Math.abs(z-centre(x))-4.17)<.83&&platforms.some(([u])=>Math.abs(x-u)<17))

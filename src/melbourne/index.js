@@ -1,3 +1,5 @@
+import {normanby} from './normanby.js'
+import {junctionRise} from './normanbyProfile.js'
 import {metropolStrip} from './metropol.js'
 import {littleSite,littleBourke} from './littleBourke.js'
 import {strip333} from './collins333.js'
@@ -255,7 +257,7 @@ function horizon(ctx){
 
 export async function city(ctx,progress){
   ctx.dryBelowWater=(x,z)=>railFloor(x,z)!==undefined||subwayFloor(x,z)!==undefined
-  ctx.elevation=(u,v)=>stationGround(u,v)+platformRise(u,v)
+  ctx.elevation=(u,v)=>stationGround(u,v)+platformRise(u,v)+junctionRise(u,v)
   choose(course)
   const {x,y,z}=course.start
   ctx.summit={position:[x,y,z],yaw:Math.atan2(x,z-course.rings[0][2])}
@@ -313,6 +315,7 @@ export async function city(ctx,progress){
     if(i%3000===0)await progress(i/cityBlocks.length)
   }
   streets(ctx,street)
+  normanby(ctx)
   barakBridge(ctx)
   precinctLandmarks(ctx)
   parliamentStation(ctx)
