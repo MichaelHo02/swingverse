@@ -1,3 +1,4 @@
+import {strip333} from './collins333.js'
 import {forumDatum,forumStrip} from './forum.js'
 import {queenStrip,queenDatum} from './queenCollins.js'
 import {datum530,strip530} from './collins530.js'
@@ -130,6 +131,7 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
 }
 
 function landmarkDatum(x,z,h){
+  if(strip333(x,z,h))return 0
   if(forumStrip(x,z,h))return forumDatum
   if(queenStrip(x,z,h))return queenDatum
   if(strip530(x,z,h))return datum530

@@ -270,6 +270,18 @@ three historic frontages and the spire. The 22-face clock check also
 verifies hand positions against Melbourne Central over twelve hours.
 Use `visual.mjs --paint fleetClock olderfleet fleetRoof`.
 
+## 333 Collins Street
+
+Regenerate the ten City of Melbourne 2023 outlines of structure 808454
+with `build.mjs`. The [building owner's account](https://333collins.com/about)
+and [exterior view](https://333collins.com/media/img/poster-exterior.jpg)
+show the setbacks, vertical bays, drum and ribbed metal dome. The survey
+gives 118.5 m for the top tier. The 15.12 m radius and extra 8.6 m rise
+of the curved cap are estimates from the owner's aerial footage. Circular
+collision slices follow the same cap in both quality settings. The entrance
+arches are indicative and the enclosed banking chamber is unmodelled.
+Check `visual.mjs --paint bank333 bankSpire bankDrum bankLantern`.
+
 ## Forum Melbourne
 
 City 2023 structure 806370 gives the auditorium, two rear roofs and
@@ -1418,11 +1430,11 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
-| Flinders and Swanston | Flinders Street Station, Federation Square with two surveyed riverside pavilions, cathedral, station concourse, Campbell Arcade and Degraves Street subway, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Town Hall connection |
+| Flinders and Swanston | Forum Melbourne, Flinders Street Station, Federation Square with two surveyed riverside pavilions, cathedral, station concourse, Campbell Arcade and Degraves Street subway, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Town Hall connection |
 | Southbank and Yarra | Melbourne Square twin towers, Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn, spectator paths and Centrepiece terrace stairs, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Tennis HQ and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
-| Central grid | Queen and Collins, Council street and footway outlines, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
+| Central grid | 333 Collins Street, Queen and Collins, Council street and footway outlines, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane, The Causeway and the Elizabeth Street corner | Current Centrepoint redevelopment, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |

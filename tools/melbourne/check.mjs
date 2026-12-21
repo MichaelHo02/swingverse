@@ -1251,6 +1251,18 @@ for(const [x,z,h] of [[188,-495,23],[165,-481,24.5],[165,-510,26],[208.6,-506.6,
   assert.ok(Math.abs(motor.position.y-y)<.04,'Forum landing '+motor.position.toArray())
 }
 console.log('Forum auditorium, rear roofs, clock finial and marquee checked')
+const roof333=scene.getObjectByName('333 Collins Street')
+const base333=-19.2
+for(const [x,z,h] of [[48.8,40.48,127.28],[32,40,118.5],[28,35,111.5],[79,35,99.5],[94,40,81],[21,40,34.5],[106,40,31],[22,17,24.5]]){
+  const y=base333+h
+  probe.ray.origin.set(x,y+3,z)
+  assert.ok(Math.abs(probe.intersectObject(roof333)[0].point.y-y)<.04,'333 Collins roof '+[x,z,h])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'333 Collins grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'333 Collins landing '+motor.position.toArray())
+}
+console.log('333 Collins dome, drum, office setbacks and three lower roofs checked')
 const roof80=scene.getObjectByName('80 Collins')
 const ground80=elevation(-18,-720)-19.2
 for(const [x,z,h] of [[-48,-720,189.1],[-30,-721,167],[-91,-718,183.6],[-82,-720,180.1],[-94,-728,175.7],[-72,-719,171.9],[-69,-704,10.2],[-29,-705,17],[-30,-718,13.8],[-31,-730,12.7]]){

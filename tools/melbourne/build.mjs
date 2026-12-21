@@ -11,7 +11,7 @@ function local([lon,lat]){
 }
 const fedWest={},fedEast={},aspire={},bourkePlace={},aurora={},grand={},prima={},freshwater={}
 const upperWest={'818417':{},'809143':{},'813286':{},'810128':{}}
-const sapphire={},abode={},square=[],queenCollins=[],collins530=[],collins555=[],olderfleet=[],collins80=[],collinsPlace=[],collins120=[],collins101=[]
+const sapphire={},abode={},square=[],collins333=[],queenCollins=[],collins530=[],collins555=[],olderfleet=[],collins80=[],collinsPlace=[],collins120=[],collins101=[]
 const outlines={...upperWest,'805891':abode,'900672':sapphire,'816815':fedWest,'812338':fedEast,'900668':aspire,'810264':freshwater,'815445':prima,'819274':aurora,'900669':grand}
 const collins568=[],westSide=[],premier=[],rialto=[],boxes=[],decks=[],southgate=[],aquarium=[],exhibition=[]
 // Keep the actual office outlines for the landmark kit, including roof plant.
@@ -50,6 +50,7 @@ for(const {geometry:g,properties:p} of features){
     if(p.structure_id==="900142")collins555.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==="818705")collins530.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==="807865")queenCollins.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
+    if(p.structure_id==="808454")collins333.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==="819279"||p.structure_id==="816474")collins80.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==="813793"||p.structure_id==="815978")collinsPlace.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==="814763")collins120.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
@@ -112,6 +113,8 @@ if(collinsPlace.length!==6)throw Error("Missing Collins Place tiers")
 writeFileSync(new URL("../../src/melbourne/collinsPlace.json",import.meta.url),JSON.stringify(collinsPlace.sort((a,b)=>a[0]-b[0]))+"\n")
 if(collins80.length!==10)throw Error("Missing 80 Collins tiers")
 writeFileSync(new URL("../../src/melbourne/collins80.json",import.meta.url),JSON.stringify(collins80.sort((a,b)=>a[0]-b[0]))+"\n")
+if(collins333.length!==10)throw Error("Missing 333 Collins tiers")
+writeFileSync(new URL("../../src/melbourne/collins333.json",import.meta.url),JSON.stringify(collins333.sort((a,b)=>a[0]-b[0]))+"\n")
 if(queenCollins.length!==9)throw Error("Missing Queen and Collins tiers")
 writeFileSync(new URL("../../src/melbourne/queenCollins.json",import.meta.url),JSON.stringify(queenCollins.sort((a,b)=>a[0]-b[0]))+"\n")
 if(collins530.length!==7)throw Error("Missing 530 Collins tiers")
