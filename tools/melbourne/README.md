@@ -266,9 +266,21 @@ for the stone arches, Record Chambers panel, Gothic crest and clock.
 The four dial faces use the same tick and distance culling as the civic
 clocks. The 43.6 m spire, windows, louvres and ornament are estimates.
 The atrium is closed. Motor probes cover the five office levels,
-three historic frontages and the spire. The 18-face clock check also
+three historic frontages and the spire. The 22-face clock check also
 verifies hand positions against Melbourne Central over twelve hours.
 Use `visual.mjs --paint fleetClock olderfleet fleetRoof`.
+
+## Forum Melbourne
+
+City 2023 structure 806370 gives the auditorium, two rear roofs and
+34.5 m corner shoulder. Compare the [City guide](https://whatson.melbourne.vic.gov.au/things-to-do/forum-melbourne)
+and [Dietmar Rabich's 2019 view](https://upload.wikimedia.org/wikipedia/commons/3/31/Melbourne_%28AU%29%2C_Forum_Melbourne_--_2019_--_1585.jpg)
+for the long window recesses, corbels, smaller minarets and lattice dome.
+The clock stage above the shoulder, finial, tile patterns and canopy dimensions
+are visual estimates. Four faces use the same time as Melbourne Central.
+The marquee, rear roofs and main finial have landing checks. The theatre
+interior and changing performance signs remain outside this exterior pass.
+Use `visual.mjs --paint forumCorner forumDial forumEntry forumRoof`.
 
 ## Collins Place
 

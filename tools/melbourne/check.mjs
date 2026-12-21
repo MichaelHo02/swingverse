@@ -1,3 +1,4 @@
+import {forumDatum,forumDial} from '../../src/melbourne/forum.js'
 import {vessel,cruisePeriod} from '../../src/melbourne/cruise.js'
 import {stage} from '../../src/melbourne/exhibitionQuay.js'
 import {fleetDial} from '../../src/melbourne/olderfleet.js'
@@ -1238,6 +1239,18 @@ for(const [x,z,h] of [[62,480,167.7],[54,468,163.3],[40,485,158],[89,472,150.1],
   assert.ok(Math.abs(motor.position.y-y)<.04,'Olderfleet landing '+motor.position.toArray())
 }
 console.log('Olderfleet turret, three heritage roofs and five office terraces checked')
+const forumRoof=scene.getObjectByName('Forum Melbourne')
+const forumBase=-19.2+forumDatum
+for(const [x,z,h] of [[188,-495,23],[165,-481,24.5],[165,-510,26],[208.6,-506.6,34.5],[211.6,-509.77,45.44],[218,-490,4.5]]){
+  const y=forumBase+h
+  probe.ray.origin.set(x,y+3,z)
+  assert.ok(Math.abs(probe.intersectObject(forumRoof)[0].point.y-y)<.04,'Forum roof '+[x,z,h])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Forum grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Forum landing '+motor.position.toArray())
+}
+console.log('Forum auditorium, rear roofs, clock finial and marquee checked')
 const roof80=scene.getObjectByName('80 Collins')
 const ground80=elevation(-18,-720)-19.2
 for(const [x,z,h] of [[-48,-720,189.1],[-30,-721,167],[-91,-718,183.6],[-82,-720,180.1],[-94,-728,175.7],[-72,-719,171.9],[-69,-704,10.2],[-29,-705,17],[-30,-718,13.8],[-31,-730,12.7]]){
@@ -2689,8 +2702,9 @@ for(const [unit,period] of [['hour',43200],['minute',3600],['second',60]]){
 }
 const clocks=precinct.filter(p=>p.dial)
 clocks.push({name:'Olderfleet',dial:fleetDial})
+clocks.push({name:'Forum Melbourne',dial:forumDial})
 for(const {name,pediment} of precinct)if(pediment)clocks.push({name:name+' pediment',dial:pediment})
-assert.equal(clocks.reduce((n,{dial})=>n+dial[4].filter(d=>d!==null).length,0),18)
+assert.equal(clocks.reduce((n,{dial})=>n+dial[4].filter(d=>d!==null).length,0),22)
 for(const {name,dial} of clocks){
   const [,,,r,offsets,heading=0]=dial,mesh=scene.getObjectByName(name+' clock hands')
   const pos=mesh.geometry.attributes.position
@@ -2740,7 +2754,7 @@ for(const {name,dial} of clocks){
     }
   }
 }
-console.log('Eighteen civic clock faces synchronised with Central, near and far visibility checked')
+console.log('Twenty-two civic clock faces synchronised with Central, near and far visibility checked')
 console.log('Royal and Block arcade passages, Block Place, vaults, dome and interior culling checked')
 motor.reset([-43.5,-10,-313])
 for(let i=1;i<=120;i++)motor.step(i/60,1/60)
