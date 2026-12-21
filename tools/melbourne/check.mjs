@@ -1271,6 +1271,18 @@ for(const [x,z,h] of [[48.8,40.48,127.28],[32,40,118.5],[28,35,111.5],[79,35,99.
   assert.ok(Math.abs(motor.position.y-y)<.04,'333 Collins landing '+motor.position.toArray())
 }
 console.log('333 Collins dome, drum, office setbacks and three lower roofs checked')
+const rattlerMesh=scene.getObjectByName('Raising the Rattler Pole')
+for(const dz of [-.84,0,.84]){
+  const z=887.5+14.17*Math.sin(Math.PI/18)+dz
+  const y=-19.45+14.17*Math.cos(Math.PI/18)-dz*Math.tan(Math.PI/18)
+  probe.ray.origin.set(208.3,y+3,z)
+  assert.ok(Math.abs(probe.intersectObject(rattlerMesh)[0].point.y-y)<.04,'Rattler cab '+z)
+  motor.reset([208.3,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.05,'Rattler landing '+motor.position.toArray()+' expected '+y)
+}
+for(const x of [205,211])followPath([[x,883],[x,893]],-19.2,-19.2)
+console.log('Rattler tilted cab and both footpaths checked')
 const metroTop=scene.getObjectByName('Crown Metropol')
 const metroBase=-19.2
 for(const [x,z,h] of [[796,823,99],[833,832,99],[856,829,94.5],[750,705,30],[762,721,30.5],[765,762,26],[730,754,22],[884,785,22],[810,844,15.5]]){
@@ -1916,6 +1928,19 @@ console.log('Gordon Reserve fountain spray, plinths and both directions of the c
   assert.ok(curtain.visible)
   const garden=scene.getObjectByName('Parliament Gardens')
   garden.material.side=DoubleSide
+  // The surveyed pad tilts into the garden walk. Sample the stone border
+  // and walk parallel to its downhill and uphill ends.
+  const path=[]
+  for(const u of [.05,.35,.65,.95]){
+    const x=-359.7+2.5*u-.75*(1.4-.1*u),z=-1094.2+4.3*u+.525
+    probe.ray.origin.set(x,10,z)
+    const h=probe.intersectObject(garden)[0].point.y
+    assert.ok(Math.abs(h-(rise(x,z)-19.2+.088))<.004,'Nicholls paving '+[x,z,h])
+    path.push([x-.89,z+.46])
+  }
+  const level=p=>rise(...p)-19.2
+  followPath(path,level(path[0]),level(path.at(-1)))
+  followPath(path.toReversed(),level(path.at(-1)),level(path[0]))
   for(let i=0;i<8;i++){
     const a=-2.27+(i+.5)*Math.PI/4,u=x+Math.sin(a)*4.9,v=z+Math.cos(a)*4.9
     assert.ok(at(u,y+1,v).some(s=>s.r===.12),'steel support '+i)
@@ -1930,7 +1955,7 @@ console.log('Gordon Reserve fountain spray, plinths and both directions of the c
     followPath(path.reverse(),y,start)
   }
 }
-console.log('Coles Fountain walk-in opening, downhill steps, flowing curtain and Nicholls memorial checked')
+console.log('Coles Fountain walk-in opening, downhill steps, flowing curtain and Nicholls memorial paving checked')
 
 for(const [name,x,z,h] of [['Rodda Lane',-723,-348,.014],['West End Lane',-736,821,.014],
   ['Treasury Place',33,-1095,.035],['Albert Street',-468,-1022,.035]]){

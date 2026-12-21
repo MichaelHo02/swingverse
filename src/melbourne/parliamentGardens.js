@@ -1,6 +1,6 @@
 import {Batch,STREET,rng,planks} from '../island/water/kit.js'
 import {lettering} from '../world/bridge/landing/relief.js'
-import {elevation} from './grade.js'
+import {elevation,pave} from './grade.js'
 
 const bluestone={kind:'stone',color:0x565969},trim={kind:'stone',color:0x878793}
 const steel={kind:'zinc',color:0xd8e2e7},bronze={kind:'iron',color:0x475247}
@@ -78,7 +78,31 @@ function coles(ctx,b){
   })
 }
 
+// City footway 1467004. The long edge meets the path past Coles Fountain.
+// Interpolate in the survey quadrilateral before splitting at grade cells.
+function memorialPaving(b){
+  const dark={kind:'stone',color:0x373c4f},silver={kind:'stone',color:0xb4ada2}
+  function point(u,v,h){
+    const x=-359.7+2.5*u-v*(1.4-.1*u),z=-1094.2+4.3*u+.7*v
+    return [x,STREET+h,z]
+  }
+  const slab=(u,w,v,d,h,m)=>pave(b,[point(u,v,h),point(u+w,v,h),point(u+w,v+d,h),point(u,v+d,h)].reverse(),m)
+  slab(0,1,0,1,.068,dark)
+  for(let i=0;i<10;i++){
+    const u=i/10
+    slab(u+.003,.094,.016,.927,.073,i%2?bluestone:trim)
+    slab(u+.003,.094,.564,.379,.078,dark)
+    // A simplified diamond border. The figurative etching is omitted.
+    for(const [a,r,h,m] of [[.044,.16,.083,silver],[.03,.107,.088,bluestone]]){
+      const c=u+.05
+      pave(b,[point(c-a,.75,h),point(c,.75-r,h),point(c+a,.75,h),point(c,.75+r,h)].reverse(),m)
+    }
+  }
+  slab(0,1,.95,.042,.078,silver)
+}
+
 function nicholls(ctx,b){
+  memorialPaving(b)
   const x=-358.21,z=-1092.45,y=STREET+elevation(x,z),yaw=-1.15
   b.push(x,y,z,yaw)
   b.box(0,.03,0,3.68,.48,2.74,bluestone)

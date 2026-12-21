@@ -455,6 +455,24 @@ Use the council Footpaths outlines and building structure 802351 for the two lan
 
 Follow the western stair at the Southbank end down 13 steps to [Ponyfish Island](https://www.yarrariver.melbourne/listings/35/ponyfish-island). The lower deck, [eight canopies](https://taitform.com.au/our-work/case-study-ponyfish-island/) and [arched bar and seating](https://www.broadsheet.com.au/melbourne/food-and-drink/article/now-open-new-look-ponyfish-island-slice-palm-springs-smack-bang-middle-yarra) are stylised. The deck sits 66 cm above the simulated water. Its supports and stair placement allow for the player and camera. No water mask is filled. The tests cover both approaches, the return ascent, the lower landing and open water.
 
+## Flinders Street public art
+
+The [City outdoor artwork inventory](https://data.melbourne.vic.gov.au/explore/dataset/outdoor-artworks/)
+locates David Michael Bell’s *Raising the Rattler Pole* (1552145) at
+(207.9, 887.5) and records a 10° tilt from vertical, bluestone finish
+and illuminated windows. The [W6 side and cab photograph](https://commons.wikimedia.org/wiki/File:W6_Melbourne_tram,_Nicholson_Street.jpg)
+informs the original procedural body, door spacing, trucks and headlamp.
+The 14.17 m body length, orientation, colour and window divisions are
+approximations. Seven stacked contacts follow the lean. The top uses the
+cab slope. The map check lands at three points and walks past both flanks.
+
+*Blue Line* (1631300) dates to 1997. Two continuous blue strips follow
+the newer viaduct from the station approach to Spencer Street. The 1.4 km
+neon installation is represented by the visible light bands. Exact tube
+runs, timed lighting and reflected light on the piers remain open.
+Inspect with `node tools/melbourne/visual.mjs --paint rattlerPole rattlerCorner
+rattlerCab blueBasin blueSpencer`.
+
 ## Spencer Street Bridge
 
 Council structure 806853 gives a 32 m deck centred at z 861.84, with a
@@ -1178,7 +1196,7 @@ The curved garden walk, beds, courtyard seating and window modules are visual es
 
 The council artwork points locate [Coles Fountain](https://citycollection.melbourne.vic.gov.au/coles-fountain/) at (−389.30, −1088.91) and the [Pastor Sir Doug Nicholls and Lady Gladys Nicholls memorial](https://citycollection.melbourne.vic.gov.au/pastor-sir-doug-nicholls-and-lady-gladys-nicholls/) at (−358.21, −1092.45). The fountain uses the recorded 3.4 m height and 10 m width. The opening faces the diagonal approach towards the [street crossing](https://printdisability.org/about-us/accessible-graphics/publicart/). The water curtain is passable. Only the metal frame and stepped basin support the player.
 
-The octagonal tubing, spray pattern and bluestone steps are estimates. The steps accommodate the local grade. The memorial uses a 2.7 m total height with simplified static figures. The detailed paving artwork is still missing. Six seats use the positions and long axes of small paved pads, with the furniture type inferred. Tests cover both approaches, level paving, support collisions, a seat, the memorial height and nearby and distant water effects.
+The octagonal tubing, spray pattern and bluestone steps are estimates. The steps accommodate the local grade. The memorial uses a 2.7 m total height with simplified static figures. The [City Footpaths](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/) polygon 1467004 (RPSP0411229, 7.47 m²) gives the approximate four corners of the short pad against the main path. The bluestone follows the terrain. The diamond border refers to the description of Ngarra Murray’s work in City outdoor artwork record 1282595. Joint spacing and markings are illustrative. The detailed Bigarrumdja and Waa etching remains unmodelled. Inspect `visual.mjs --paint nichollsPath nichollsStone`. Six seats use the positions and long axes of small paved pads, with the furniture type inferred. Tests cover both approaches, level paving, support collisions, a seat, the memorial height and nearby and distant water effects.
 
 ## Burston Reserve
 
@@ -1481,5 +1499,5 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
-| Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 to Normanby Road, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and the tram turn north of Batman Park |
+| Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
+| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 to Normanby Road, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and the tram turn north of Batman Park |

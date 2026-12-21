@@ -41,6 +41,8 @@ function rails(ctx,which){
     const conductor=(s,g,y,w,t,m)=>b.beam([s*a+g,y,-.21],[s*c+g,k-h+y,length+.21],w,t,m)
     for(const s of sides){
       span(s*half,-.6,.22,1.82,steel)
+      // Blue Line (1997), on the newer viaduct along Northbank.
+      if(which===2&&z>=188&&z<920)span(s*(half+.14),-.62,.1,.19,{kind:"light",color:0x258aff})
       span(s*half,1.19,.095,.095,rail)
       for(const g of [-.72,.72])conductor(s,g,.11,.14,.2,rail)
       for(let d=0;d<length;d+=3.5){
