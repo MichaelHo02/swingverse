@@ -118,7 +118,11 @@ Park paths and street footways are projected and clipped from [Footpaths](https:
 
 ## Scope
 
-This is a single-player preview. The map supports local course links. Multiplayer rooms, online boards, community publication and mobile performance still need review. The station is a landmark approximation. Terrain covers much of the Hoddle Grid, the Arts Precinct and the gardens east of St Kilda Road. The quays and western Southbank remain level. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
+The Melbourne room, Collins Street leaderboard and community courses use the same Worker routes as the other cities. The server and client must be updated together. The shared course validator uses the playable map bounds from `src/melbourne/bounds.js`. Local testing uses an in-memory database and simulated room bindings.
+
+After building the production game with the private character pack, run `node tools/melbourne/touch.mjs` with Chromium installed or `CHROME_PATH` set. It exercises portrait and landscape controls, a local leaderboard, screen rotation and pause. Inspect the two `out/melbourne-touch-*.jpg` screenshots. Browser frame intervals are host measurements. Physical device performance still needs testing.
+
+The station is a landmark approximation. Terrain covers much of the Hoddle Grid, the Arts Precinct and the gardens east of St Kilda Road. The quays and western Southbank remain level. The tracks, awnings, trees and shelters are decorative. Coverage includes a two-kilometre stretch of the Yarra and part of Southbank. Bridges, traffic routes and pedestrian densities are illustrative.
 
 ## Aurora Melbourne Central
 
