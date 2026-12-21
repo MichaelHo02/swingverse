@@ -149,7 +149,35 @@ function canopy(ctx,street){
   for(const b of tiles.values())drape(b.build(ctx,{name:'Melbourne street trees'},true),true)
 }
 
-function stop(ctx,b,paving,street,line,route,z,side,name,length){
+// La Trobe shelters share a single mesh. Short sections keep the roof
+// contact and fascia together where the fall changes near Swanston.
+function laTrobeRoof(ctx,b,street,x,z,side){
+  const u=x+.18*side
+  const green={kind:'paint',color:0x147b62},lamp={kind:'light',color:0xffefcf}
+  const screen={kind:'glass',color:0x508083}
+  for(let k=-10;k<=10;k+=4){
+    const v=z+k,a=street+roadElevation(u,v-2),c=street+roadElevation(u,v+2)
+    const m=new Matrix4(),slope=(c-a)/4
+    m.elements[9]=slope
+    m.setPosition(u,(a+c)/2,v)
+    b.push(m)
+    b.box(0,3.35,0,2.62,.17,4,green)
+    b.box(0,3.21,0,2.54,.12,4,lamp)
+    b.box(.94*side,1.81,-1.94,.1,3.04,.12,iron)
+    if(k===10)b.box(.94*side,1.81,1.94,.1,3.04,.12,iron)
+    b.box(.94*side,1.71,0,.043,1.49,3.8,screen)
+    if(!ctx.low){
+      b.box(-1.26*side,3.18,0,.074,.13,4,rail)
+      b.box(.89*side,1.5,0,.07,.088,3.84,stripe)
+      for(const t of [-1,1])b.box(t*.91,3.438,0,.081,.046,4,rail)
+    }
+    b.pop()
+    ctx.solid(u,(a+c)/2+3.35,v,2.62,.17,4,{slope,tag:'shelter'})
+    ctx.solid(u+.94*side,(a+c)/2+1.69,v,.11,1.63,4,{slope,grip:false,tag:'prop'})
+  }
+}
+
+function stop(ctx,b,paving,shelters,street,line,route,z,side,name,length){
   const x=line+side*4.9
   function solid(u,y,v,w,h,d){
     const a=x+side*u,c=z+side*v
@@ -163,7 +191,9 @@ function stop(ctx,b,paving,street,line,route,z,side,name,length){
   }
   top(0,2.9,.3,stone)
   top(-1.34,.19,.32,stripe)
-  solid(.18,3.35,0,2.62,.17,14)
+  const paired=line===-696&&z!==-939
+  if(paired)laTrobeRoof(ctx,shelters,street,x,z,side)
+  else solid(.18,3.35,0,2.62,.17,14)
   b.push(side*4.9,0,z,side>0?0:Math.PI)
   for(const s of [-1,1])b.box(s*1.43,.15,0,.04,.29,length,stone)
   for(const v of [-6,0,6]){
@@ -204,8 +234,8 @@ function stop(ctx,b,paving,street,line,route,z,side,name,length){
       b.pop()
     }
   }
-  b.box(.18,3.35,0,2.62,.17,14,{kind:'paint',color:0x1b846a})
-  b.box(.18,3.19,0,2.5,.14,13.9,{kind:'light',color:0xffebba})
+  if(!paired)b.box(.18,3.35,0,2.62,.17,14,{kind:'paint',color:0x1b846a})
+  if(!paired)b.box(.18,3.19,0,2.5,.14,13.9,{kind:'light',color:0xffebba})
   b.pop()
 }
 
@@ -306,7 +336,7 @@ function marketRails(b,street){
 
 export function streets(ctx,street){
   const b=new Batch()
-  const paving=new Batch()
+  const paving=new Batch(),shelters=new Batch()
   const strip=(x,z,across,target=paving)=>(a,y,c,w,h,d,style)=>{
     const point=(u,v)=>across?[x+v,street+y+h/2,z-u]:[x+u,street+y+h/2,z+v]
     const l=a-w/2,r=a+w/2,m=c-d/2,n=c+d/2
@@ -370,7 +400,7 @@ export function streets(ctx,street){
       const sign=z<0?1:-1
       for(const d of [-.7,.7])b.rod([-1.9*sign+d,.205,z],[1.9*sign+d,.205,z+36*sign],.08,rail,5)
     }
-    for(const island of islands(line))stop(ctx,b,paving,street,line,routes.get(line).number,...island)
+    for(const island of islands(line))stop(ctx,b,paving,shelters,street,line,routes.get(line).number,...island)
     const end=line===-232?838:1020
     for(let z=line===232?-690:-920;z<end;z+=46){
       if(crossings.some(v=>Math.abs(v-z)<15))continue
@@ -413,6 +443,7 @@ export function streets(ctx,street){
   elizabeth.build(ctx,{name:'Elizabeth Street tram platforms and wires'})
   batmanAvenue(ctx)
   transit.build(ctx,{name:'Swanston tram platforms and wires'})
+  shelters.build(ctx,{name:'La Trobe Street shelters'})
   paving.build(ctx,{name:'Graded roads'})
   drape(b.build(ctx,{name:'Hoddle Grid'}),true)
   collinsDeck(ctx)

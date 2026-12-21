@@ -1219,6 +1219,17 @@ The William Street entrance occupies a cutout in the council courts podium. The 
 
 [Transport Victoria Route 30](https://transport.vic.gov.au/route/timetable/1880/30) informs the La Trobe Street stop sequence. Each direction serves Spencer, Flagstaff, Melbourne Central, Central and State Library, and Exhibition. Victoria Street is represented by the eastern turnaround. The map keeps its existing signal timing and simplified approach platforms, with no route continuation beyond the map.
 
+[DTP Public Transport Lines and Stops](https://opendata.transport.vic.gov.au/dataset/public-transport-lines-and-stops)
+(State of Victoria, CC BY 4.0) places the paired stops on La Trobe Street
+at Spencer (303271), Flagstaff (303325), Melbourne Central (303114),
+State Library (302863) and Exhibition (302861). The first two use
+the projected EN1–EN4 access points, including both 2 m ramps. The
+other three use the station point along the street and estimated lengths.
+The game keeps its track spacing and 600 s crossing timetable. Stop signs,
+walkers, boarding height and doors share the new centres. The 24 m shelters
+are representative. Each roof follows the local slope in six sections.
+Use `visual.mjs --paint laSpencer laFlagstaff laElizabeth laLibrary laExhibition`.
+
 ## State Library Station
 
 The La Trobe and Swanston street corner uses the open space between the 2023 survey tower and the tram crossing. The [station design](https://bigbuild.vic.gov.au/use-metro-tunnel/stations/state-library/design) gives the 12 m column height and the pedestrian connection towards Literature Lane. The [station audio tour](https://bigbuild.vic.gov.au/use-metro-tunnel/stations/state-library/audio-tour) describes the glazed elevation, drum lights and two-tone ceiling. The game uses an original abstract landscape on the glass in place of Danie Mellor’s *Forever*. The roof, gate line, lane alignment and finishes are estimates.

@@ -2085,10 +2085,26 @@ const through=[
   [0,0,[-678,-252,-23,338,771],[-687,-251,-20,349,773]],
   [8,232,[-585,-234,-21,245,581,814],[-585,-234,-19,247,588,814]],
   [12,-232,[-619,-239,-107,231,437],[-568,-239,-101,235,439]],
-  [16,-696,[-703,-239,-7,457,921],[-817,-353,-121,343,807]]
+  [16,-696,[-636.5,-346.5,-17.9,344.1,745.05],[-636.5,-346.5,-17.9,346.1,745.05]]
 ]
 const visited=through.map(()=>[new Set(),new Set()])
 const docked=[]
+const laShelters=scene.getObjectByName('La Trobe Street shelters')
+for(const p of boarding.filter(p=>Math.abs(p.x+696)<6&&p.z!==-939)){
+  const u=p.x+.18*p.side
+  for(const k of [-10,-6,-2,2,6,10]){
+    const v=p.z+k
+    const y=-19.2+3.435+(roadElevation(u,v-2)+roadElevation(u,v+2))/2
+    probe.ray.origin.set(u,y+2,v)
+    const hit=probe.intersectObject(laShelters)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-y)<.01,'Route 30 roof '+[u,v,y,hit?.point.y])
+    assert.ok(at(u,y-.06,v).some(s=>s.grip&&s.tag==='shelter'),'Route 30 grip')
+    motor.reset([u,y+2,v])
+    for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+    assert.ok(Math.abs(motor.position.y-y)<.04,'Route 30 landing '+motor.position.toArray())
+  }
+}
+console.log('La Trobe Street ten shelters, sixty grade sections and landings checked')
 for(const p of boarding){
   const u=p.x-.43*p.side
   assert.ok(ctx.mapBlocks.list.some(g=>Math.abs(g.center[0]-u)<.01&&Math.abs(g.center[1]-p.z)<.01),

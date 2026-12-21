@@ -1,4 +1,4 @@
-// [stop label, eastbound centre, westbound centre, approximate length].
+// [stop label, eastbound centre, westbound centre, length, optional westbound length].
 // Platforms share a longitudinal centre where the two survey strips line
 // up. Use separate centres for staggered stops and simulated approaches.
 export const routes=new Map([
@@ -24,12 +24,14 @@ export const routes=new Map([
     ['4  QUEEN ST',231,235,33],
     ['3  WILLIAM ST',437,439,33]
   ]}],
+  // DTP stop complexes on La Trobe Street. The two western complexes
+  // have separate entrance pairs, including the two-metre ramps.
   [-696,{number:30,east:'9  VICTORIA ST',stops:[
-    ['8  EXHIBITION ST',-703,-817,33],
-    ['6  CENTRAL  STATE LIBRARY',-239,-353,33],
-    ['5  MELBOURNE CENTRAL',-7,-121,33],
-    ['3  FLAGSTAFF STATION',457,343,33],
-    ['1  SPENCER ST',921,807,33]
+    ['8  EXHIBITION ST',-636.5,-636.5,39],
+    ['6  CENTRAL  STATE LIBRARY',-346.5,-346.5,53],
+    ['5  MELBOURNE CENTRAL',-17.9,-17.9,41],
+    ['3  FLAGSTAFF STATION',344.1,346.1,53,49],
+    ['1  SPENCER ST',745.05,745.05,47.3,46.3]
   ]}]
 ])
 
@@ -37,9 +39,9 @@ export function* islands(x){
   const line=routes.get(x)
   if(line.east)yield [-939,-1,line.east,33]
   if(line.west)yield [811,1,line.west,39]
-  for(const [name,east,west,length] of line.stops){
+  for(const [name,east,west,length,westLength=length] of line.stops){
     yield [east,-1,name,length]
-    yield [west,1,name,length]
+    yield [west,1,name,westLength]
   }
 }
 
