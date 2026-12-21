@@ -1,3 +1,4 @@
+import {metropol} from './metropol.js'
 import {collins333} from './collins333.js'
 import {forum} from './forum.js'
 import {queenCollins} from './queenCollins.js'
@@ -89,6 +90,7 @@ export function precinctLandmarks(ctx){
   collins530(ctx)
   queenCollins(ctx)
   collins333(ctx)
+  metropol(ctx)
   forum(ctx,start)
   for(const {name,build,at,entry=at,dial,pediment,animate} of precinct){
     const level=STREET+ctx.elevation(...entry)

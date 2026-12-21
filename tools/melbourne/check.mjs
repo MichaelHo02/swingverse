@@ -1263,6 +1263,23 @@ for(const [x,z,h] of [[48.8,40.48,127.28],[32,40,118.5],[28,35,111.5],[79,35,99.
   assert.ok(Math.abs(motor.position.y-y)<.04,'333 Collins landing '+motor.position.toArray())
 }
 console.log('333 Collins dome, drum, office setbacks and three lower roofs checked')
+const metroTop=scene.getObjectByName('Crown Metropol')
+const metroBase=-19.2
+for(const [x,z,h] of [[796,823,99],[833,832,99],[856,829,94.5],[750,705,30],[762,721,30.5],[765,762,26],[730,754,22],[884,785,22],[810,844,15.5]]){
+  const y=metroBase+h
+  probe.ray.origin.set(x,y+3,z)
+  assert.ok(Math.abs(probe.intersectObject(metroTop)[0].point.y-y)<.04,'Metropol roof '+[x,z,h])
+  assert.ok(at(x,y-.06,z).some(s=>s.grip),'Metropol grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Metropol landing '+motor.position.toArray())
+}
+for(const x of [787,800,814]){
+  probe.ray.origin.set(x,100,798)
+  assert.equal(probe.intersectObject(metroTop).length,0,'Metropol court opening '+x)
+  assert.equal(at(x,-18,798).filter(s=>!s.dynamic).length,0,'Metropol court collision '+x)
+}
+console.log('Metropol double plant roofs, curved tower, podium setbacks and open court checked')
 const littleRoof=scene.getObjectByName('Little Bourke heritage row')
 for(const [x,z,h] of [[-354.8,-447.77,9.38],[-354.8,-441.43,10],[-354.8,-435.4,10.5],[-346.24,-670.08,11.5],[-346.32,-675.73,11.5],[-346.42,-681.51,13.5]]){
   const y=-19.2+elevation(x,z)+h,u=x+Math.sign(x+350)*.66
