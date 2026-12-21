@@ -1,3 +1,4 @@
+import {heritageBay} from './littleBourke.js'
 import {diningBay} from './dining.js'
 // Centre lines measured from the Road Segment polygons in lanes.json.
 // Keep separate runs at intersections and the return bends in Rutledge.
@@ -304,6 +305,7 @@ function run(ctx,geo,[name,x,z,u,v,kind,laneHalf],index){
   const n=Math.max(2,Math.round(length/(art||kind==='frames'?5.2:6.9))),step=length/n
   for(const s of sides)for(let i=0;i<n;i++){
     const d=step*(i+.5),id=i+17*index+(s===1?4:0)
+    if(name==='Chinatown'&&heritageBay(x+d*dx-s*half*dz,z+d*dz+s*half*dx))continue
     // Keep the open container yard at 27–29 Tattersalls Lane.
     if(name==='Tattersalls Lane'&&s===1&&Math.abs(x+d+424)<9)continue
     // The museum has its own recessed entrance and display boards.

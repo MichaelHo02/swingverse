@@ -866,6 +866,19 @@ The [Federation Square design history](https://fedsquare.com/history-design) des
 
 ## Chinatown and central laneways
 
+The 2025 [City building register](https://data.melbourne.vic.gov.au/explore/dataset/buildings-with-name-age-size-accessibility-and-bicycle-facilities/)
+fixes the addresses and storey counts for 105, 107, 109, 196, 198 and
+200–202 Little Bourke Street. The 2023 structures 818949, 809261, 810762,
+801905, 818214 and 806524 supply their outlines and roof datums.
+Photographic references for the [Chinese Mission Church](https://commons.wikimedia.org/wiki/File:Chinese_Mission_Church.jpg),
+[Num Pon Soon](https://commons.wikimedia.org/wiki/File:Num_Pon_Soon_Melbourne.jpg)
+and [109 Little Bourke](https://commons.wikimedia.org/wiki/File:Chinese_Nationalist_Club_Melbourne_Chinatown.jpg)
+inform the polychrome arches, balcony and decorative window screens.
+The church roof pitch and raised gable are estimates. The small signs
+simplify the original lettering. Number 109 interprets a historical view.
+The adjoining terrace windows and retail tenants are illustrative.
+Inspect `visual.mjs --paint missionChurch societyHall bourkeRow club109`.
+
 The [Chinatown district history](https://chinatownmelbourne.com.au/about-chinatown/) describes the five archways, neon columns and Cohen Place plaza. The model places four street gates at the ends of the two central Little Bourke blocks and a separate double-roofed Facing Heaven gate at Cohen Place. Exact gate coordinates, profiles, inscriptions and colours are illustrative. The sign lettering uses local geometry.
 
 The [Chinese Museum at 22 Cohen Place](https://www.chinesemuseum.com.au/location-hours) replaces council structure 813140 with a 16.5 m warehouse and a recessed entrance. The [heritage listing](https://vhdstaging.heritagecouncil.vic.gov.au/places/64567) describes its four red-brick storeys. The [entrance photograph](https://commons.wikimedia.org/wiki/File:The_entrance_of_the_Chinese_Museum,_Melbourne.jpg) informs the segmental brick arches, barred windows, stone guardians and traditional lettering. [eMelbourne’s Cohen Place history](https://www.emelbourne.net.au/biogs/EM01747b.htm) describes both pairs of lions. One plaza position follows the municipal Chinese Lion Guardians point. The other three positions, upper windows, signage and recess dimensions are estimates. Only the threshold is accessible. The gallery rooms are outside the playable route.
@@ -1438,7 +1451,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane, The Causeway and the Elizabeth Street corner | Current Centrepoint redevelopment, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
-| Chinatown | Five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Heritage upper storeys, individual murals and remaining passages |
+| Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls memorial paving, emergency services memorial, rear chambers and detailed rooflines |
 | Western CBD | Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, twin viaducts, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 shuttle, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and Spencer Street tram turns |

@@ -1263,6 +1263,22 @@ for(const [x,z,h] of [[48.8,40.48,127.28],[32,40,118.5],[28,35,111.5],[79,35,99.
   assert.ok(Math.abs(motor.position.y-y)<.04,'333 Collins landing '+motor.position.toArray())
 }
 console.log('333 Collins dome, drum, office setbacks and three lower roofs checked')
+const littleRoof=scene.getObjectByName('Little Bourke heritage row')
+for(const [x,z,h] of [[-354.8,-447.77,9.38],[-354.8,-441.43,10],[-354.8,-435.4,10.5],[-346.24,-670.08,11.5],[-346.32,-675.73,11.5],[-346.42,-681.51,13.5]]){
+  const y=-19.2+elevation(x,z)+h,u=x+Math.sign(x+350)*.66
+  probe.ray.origin.set(u,y+3,z)
+  const hit=probe.intersectObject(littleRoof)[0]
+  assert.ok(hit&&Math.abs(hit.point.y-y)<.04,'Little Bourke roof '+[x,z,h,hit?.point.y])
+  assert.ok(at(u,y-.06,z).some(s=>s.grip),'Little Bourke grip '+[x,z,h])
+  motor.reset([u,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Little Bourke landing '+motor.position.toArray())
+}
+for(const [x,z,end] of [[-353,-458,-429],[-348,-677,-666]]){
+  const y=-19.2+elevation(x,z)
+  followPath([[x,z],[x,end],[x,z]],y,y)
+}
+console.log('Mission Church ridge, five heritage roofs and both Little Bourke footways checked')
 const roof80=scene.getObjectByName('80 Collins')
 const ground80=elevation(-18,-720)-19.2
 for(const [x,z,h] of [[-48,-720,189.1],[-30,-721,167],[-91,-718,183.6],[-82,-720,180.1],[-94,-728,175.7],[-72,-719,171.9],[-69,-704,10.2],[-29,-705,17],[-30,-718,13.8],[-31,-730,12.7]]){

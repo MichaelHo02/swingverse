@@ -1,3 +1,4 @@
+import {littleSite,littleBourke} from './littleBourke.js'
 import {strip333} from './collins333.js'
 import {forumDatum,forumStrip} from './forum.js'
 import {queenStrip,queenDatum} from './queenCollins.js'
@@ -159,11 +160,16 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   const seed=Math.abs(Math.round(x*7+z*11))
   const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
   // Keep roofs level and extend the plinth to the downhill edge.
-  const datum=landmarkDatum(x,z,h)
+  const site=littleSite(x,z,h)
+  const datum=site?elevation(site[0],site[1]):landmarkDatum(x,z,h)
   if(squareStrip(x,z,h))h=squareDeck(h)
   const rise=datum??elevation(x,z),base=street+rise
   const skirt=datum===undefined?Math.min(rise,Math.hypot(w,d)*.065):rise
   ctx.solid(x,base+(h-skirt)/2,z,w,h+skirt,d,{yaw})
+  if(site){
+    b.box(x,base+(h-skirt)/2,z,w,h+skirt,d,site[4],yaw)
+    return
+  }
   const shell=mallShell(x,z,h)
   if(shell){
     b.box(x,base+h/2,z,w,h,d,shell,yaw)
@@ -310,6 +316,7 @@ export async function city(ctx,progress){
   precinctLandmarks(ctx)
   parliamentStation(ctx)
   shops(ctx)
+  littleBourke(ctx)
   section8(ctx)
   trams(ctx,street)
   viaduct(ctx)
