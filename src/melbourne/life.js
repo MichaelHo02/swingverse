@@ -299,7 +299,7 @@ export function walks(low,shapes){
   for(const z of [-64.55,-67.45])file(277,z,334,z,9,.27)
   file(282,-273,359,-273,7,.55)
   for(const x of platformCentres)for(const s of [-1,1])
-    file(x+s*1.86,-240,x+s*1.86,-155,11,.32)
+    file(x+s*2.24,-240,x+s*2.24,-155,11,.32)
   for(const [x,z,a,b] of highWalks)file(x,z,a,b,8,.59)
   return map
 }

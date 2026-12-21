@@ -27,7 +27,7 @@ import {kPoint,kLevel,upper,lower,wayPoint,way} from '../../src/melbourne/kingsP
 import {qPoint,qLevel,qStops} from '../../src/melbourne/queensProfile.js'
 import {PerspectiveCamera} from 'three'
 import {createLens} from '../../src/game/camera.js'
-import {railFloor,riverRamps,riverLanding,passage,ramps,stationGrade,trackCentres,platformCentres,platformLevel,stationLevel} from '../../src/melbourne/cutting.js'
+import {degraves,railFloor,riverRamps,riverLanding,passage,ramps,stationGrade,trackCentres,platformCentres,platformLevel,stationLevel} from '../../src/melbourne/cutting.js'
 import {eastLines} from '../../src/melbourne/eastRail.js'
 import {bells} from "../../src/melbourne/federationBells.js"
 import {beneathWalk,barakWalk,treetopWalk,courtLink,stopAccess} from '../../src/melbourne/barak.js'
@@ -713,6 +713,44 @@ console.log('Melbourne Park court, two swing exits and both entrance plazas chec
 assert.equal(land(305,-361),'ground')
 assert.equal(at(305,-18.9,-361).length,0,'square remains open')
 assert.ok(Math.abs(motor.position.y+19.2)<.01,'square deck at grade')
+{
+  const start=[[219.1,-169],[219.1,-153.5],[230,-153.5],[256,-153.5],[258,-153.5],[278,-153.5]]
+  for(const u of platformCentres){
+    const path=[...start,[u,-153.5],[u,-172]]
+    followPath(path,-19.2,-25.44)
+    followPath(path.reverse(),-25.44,-19.2)
+  }
+  console.log('Campbell Arcade, Degraves subway and five island stairs checked')
+}
+for(const z of [-155.6,-153.5,-151.4]){
+  for(const x of trackCentres.slice(0,5)){
+    assert.ok(Math.abs(rise(x,z)+11.52)<.01)
+    assert.ok(at(x,-19.2-7.45-.1,z).some(s=>s.tag==='bridge'&&Math.abs(geo.top(s,x,z)+19.2+7.45)<.01))
+  }
+  for(const x of [219.1,223,232,241]){
+    assert.ok(at(x,-19.3,z).some(s=>Math.abs(geo.top(s,x,z)+19.2)<.01),'Flinders deck')
+    assert.ok(Math.abs(rise(x,z)+5.28)<.01)
+  }
+}
+for(const x of [221.7,242]){
+  followPath([[x,-163],[x,-144]],-19.2,-19.2)
+  followPath([[x,-144],[x,-163]],-19.2,-19.2)
+}
+{
+  const station=scene.getObjectByName('Flinders Street Station')
+  const down=new Raycaster(new Vector3(),new Vector3(0,-1,0))
+  function tread(x,z){
+    const feet=rise(x,z)-19.2
+    down.ray.origin.set(x,feet+1.4,z)
+    const hit=down.intersectObject(station)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-feet)<.18,'Degraves tread '+[x,z,hit?.point.y,feet])
+  }
+  for(let i=0;i<32;i++){
+    tread(219.1,-167.4+11.4*(i+.5)/32)
+    for(const x of platformCentres)tread(x,-169+13*(i+.5)/32)
+  }
+  for(let i=0;i<38;i++)tread(260+16*(i+.5)/38,-153.5)
+}
 for(const x of platformCentres){
   const bay=x<310?298.45:333.55
   const way=[[bay,-282.3],[bay,-272],[x+1.24,-272],[x+1.24,-246],[x+1.24,-172]]
@@ -2367,8 +2405,8 @@ for(const line of Object.values(eastLines)){
     for(let d=1;d<len;d+=8){
       const u=x+(a-x)*d/len,v=z+(c-z)*d/len,level=y+(h-y)*d/len
       if(v< -1190)continue
-      if(v<=-63&&v>=-69&&u<342){
-        assert.equal(rise(u,v),passage)
+      if((v<=-63&&v>=-69||v<=-151&&v>=-156)&&u<342){
+        assert.equal(rise(u,v),v< -100?degraves:passage)
         assert.ok(at(u,-19.2+level-.2,v).some(s=>s.tag==='bridge'&&
           Math.abs(geo.top(s,u,v)+19.2-level)<.01),'rail deck above subway')
       }else assert.ok(Math.abs(rise(u,v)-level)<.01,'rail floor '+[u,v,rise(u,v),level])

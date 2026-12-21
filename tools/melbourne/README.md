@@ -802,6 +802,24 @@ Development Victoria’s [station restoration](https://www.development.vic.gov.a
 
 Check `stationFace underClocks pedimentDial stationDial stationReturn platformBrick` with `--paint`. The motor climbs and descends the steps at three offsets. The platform wall leaves the Elizabeth Street subway open.
 
+## Campbell Arcade and Degraves Street subway
+
+The [City's entrance and arcade photographs](https://whatson.melbourne.vic.gov.au/things-to-do/campbell-arcade)
+show the green subway sign, pink tile, granite piers and shop windows.
+The council removable bollard at (214.6, −163.1) and five neighbours
+locate the Degraves approach. The [Town Hall precinct plan, PDF page 28](https://bigbuild.vic.gov.au/__data/assets/pdf_file/0019/1016038/CBD-South-Precinct-Development-Plan_Rev-L_1.pdf#page=28)
+describes the ticket gates and retained shopfronts. The [transfer guide](https://bigbuild.vic.gov.au/projects/metro-tunnel/stations/town-hall)
+identifies the connection. The extension to Town Hall, second entrance,
+lifts, individual tenants and exact gate locations remain open.
+
+Enter beside Degraves Street and descend to the arcade at −5.28 m,
+then continue under the tracks at −11.52 m. Depths, alignment, ticket
+line and platform numbers fit the simulated station. These are estimates
+relative to the street, not surveyed levels. Collision tests cover the
+five island routes both ways, all 230 tread centres, both footways and
+the Flinders and ballast decks. The island crowd loops flank each stair.
+Check `visual.mjs --paint subwayEntry subwayStreet campbellStairs campbellArcade degravesSubway degravesRamp`.
+
 ## Elizabeth Street subway
 
 From the clock tower opposite Elizabeth Street, descend to the tiled passage. The western side heads straight to the river stairs at Evan Walker Bridge. The eastern side connects to four island ramps. The [station access guide](https://ds12k1658w1f2.cloudfront.net/wp-content/uploads/2021/06/Flinders-St.-Station-DAT-TOC-version-update-Jan-21.docx) informed the routes and [the subway restoration](https://www.premier.vic.gov.au/facelift-flinders-street-stations-historic-subways) informed the lighting, heritage tile bands and central partition. The model uses narrow metal framing in place of glazing.
@@ -1388,7 +1406,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
-| Flinders and Swanston | Flinders Street Station, Federation Square with two surveyed riverside pavilions, cathedral, station concourse, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Degraves subway |
+| Flinders and Swanston | Flinders Street Station, Federation Square with two surveyed riverside pavilions, cathedral, station concourse, Campbell Arcade and Degraves Street subway, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Town Hall connection |
 | Southbank and Yarra | Melbourne Square twin towers, Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn, spectator paths and Centrepiece terrace stairs, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Tennis HQ and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |

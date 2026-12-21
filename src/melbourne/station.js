@@ -1,4 +1,5 @@
-import {stationLevel,platformLevel,platformCentres,stationGrade} from './cutting.js'
+import {campbellArcade} from './campbell.js'
+import {islandHalf,stationLevel,platformLevel,platformCentres,stationGrade} from './cutting.js'
 import {elizabethSubway} from './elizabethSubway.js'
 import {stopLabel} from './platformSigns.js'
 import {bands,rect} from '../island/landmarks/kit.js'
@@ -140,6 +141,7 @@ export function station(b,block,solid,low,interior){
     for(const [a,d] of [[start,62.5],[69.5,end]])block(x,height/2,-(a+d)/2,width,height,d-a,m)
     block(x,(height+5)/2,-66,width,height-5,7,m)
   }
+  campbellArcade(b,block,solid,low,interior)
   interior(detail=>elizabethSubway(detail,block,solid,b),'subway details')
   block(272,10,-258,13,20,27,brick)
   platformWall(b,low)
@@ -231,6 +233,11 @@ function island(b,block,solid,x,i){
       if(a<69)paving(x,7.4,a,69)
       for(const s of [-1,1])paving(x+s*2.65,2.1,a,100)
       paving(x,7.4,100,d)
+    }else if(a===150){
+      paving(x,7.4,a,156)
+      const w=3.7-islandHalf
+      for(const s of [-1,1])paving(x+s*(islandHalf+w/2),w,156,169)
+      paving(x,7.4,169,d)
     }else paving(x,7.4,a,d)
     for(const s of [-1,1]){
       const u=x+s*3.46
@@ -246,14 +253,14 @@ function island(b,block,solid,x,i){
     }
   }
   for(let d=239;d>(i===4?84:28);d-=11){
-    if(i&&d>=68&&d<=101)continue
+    if(i&&d>=68&&d<=101||d>=156&&d<=172)continue
     const y=stationGrade(d)
     block(x,y+3.6,-d,.25,4.8,.25,copper)
     for(const s of [-1,1]){
       b.rod([x,y+4.45,-d],[x+s*3.6,y+6,-d],.09,copper,4)
       b.box(x+s*2.5,y+5.9,-d,.22,.092,3,ivory)
     }
-    if(d>150&&d<230){
+    if(d>174&&d<230){
       block(x,y+1.45,-d+3,1,.48,3.6,navy)
       b.box(x,y+1.89,-d+3,.11,.59,3.6,copper)
     }

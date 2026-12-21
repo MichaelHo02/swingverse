@@ -45,7 +45,24 @@ export function riverAccess(x,z){
   }
 }
 
+// Campbell Arcade lies under Flinders Street. The second flight leads
+// below the station ballast, with five independent island stairwells.
+export const arcade=-5.28,degraves=platformLevel+arcade
+export const entryX=219.1,entryHalf=1.48,entryZ=-167.4
+export const islandHalf=1.15
+export function campbellFloor(x,z){
+  if(x<entryX-entryHalf||x>342||z< -169||z> -151)return
+  if(z>=-156){
+    if(x<=260)return arcade
+    return arcade+(degraves-arcade)*Math.min(1,(x-260)/16)
+  }
+  if(x<entryX+entryHalf&&z>=entryZ)return arcade*(z-entryZ)/(-156-entryZ)
+  if(platformCentres.some(u=>Math.abs(u-x)<=islandHalf))
+    return degraves+(platformLevel-degraves)*(-156-z)/13
+}
+
 export function subwayFloor(x,z){
+  if(z>=-169&&z<=-151)return campbellFloor(x,z)
   if(x>=342)return riverAccess(x,z)
   if(x<253||x>342||z> -43||z< -100)return
   if(z>=-69&&z<=-63)return passage*Math.min(1,(x-253)/18)
@@ -78,6 +95,20 @@ export function railFloor(x,z){
 // Input polygons are convex. Split into horizontal bands first, then
 // keep only the pieces on either side of each retaining wall.
 export function outsideRail(poly,emit){
+  if(!poly.every(p=>p[0]<=entryX-entryHalf)&&!poly.every(p=>p[0]>=entryX+entryHalf)&&
+    !poly.every(p=>p[2]<=entryZ)&&!poly.every(p=>p[2]>=-156)){
+    for(const f of [p=>p[2]-entryZ,p=>-156-p[2],p=>p[0]-entryX+entryHalf,p=>entryX+entryHalf-p[0]]){
+      const [out,inside]=split(poly,f)
+      if(out.length>=3)outsideClock(out,emit)
+      if(inside.length<3)return
+      poly=inside
+    }
+    return
+  }
+  outsideClock(poly,emit)
+}
+
+function outsideClock(poly,emit){
   // The clock tower stair descends through the land north of the rail cut.
   if(!poly.every(p=>p[0]<=253)&&!poly.every(p=>p[0]>=280)&&
     !poly.every(p=>p[2]<=-69)&&!poly.every(p=>p[2]>=-63)){

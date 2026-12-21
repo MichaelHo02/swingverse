@@ -1,7 +1,7 @@
 // The Federation Square deck carries the plaza independently of the
 // train floor. All heights are relative to the Hoddle Grid datum.
 import {STREET} from '../island/water/kit.js'
-import {stationGrade,ramps,stationLevel as base} from './cutting.js'
+import {stationGrade,ramps,platformCentres,islandHalf,stationLevel as base} from './cutting.js'
 import {elevation} from './grade.js'
 
 const concrete={kind:'stone',color:0x807977},steel={kind:'iron',color:0x444951}
@@ -38,6 +38,17 @@ export function underSquare(ctx,b){
       strip(114,150,left,right)
       const a=stationGrade(63),c=stationGrade(69)
       ctx.solid(311,STREET+(a+c)/2-.2,-66,62,.4,6,{tag:'bridge',slope:(a-c)/6})
+    }else if(lo===150){
+      const strip=(l,r,a,d)=>b.quad([l,base,-a],[r,base,-a],[r,base,-d],[l,base,-d],ballast)
+      strip(left,right,lo,156)
+      let start=left
+      for(const x of platformCentres){
+        strip(start,x-islandHalf,156,169)
+        start=x+islandHalf
+      }
+      strip(start,right,156,169)
+      strip(left,right,169,hi)
+      ctx.solid(311,STREET+base-.2,-153.5,62,.4,5,{tag:'bridge'})
     }else b.quad([left,y0,-lo],[right,y0,-lo],[right,y1,-hi],[left,y1,-hi],ballast)
     for(const x of [left,right]){
       const edge=x===left?x-.15:x+.15
