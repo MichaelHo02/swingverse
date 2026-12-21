@@ -1271,6 +1271,18 @@ for(const [x,z,h] of [[48.8,40.48,127.28],[32,40,118.5],[28,35,111.5],[79,35,99.
   assert.ok(Math.abs(motor.position.y-y)<.04,'333 Collins landing '+motor.position.toArray())
 }
 console.log('333 Collins dome, drum, office setbacks and three lower roofs checked')
+const railOffice=scene.getObjectByName('Grand Hotel Melbourne')
+for(const [x,z,h] of [[116,896,38],[105,894,36],[163,895,36],[68,905,35.5],[165,905,35.5],[84,891,33],[60,913,33],[171,918,33],[116,925,9]]){
+  const y=h-19.2
+  probe.ray.origin.set(x,y+3,z)
+  const top=probe.intersectObject(railOffice)[0]?.point.y
+  assert.ok(Math.abs(top-y)<.04,'Railway offices '+[x,z,h,top])
+  assert.ok(at(x,y-.09,z).some(s=>s.grip),'Hotel grip '+[x,z,h])
+  motor.reset([x,y+2,z])
+  for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+  assert.ok(Math.abs(motor.position.y-y)<.04,'Hotel landing '+[x,z,h,motor.position.y])
+}
+console.log('Grand Hotel nine landings including both rear wings checked')
 const rattlerMesh=scene.getObjectByName('Raising the Rattler Pole')
 for(const dz of [-.84,0,.84]){
   const z=887.5+14.17*Math.sin(Math.PI/18)+dz

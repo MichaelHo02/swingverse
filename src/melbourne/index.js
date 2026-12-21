@@ -1,3 +1,4 @@
+import {railHotelStrip} from './railHotel.js'
 import {normanby} from './normanby.js'
 import {junctionRise} from './normanbyProfile.js'
 import {metropolStrip} from './metropol.js'
@@ -164,7 +165,7 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
   const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
   // Keep roofs level and extend the plinth to the downhill edge.
   const site=littleSite(x,z,h)
-  const datum=site?elevation(site[0],site[1]):metropolStrip(x,z,h,yaw)?0:landmarkDatum(x,z,h)
+  const datum=site?elevation(site[0],site[1]):(metropolStrip(x,z,h,yaw)||railHotelStrip(x,z,h,yaw))?0:landmarkDatum(x,z,h)
   if(squareStrip(x,z,h))h=squareDeck(h)
   const rise=datum??elevation(x,z),base=street+rise
   const skirt=datum===undefined?Math.min(rise,Math.hypot(w,d)*.065):rise

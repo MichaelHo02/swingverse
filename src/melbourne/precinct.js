@@ -1,3 +1,4 @@
+import {railHotel} from './railHotel.js'
 import {rattler} from './rattler.js'
 import {metropol} from './metropol.js'
 import {collins333} from './collins333.js'
@@ -93,6 +94,7 @@ export function precinctLandmarks(ctx){
   collins333(ctx)
   metropol(ctx)
   rattler(ctx)
+  railHotel(ctx)
   forum(ctx,start)
   for(const {name,build,at,entry=at,dial,pediment,animate} of precinct){
     const level=STREET+ctx.elevation(...entry)
