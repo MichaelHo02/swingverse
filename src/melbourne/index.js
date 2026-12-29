@@ -1,3 +1,4 @@
+import {podiumContact,rialtoPlaza} from './rialtoPlaza.js'
 import {edges} from './bounds.js'
 import {railHotelStrip} from './railHotel.js'
 import {normanby} from './normanby.js'
@@ -100,6 +101,7 @@ function neighbours(rows){
 }
 
 function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
+  if(podiumContact(ctx,x,z,w,d,h,yaw))return
   if(strip555(x,z,h))return shell555(ctx,x,z,w,d,h,yaw)
   if(overTrack(x,z,h,yaw))return trackBuilding(ctx,b,x,z,w,d,h,yaw)
   if(h===167&&strip80(x,z,h)){
@@ -269,6 +271,7 @@ export async function city(ctx,progress){
   horizon(ctx)
   landmarks(ctx)
   rialto(ctx)
+  rialtoPlaza(ctx)
   premier(ctx)
   westSide(ctx)
   collins568(ctx)

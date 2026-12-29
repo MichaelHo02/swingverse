@@ -1576,6 +1576,23 @@ for(const path of [[[-219,815],[-219,852]],[[-219,852],[-155,852]]]){
   followPath(path,-19.2,-19.2)
   followPath(path.reverse(),-19.2,-19.2)
 }
+{
+  const plaza=scene.getObjectByName('Rialto plaza')
+  const walk=[[14,593],[26,593],[31,592.5],[34,589],[34,571]]
+  followPath(walk,-19.2,-19.2)
+  followPath(walk.toReversed(),-19.2,-19.2)
+  for(const [x,z,h] of [[35,576,9.67],[36,582,9.67],[28,549,32],[23,606,31.5],[23,613,33]]){
+    const y=h-19.2
+    probe.ray.origin.set(x,y+2,z)
+    const top=probe.intersectObject(plaza)[0]?.point.y
+    assert.ok(Math.abs(top-y)<.04,'Rialto roof '+[x,z,h,top])
+    motor.reset([x,y+1.9,z])
+    for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+    assert.ok(Math.abs(motor.position.y-y)<.04,'Rialto landing '+[x,z,h,motor.position.y])
+  }
+  for(const z of [573,585])assert.ok(at(40,-18,z).some(s=>s.tag==='pier'))
+  console.log('Rialto Collins passage, court return, glazed canopy and podium landings checked')
+}
 const launchRoof=scene.getObjectByName("Rialto Towers")
 probe.ray.origin.set(spawn.x,260,spawn.z)
 assert.ok(Math.abs(probe.intersectObject(launchRoof)[0].point.y-spawn.y)<.1,"Rialto launch roof")

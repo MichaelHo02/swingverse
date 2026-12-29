@@ -398,9 +398,23 @@ the podium come from structure 803943 in the 2023 council export.
 The north and south roofs reach 178 m and 249 m in this model.
 Glazing tints, mullion spacing, roof vents and warning lights are illustrative.
 The roof test compares the drawn surface at the launch with the course
-start. Refine the Collins Street atrium and check the clipped roof corners
-against the collision strips. Inspect `node tools/melbourne/visual.mjs
+start. Inspect `node tools/melbourne/visual.mjs
 rialtoTwin rialtoRoof rialtoNorth`.
+
+The [Woods Bagot regeneration project](https://www.woodsbagot.com/projects/rialto-regeneration/)
+shows the folded glass shades, dark shopfronts and triangular steel and
+glass roof of the public plaza. The 2023 survey of 803943 supplies another
+13 podium sections below the towers. Rebuild `rialtoPodium.json` with
+the same footprint command. The three lowest outlines include a common
+courtyard facing Collins Street. An estimated 3.8 m opening through their
+overlapping strips connects the footway with the court. The shop glazing,
+entrance sign, canopy height and columns are approximations. The canopy
+uses a continuous roof collider above the lowered steel nodes. Two short
+pedestrian paths cover the entrance and inner court. The check walks in and
+back out, tests the columns and lands on five roof points. Inspect
+`node tools/melbourne/visual.mjs --paint rialtoFront rialtoWalk rialtoCourt rialtoPlaza`.
+The western lobby connection, actual canopy profile, tenancy fronts and
+the clipped corners of the tower collision strips still need measurement.
 
 ## Southbank landmarks
 
@@ -1519,4 +1533,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers and launch, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 to Normanby Road, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and the tram turn north of Batman Park |
+| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 to Normanby Road, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and the tram turn north of Batman Park |

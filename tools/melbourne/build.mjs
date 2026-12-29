@@ -13,7 +13,7 @@ const fedWest={},fedEast={},aspire={},bourkePlace={},aurora={},grand={},prima={}
 const upperWest={'818417':{},'809143':{},'813286':{},'810128':{}}
 const sapphire={},abode={},square=[],railHotel=[],metropol=[],collins333=[],queenCollins=[],collins530=[],collins555=[],olderfleet=[],collins80=[],collinsPlace=[],collins120=[],collins101=[]
 const outlines={...upperWest,'805891':abode,'900672':sapphire,'816815':fedWest,'812338':fedEast,'900668':aspire,'810264':freshwater,'815445':prima,'819274':aurora,'900669':grand}
-const collins568=[],westSide=[],premier=[],rialto=[],boxes=[],decks=[],southgate=[],aquarium=[],exhibition=[]
+const collins568=[],westSide=[],premier=[],rialtoPodium=[],rialto=[],boxes=[],decks=[],southgate=[],aquarium=[],exhibition=[]
 // Keep the actual office outlines for the landmark kit, including roof plant.
 // Retain the hotel setbacks above the retail podium and its service lane.
 const custom=new Set(['816936','800304','802351','804083','816305'])
@@ -61,6 +61,7 @@ for(const {geometry:g,properties:p} of features){
     if(p.structure_id==='900438'||p.structure_id==='900368')
       westSide.push([+height.toFixed(1),+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),rings[0].map(n=>+n.toFixed(2))])
     if(p.structure_id==="900117")premier.push([+height.toFixed(1),rings[0].map(n=>+n.toFixed(2))])
+    if(p.structure_id==="803943"&&height<=150)rialtoPodium.push([height,+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),...rings.map(r=>r.map(n=>+n.toFixed(2)))])
     if(p.structure_id==="803943"&&height>150)
       rialto.push([height,rings[0].map(n=>+n.toFixed(2))])
     // Resolve the two separate deck centrelines before converting the
@@ -156,6 +157,8 @@ writeFileSync(new URL('../../src/melbourne/westSide.json',import.meta.url),'[\n'
 premier.sort((a,b)=>a[0]-b[0])
 if(premier.map(row=>row[0]).join()!=="30.6,243.1,246.2")throw Error("Unexpected Premier Tower sections")
 writeFileSync(new URL("../../src/melbourne/premier.json",import.meta.url),JSON.stringify(premier)+"\n")
+if(rialtoPodium.length!==13)throw Error("Unexpected Rialto podium profiles")
+writeFileSync(new URL("../../src/melbourne/rialtoPodium.json",import.meta.url),JSON.stringify(rialtoPodium.sort((a,b)=>a[0]-b[0]))+"\n")
 rialto.sort((a,b)=>a[0]-b[0])
 if(rialto.length!==9||rialto.at(-1)[0]!==249)throw Error("Unexpected Rialto roof levels")
 writeFileSync(new URL("../../src/melbourne/rialto.json",import.meta.url),JSON.stringify(rialto)+"\n")

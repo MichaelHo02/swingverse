@@ -4,6 +4,10 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  rialtoFront:[-3,1,554,22,-3,565,12,68],
+  rialtoWalk:[9,-17,593,25,-14,593,12,69],
+  rialtoCourt:[35,-17,585,37,-10,573,12,70],
+  rialtoPlaza:[-18,20,621,28,-7,582,12,59],
   // Stationary landscape game lens, with no player model.
   tramCentral:[-647,-5.4,-304,-636,-5.8,-299,40,44],
   tramBourke:[-283,-17,-285,-298,-17,-294,521,44],
