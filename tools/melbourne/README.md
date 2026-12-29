@@ -967,15 +967,15 @@ describes the steel roof, ventilation and branching supports.
 
 The [Infranexus precinct map](https://cdn.prod.website-files.com/649cd7d2ccb50f7aab0c363e/664adba2b3c1f7bff05a0afa_Infranexus-SCS-map.pdf)
 shows platforms 1–16, the Bourke Street Bridge and Upper Ground Collins
-access to platforms 9–16. The game fits eight paired platforms inside
-the z = 1020 boundary. Five 12.8 m gaps leave room for the wider metro
+entry for platforms 9–16. The game fits eight paired platforms inside
+the z = 1020 boundary. Five 12.8 m gaps leave room for the wider western
 tracks and their connection to the viaduct. The Spencer concourse leads
 up to the 6.25 m northern bridge. On the Collins side an opening in the
 station footway leads through the ticket gates to an 8.28 m mezzanine.
 The station uses continuous walkable slopes in place of escalator steps.
 The layout, levels, supports, buffers and parked trains are illustrative.
 
-The movement checks walk each island from Spencer and the four metro
+The movement checks walk each island from Spencer and the four western
 islands from Collins, then reverse each journey. They also test canopy
 grips, roof traversal, level changes, the guarded footway, running rails
 under the new bridge and distance culling of the platform fittings.
@@ -996,10 +996,36 @@ and 7.5 m Collins Street rise over 90 m are gameplay estimates. The
 elevated road uses separate collision from the tracks below. Tests check
 the eight running rails, both pavements, the road and tram profile,
 and 17 seconds on the middle coach roof in each direction beneath the road.
-The Bourke Street exit beyond the concourse, individual platform lengths,
-switches, coach terminal and Docklands continuation remain incomplete. Use `visual.mjs --paint railBend railStation railMouth railCollins railDeparture railPlatform`.
+Individual platform lengths and lettered sections, switches, the coach
+terminal and the Docklands continuation remain incomplete. Use `visual.mjs --paint railBend railStation railMouth railCollins railDeparture railPlatform`.
 
 The map check walks both axes of the wave roof, tests the swing grip and entrance, ascends the concourse ramp and descends to a platform. It samples train clearance and alignment over a cycle and checks that a stationary rider travels with the roof of the centre carriage. Cross-braces, poles, wires, signs and seats are decorative. Sloped strips approximate the doubly curved roof.
+
+### Bourke Street Bridge and station approaches
+
+The [City of Melbourne Footpaths export](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/)
+places RPSP1112672L2 from the Spencer frontage to the diagonal join with
+RPSP1112671L2. The public deck narrows from 21.5 m to 17.7 m. The game
+ends the asphalt at the Spencer kerb, follows those widths in three
+straight sections and closes the deck at z = 1020. It uses a pair of
+19 m inclines and the low flat cap from structure 812676, record 3304.
+The public level of 5.05 m, steps, handrails, four links to the separate
+station bridge and gate positions are estimates. The real bridge continues
+towards Marvel Stadium beyond the playable boundary.
+
+Rebuild the sections and [City street furniture inventory](https://data.melbourne.vic.gov.au/explore/dataset/street-furniture-including-bollards-bicycle-rails-bins-drinking-fountains-horse-/)
+with `node tools/melbourne/stationCourt.mjs /path/to/footpaths.geojson /path/to/furniture.geojson`.
+Both City sources are used under CC BY 4.0. The station uses 88 fixed
+and 13 removable bollards, four hoops, two seats, an information pillar
+and two pairs of bins. The paired bins straddle shared survey points.
+The importer skips six posts inside an outlet wall, five past the map
+edge, three in a driving lane and two in a bridge rail. It moves the
+short corner row up to 0.68 m to clear the narrower kerb. The removable
+rows across the Collins pavement are lowered for the playable route.
+The two Spencer flights, both public walking streams, all four transfers,
+the footway end and the post heights and clearances have regression tests.
+Inspect `visual.mjs --paint bourkeRamp bourkeEntry bourkeGates bourkeHall
+stationPillar stationUpper`.
 
 ## Jolimont railway cutting and Richmond approaches
 
@@ -1685,4 +1711,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall with eight islands and Collins access, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior, measured clearances and roof fittings, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, Bourke Street exit, coach terminal, Docklands connection, western towers and through services beyond the Route 96 short workings |
+| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall with eight islands, public Bourke footbridge, ticket gates and Collins access, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior, measured clearances and roof fittings, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, Spencer outlet frontage, coach terminal, Docklands connection, western towers and through services beyond the Route 96 short workings |

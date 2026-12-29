@@ -49,6 +49,7 @@ import {elevation,roadElevation} from '../../src/melbourne/grade.js'
 import {lanes} from '../../src/melbourne/shops.js'
 import {gates} from '../../src/melbourne/chinatown.js'
 import {shedHeight} from '../../src/melbourne/southern.js'
+import stationCourt from '../../src/melbourne/stationCourt.json' with {type:'json'}
 import {coverage} from './coverage.mjs'
 import {precinct} from '../../src/melbourne/precinct.js'
 import {towers} from '../../src/melbourne/landmarks.js'
@@ -2016,6 +2017,20 @@ for(const z of [50,180,360,480,550]){
 for(const x of [-696,-464,-232,0,232])for(let z=-945;z<920;z+=7.5){
   probe.ray.origin.set(x,50,z)
   const hit=probe.intersectObject(road)[0]
+  if(x===-232&&z>873.6){
+    if(z<=878.25)
+      assert.ok(hit&&Math.abs(hit.point.y+19.2-.0605)<.005,'west Spencer pavement at Bourke')
+    else assert.ok(!hit,'Bourke road terminates at the far Spencer kerb')
+    // Probe below the canopy to distinguish the public incline from the
+    // station roof and check the transition onto the elevated deck.
+    if(z>878.25){
+      const h=5.05*Math.min(1,(z-878.25)/19)
+      probe.ray.origin.set(x,-19.2+h+.42,z)
+      const floor=probe.intersectObject(scene.getObjectByName('Southern Cross Station'))[0]
+      assert.ok(floor&&Math.abs(floor.point.y+19.2-h)<.06,'Bourke bridge paving '+z)
+    }
+    continue
+  }
   assert.ok(hit&&Math.abs(hit.point.y-(-19.2+.125+roadElevation(x,z)))<.005,'road mesh '+[x,z])
   if(x===-464||x===-232&&z>838||x===232&&z<=-720)continue
   probe.ray.origin.x=x+1.2
@@ -2782,6 +2797,45 @@ for(const [i,z] of [915,927.8,940.6,953.4,966.2,979,995,1011].entries()){
 assert.ok(at(-14.45,-11.55,969).length&&at(-14.45,-11.55,976).length,'Collins edge guards')
 assert.ok(at(14.45,-11.55,972.75).length,'opposite footway guard')
 console.log('Southern Cross wave roof, Spencer entrance, all eight islands and four Collins ramps checked both ways')
+{
+  // Both public flights to each of the four ticket banks. Turn onto the
+  // station bridge once through the gate and check the full public deck too.
+  for(const x of [-233.1,-228.1]){
+    for(const [z,platform] of [[906,915],[942,940.6],[973,966.2],[1005,1011],[1017]]){
+      const route=[[x,874.9,0],[x,899,5.05],[x,z,5.05]]
+      if(platform)route.push([-208,z,6.25],[-208,platform,6.25])
+      for(const r of [route,route.slice().reverse()]){
+        followPath(r,r[0][2]-19.2,r.at(-1)[2]-19.2)
+        assert.equal(motor.action.mode,'ground')
+      }
+    }
+    assert.ok(ctx.mapBlocks.list.some(g=>Math.abs(g.center[0]-x)<.01&&g.S.length>130),'Bourke stream')
+    for(const z of [883,887,895,920,1008]){
+      const h=5.05*Math.min(1,(z-878.25)/19)
+      assert.ok(Math.abs(pedestrianRise(x,z)+.15-h)<.001,'Bourke crowd height')
+    }
+  }
+  const grid=scene.getObjectByName('Hoddle Grid')
+  for(const z of [899,940,979,1007]){
+    probe.ray.origin.set(-232,-17,z)
+    assert.equal(probe.intersectObject(grid).length,0,'Bourke road beyond Spencer')
+  }
+  const furniture=scene.getObjectByName('Southern Cross Station street furniture')
+  assert.ok(furniture)
+  assert.equal(stationCourt.items.length,112)
+  for(const [type,count] of [['post',88],['socket',13],['hoop',4],['seat',2],['info',1],['bin',2],['recycle',2]])
+    assert.equal(stationCourt.items.filter(p=>p[2]===type).length,count,type)
+  for(const [x,z,kind] of stationCourt.items){
+    if(kind!=='post'&&kind!=='socket')continue
+    const h=-19.2+roadElevation(x,z),down=kind==='socket'&&z>888
+    probe.ray.origin.set(x,h+1.3,z)
+    const hit=probe.intersectObject(furniture)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-h-(down?.2:1.06))<.035,'station post '+[x,z])
+    const posts=at(x,h+.2,z).filter(p=>p.r===.14)
+    assert.equal(posts.length,down?0:1,'removable post clearance '+[x,z])
+  }
+  console.log('Bourke public bridge, four gated links, street approaches and station inventory checked')
+}
 
 const yarra=scene.getObjectByName('Island · rivers')
 yarra.updateMatrixWorld()

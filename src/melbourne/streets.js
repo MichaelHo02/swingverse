@@ -386,7 +386,9 @@ export function streets(ctx,street){
   for(const x of avenues){
     b.push(x,street,0)
     if(x===-232)mallPaving(b)
-    avenue(b,1020,crossings,x!==-464,.115,-982,x===232?-720:-965,x===-232?838:1020,strip(x,0,false))
+    // The western leg of Bourke is the elevated pedestrian bridge.
+    // End the road and its markings at the far kerb of Spencer Street.
+    avenue(b,x===-232?873.6:1020,crossings,x!==-464,.115,-982,x===232?-720:-965,x===-232?838:1020,strip(x,0,false))
     b.pop()
   }
   const plates=new Batch()

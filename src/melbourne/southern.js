@@ -1,5 +1,6 @@
 import {number} from './platformSigns.js'
 import {islands,stationAccess} from './southernAccess.js'
+import {stationCourt} from './stationCourt.js'
 // Spencer Street frontage and train hall, City of Melbourne structure 812676.
 // x follows the platforms. The back of the shed tapers towards Collins St.
 import {rect,bands} from '../island/landmarks/kit.js'
@@ -97,7 +98,7 @@ function canopy(b,solid,low){
       b.rod([a,0,c],[a,h,c],.57,white,10,.42)
       solid(a,h/2,c,1.14,h,1.14,0,.57)
       for(const s of sides){
-        const v=z+s*6
+        const v=z+s*(a===-17&&z===979?3.8:6)
         const cap=point(a,v,-1.33)
         b.rod([a,h,c],cap,.35,white,8,.21)
         b.rod(cap,point(a,v,-.03),.24,steel,8,.17)
@@ -121,9 +122,11 @@ function frontage(b,block,solid){
   }
   b.pop()
   for(const x of [-167,-67]){
-    block(x,2.3,882,37,4.6,5.9,blue)
-    bands(b,rect(x,882,18.5,2.95),[.4,4.38],steel,{h:.23,d:.19})
-    for(let i=-8;i<=8;i++)b.box(x+i*2,2.24,879,.08,4.48,.14,white)
+    // Leave the last pair of Spencer Street bollards outside the shop.
+    const z=x===-67?883.95:882
+    block(x,2.3,z,37,4.6,5.9,blue)
+    bands(b,rect(x,z,18.5,2.95),[.4,4.38],steel,{h:.23,d:.19})
+    for(let i=-8;i<=8;i++)b.box(x+i*2,2.24,z-3,.08,4.48,.14,white)
   }
   // Freestanding retail pods and departure boards on the concourse.
   for(const x of [-151,-83]){
@@ -217,7 +220,7 @@ function platformFittings(b,block,solid,low){
     if([0,2,4,7].includes(i))for(let j=0;j<5;j++){
       const x=-181+j*18.3,v=z+(right<4?4.42:5.97)
       b.push(x,.25,v,Math.PI/2)
-      coach(b,j===0?-1:j===4?1:0,i<4)
+      coach(b,j===0?-1:j===4?1:0,i<4||i===7)
       b.pop()
       solid(x,2.05,v,17.9,3.6,3)
     }
@@ -230,6 +233,7 @@ function build(b,block,solid,low,interior){
   stationAccess(b,block,solid,low)
   // Blocks (platform slabs and stops) and collision remain at distance.
   interior(detail=>platformFittings(detail,block,solid,low),'platform fittings')
+  interior(detail=>stationCourt(detail,solid,low),'street furniture')
 }
 
 export const southernCross={

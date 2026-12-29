@@ -8,6 +8,7 @@ import {victoriaWalks} from './victoriaWalks.js'
 import {treasuryWalks} from './treasuryWalks.js'
 import {gardenWalks} from './flagstaffWalks.js'
 import {spencerRise} from './spencer.js'
+import {bourkeLevel,northLevel,upperLevel} from './stationLevels.js'
 import {crossingEnds,spencerStops} from './spencerLine.js'
 import {cityRoad,cityWalks,cityPoint} from './cityRoad.js'
 import {kPoint,wayPoint} from './kingsProfile.js'
@@ -248,8 +249,13 @@ export function walks(low,shapes){
   // Queen Street to the former Stock Exchange courtyard.
   file(-49.2,153,-49.2,130,8,.48)
   // Southern Cross concourse and the Spencer Street entrance.
-  add(-214,889,-20,889,5)
+  add(-214,890.7,-20,890.7,5)
   add(-208,896,-26,896,7)
+  // Two streams climb the public bridge. Behind the ticket gates the
+  // transfer walks follow the two bridge centrelines over the tracks.
+  for(const x of [-233.1,-228.1])file(x,880.6,x,1016,10,.86)
+  file(-208,902,-208,1013,9,1.1)
+  file(-31,964,-31,1013,8,1.03)
   // Melbourne Central, through the two street entrances into the square.
   add(-644,-283,-644,-208,7,.65)
   add(-683,-217,-616,-217,8,.65)
@@ -341,6 +347,11 @@ const arenaWalks=[...parkStops,[755]].flatMap(([d])=>[-1,1].map(side=>{
 }))
 
 export function pedestrianRise(x,z){
+  if(z>878&&z<1020){
+    if(x> -236&&x< -225)return bourkeLevel(z)-.15
+    if(z>899&&Math.abs(x+208)<2.2)return northLevel-.15
+    if(z>961.5&&Math.abs(x+31)<2.2)return upperLevel-.15
+  }
   if(x>=411&&x<=526&&Math.abs(z-885)<2)return spencerRise(x)-.05-elevation(x,z)
   if(x>crossingEnds[0]+4&&x<crossingEnds[1]-4&&Math.abs(Math.abs(z-864)-4.4)<.88)return .19
   if(junctionRise(x,z))return .17

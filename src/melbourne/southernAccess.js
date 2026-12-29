@@ -3,6 +3,8 @@
 import {deckCrest,deckHeight,stationEntryEnd} from './collinsDeck.js'
 import {number,stopLabel} from './platformSigns.js'
 import {lettering} from '../world/bridge/landing/relief.js'
+import {bourkeBridge} from './bourkeBridge.js'
+import {northLevel,upperLevel} from './stationLevels.js'
 
 export const islands=[915,927.8,940.6,953.4,966.2,979,995,1011]
 const sky={kind:'glass',color:0x74a5b2},metal={kind:'zinc',color:0x9da8aa}
@@ -89,34 +91,37 @@ export function stationAccess(b,block,solid,low){
     }
     balustrade(lip-dir*.11,y,start,c)
   }
-  bridge(-208,6.25,1,898.9,1016,[901,...islands])
-  balustrade(-212.89,6.25,898.9,1016)
-  incline(-203,6.25,-178,0,901)
+  bridge(-208,northLevel,1,898.9,1016,[901,...islands])
+  bourkeBridge(b,block,solid,low,{balustrade,incline,readers})
+  incline(-203,northLevel,-178,0,901)
 
-  const upper=8.28,entry=(deckCrest+stationEntryEnd)/2,road=deckHeight(entry)
+  const upper=upperLevel,entry=(deckCrest+stationEntryEnd)/2,road=deckHeight(entry)
   bridge(-31,upper,-1,961.5,1016,islands.slice(4))
   balustrade(-27.11,upper,961.5,deckCrest)
   balustrade(-27.11,upper,stationEntryEnd,1016)
   incline(-27,upper,-14.6,road,entry,stationEntryEnd-deckCrest)
 
+  readers(-23,upper+(road-upper)*4/12.4,entry,1,'TRAINS 9 TO 16','COLLINS ST')
+
   // Four readers leave three walk-through gates, including a wide
   // central opening aligned with the approach from the footway.
-  const x=-23,h=upper+(road-upper)*(x+27)/12.4
-  for(const off of [-2.32,-.92,.92,2.32]){
-    block(x,h+.45,entry+off,1.6,1,.29,steel)
-    b.box(x,h+.97,entry+off,1.64,.11,.3,metal)
-    for(const s of sides){
-      b.box(x+s*.58,h+1.05,entry+off,.31,.08,.24,black)
-      b.box(x+s*.6,h+1.1,entry+off,.14,.04,.16,green)
+  function readers(x,h,z,dir,inbound,outbound){
+    for(const off of [-2.32,-.92,.92,2.32]){
+      block(x,h+.45,z+off,1.6,1,.29,steel)
+      b.box(x,h+.97,z+off,1.64,.11,.3,metal)
+      for(const s of sides){
+        b.box(x+s*.58,h+1.05,z+off,.31,.08,.24,black)
+        b.box(x+s*.6,h+1.1,z+off,.14,.04,.16,green)
+      }
     }
+    for(const s of sides)block(x,h+1.65,z+s*2.51,.17,3.3,.15,steel)
+    block(x,h+3.16,z,.35,.99,5.42,black)
+    b.box(x,h+2.64,z,.37,.08,5.32,light)
+    b.push(x,h+3.16,z,dir*halfTurn)
+    stopLabel(b,inbound,.193,.406,white)
+    b.pop()
+    b.push(x,h+3.16,z,-dir*halfTurn)
+    lettering(b,outbound,0,0,.193,.48,gold)
+    b.pop()
   }
-  for(const s of sides)block(x,h+1.65,entry+s*2.51,.17,3.3,.15,steel)
-  block(x,h+3.16,entry,.35,.99,5.42,black)
-  b.box(x,h+2.64,entry,.37,.08,5.32,light)
-  b.push(x,h+3.16,entry,halfTurn)
-  stopLabel(b,'METRO 9 TO 16',.193,.405,white)
-  b.pop()
-  b.push(x,h+3.16,entry,-halfTurn)
-  lettering(b,'COLLINS ST',0,0,.193,.48,gold)
-  b.pop()
 }
