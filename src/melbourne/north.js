@@ -2,6 +2,7 @@ import {elevation,pave} from './grade.js'
 import {centre} from './central.js'
 import {forecourt} from './forecourt.js'
 import {readingRoom} from './readingRoom.js'
+import {libraryWings,dome} from './libraryWings.js'
 // Swanston Street, either side of the pedestrian crossing at the library.
 // The octagon, cone and frontages are in the same local survey frame.
 import {ngon,edges,bands,outline} from '../island/landmarks/kit.js'
@@ -15,12 +16,7 @@ const tau=Math.PI*2
 
 function library(b,block,solid,low,interior){
   const x=-634.5,z=-402
-  block(x,10,-462,92,20,60,stone)
-  block(x,11.9,-502,93,23.8,20,stone)
-  for(const s of [-1,1]){
-    block(x+s*36,10.65,z,20,21.3,64,stone)
-    block(x+s*34,7.6,-358,21,15.2,24,stone)
-  }
+  libraryWings(b,block,solid,low)
   readingRoom(b,block,solid,low,interior)
   // Octagonal La Trobe Reading Room, with stepped glazing and lantern.
   const oct=ngon(x,z,27.05,8,Math.PI/8)
@@ -28,7 +24,8 @@ function library(b,block,solid,low,interior){
   edges(b,oct,(b,len)=>{
     for(let j=-3;j<=3;j++)inset(b,j*len/7,25.5,.14,1.96,4.8,glass)
   })
-  const levels=[[29.5,27],[34.2,22],[38.5,14.5],[40.1,5.2],[43.5,4.1]]
+  const [drum,lantern]=dome
+  const levels=[[drum.y,drum.r],[34.2,22],[38.5,14.5],[40.1,lantern.r],[lantern.y,4.1]]
   for(let j=1;j<levels.length;j++){
     const [lo,r]=levels[j-1],[hi,u]=levels[j]
     const a=ngon(x,z,r,8,Math.PI/8),c=ngon(x,z,u,8,Math.PI/8)
@@ -40,9 +37,18 @@ function library(b,block,solid,low,interior){
       for(let n=0;n<6;n++)b.rod(p(n/6),q(n/6),n===0?.23:.08,zinc,5)
     }
     outline(b,c,hi,zinc,.21)
-    solid(x,(lo+hi)/2,z,1.9*u,hi-lo,1.9*u,0,u*.95)
+    // Walking and swing contacts follow the inclined facets. The old
+    // stack of round steps left a drop at each shoulder of the dome.
+    const inner=u*Math.cos(Math.PI/8),run=(r-u)*Math.cos(Math.PI/8)
+    const strips=Math.ceil(run/2)
+    for(let k=0;k<8;k++)for(let n=0;n<strips;n++){
+      const angle=k*Math.PI/4,f=(n+.5)/strips,v=inner+f*run
+      solid(x+v*Math.sin(angle),hi-(hi-lo)*f-.18,z+v*Math.cos(angle),
+        2*v*Math.tan(Math.PI/8)+.08,.36,run/strips,angle,0,-(hi-lo)/run)
+    }
   }
-  b.rod([x,43.45,z],[x,43.65,z],4.25,zinc,8)
+  b.rod([x,lantern.y-.16,z],[x,lantern.y,z],4.22,zinc,8)
+  solid(x,lantern.y-.12,z,8.36,.24,8.36,0,4.18)
   const datum=elevation(x,-329),foot=(u,v)=>elevation(u,v)-datum
   forecourt(b,solid,x,foot)
   // Swanston portico and the two lawns either side of the steps.
@@ -66,14 +72,6 @@ function library(b,block,solid,low,interior){
       }
       b.pop()
     }
-    for(let i=0;i<4;i++){
-      const u=s*(15.4+i*7.7)
-      inset(b,u,7.8,-345.9,4,8,glass)
-      b.box(u,8,-345.8,.18,8,.15,cream)
-      b.box(u,12.4,-345.75,5,.5,.6,cream)
-      b.box(u,3.6,-345.75,5,.6,.6,cream)
-    }
-    for(const y of [2.5,14.2,15.2])b.box(s*29,y,-345.7,33,.5,.8,cream)
     for(let i=0;i<5;i++){
       const u=s*(16+i*6)
       const y=foot(x+u,-310.9)

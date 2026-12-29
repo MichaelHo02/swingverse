@@ -87,12 +87,13 @@ function galleries(b,low){
 }
 
 export function readingRoom(b,block,solid,low,interior){
-  // The closed wings support the roof over the public staircase.
+  // Return the recessed Swanston frontage to the stairwell.
   for(const s of both){
-    block(x+s*14,7.6,-361,20,15.2,24,stone)
+    block(x+s*7.7,6.88,-349.36,7.4,13.76,.64,stone)
+    block(x+s*4.23,6.88,-361,.46,13.76,24,stone)
     block(x+s*7,4.35,-379,6,8.7,12,stone)
   }
-  block(x,14.08,-367,8,2.24,36,cream)
+  block(x,13.24,-367,8,.56,36,cream)
   block(x,1.2,-351.5,8,2.4,5,stone)
   for(let j=0;j<35;j++){
     const h=2.4+(j+1)*.18

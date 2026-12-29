@@ -1421,7 +1421,7 @@ but only part of that platform is walkable. The motor checks the accessible
 sections in both directions, and the harness probes both ridge heights.
 Inspect `arenaGables arenaBoard arenaReturn` with visual.mjs.
 
-The custom deck replaces the solid survey strips of 817817. The generated files contain 23,350 generic building boxes and 2,815 distant envelopes, separate from the dedicated landmark models.
+The custom deck replaces the solid survey strips of 817817. The generated files contain 23,210 generic building boxes and 2,815 distant envelopes, separate from the dedicated landmark models.
 
 The exporter keeps the first copy of each identical rounded box, including rotation and height. Removing 273 repeat rows saved 267 active solids and 10,032 high or 8,412 low triangles across CBD shells and storefronts. Before and after JPEGs matched pixel for pixel at auroraSouth, auroraCrest, auroraStreet, clarendonStack and springMuseum during this change.
 ## ArtPlay at Birrarung Marr
@@ -1572,6 +1572,32 @@ grade, with stepped plinths across the Swanston frontage.
 The [dome history](https://guides.slv.vic.gov.au/slvhistory/dome) describes a 114 ft span, first-floor reading room and four galleries. The [reading room](https://www.slv.vic.gov.au/visit/our-magnificent-spaces/la-trobe-reading-room) has radiating desks and green glass lamps. The model keeps the existing roof height and opens the octagonal shell around a 34.75 m internal span. A simplified straight stair connects the portico to the reading floor. The model has fewer seats, a stylised skylight and closed galleries, side rooms and lifts. The furniture and inner lining use the same distance culling as the arcades.
 
 The movement checks walk both diagonal paths, cross the plaza and take the stairs to the central desk and back. They also check the desk and monument collisions, roof landing and interior visibility.
+
+### State Library exterior, 328 Swanston Street
+
+`build.mjs` writes the 17 City Building Footprints for structure 805833,
+objects 12837–12853, to `library.json` and leaves out 140 generic strips.
+The outlines were captured on 28 May 2018. Elevations here are relative
+to the survey low point of 24 m AHD. The model uses a shared offset at
+the Swanston steps to meet the playable street grade. The light courts
+rise 12.5–13 m, the Russell Street end gables reach 27 and 27.5 m and
+the drum and lantern reach 29.5 and 43.5 m. The two octagons are fitted
+to the surveyed spans. Sloping collision strips follow the dome faces.
+
+The [library plan](https://www.slv.vic.gov.au/sites/default/files/SLV-EnglishMap_May2026_0.pdf)
+locates entries 5 and 6. The [Russell Street history](https://www.slv.vic.gov.au/visit/our-magnificent-spaces/russell-street-welcome-zone)
+and [Architectus photographs](https://architectus.com.au/projects/state-library-victoria/)
+inform the former museum façade. The La Trobe Street hood uses this
+[entrance photograph](https://commons.wikimedia.org/wiki/File:Melbourne_2011_019_cr_pc.jpg).
+The two new entrances are closed façades with usable exterior steps.
+The ramp beside entry 5, window spacing, glazing, fence, hip and ridge
+positions are approximations. The existing Swanston stair and reading
+room retain their original route.
+
+Inspect `visual.mjs --paint libraryRussell libraryEntry5 libraryLittle
+librarySwanston libraryPavilions libraryLantern`. Both quality tiers
+check six outside walks in both directions, 18 roof landings, four
+swing approaches and collisions at both closed doors.
 
 The City's [outdoor artworks inventory](https://data.melbourne.vic.gov.au/explore/dataset/outdoor-artworks/)
 locates Petrus Spronk's *Architectural Fragment* (1086745) beside
@@ -1782,7 +1808,7 @@ closed. The rear courtyard and Tribute Garden remain to be surveyed.
 
 ## Map fidelity goal
 
-Prioritise street relief, missing blocks, open spaces, façade detail and transport. Keep most buildings exterior-only. Add interiors selectively when they connect streets or offer a distinctive public destination. Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
+Prioritise street relief, missing blocks, open spaces, façade detail and transport. Keep new building work exterior-only. Preserve existing routes through landmarks. Make the playable map recognisable from street level, in a swing and on the atlas. Use measured building outlines, heights and street alignments first. Replace generic survey geometry where the silhouette or public space is distinctive. Preserve playable roofs, paths, tram clearances and river access. Check the same locations in the production build at street and rooftop height. Check the low graphics tier and default city before release.
 
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
@@ -1795,6 +1821,6 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
-| Northern CBD | Graded library forecourt with surveyed paths, Melbourne Central stop 8, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
+| Northern CBD | Graded library forecourt with surveyed paths, Melbourne Central stop 8, Architectural Fragment, State Library street façades and surveyed roofs, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Check the library ridge lines and entrance grades, audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall with eight islands, public Bourke footbridge, ticket gates and Collins access, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior, measured clearances and roof fittings, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, Spencer outlet frontage, coach terminal, Docklands connection, western towers and through services beyond the Route 96 short workings |
+| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall with eight islands, public Bourke footbridge, ticket gates and Collins access, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Measured clearances and roof fittings, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, Spencer outlet frontage, coach terminal, Docklands connection, western towers and through services beyond the Route 96 short workings |

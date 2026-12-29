@@ -2481,6 +2481,58 @@ assert.ok(motor.position.z>=-319,'library exit '+motor.position.toArray())
 assert.equal(motor.action.mode,'ground')
 console.log('Northern landmarks and reading room round trip checked')
 
+// State Library facades. Entries 5 and 6 are solid all the way across,
+// including at street level. Keep access to both outside landings.
+{
+  const datum=rise(-634.5,-329),h=datum+6.68,level=datum-19.2
+  const y=([x,z,height])=>(height??rise(x,z))-19.2
+  for(const path of [
+    [[-634.5,-519.2],[-634.5,-512.95,h]],
+    [[-689.5,-445],[-683.67,-445,h]],
+    [[-685.51,-460.63],[-685.51,-448,h],[-683.56,-448,h],[-683.56,-445,h]],
+    [[-687.98,-477],[-687.98,-400]],
+    [[-662,-516.7],[-617,-516.7]],
+    [[-583.36,-510],[-583.36,-343]]
+  ]){
+    for(const route of [path,[...path].reverse()])followPath(route,y(route[0]),y(route.at(-1)))
+  }
+  for(let d=-1.5;d<=1.51;d+=.5){
+    assert.ok(at(-634.5+d,h-18.6,-512.06).length,'Russell facade')
+    assert.ok(at(-682.78,h-18.6,-445+d).length,'La Trobe facade')
+  }
+  const building=scene.getObjectByName('State Library Victoria')
+  for(const [x,z,roof] of [
+    [-656,-385,13],[-610.3,-380,13],[-656,-420,12.5],[-614,-420,12.5],
+    [-672,-444,25],[-674.95,-400,23.5],[-640,-358.83,15.5],[-596.21,-383,15.5],
+    [-681.88,-503.48,20.5],[-638.5,-506,24],[-635,-497.9,24.5],[-667.56,-501.33,27],
+    [-601.49,-501.32,27.5],[-634.5,-466,20.5],[-644,-466,19.33],[-604.85,-467,20.5],
+    [-613.2,-404,33.26],[-634.5,-402,43.5]
+  ]){
+    probe.ray.origin.set(x,64,z)
+    const hit=probe.intersectObject(building)[0]
+    // Allow the 9 cm deep glazing ribs and ridge flashings.
+    assert.ok(hit&&Math.abs(hit.point.y-level-roof)<.1,'library roof '+[x,z,roof])
+    motor.reset([x,level+roof+2,z])
+    for(let j=1;j<=110;j++)motor.step(j/60,1/60)
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.abs(motor.position.y-level-roof)<.02,'library landing '+[x,z,roof])
+  }
+  for(const dir of [-1,1])for(const alongRussell of [false,true]){
+    const x=alongRussell?-634.5-dir*28:-696,z=alongRussell?-520.58:-444-dir*29
+    const yaw=alongRussell?-dir*Math.PI/2:dir>0?Math.PI:0
+    motor.reset([x,8.6,z])
+    motor.velocity[alongRussell?'x':'z']=dir*25
+    let frames=0
+    for(let j=1;j<=103;j++){
+      motor.step(j/60,1/60,{y:1,grip:j<=78,gripDown:j===1},yaw)
+      if(motor.action.mode==='swing'&&motor.action.anchor)frames++
+    }
+    const d=alongRussell?motor.position.x-x:motor.position.z-z
+    assert.ok(frames>60&&dir*d>40,'library swing '+[x,z,dir])
+  }
+  console.log('Library street facades, exterior walks, 18 roof contacts and four swings checked')
+}
+
 assert.ok(ctx.edges.some(([axis,n])=>axis==='z'&&n<=-1190))
 for(let x=-430;x<220;x++)assert.equal(at(x,-18.8+rise(x,-992),-992).length,0,'Spring St '+x)
 // The old grid line remains walkable. Check the actual curved rails too.

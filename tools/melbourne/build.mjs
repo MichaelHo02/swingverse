@@ -9,7 +9,7 @@ function local([lon,lat]){
   const e=(lon-144.957)*88040, n=(lat+37.81835)*111000
   return [.341*e-.94*n+11,600-.94*e-.341*n]
 }
-const fedWest={},fedEast={},aspire={},bourkePlace={},aurora={},grand={},prima={},freshwater={},arch=[]
+const fedWest={},fedEast={},aspire={},bourkePlace={},aurora={},grand={},prima={},freshwater={},arch=[],library=[]
 const upperWest={'818417':{},'809143':{},'813286':{},'810128':{}}
 const sapphire={},abode={},square=[],railHotel=[],metropol=[],collins333=[],queenCollins=[],collins530=[],collins555=[],olderfleet=[],collins80=[],collinsPlace=[],collins120=[],collins101=[]
 const outlines={...upperWest,'805891':abode,'900672':sapphire,'816815':fedWest,'812338':fedEast,'900668':aspire,'810264':freshwater,'815445':prima,'819274':aurora,'900669':grand}
@@ -25,6 +25,14 @@ for(const {geometry:g,properties:p} of features){
   if(!g||!Number.isFinite(height)||height<3)continue
   for(const polygon of g.type==='Polygon'?[g.coordinates]:g.coordinates){
     if(!detailed(polygon[0].map(local),p))continue
+    // State Library Victoria. The four low courts beside the dome and
+    // the Russell Street pavilions are separate roofs in this survey.
+    if(p.structure_id==='805833'){
+      const ring=simplify(polygon[0].slice(0,-1).flatMap(local),.05)
+      library.push([+p.objectid,p.roof_type,+(p.footprint_min_elevation-p.structure_min_elevation).toFixed(1),
+        +height.toFixed(1),ring.map(n=>+n.toFixed(2))])
+      continue
+    }
     // Collins Arch spans a public lane. Its narrow terrace lips and
     // soffits need both elevations, including the 0.3 m roof upstand.
     if(p.structure_id==='900617'){
@@ -109,6 +117,11 @@ for(const {geometry:g,properties:p} of features){
   }
 }
 if(!boxes.length)throw Error('No CBD footprints found')
+library.sort((a,b)=>a[0]-b[0])
+if(library.length!==17||library.some(([id],i)=>id!==12837+i)||library[15][3]!==43.5)
+  throw Error('Review State Library roof survey')
+writeFileSync(new URL('../../src/melbourne/library.json',import.meta.url),
+  '[\n'+library.map(row=>JSON.stringify(row)).join(',\n')+'\n]\n')
 if(decks.length!==68)throw Error('Expected both Flinders Street viaducts')
 arch.sort((a,b)=>a[2]-b[2]||a[0]-b[0])
 if(arch.length!==39||arch[0][0]!==41701||arch.at(-1)[2]!==148.3)throw Error('Review Collins Arch survey')
