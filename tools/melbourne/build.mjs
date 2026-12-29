@@ -17,7 +17,8 @@ const collins568=[],westSide=[],premier=[],rialtoPodium=[],rialto=[],boxes=[],de
 // Keep the actual office outlines for the landmark kit, including roof plant.
 // Retain the hotel setbacks above the retail podium and its service lane.
 // Crowne Plaza has a recessed lobby and overhanging rooms. See crowne.mjs.
-const custom=new Set(['816936','800304','802351','804083','816305','816896','816897'])
+// Crown spans both Kings Way decks. See crown.mjs for the passage cut.
+const custom=new Set(['816936','800304','802351','804083','816305','816896','816897','811161'])
 for(const {geometry:g,properties:p} of features){
   const height=p.footprint_max_elevation-p.structure_min_elevation
   if(custom.has(p.structure_id)||p.structure_id==='809212'&&height<=14.51)continue

@@ -1,5 +1,6 @@
 import {Batch,STREET,ashlar,asphalt,lamp} from '../island/water/kit.js'
-import {kPoint,kYaw,kLevel,upper,lower,way,wayPoint,passageWidth} from './kingsProfile.js'
+import {kPoint,kYaw,kLevel,upper,lower,way,wayPoint} from './kingsProfile.js'
+import {crownPortal} from './crownPortal.js'
 
 const girder={kind:'iron',color:0x385361},steel={kind:'zinc',color:0x89969c}
 const concrete={kind:'stone',color:0xb4ada0},paint={kind:'paint',color:0xfff5d8}
@@ -94,17 +95,6 @@ export function kingsBridge(ctx){
         const point=j=>[u+(v-u)*(j-a)/(c-a)+s*4.75,kLevel(j,upper)+.1,j]
         b.beam(point(d),point(d+3),.13,.018,paint)
       }
-      // Lit portal walls follow the corridor underneath the podium.
-      if(a>=183&&c<=290){
-        const edge=d=>s*(passageWidth(d)-.2)
-        const l=u+edge(a),r=v+edge(c)
-        b.beam([l,9,a],[r,9,c],.45,18,concrete)
-        const [wx,wz]=kPoint((a+c)/2,(l+r)/2)
-        ctx.solid(wx,STREET+9,wz,.45,18,Math.hypot(r-l,c-a),
-          {tag:'building',yaw:kYaw+Math.atan2(r-l,c-a)})
-        for(const y of [5,15.8])b.beam([l-s*.3,y,a],[r-s*.3,y,c],.24,.2,lamp)
-        b.box(u+8*s,17.6,a,1,.2,5,lamp)
-      }
     }
   }
   for(const s of sides){
@@ -156,4 +146,5 @@ export function kingsBridge(ctx){
   }
   b.pop()
   b.build(ctx,{name:'Kings Bridge split decks'})
+  crownPortal(ctx)
 }

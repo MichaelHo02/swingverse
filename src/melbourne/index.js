@@ -39,7 +39,6 @@ import {premier,premierStrip} from './premier.js'
 import {rialto,rialtoStrip} from './rialto.js'
 import {cityMarkings} from './cityRoad.js'
 import {southWay} from './southWay.js'
-import {crownPassage} from './crownPassage.js'
 import {railFloor,subwayFloor} from './cutting.js'
 import {barakBridge} from './barak.js'
 import {parliamentStation,liftTower} from './parliamentStation.js'
@@ -113,8 +112,6 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
     return
   }
   if(wet(x,z)||houseStrip(x,z,h)||rotundaStrip(x,z,h))return
-  if(crownPassage(ctx,b,street,x,z,w,d,h,yaw,
-    row=>facade(ctx,b,detail,row,hidden)))return
   // Replace the solid Exhibition Street extension with a graded deck.
   if(h===9.5&&yaw===.3311&&x>300&&x<420)return
   // 815626, 810458 and 810459 have walkable spans above the park.

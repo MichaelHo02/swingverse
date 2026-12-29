@@ -607,7 +607,7 @@ reserve edges are near −12.1 and +13.1 m at the river end. At 260 m they
 are near −4.4 and +23.2 m. The centreline in `kingsProfile.js` samples
 this bend and interpolates across Whiteman Street to meet the existing
 viaduct. The high road rises from the 11 m bridge to the 13 m extrusion
-of 806142. The 2023 footprint strips of Crown (811161) cross the road.
+of 806142. The 2023 footprint outlines of Crown (811161) cross the road.
 Keep the roof over the opening and trim the solid podium below. The
 17.8 m soffit, wall offsets, piers and surface tapers are gameplay estimates.
 The side decks stay high across the Vicmap bank and Yarra Promenade
@@ -642,6 +642,48 @@ The motor checks both high lanes
 onto the existing viaduct, both side roads and footways into Crown, and
 both river walks in each direction. For visual inspection run
 `node tools/melbourne/visual.mjs crownRamp lowRamp crownWalk kingsWay whiteman`.
+
+### Crown river podium and roof garden
+
+Use the same [City 2023 building footprints](https://data.melbourne.vic.gov.au/explore/dataset/2023-building-footprints/)
+export as the block generator (CC BY 4.0).
+
+```sh
+node tools/melbourne/crown.mjs /path/to/export.geojson
+node tools/melbourne/build.mjs /path/to/export.geojson
+```
+
+The dedicated model replaces 1,102 generic strips. Of 52 survey objects
+for 811161, retain 32 profiles. Objects 10444–10459 repeat upper roofs at
+different elevations. Combine four near-identical lower setbacks with
+their neighbours. Clip the four lower profiles to the changing Kings Way
+reserve and taper, then carry 10472 across the whole opening from 17.8
+to 19.5 m. The river and Whiteman Street portals are skewed to the road
+following the front of 10472 and the back of 10479. The latter reaches
+30.4 m. The highest plant enclosure (10482) reaches 36 m.
+
+The [visitor parking plan](https://www.crownmelbourne.com.au/getmedia/e274afd8-90c2-43d6-8884-d31b2abcdc59/crown-melbourne-parking-map.pdf)
+locates the low bridge entrance. City [footpaths](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/)
+1383898 and 1383824 locate the return under the viaduct and the walk
+along Whiteman. The short crossing, signs, lighting and kerb treatments
+are illustrative. Measure the actual headroom, interior circulation,
+ramp gates and access restrictions before modelling the garage.
+
+The [river elevation](https://commons.wikimedia.org/wiki/File:Crown_Casino_Complex_Melbourne_20180723-002.jpg)
+and [older aerial view](https://commons.wikimedia.org/wiki/File:Crown_Casino_Complex_and_King_Street_Bridge.jpg)
+guide the bronze screens, dark glazing and gold ribs on the front of
+10487. The current [Aviary photographs](https://www.crownmelbourne.com.au/events-and-conferences/corporate-events/crown-aviary)
+and [floor plan](https://www.crownmelbourne.com.au/getmedia/0834799a-fa51-4349-acd9-c940248615a9/Crown-Melbourne-Events-Aviary-Factsheet.pdf)
+inform the glazed marquee on 10462. The roof garden follows the more
+recent layout visible on [World Imagery](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer).
+The marquee pitch, decking, planting, machinery and barrel cross section
+are interpretations. No aerial tiles or photographs are bundled.
+
+The motor traverses both low approaches and the street return, runs
+across five roof paths in both directions, lands on the two slopes and
+vault and swings both ways over the river approach. Inspect
+`visual.mjs --paint kingsGallery crownPortal crownLowEntry crownAcross`
+and `visual.mjs --paint crownRoof crownFront crownAviary crownVault`.
 
 ## Queens Bridge and Route 58
 
@@ -1249,7 +1291,7 @@ but only part of that platform is walkable. The motor checks the accessible
 sections in both directions, and the harness probes both ridge heights.
 Inspect `arenaGables arenaBoard arenaReturn` with visual.mjs.
 
-The custom deck replaces the solid survey strips of 817817. The extended survey includes 25,554 detailed solids and 2,815 distant envelopes before landmark substitutions.
+The custom deck replaces the solid survey strips of 817817. The generated files contain 23,961 generic building boxes and 2,815 distant envelopes, separate from the dedicated landmark models.
 
 The exporter keeps the first copy of each identical rounded box, including rotation and height. Removing 273 repeat rows saved 267 active solids and 10,032 high or 8,412 low triangles across CBD shells and storefronts. Before and after JPEGs matched pixel for pixel at auroraSouth, auroraCrest, auroraStreet, clarendonStack and springMuseum during this change.
 ## ArtPlay at Birrarung Marr
@@ -1617,4 +1659,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and through services beyond the Route 96 short workings |
+| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior, measured clearances and roof fittings, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and through services beyond the Route 96 short workings |

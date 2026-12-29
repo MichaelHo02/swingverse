@@ -689,7 +689,7 @@ const landings=[
   [...parkPoint(-86,-80),16.1],[1040.58,-1038.33,26.2],[910.62,-1013.64,19.25],
   [...parkPoint(-144,55),.5],[...parkPoint(-72,153),.5],[...parkPoint(-182,105),.5],
   [262,190,6.124],[194.5,347.9,17.5],[-185,-161,37.7],[441.58,-607.03,11.5],
-  [403.41,832.87,9],[433.16,924.19,51.1],[-251,-1119,8.6]
+  [403.41,832.87,9],[433.16,924.19,51.1],[596.07,794.05,36],[-251,-1119,8.6]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -1775,6 +1775,63 @@ for(const side of [0,1]){
   followPath(route.reverse(),-19.2,-19.2)
 }
 console.log('Kings Way through Crown, both low ramps, footways and river underpasses checked')
+{
+  // Council paths 1383898 and 1383824. Include both portal corners
+  // where the old straight walls trapped the controller at street level.
+  const walk=[[648,675],[649.2,678],[651.4,682.5],[653.8,687.4],[656.6,693.1],
+    [659,698.7],[661.6,704],[666.7,713.7],[672,723],[678.1,735],[685.6,750],
+    [694.85,769],[700,779.6],[705,791],[706.32,798.6]]
+  const ground=([x,z])=>-19.2+rise(x,z)
+  followPath(walk,ground(walk[0]),ground(walk.at(-1)))
+  followPath(walk.slice().reverse(),ground(walk.at(-1)),ground(walk[0]))
+  for(const s of [-1,1]){
+    const ramp=lower(s).slice(3).map(([d])=>kPoint(d,18*s))
+    const exit=s===1?[649.3,678.4]:[659,699]
+    ramp.push(...[225,245,260,275].map(d=>wayPoint(d,11*s)),
+      wayPoint(s===1?284:288,10.7*s),exit)
+    followPath(ramp,-14.2,ground(exit))
+    followPath(ramp.reverse(),ground(exit),-14.2)
+  }
+  console.log('Both Kings footways and Whiteman Street past the Crown podium checked')
+}
+{
+  const podium=scene.getObjectByName('Crown river podium')
+  const c=Math.cos(.225),s=Math.sin(.225)
+  const point=(u,v)=>[530+c*u+s*v,604-s*u+c*v]
+  for(const [u,v,h] of [[14,54,23.21],[-7,60,19.5],[45,90,19.5],[63,103,30.4],
+    [-14.1,112,23.5],[-19,112,21.915],[8,-54,25.4],[28,-3,23.967],[10,0,23.58],
+    [22,200,36],[58,-1,22.1],[52,197,23.2],[3,200,24.1],[-10,151,23.5]]){
+    const [x,z]=point(u,v),y=h-19.2
+    probe.ray.origin.set(x,40,z)
+    const hit=probe.intersectObject(podium)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-y)<.04,'Crown roof '+[u,v,h])
+    motor.reset([x,y+3,z])
+    for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.abs(motor.position.y-y)<.04,'Crown landing '+[u,v,h])
+  }
+  // Across the covered carriageways and beneath the garden canopy.
+  for(const [u,a,v] of [[-7,26,80],[0,32,83],[14,38,69],[28,19,82],[17,95,132]]){
+    const route=[a,(a+v)/2,v].map(t=>[...point(u,t),19.5])
+    followPath(route,.3,.3)
+    followPath(route.reverse(),.3,.3)
+  }
+  for(const dir of [-1,1]){
+    const [x,z]=point(-43,60-dir*25)
+    motor.reset([x,-6,z])
+    motor.velocity.x=s*dir*22
+    motor.velocity.z=c*dir*22
+    let held=0
+    for(let j=1;j<=99;j++){
+      motor.step(j/60,1/60,{y:1,grip:true,gripDown:j===1},dir>0?Math.PI+.225:.225)
+      const a=motor.action.anchor
+      if(motor.action.mode==='swing'&&a&&Math.hypot(a.x-530,a.z-670)<11)held++
+    }
+    const p=motor.position
+    assert.ok(held>70&&dir*((p.z-604)*c+(p.x-530)*s-60)>6,'swing over the Kings Bridge approach')
+  }
+  console.log('Crown terrace runs, sloping Aviary, barrel vault, plant landings and swings checked')
+}
 
 // Test rendered paving at triangle centres, including the split at each
 // change of grade. A mesh with heights only at the original polygon corners
