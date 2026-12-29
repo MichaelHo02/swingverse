@@ -4,6 +4,20 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  spencerBoard:[-32,-15.5,875,-72,-17,864,375,56],
+  spencerApproach:[-119,-3,857,-66,-17,866,375,47],
+  spencerDoors:[-25,-17.02,860,-43,-17.2,862,375,53],
+  spencerStation:[-65,-14.6,850,-53,-16,874,375,50],
+  spencerLabel:[-77,-16.88,864,-58,-16.55,859,500,48],
+  spencerCurve:[-258,18,879,-224,-18,856,410,60],
+  spencerTurn:[-247,-15,866,-222,-16,855,410,56],
+  bourkeExchange:[-238,-9,825,-232,-16,793,580,47],
+  spencerWire:[190,-16,870,231,-15,865,300,51],
+  spencerCrossing:[-14,-15.9,847,0,-17,864,362,54],
+  spencerNorth:[389,-16.4,839,405,-15,871,36,62],
+  spencerSouth:[551,-16.8,879,515,-16,868,53,59],
+  kingsGallery:[482,-6.2,661,553,-5,682,12,59],
+  crownPortal:[656,-3.6,698,605,-4,691,12,59],
   rialtoFront:[-3,1,554,22,-3,565,12,68],
   rialtoWalk:[9,-17,593,25,-14,593,12,69],
   rialtoCourt:[35,-17,585,37,-10,573,12,70],

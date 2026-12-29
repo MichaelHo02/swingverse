@@ -1,4 +1,5 @@
 import {deckStart,deckCrest,deckHeight,collinsDeck} from './collinsDeck.js'
+import {spencerExchange} from './spencerExchange.js'
 import {planeTree} from './planeTree.js'
 import {mallFurniture} from './mallFurniture.js'
 import {bridgeStart,williamPoint,williamStops} from './william.js'
@@ -400,7 +401,8 @@ export function streets(ctx,street){
       const sign=z<0?1:-1
       for(const d of [-.7,.7])b.rod([-1.9*sign+d,.205,z],[1.9*sign+d,.205,z+36*sign],.08,rail,5)
     }
-    for(const island of islands(line))stop(ctx,b,paving,shelters,street,line,routes.get(line).number,...island)
+    for(const [z,s,label,length,route=routes.get(line).number] of islands(line))
+      stop(ctx,b,paving,shelters,street,line,route,z,s,label,length)
     const end=line===-232?838:1020
     for(let z=line===232?-690:-920;z<end;z+=46){
       if(crossings.some(v=>Math.abs(v-z)<15))continue
@@ -442,6 +444,7 @@ export function streets(ctx,street){
   elizabeth.rod([100,street+6.96,-62.1],[148,street+6.96,-65.9],.034,iron,4)
   elizabeth.build(ctx,{name:'Elizabeth Street tram platforms and wires'})
   batmanAvenue(ctx)
+  spencerExchange(ctx)
   transit.build(ctx,{name:'Swanston tram platforms and wires'})
   shelters.build(ctx,{name:'La Trobe Street shelters'})
   paving.build(ctx,{name:'Graded roads'})

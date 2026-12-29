@@ -7,7 +7,7 @@ import {rampTraffic} from './rampTraffic.js'
 import {victoriaWalks} from './victoriaWalks.js'
 import {treasuryWalks} from './treasuryWalks.js'
 import {gardenWalks} from './flagstaffWalks.js'
-import {spencerStops} from './spencer.js'
+import {crossingEnds,spencerStops} from './spencerLine.js'
 import {cityRoad,cityWalks,cityPoint} from './cityRoad.js'
 import {kPoint,wayPoint} from './kingsProfile.js'
 import {qx,qz,qPoint,qStops} from './queensProfile.js'
@@ -48,7 +48,10 @@ function circuit(nodes,lane){
       const length=Math.hypot(a-x,b-z)
       const sign=i===ordered.length-1?-1:1
       const dx=sign*(a-x)/length,dz=sign*(b-z)/length
-      const u=x+dz*lane,v=z===864&&(x===396||x===552||x===742)?862-dx*8.6:z-dx*lane
+      const u=x+dz*lane
+      // Widen the two lanes around Southern Cross and Batman Park.
+      const v=z===864&&(x===396||x===552||x===742)?862-dx*8.6:
+        z===864&&(x===-232||x===0)?864-dx*8.05:z-dx*lane
       // Widen before the Batman Park boarding islands, clear of the
       // Flinders junction. Retain the original traffic signal nodes.
       if(z===864&&ordered[i-1]?.[1]===864&&Math.min(x,ordered[i-1][0])===232)
@@ -85,7 +88,11 @@ export function traffic(low){
   }
   for(const x of avenues){
     if(x===-232)continue // Bourke Street Mall is for people and trams.
-    add([-967,...crossings.slice(1,-1),x===-464?864:1030].map(z=>[x,z]),x===-464?6:7.84,x===0||x===232)
+    // Keep the signal at Spencer before the viaduct. Without it the
+    // two long blocks can put the tail of a convoy across Route 96.
+    const zs=[-967,...crossings.slice(1)]
+    if(x!==-464)zs.push(1030)
+    add(zs.map(z=>[x,z]),x===-464?6:7.84,x===0||x===232)
   }
   for(const z of crossings.slice(0,-1)){
     if(z===-296)continue // Swanston Street
@@ -267,6 +274,10 @@ export function walks(low,shapes){
   add(532,892,558,892,5,.38)
   add(546,904,580.8,1014,7,.41)
   add(536,911,534,1009,12,.52)
+  for(const s of [-1,1]){
+    const z=864-s*4.4
+    file(crossingEnds[0]+6,z,crossingEnds[1]-6,z,8,.13)
+  }
   for(const [d] of spencerStops)for(const z of [857.3,866.7])file(d-13,z,d+13,z,7,.24)
   for(const s of [-1,1]){
     const [x,z]=junctionPoint(junctionStop-17,s*4.48),[a,c]=junctionPoint(junctionStop+17,s*4.48)
@@ -324,6 +335,7 @@ const arenaWalks=[...parkStops,[755]].flatMap(([d])=>[-1,1].map(side=>{
 }))
 
 export function pedestrianRise(x,z){
+  if(x>crossingEnds[0]+4&&x<crossingEnds[1]-4&&Math.abs(Math.abs(z-864)-4.4)<.88)return .19
   if(junctionRise(x,z))return .17
   if(Math.abs(Math.abs(z-400)-4.17)<.83&&williamStops.some(([u])=>Math.abs(x-u)<17))return .21
   if(Math.abs(Math.abs(z+64)-4.17)<.83&&elizabethStops.some(([u])=>Math.abs(x-u)<17&&(u!==180||z< -64)))return .21

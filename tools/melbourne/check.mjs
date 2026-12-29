@@ -1,3 +1,4 @@
+import {arc,tangent,spencerPoint} from '../../src/melbourne/spencerLine.js'
 import {junctionPoint,junctionStop} from '../../src/melbourne/normanbyProfile.js'
 import {forumDatum,forumDial} from '../../src/melbourne/forum.js'
 import {vessel,cruisePeriod} from '../../src/melbourne/cruise.js'
@@ -239,6 +240,15 @@ for(const [x,z,median] of lonsdaleTrees){
   assert.ok(median?x===-464:Math.abs(x+464)>=10.69)
   if(median)assert.ok(Math.abs((z+992)%232-116)<=95,'median crossing '+z)
 }
+function separated(a,b){
+  // Project both oriented cars onto each side and end normal.
+  return [a,b].some(p=>{
+    const q=p===a?b:a,cos=Math.abs(Math.cos(p.yaw-q.yaw)),sin=Math.abs(Math.sin(p.yaw-q.yaw))
+    const dx=p.x-q.x,dz=p.z-q.z
+    return Math.abs(dx*Math.cos(p.yaw)-dz*Math.sin(p.yaw))*2>=p.w+q.w*cos+q.d*sin||
+      Math.abs(dx*Math.sin(p.yaw)+dz*Math.cos(p.yaw))*2>=p.d+q.d*cos+q.w*sin
+  })
+}
 for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
   assert.ok(fleet.cars.length>0)
   const pos=new Float32Array(fleet.cars.length*4)
@@ -247,10 +257,17 @@ for(const fleet of [ctx.mapTraffic,traffic(!ctx.low)]){
   for(let t=0;t<600;t+=.25){
     geo.update(t,spawn)
     fleet.positions(pos,t)
-    const elizabeth=ctx.movers(t).slice(29,32)
-    const northSouth=ctx.movers(t).filter(s=>s.tag==='tram'&&s.yaw)
+    const moving=ctx.movers(t),elizabeth=moving.slice(29,32),spencer=moving.slice(27,29)
+    const northSouth=moving.filter(s=>s.tag==='tram'&&s.yaw)
     for(let i=0;i<pos.length;i+=4){
       const x=pos[i],z=pos[i+1]
+      if(x> -252&&x<320&&z>765&&z<890)for(const tram of spencer){
+        if(Math.abs(x-tram.x)>18||Math.abs(z-tram.z)>18)continue
+        const car={x,z,w:2,d:5,yaw:Math.atan2(pos[i+2],pos[i+3])}
+        assert.ok(separated(car,tram),'Spencer tram traffic conflict '+[t,x,z])
+      }
+      if(x> -106&&x< -19&&Math.abs(z-864)<10)
+        assert.ok(Math.abs(z-864)>7.3,'Southern Cross platform traffic '+[t,x,z])
       if(x>580&&x<820&&z>840&&z<970)for(const car of northSouth){
         const dx=x-car.x,dz=z-car.z
         if(Math.abs(dx)>18||Math.abs(dz)>18)continue
@@ -992,7 +1009,7 @@ for(const [u,v] of [[-124,-10],[-112,-11],[-136,-9],[-123,3],[-125,-23]]){
 }
 const treeMeshes=scene.children.filter(m=>m.name==='Melbourne street trees')
 const posts=signalPosts(avenues,crossings)
-assert.equal(posts.length,140)
+assert.equal(posts.length,148)
 const signalMesh=scene.getObjectByName('CBD signal posts')
 const faceRay=new Raycaster(new Vector3(),new Vector3())
 const codes=new Set()
@@ -1008,8 +1025,8 @@ signalLights({signal(x,y,z,dx,dz,sx,sz){
     assert.ok(hit&&Math.abs(hit.distance-.413)<.006,'signal lens '+[x,z,h])
   }
 }},posts)
-assert.equal(codes.size,280)
-console.log('Hoddle Grid signal posts and 840 lens positions checked')
+assert.equal(codes.size,296)
+console.log('Hoddle Grid signal posts and 888 lens positions checked')
 assert.equal(treeMeshes.length,30,"street tree tiles")
 for(const mesh of treeMeshes){
   mesh.geometry.computeBoundingBox()
@@ -2236,14 +2253,7 @@ for(let t=0;t<2400;t+=.25){
     for(const b of t<600?trams.slice(i+1):trams){
       if(a===b)continue
       if(Math.abs(a.x-b.x)>28||Math.abs(a.z-b.z)>28)continue
-      // Project both oriented cars onto each side and end normal.
-      const separated=[a,b].some(p=>{
-        const q=p===a?b:a,cos=Math.abs(Math.cos(p.yaw-q.yaw)),sin=Math.abs(Math.sin(p.yaw-q.yaw))
-        const dx=p.x-q.x,dz=p.z-q.z
-        return Math.abs(dx*Math.cos(p.yaw)-dz*Math.sin(p.yaw))*2>=p.w+q.w*cos+q.d*sin||
-          Math.abs(dx*Math.sin(p.yaw)+dz*Math.cos(p.yaw))*2>=p.d+q.d*cos+q.w*sin
-      })
-      assert.ok(separated,'tram conflict at '+[t,a.x,a.z,b.x,b.z])
+      assert.ok(separated(a,b),'tram conflict at '+[t,a.x,a.z,b.x,b.z])
     }
   }
 }
@@ -2317,6 +2327,52 @@ for(const [i,side] of [-1,1].entries()){
   }
 }
 console.log('Route 96 Batman Park and Casino stops, doors and roof rides checked')
+const exchange=scene.getObjectByName('Southern Cross tram interchange')
+for(const [i,side] of [-1,1].entries()){
+  const offset=i===0?150:0,index=27+i,tram=streetTrams[index],z=864-side*4.4
+  const station=i===0?-87.09:-40.19,bourke=i===0?784.52:811
+  assert.ok(ctx.mapBlocks.list.some(({center:[x,v]})=>Math.hypot(x+62.85,v-z)<.01),'stop 122 passengers')
+  assert.equal(pedestrianRise(station,z),.19)
+  const path=[[-108,z],[-99,z,.34],[-26,z,.34],[-17,z]]
+  followPath(path,-19.2,-19.2)
+  followPath(path.reverse(),-19.2,-19.2)
+  for(const centre of [-87.09,-62.85,-40.19]){
+    const x=centre+.6 // Avoid the raised seam on the high-detail roof.
+    const y=-19.2+3.465
+    probe.ray.origin.set(x,y+2,z)
+    const hit=probe.intersectObject(exchange)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-y)<.04,'stop 122 roof')
+    assert.ok(at(x,y-.06,z).some(s=>s.grip&&s.tag==='shelter'),'stop 122 shelter grip')
+    motor.reset([x,y+2,z])
+    for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+    assert.ok(Math.abs(motor.position.y-y)<.04,'stop 122 shelter landing')
+  }
+  for(const gauge of [1.2,2.6])for(let j=0;j<22;j++){
+    const [x,v]=spencerPoint(tangent-arc*(j+.5)/22,gauge*side)
+    probe.ray.origin.set(x,-18,v)
+    const hit=probe.intersectObject(exchange)[0]
+    assert.ok(hit&&Math.abs(hit.point.y+19.2-.228)<.004,'Bourke turnout rail '+[x,v])
+  }
+  for(const local of [375,425,488]){
+    const time=local+offset,onBourke=local===425
+    const x=onBourke?-232+side*1.9:station,v=onBourke?bourke:864-side*1.9
+    ctx.advance(time)
+    const car=ctx.movers(time)[index],door=tram.getObjectByName('Tram door 1')
+    assert.ok(Math.hypot(car.x-x,car.z-v)<.01&&Math.abs(car.yaw-(onBourke?0:Math.PI/2))<.001)
+    assert.ok(door.visible&&door.scale.x===side&&door.position.z<-.6,'Southern Cross doors')
+    ctx.advance(time+6)
+    assert.ok(!door.visible,'doors closed before departure')
+  }
+  for(const local of [300,362,405,408,411,414,450,453,456,512,570]){
+    const start=local+offset,car=ctx.movers(start)[index]
+    motor.reset([car.x,car.y+car.h/2,car.z],0,start)
+    for(let j=1;j<=120;j++)motor.step(start+j/60,1/60)
+    const p=motor.position,q=ctx.movers(start+2)[index]
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'Southern Cross tram ride '+start)
+  }
+}
+console.log('Route 96 Southern Cross ramps, six shelters, Bourke rails, door sides and moving roof rides checked')
 const junctionMesh=scene.getObjectByName('Clarendon Street Junction')
 for(const [index,side] of [[27,-1],[28,1]]){
   const time=129+(side<0?150:0)

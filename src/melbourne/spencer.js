@@ -1,3 +1,4 @@
+import {spencerNorth,spencerStops} from './spencerLine.js'
 import {junctionPoint,junctionStop} from './normanbyProfile.js'
 // Council 806853. The footprint is centred at z=861.84. Ease the
 // approach grades into the level streets on either side of the Yarra.
@@ -17,16 +18,14 @@ export function spencerRise(x){
 
 // A local Route 96 shuttle on each track. Sample the rail heights
 // beneath the two ends to pitch the moving solid with the car.
-// DTP directional stop pairs 18186/18196 and 18197/18185. A common
-// midpoint keeps both directions alongside the same in-game platform.
-export const spencerStops=[[320.2,'124  BATMAN PARK'],[523.5,'124A  CASINO MCEC']]
-// A 300 s round trip keeps both turns in gaps in Clarendon traffic.
+// Each 600 s run continues north to Bourke after the Clarendon turn.
 // Travel is measured along the rail centre, including the Normanby bend.
 const casino=spencerStops[1][0]-596,batman=spencerStops[0][0]-596
 const legs=[[0,6,batman],[50,56,casino],[126,144,junctionStop],
-  [214,220,casino],[264,300,batman]]
+  [214,220,casino],[264,270,batman]]
 export function spencerTram(t,side,ground){
-  const time=((t+(side<0?150:0))%300+300)%300
+  const time=((t-(side<0?150:0))%600+600)%600
+  if(time>=270)return spencerNorth(time,side)
   let i=0
   while(i+1<legs.length&&time>=legs[i+1][0])i++
   const [arrival,leave,start]=legs[i]

@@ -35,10 +35,16 @@ export const routes=new Map([
   ]}]
 ])
 
+// DTP 17849 is staggered east of the existing Route 86 terminus.
+export const bourkeEnds=[784.52,811]
 export function* islands(x){
   const line=routes.get(x)
   if(line.east)yield [-939,-1,line.east,33]
-  if(line.west)yield [811,1,line.west,39]
+  if(line.west){
+    yield [bourkeEnds[1],1,line.west,39]
+    // DTP 17849, eastbound platform between entrances EN3 and EN4.
+    yield [bourkeEnds[0],-1,line.west,35.9,96]
+  }
   for(const [name,east,west,length,westLength=length] of line.stops){
     yield [east,-1,name,length]
     yield [west,1,name,westLength]
@@ -56,4 +62,18 @@ export function platformRise(x,z){
     if(edge<=2)return .3-.085*Math.max(0,edge)
   }
   return 0
+}
+
+// Cubic Hermite timetable with keys [time, distance, velocity].
+export function interpolate(keys){
+  return t=>{
+    if(t<keys[0][0])return keys[0][1]
+    for(let i=1;i<keys.length;i++){
+      const [a,p,v]=keys[i-1],[b,q,w]=keys[i]
+      if(t>=b)continue
+      const u=(t-a)/(b-a)
+      return p+(q-p)*u*u*(3-2*u)+(b-a)*u*(1-u)*(v*(1-u)-w*u)
+    }
+    return keys.at(-1)[1]
+  }
 }

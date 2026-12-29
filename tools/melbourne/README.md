@@ -97,13 +97,14 @@ Check with `visual.mjs --paint tramDiamond collinsRails swanstonRails`.
 [The 2018 Bourke and Swanston intersection](https://commons.wikimedia.org/wiki/File:Bourke_Street_Swanston_Street_intersection_2018-04-08.jpg)
 shows black signal cases, pale borders and poles just behind the kerb.
 Use the existing council-derived game road grid and its street-name posts.
-Each of the 35 inner junctions gets four corner poles and eight heads.
+The 35 inner junctions and the Collins and Flinders crossings on Spencer
+each have four corner poles and eight heads.
 The island optics shader uses the same `phase` function as Melbourne cars
 and trams. Its 30 second cycle shows green for 10.7 s and amber until 12.9 s.
 This approximates the traffic program in the simulation. Pole positions,
 street furniture colours and cycle lengths are not a VicRoads signal survey.
-Spring and Spencer need individual treatments at their irregular approaches.
-Test all 840 lens centres and inspect the same crossing at two phases with
+Spring and the remaining Spencer approaches still need individual treatment.
+Test all 888 lens centres and inspect the same crossing at two phases with
 `visual.mjs --paint bourkeSignal bourkeChange collinsSignal`.
 
 ## Attribution
@@ -514,8 +515,9 @@ describe three steel spans, two concrete piers and 3.7 m footways.
 The raised crossing leaves both Vicmap banks open. Its grades, pier
 positions, parapets and overhead fittings are approximate. The western
 landing keeps the Exhibition Centre canopy clear of the footway. Traffic uses the existing
-Clarendon Street circuit. Both footways carry pedestrians. Two trams run 150 seconds apart on a simulated 300 second cycle from
-Batman Park (124) via Casino/MCEC (124A) to Clarendon Street Junction (125).
+Clarendon Street circuit. Both footways carry pedestrians. Two short workings run 150 seconds apart on a simulated 600 second cycle
+between Southern Cross on Bourke Street and Clarendon Street Junction (125)
+via Spencer Street (122), Batman Park (124) and Casino/MCEC (124A).
 [Route 96](https://en.wikipedia.org/wiki/Melbourne_tram_route_96)
 supplies the crossing and stop sequence. The council footprints around
 806920–806922 and bridge 806853 constrain the approaches. The [DTP Public Transport Lines and Stops](https://opendata.transport.vic.gov.au/dataset/public-transport-lines-and-stops)
@@ -532,9 +534,34 @@ records 18184 and 19304. The two tracks use separate arc lengths for
 vehicle headings and rider movement. Check boarding, the overhead wires
 and the crossing with `visual.mjs --paint routeBoard routeTurn normanbyRail
 normanbyBend normanbyStop casinoTrack`. Through running beyond the simulated
-endpoints, the north turn and junction signal timing remain open. Inspect with
+endpoints and exact signal timing remain open. Inspect with
 `node tools/melbourne/visual.mjs spencerTram spencerRail batmanStop casinoStop spencerWalk`. Verify actual
 pier facing, stops, quay levels and approach gradients in a future pass.
+
+### Southern Cross tram interchange
+
+The [DTP lines](https://opendata.transport.vic.gov.au/dataset/6d36dfd9-8693-4552-8a03-05eb29a391fd/resource/8115802d-a2db-4367-b53a-9c528810b00e)
+and [stops](https://opendata.transport.vic.gov.au/dataset/6d36dfd9-8693-4552-8a03-05eb29a391fd/resource/23cabe9d-c159-458c-b2aa-57a2615cb5e5)
+(State of Victoria, CC BY 4.0) include shapes 3-96-vpt-49.2.R and
+3-96-vpt-49.3.H. Fit a 24 m quarter-circle between the straightened
+Spencer and Bourke tracks near the survey tangents at x −210 and z 840.
+Both rail pairs, overhead contacts and the moving solids follow the
+same curve. The rigid car takes its bearing from two points 18 m apart.
+Its ends overhang the rails on the bend. Both short workings reverse
+on their own tracks in gaps between Route 86 runs. The crossing times
+at Flinders and Collins follow the traffic simulation.
+
+Spencer stop 122 uses the four entrances of complex 302497 for the
+two 87 m boarding islands. The stopping positions differ by direction
+(records 18187 and 18194, x −87.09 and −40.19). On Bourke the extra
+eastbound platform uses record 17849 at z 784.52 and entrances EN3/EN4
+of 302091. Keep the existing westbound berth at z 811 near record 17848.
+Shelters, ramps and support spacing are estimates. The game does not
+simulate switches, dispatch or through running to the eastern suburbs.
+Check the platform approaches, doors, moving roofs and traffic in both
+detail tiers. Inspect with
+`visual.mjs --paint spencerApproach spencerDoors spencerStation spencerLabel`
+and `visual.mjs --paint spencerCrossing spencerCurve spencerTurn bourkeExchange`.
 
 ## Kings Bridge
 
@@ -684,7 +711,7 @@ The 300 second cycle follows game signals. One station berth is active, with a c
 
 ## Cross-city tram platforms
 
-The four game corridors use stop sequences from Transport Victoria [Route 11 on Collins](https://transport.vic.gov.au/route/3343/11-west-preston-victoria-harbour-docklands), [Route 86 on Bourke](https://transport.vic.gov.au/route/1881/86-bundoora-rmit-waterfront-city-docklands), [Route 70 on Flinders](https://transport.vic.gov.au/route/940/70-waterfront-city-docklands-wattle-park) and [Route 30 on La Trobe](https://transport.vic.gov.au/route/timetable/1880/30). Each corridor depicts one representative service. The network ends at the game boundaries, with simplified turnaround platforms and no connecting branches. Route 70 turns south at Exhibition Street and continues to Melbourne Park.
+The four game corridors use stop sequences from Transport Victoria [Route 11 on Collins](https://transport.vic.gov.au/route/3343/11-west-preston-victoria-harbour-docklands), [Route 86 on Bourke](https://transport.vic.gov.au/route/1881/86-bundoora-rmit-waterfront-city-docklands), [Route 70 on Flinders](https://transport.vic.gov.au/route/940/70-waterfront-city-docklands-wattle-park) and [Route 30 on La Trobe](https://transport.vic.gov.au/route/timetable/1880/30). Each corridor depicts one representative service. The network ends at the game boundaries, with simplified turnaround platforms. Routes 86 and 96 share the western end of Bourke Street. Route 70 turns south at Exhibition Street and continues to Melbourne Park.
 
 The centres in `tramStops.js` use projected City of Melbourne Footpaths strips where identifiable, rounded to local metres. Examples include 1388344 and 1387768 at Town Hall, 1389416 and 1390300 at Southern Cross on Collins, 1387439 and 1389501 at Market Street and 1389568 and 1387729 at the Aquarium. Other centres use the 2023 Tram Stop footprints or estimated offsets. The model keeps the straightened tracks, adjusts platform lengths to fit the grid and replaces solid shelters 804299, 804300 and 813000 with open structures. The La Trobe offsets remain illustrative.
 
@@ -1533,4 +1560,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 to Normanby Road, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and the tram turn north of Batman Park |
+| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge with Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, Spencer Street Bridge quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and through services beyond the Route 96 short workings |

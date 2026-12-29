@@ -1,7 +1,7 @@
 import {spencerTram} from './spencer.js'
 import {williamSchedule,williamCar,williamDwell} from './william.js'
 import {parkCar,parkLength,parkStops} from './batman.js'
-import {routes} from './tramStops.js'
+import {routes,interpolate} from './tramStops.js'
 import {number} from './platformSigns.js'
 import {roadElevation as elevation} from './grade.js'
 import {phase} from '../world/street/fleet.js'
@@ -132,19 +132,6 @@ function schedule(x,side){
     return 0
   }
   return position
-}
-
-function interpolate(keys){
-  return t=>{
-    if(t<keys[0][0])return keys[0][1]
-    for(let i=1;i<keys.length;i++){
-      const [a,p,v]=keys[i-1],[b,q,w]=keys[i]
-      if(t>=b)continue
-      const u=(t-a)/(b-a)
-      return p+(q-p)*u*u*(3-2*u)+(b-a)*u*(1-u)*(v*(1-u)-w*u)
-    }
-    return keys.at(-1)[1]
-  }
 }
 
 // The same Hermite timetable in the other direction through the grid.

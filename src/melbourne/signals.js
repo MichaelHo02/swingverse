@@ -10,8 +10,9 @@ const lens={kind:'glass',color:0x181a22}
 export function signalPosts(avenues,crossings){
   const posts=[]
   for(const x of avenues)for(const z of crossings){
-    // The Spring bend and Spencer bridge approaches need individual offsets.
-    if(z===crossings[0]||z===crossings.at(-1))continue
+    // Keep the original diagonal sign poles on Spencer. At the two
+    // crossings used by Route 96 both streets now have a signal stop.
+    if(z===crossings[0]||(z===crossings.at(-1)&&x!==0&&x!==232))continue
     for(const a of [-1,1])for(const c of [-1,1]){
       const u=x+10.25*a,v=z+10.25*c
       const y=STREET+elevation(u,v)
