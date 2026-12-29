@@ -3587,3 +3587,59 @@ ctx.camera.position=new Vector3(155,-18,-474.5)
 ctx.advance(0)
 assert.ok(scene.getObjectByName('Hosier Lane shopfronts').visible,'street details')
 console.log(lanes.length,'laneway runs, five gate landings and near/far detail checked')
+
+{
+  // Independent walks along the City Road Segment centre lines. Check
+  // the visible skin of a wall against its supporting building rather
+  // than counting all faces hidden behind other survey strips.
+  const shops=scene.children.filter(m=>m.name==='Grid storefronts')
+  const blocks=scene.children.filter(m=>m.name==='Melbourne CBD')
+  const ray=new Raycaster()
+  ray.far=12
+  const street=([x,z])=>rise(x,z)-19.2
+  let lower=0,upper=0
+  for(const [name,x,z,u,v] of [
+    ['trobePlace',-343,-416.59,-249,-415.81],
+    ['bankPlace',-108,252.7,-16,252.6],
+    ['crossley',-346,-830.6,-254,-830.8],
+    ['jones',-577,-684.49,-485,-683.71],
+    ['rose',-447,716.6,-355,716.4],
+    ['bligh',77,0.1,110,-0.02],
+    ['russellPlace',-216,-432.39,-126,-431.61],
+    ['meyers',-220,-897,-128,-896.8],
+    ['niagara',-447,32.9,-354,32.8],
+    ['guildford',-634.2,15,-634.5,149],
+    ['katherine',142,705.24,217,705.6],
+    ['hardwareSt',-573,71.2,-482,71.2],
+    ['goldie',-422,109.7,-354,109.8],
+    ['mckillop',-213,91.9,-123,91.9],
+    ['langs',-341,716.3,-249,716.4],
+    ['littleWilliam',-340,351.2,-248,350.8],
+    ['bullens',-343,-487.63,-273.04,-489.87],
+  ]){
+    const route=[[x,z],[u,v]]
+    followPath(route,street(route[0]),street(route[1]))
+    followPath([...route].reverse(),street(route[1]),street(route[0]))
+    const length=Math.hypot(u-x,v-z),dx=(u-x)/length,dz=(v-z)/length
+    let a=0,b=0
+    for(let d=3;d<length-2;d+=5){
+      const px=x+d*dx,pz=z+d*dz
+      for(const side of [-1,1])for(const h of [1.56,6.7]){
+        ray.ray.direction.set(side*dz,0,-side*dx)
+        ray.ray.origin.set(px,rise(px,pz)-19.2+h,pz)
+        const pane=ray.intersectObjects(shops,false)[0]
+        if(!pane)continue
+        const support=ray.intersectObjects(blocks,false)[0]
+        assert.ok(support&&pane.distance>=support.distance-.34,'detached pane '+[name,px,pz])
+        if(pane.distance>support.distance+.34)continue
+        if(h<3)a++
+        else b++
+      }
+    }
+    assert.ok(a>=4&&b>=6,'missing lane facade '+[name,a,b])
+    lower+=a
+    upper+=b
+  }
+  assert.ok(lower>240&&upper>400,'covered lane samples '+[lower,upper])
+  console.log('17 two-way lane walks and visible ground and upper wall samples checked',lower,upper)
+}

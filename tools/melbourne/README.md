@@ -1212,6 +1212,31 @@ Eight Chinatown approaches use council Road Segment polygons for Market Lane (20
 
 [Section 8](https://section8.com.au/) at 27–29 Tattersalls Lane describes an open-air container bar. Two strips of 2023 footprint 802240 previously filled the yard to 3 m. The replacement follows its stepped boundary with a gap on Tattersalls Lane. Both 6.06 × 2.44 m containers have landable roofs at the survey height above local grade. A short pedestrian route passes between pallet stacks and the side counter. The fit-out, mural and gate placement are estimates. The fence is collidable and the festoon lights and sign are decorative.
 
+The secondary frontages in `laneFronts.js` follow the 397 projected polygons
+in `lanes.json`. Regenerate them with
+`node tools/melbourne/lanes.mjs /path/to/roads.geojson /path/to/cafe25.json`
+using the City [Road Segment](https://data.melbourne.vic.gov.au/explore/dataset/road-segment/)
+export. The optional second input is a JSON export of the 2025 [CLUE seating records](https://data.melbourne.vic.gov.au/explore/dataset/cafes-and-restaurants-with-seating-capacity/).
+It produces 119 distinct combinations of lane name and rounded property
+centroid in `laneCafes.json`. The dedicated shop runs, arcades, Block Place,
+Market Street and 206 Bourke Street keep their existing treatments.
+
+Sample the wall in strips up to 3.3 m wide, testing three points across
+each strip against the road polygons. Reject hidden strips and trim
+overlapping tiers in the same plane. On high, 1,964 runs across 1,887
+existing walls face 260 named lanes and side streets. A nearby centroid
+on the same lane behind a wall allows café glazing on 130 runs in 39
+lanes. Other doors and shutters suggest service access. The openings
+follow the pavement, with level rows of windows above. Setbacks, corner
+coverage, finishes and the extent of café use are approximate. Individual
+tenants and entrances cannot be located from these centroids.
+
+These façades use existing distance-culled Grid storefront tiles and add
+no rooms, meshes or collision solids. The headless check walks 17 sample
+lanes in both directions and tests rendered wall positions at 1.56 m and
+6.7 m above grade. Inspect `laneTrobePlace laneGuildford laneRose
+laneCrossley laneHardwareSt laneMeyers` with `visual.mjs --paint --low`.
+
 The 28 segments in `shops.js` follow the projected road polygons in `lanes.json`. Five wall probes per shop bay reject large gaps or intersecting side lanes. Recheck those lines and the gate positions after changing the projection. Decorative detail draws within 235 m on high and 130 m on low. The five gateways, counter façades and café seating have simplified collision. Lights, poles, signs and trees are decorative. Pedestrians use narrower versions of the existing island walks where space allows. Centre Place stays free of table props. Centre Place, Scott Alley,
 Cocker Alley and The Causeway now have narrow two-way walks on the
 council lane axes. The movement checks sample both sides of each loop

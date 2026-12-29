@@ -46,6 +46,7 @@ import {parliamentStation,liftTower} from './parliamentStation.js'
 import {platformRise} from './tramStops.js'
 import {stationGround} from './stationCuts.js'
 import {facesStreet,storefront,windowBays,roofTrim} from './frontage.js'
+import {laneSpans,laneWindows} from './laneFronts.js'
 import {elevation} from './grade.js'
 import {shops} from './shops.js'
 import {section8,yardStrip} from './section8.js'
@@ -100,7 +101,7 @@ function neighbours(rows){
   }
 }
 
-function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
+function building(ctx,b,detail,[x,z,w,d,h,yaw],visibility){
   if(podiumContact(ctx,x,z,w,d,h,yaw))return
   if(strip555(x,z,h))return shell555(ctx,x,z,w,d,h,yaw)
   if(overTrack(x,z,h,yaw))return trackBuilding(ctx,b,x,z,w,d,h,yaw)
@@ -133,7 +134,7 @@ function building(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
     ctx.solid(x,street+h-1,z,w,2,d,{yaw,tag:'bridge'})
     return
   }
-  facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden)
+  facade(ctx,b,detail,[x,z,w,d,h,yaw],visibility)
 }
 
 function landmarkDatum(x,z,h){
@@ -161,7 +162,7 @@ function landmarkDatum(x,z,h){
   if(grandStrip(x,z,h))return grandDatum
 }
 
-function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
+function facade(ctx,b,detail,[x,z,w,d,h,yaw],{hidden,claimed}){
   const seed=Math.abs(Math.round(x*7+z*11))
   const style={kind:h>55?'glass':'stone',color:walls[seed%walls.length]}
   // Keep roofs level and extend the plinth to the downhill edge.
@@ -195,9 +196,12 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
       if(a<1.2)continue
       const angle=yaw+i*Math.PI/2
       const frontage=facesStreet(x,z,angle,front)
-      if(!detailed&&!frontage)continue
       const base=hidden(x,z,angle,front,a)
       if(base>=h)continue
+      const spans=!frontage&&!base&&x<=280&&x>=-770&&z>=-1060&&z<=945&&h>5&&
+        laneSpans(x,z,angle,front,a,hidden,claimed)
+      if(spans)laneWindows(detail,spans,x,z,angle,front,h,seed,ctx.low)
+      if(!detailed&&!frontage)continue
       b.push(0,0,0,i*Math.PI/2)
       const avenueFront=(Math.abs(x+696)<68||Math.abs(x+464)<58)&&Math.cos(yaw+i*Math.PI/2)**2<.15&&
         (x+(x< -580?696:464))*Math.sin(yaw+i*Math.PI/2)<0
@@ -211,7 +215,7 @@ function facade(ctx,b,detail,[x,z,w,d,h,yaw],hidden){
           const u=a*(2*j/bays-1),r=h>55?.09:.23
           b.quad([u-r,base,front+.06],[u+r,base,front+.06],[u+r,h,front+.06],[u-r,h,front+.06],metal)
         }
-        if(!frontage&&base===0&&h<65&&a>3){
+        if(!frontage&&!spans&&base===0&&h<65&&a>3){
           const awning={kind:'cloth',color:[0x19776a,0xa54c3a,0x38364e][seed%3]}
           b.box(0,1.85,front,2*a,3.7,.14,glazing)
           b.box(0,3.85,front+.68,2*a,.25,1.6,awning)
@@ -295,14 +299,15 @@ export async function city(ctx,progress){
   cityMarkings(ctx)
   // Group by position, not height. The camera can then cull whole blocks.
   // Preserve survey order for collider IDs and release each finished batch.
-  const hidden=neighbours(cityBlocks),last=new Map(),tiles=new Map()
+  const visibility={hidden:neighbours(cityBlocks),claimed:new Map()}
+  const last=new Map(),tiles=new Map()
   const tile=([x,z])=>Math.floor(x/232)*100+Math.floor(z/232)
   cityBlocks.forEach((row,i)=>last.set(tile(row),i))
   for(const [i,row] of cityBlocks.entries()){
     const id=tile(row)
     if(!tiles.has(id))tiles.set(id,[new Batch(),new Batch()])
     const [b,detail]=tiles.get(id)
-    building(ctx,b,detail,row,hidden)
+    building(ctx,b,detail,row,visibility)
     if(last.get(id)===i){
       b.build(ctx,{name:'Melbourne CBD'},true)
       if(detail.indexCount){
