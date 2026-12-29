@@ -4,6 +4,22 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  lonsdaleLane:[-581.44,-5.35,-288,-580,-12.2,-157,26,49],
+  lonsdaleAscent:[-581.62,-8.3,-147,-581,-5.65,-271,69,43],
+  lonsdaleCurve:[-578.6,-9.85,-125,-579.85,-9.03,-231,84,55],
+  centralSouth:[-581.1,-5.7,-236,-589,-6.9,-212,12,59],
+  centralShops:[-579.2,-6.1,-180,-586.2,-7.56,-198,16,55],
+  centralSteps:[-578.4,-8.6,-148,-591,-5.02,-171,138,67],
+  centralSwanston:[-558,-6.9,-302.7,-604,-5.24,-281,25,50],
+  centralKerb:[-581,-12.4,-186,-585.3,-10.8,-218,82,55],
+  centralLow:[-581,-13.5,-146,-589,-11.6,-175,100,56],
+  centralElizabeth:[-580,-10.3,-75,-596,-8.52,-121,60,54],
+  centralPodium:[-581,18.7,-87,-614,6,-171,28,57],
+  centralTower:[-435,151.6,12,-623,111,-111,135,55],
+  centralTowerCrest:[-674,211.5,-53,-617,178,-113,113,58],
+  centralTowerEast:[-708,161.8,-207,-620,133,-107,59,63],
+  centralTowerBase:[-694,-8,-70,-660,20,-91,20,60],
+  centralWide:[-752,86,-304,-587,67,-122,237,49],
   civicTower:[-1.65,7.84,-297.6,-19.76,5.65,-320.1,95,38],
   civicClock:[4.6,3.94,-320.3,-19.72,4.98,-320.1,318,29],
   civicRoof:[-4.9,31.2,-295.6,-33,5.7,-325,52,48],

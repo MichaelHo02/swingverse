@@ -96,6 +96,39 @@ apron(-20,20)
 apron(10,20)
 const north={rows,columns,heights}
 
+// Little Lonsdale descends along Melbourne Central's south wall. The
+// existing passage to Swanston and Shot Tower Square stay level. Move
+// the extra drop under the solid podium, away from the street.
+const central={rows:[-636,-609,-586,-580,-520,-464],
+  columns:[-368,...survey.central.columns,-64]}
+const byCentral=(x,z)=>x>=-636&&x<=-464&&z>=-368&&z<=-64
+central.heights=central.rows.map(x=>central.columns.map((z,j)=>{
+  const ground=interpolate(north,x,z)
+  if(x===-636||x===-464||z===-368||z===-64)return ground
+  const row=survey.central.levels.find(([u])=>u===x)[1]
+  if(Math.abs(z+296)<=3){
+    const track=row[survey.central.columns.indexOf(-296)]-datum
+    return x===-609?(track+ground)/2:track
+  }
+  const raw=row[j-1]-datum
+  // Stay within the approach gradient west of the building.
+  const foot=interpolate(north,-636,Math.max(z,-135))-.078*(x+636)
+  const street=Math.max(raw,foot)
+  if(x!==-609)return street
+  if(z<=-184)return ground
+  const t=Math.min(1,(z+184)/49)
+  return ground*(1-t)+street*t
+}))
+
+for(const [i,row] of central.heights.entries()){
+  // Don't spread the drop inside the western retaining wall into the passage.
+  if(central.rows[i]!==-609)limit(central.columns,j=>row[j],(j,y)=>row[j]=y)
+}
+// Hold Stop 8 until the last ramp clears the tracks.
+const stopEdge=central.columns.map(z=>interpolate(z<=-281?north:central,-615,z))
+central.rows.splice(1,0,-615)
+central.heights.splice(1,0,stopEdge)
+
 // The town hall portico and station gates are separate level landings.
 // Recover both hills between Russell and Swanston without extending the
 // station floor north across the tracks or over Little Collins Street.
@@ -230,6 +263,7 @@ victoria.heights=victoria.rows.map(x=>victoria.columns.map(z=>
 
 export function elevation(x,z){
   if(z>=985)return 0
+  if(byCentral(x,z))return interpolate(central,x,z)
   if(inTown(x,z))return interpolate(town,x,z)
   if(onLibrary(x,z))return interpolate(library,x,z)
   if(x>=southEdge&&(x<=south.rows[0]||z<=south.columns[0]))return 0
@@ -310,6 +344,8 @@ function surface(b,points,style,grid){
     if(poly.length>=3)emit(poly,i===axis.length-1?-1:i)
   }
   strips(points,rows,0,(band,i)=>strips(band,columns,2,(cell,j)=>{
+    if(grid===north&&i>=0&&j>=0&&byCentral(rows[i],columns[j])&&byCentral(rows[i+1],columns[j+1]))
+      return surface(b,cell,style,central)
     if(grid===north&&i>=0&&j>=0&&inTown(rows[i],columns[j])&&inTown(rows[i+1],columns[j+1]))
       return surface(b,cell,style,town)
     if(grid===north&&j>=0&&columns[j]>=-396&&columns[j]< -253&&

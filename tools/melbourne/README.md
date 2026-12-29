@@ -1729,6 +1729,28 @@ libraryTracks libraryCrest libraryCrossing latrobeEast` and
 `visual.mjs --paint libraryUpper libraryNorth libraryLawns libraryCorner
 libraryRise centralSill latrobe flagstaffHill latrobeWest`.
 
+### Little Lonsdale outside Melbourne Central
+
+Vicmap provides 108 more samples on four parallel lines between the
+library, Melbourne Central and the Elizabeth Street valley. The south wall
+of City structure 812232 follows local x −586. Little Lonsdale at x −580
+descends from 22 m AHD near the library to 13 m near Elizabeth. The level
+shopping floor stops at the exterior wall. The larger change of level
+under the solid podium is contained behind that wall. Stop 8 stays level
+at its southern end, with both Swanston tracks following the same pitch
+down to Little Lonsdale. On the 151 m beyond the stop the middle of a
+26 m tram stays within 22 cm of its mean end height.
+
+At the ten contour crossings in this area the mean absolute difference
+fell from 3.243 m to 0.019 m. Across all 53 Little Lonsdale crossings it
+fell from 0.669 m to 0.061 m, with a maximum of 0.381 m. Like the La Trobe
+figures, these compare with the historical input. The shop bays and eight
+stepped awnings are estimates. Openings leave the council tree row clear.
+The motor checks both directions on ten routes, the shop walls, paving and
+all eight canopy landings. Inspect
+`lonsdaleLane lonsdaleAscent lonsdaleCurve centralKerb centralLow
+centralSouth centralSteps centralShops centralSwanston centralElizabeth`.
+
 ### Collins and Little Collins hills
 
 Between Russell and Swanston, 84 additional samples in `levels.json`
@@ -1874,6 +1896,6 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, graded Collins and Little Collins approaches, Town Hall clock tower and ridges, City Square and station canopy | Modern terrace heights, measured canopy layout and the Collins Street edge |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
-| Northern CBD | Graded library forecourt with surveyed paths, Melbourne Central stop 8, Architectural Fragment, State Library street façades and surveyed roofs, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Check the library ridge lines and entrance grades, audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
+| Northern CBD | Graded library forecourt with surveyed paths, Melbourne Central stop 8, Architectural Fragment, State Library street façades and surveyed roofs, reading room, State Library Station, Melbourne Central and Shot Tower Square, Little Lonsdale slope and stepped awnings, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Check the library ridge lines and entrance grades, audit street gaps, check the Central Tower crown and the two retail bridges, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
 | Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall with eight islands, public Bourke footbridge, ticket gates and Collins access, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Measured clearances and roof fittings, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, Spencer outlet frontage, coach terminal, Docklands connection, western towers and through services beyond the Route 96 short workings |

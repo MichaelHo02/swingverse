@@ -2432,6 +2432,61 @@ assert.equal(rise(0,350),5)
 assert.ok(rise(232,-950)>8&&rise(232,-760)>4)
 assert.equal(rise(232,-520),0)
 assert.equal(rise(0,-296),0)
+{
+  // Ten Vicmap crossings of Little Lonsdale from 22 m to 13 m AHD.
+  const axis=[-343.098,-317.368,-278.341,-262.548,-246.32,-225.646,-206.751,-182.879,-153.341,-97.886]
+  for(const [i,z] of axis.entries())
+    assert.ok(Math.abs(elevation(-580,z)+10-22+i)<.12,'Little Lonsdale contour '+z)
+  for(let x=-615;x<=-464;x++){
+    for(const z of [-297.9,-294.1]){
+      const chord=(rise(x-13,z)+rise(x+13,z))/2
+      assert.ok(Math.abs(rise(x,z)-chord)<.22,'Swanston tram pitch '+[x,z])
+    }
+    if(x<=-580)assert.ok(Math.abs(rise(x,-294.1)-rise(x,-297.9))<.001,'Swanston rail pair '+x)
+  }
+  // Stop 8 and the internal passage stay level while both kerbs fall.
+  for(const z of [-300.28,-291.72])assert.ok(Math.abs(rise(-615.2,z)-11.5)<1e-6)
+  for(let x=-636;x<=-609;x+=3)for(let z=-230;z<=-185;z+=3)
+    assert.ok(Math.abs(rise(x,z)-11.5)<1e-6,'Shot Tower Square floor '+[x,z])
+  const level=([x,z])=>elevation(x,z)-19.2
+  for(const path of [
+    [[-584.7,-280],[-584.7,-136]],[[-582,-291],[-582,-72]],[[-580,-291],[-580,-75]],
+    [[-578,-286],[-578,-82]],[[-584.5,-278],[-584.5,-290],[-620,-290]],
+    [[-618,-305],[-580,-305],[-545,-305]],[[-614,-317],[-590,-317]],
+    [[-642,-273],[-642,-285]],[[-600,-75],[-580,-75],[-521,-75]],[[-615,-224],[-615,-192]]
+  ])for(const route of [path,path.slice().reverse()])
+    followPath(route,level(route[0]),level(route.at(-1)))
+  const main=scene.getObjectByName('Melbourne Central'),lane=scene.getObjectByName('Lane paving')
+  const sight=new Raycaster(new Vector3(),new Vector3(-1,0,0),0,2.1)
+  for(let z=-280;z<=-136;z+=1.5){
+    const y=level([-585.9,z])
+    sight.ray.origin.set(-584,y+.12,z)
+    assert.ok(sight.intersectObject(main).length&&at(-586.2,y+.05,z).length,'south wall base '+z)
+    for(const x of [-584,-581,-578]){
+      const h=level([x,z])
+      probe.ray.origin.set(x,h+.2,z)
+      const hit=probe.intersectObject(lane)[0]
+      assert.ok(hit&&Math.abs(hit.point.y-h-.035)<.005,'Little Lonsdale paving '+[x,z])
+      assert.ok(Math.abs(rise(x,z+1)-rise(x,z))<=.081,'Little Lonsdale pitch '+[x,z])
+    }
+  }
+  for(const [x,z] of streetTrees){
+    if(x< -586||x> -584||z< -276||z> -143)continue
+    probe.ray.origin.set(-584.9,level([-584.9,z])+5.5,z)
+    assert.equal(probe.intersectObject(main).length,0,'awning through tree '+z)
+  }
+  for(const z of [-148,-156,-166,-208,-218,-235,-253,-272]){
+    const x=-584.9,y=level([x,z])
+    probe.ray.origin.set(x,y+7,z)
+    const hit=probe.intersectObject(main)[0]
+    assert.ok(hit&&hit.point.y>y+3.5&&hit.point.y<y+5,'stepped awning clearance '+z)
+    motor.reset([x,y+7,z])
+    for(let i=1;i<=90;i++)motor.step(i/60,1/60)
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.abs(motor.position.y-hit.point.y)<.02,'stepped awning landing '+z)
+  }
+  console.log('Little Lonsdale contours, two-way walks, Central shopfronts, eight awnings and Stop 8 checked')
+}
 // The high side of City Square meets the hill. Keep the station gates,
 // hotel entrance and the Town Hall portico on their level landings.
 assert.equal(rise(62.5,-344),0)

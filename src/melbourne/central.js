@@ -178,18 +178,17 @@ export function centralWatch(ctx,start){
 export function centre(b,block,solid,low,interior){
   // Split the existing mass at street level. The Swanston entrance is
   // offset to clear the 55 m survey strips on its southern side.
-  // Continue the western plinth down to the descending Elizabeth approach.
-  block(x,-2.25,-158.5,94,4.5,47,slate)
   for(const s of both){
     block(x+s*35.5,18.75,z,23,26.5,146,0x896960)
     block(x,18.75,z+s*48.5,48,26.5,49,0xb09275)
   }
-  for(const [a,c,l,r] of [[-680,-657,-281,-222],[-680,-657,-210,-135],
-    [-609,-586,-281,-135],[-657,-609,-184,-135],[-657,-648,-281,-232],[-636,-609,-281,-232]])
-    {
-      const base=a===-680?-4.5:0
-      block((a+c)/2,(5.5+base)/2,(l+r)/2,c-a,5.5-base,r-l,slate)
-    }
+  // Each outside wall reaches below the lowest kerb on its side.
+  // Keep the Swanston passage and the La Trobe entrance open.
+  for(const [a,c,l,r,base] of [[-680,-657,-281,-222,-4.5],[-680,-657,-210,-135,-5.5],
+    [-609,-586,-281,-135,-8.2],[-657,-609,-184,-135,-6.3],
+    [-657,-648,-281,-232,0],[-636,-609,-281,-232,0]]){
+    block((a+c)/2,(5.5+base)/2,(l+r)/2,c-a,5.5-base,r-l,slate)
+  }
   for(const h of [6,12,18,24]){
     for(const s of both){
       block(x+22*s,h-.25,z,4,.5,48,cream)

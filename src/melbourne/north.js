@@ -136,22 +136,27 @@ function central(b,block,solid,low,interior){
   }
   for(const s of [-1,1]){
     b.push(x+s*47,0,z,s*Math.PI/2)
-    const foot=u=>elevation(-680,z+u)-elevation(x,z)
+    const foot=u=>elevation(x+s*47,z-s*u)-elevation(x,z)
     for(let j=-8;j<=8;j++){
       for(let y=s<0&&j===-1?8:3;y<=30;y+=5)inset(b,j*8,y,.06,7.4,3.86,glass)
       if(s<0&&(j===-1||j===0))b.box(j*8-3.95,19,.28,.46,26,.72,iron)
       else{
-        const u=j*8-3.95,base=s<0?Math.min(0,foot(u)-.16):0
+        const u=j*8-3.95,base=Math.min(0,foot(u)-.16)
         b.box(u,(32+base)/2,.28,.46,32-base,.72,iron)
       }
       // Follow the falling pavement with a plinth and lower show windows.
-      // The entry spans u = -14 to -2, so start at the next full bay.
-      if(s<0&&j>0){
+      // Leave the La Trobe entry open. Little Lonsdale has a continuous
+      // frontage with a lower storey exposed at the Elizabeth Street end.
+      if(s>0||j>0){
         const l=j*8-3.65,r=j*8+3.65
         for(const [h,k,m] of [[-.18,.32,zinc],[.32,.46,cream]]){
           b.quad([l,foot(l)+h,.1],[r,foot(r)+h,.1],[r,foot(r)+k,.1],[l,foot(l)+k,.1],m)
         }
         b.quad([l,foot(l)+.46,.1],[r,foot(r)+.46,.1],[r,1.06,.1],[l,1.06,.1],glass)
+        if(s>0){
+          inset(b,j*8,1.07,.13,7.36,.28,zinc)
+          if(foot(j*8)<-4.5)inset(b,j*8,-2.64,.13,7.36,.24,iron)
+        }
         for(let i=1;i<=3;i++){
           const u=l+i*(r-l)/4,lo=foot(u)+.36
           b.box(u,(lo+4.42)/2,.17,.1,4.42-lo,.12,iron)
@@ -159,10 +164,20 @@ function central(b,block,solid,low,interior){
         }
       }
     }
-    b.box(0,4.6,1.15,140,.34,2.6,zinc)
     if(s<0){
+      b.box(0,4.6,1.15,140,.34,2.6,zinc)
       b.box(-8,5.39,1.28,18,1.55,2.57,iron)
       lettering(b,'MELBOURNE CENTRAL',-8,5.39,2.61,.91,light)
+    }else{
+      // Break at the surveyed trees and under the retail link. Set
+      // clearance from the uphill end of each horizontal awning.
+      for(const [a,c] of [[-151,-145.5],[-160,-153.5],[-171,-162.5],[-211,-206],
+        [-222,-214],[-246,-225],[-256,-249],[-276,-268]]){
+        const mid=(a+c)/2,h=foot(z-a)+3.68
+        b.box(z-mid,h,.86,c-a,.23,1.72,zinc)
+        b.box(z-mid,h,1.69,c-a,.36,.09,iron)
+        solid(-585.14,h,mid,1.72,.23,c-a)
+      }
     }
     b.pop()
     const u=x+s*30
