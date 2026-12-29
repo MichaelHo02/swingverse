@@ -1357,7 +1357,7 @@ The movement checks exercise the five arcade routes, both vaulted roof ridges, d
 
 The [Manchester Unity Building](https://manchesterunitybuilding.com.au/history/) uses the 40 m main roof of structure 809639. The building history gives a further 24 m including the flagpole. The stepped lantern replaces the short corner strips from the survey. The flagpole is decorative. The Regent and Athenaeum face each other across Collins. The [Regent](https://vhdstaging.heritagecouncil.vic.gov.au/places/64603/download-report#page=1) uses structure 805367 for its entrance, theatre and fly tower. The [Athenaeum](https://vhdstaging.heritagecouncil.vic.gov.au/places/726) uses structure 806385, with its parapet niche and canopy. The curved marquees have rectangular collision bounds.
 
-City Square was under construction during the 2023 survey. The new surface entrance follows the [CBD South development plan](https://bigbuild.vic.gov.au/__data/assets/pdf_file/0003/729255/MT-TH-CBD-South-Development-Plan-2025.pdf) and [station architects’ description](https://rshp.com/news/town-hall-station-in-melbourne-recognised-on-prix-versailles-list-of-worlds-most-beautiful-stations/). The pavilion, louvres and service structures are approximate. The ticket line represents the limit of the surface map. There is no underground station or train service here. The animated wall facing Collins uses an original wave pattern responding to camera distance. Three planting beds follow the council tree clusters, with extra trees on the hotel side. The [Westin](https://www.marriott.com/en-us/hotels/melwi-the-westin-melbourne/photos/) uses structure 804903 and its stepped roof levels.
+City Square was under construction during the 2023 survey. The new surface entrance follows the [CBD South development plan, Figure 6](https://bigbuild.vic.gov.au/__data/assets/pdf_file/0019/1016038/CBD-South-Precinct-Development-Plan_Rev-L_1.pdf#page=38) and [station architects’ description](https://rshp.com/news/town-hall-station-in-melbourne-recognised-on-prix-versailles-list-of-worlds-most-beautiful-stations/). The pavilion, louvres and service structures are approximate. The ticket line represents the limit of the surface map. There is no underground station or train service here. The animated wall facing Collins uses an original wave pattern responding to camera distance. Three planting beds follow the council tree clusters, with extra trees on the hotel side. The [Westin](https://www.marriott.com/en-us/hotels/melwi-the-westin-melbourne/photos/) uses structure 804903 and its stepped roof levels.
 
 Tests cover the forecourt, station approach, routes toward Flinders Lane, five landings, the wall animation and proximity effect, and swing approaches on both sides of Collins.
 
@@ -1716,14 +1716,29 @@ libraryTracks libraryCrest libraryCrossing latrobeEast` and
 `visual.mjs --paint libraryUpper libraryNorth libraryLawns libraryCorner
 libraryRise centralSill latrobe flagstaffHill latrobeWest`.
 
-Narrowing the Collins Street landing from z −405 to −350 restores the
-climb beyond Swanston while preserving the Town Hall portico and station
-entry. Mean absolute error across 44 Collins crossings fell from 2.133 to
-1.156 m. Between the Regent and Athenaeum the incline is capped at 7.8%.
-Each theatre meets the pavement at its own doorway height. The Westin
-remains anchored on City Square and its end windows step with the hill.
-Inspect `collinsHill collinsClimb regentStreet athenaeumHill townEast
-westinHill`. The lower reaches of the Elizabeth valley remain flattened.
+### Collins and Little Collins hills
+
+Between Russell and Swanston, 84 additional samples in `levels.json`
+describe six sections of the hill. The two main streets and both theatre
+thresholds use their own contour profiles. The portico on Swanston and
+the gates in City Square remain level. Only the first five rows of square
+paving rise to meet Collins. The terrace slope and digital wall height
+are estimates. Figure 6 in the [CBD South development plan](https://bigbuild.vic.gov.au/__data/assets/pdf_file/0019/1016038/CBD-South-Precinct-Development-Plan_Rev-L_1.pdf#page=38)
+shows the station layout and the terrace, without detailed spot levels.
+The Regent and Athenaeum plinths extend down the hill. The lower Town
+Hall windows shorten under the level band and end at the uphill corner.
+
+From z −530 to −296 the mean absolute difference at 14 Collins crossings
+fell from 2.035 to 0.148 m and at 13 Little Collins crossings from 2.350 to
+0.114 m. Over the full audit interval the means are 0.518 m and 0.232 m.
+The largest discrepancies remain in the lower Elizabeth valley.
+Across the 224 m tram section from z −520 to Swanston, both tracks share a
+profile and the midpoint of each 26 m span lies within 22 cm of the mean
+end height. The motor checks nine two-way approaches. Sample the track
+grooves, Little Collins paving and terrace joins again after a grade edit.
+Inspect `townClimb townDescent townNorth townSill townOffice collinsHill
+collinsClimb regentStreet athenaeumHill squareApproach squareLip
+squareClock` with `visual.mjs --paint`.
 
 Run `node tools/melbourne/levels.mjs /path/to/contours.geojson --audit`
 to compare the current playable surface with historical contour crossings
@@ -1841,9 +1856,9 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Southbank and Yarra | Melbourne Square twin towers, Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn, spectator paths and Centrepiece terrace stairs, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Tennis HQ and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
-| Central grid | 333 Collins Street, Queen and Collins, Collins Arch with centre court, four street links and amphitheatre, Market Street Park with water play terrace, lawns and cycleway, council street and footway outlines, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | Market Street intersection ties, Collins Arch sky bridge levels, more shopfronts and surveyed road heights |
+| Central grid | 333 Collins Street, Queen and Collins, Collins Arch with centre court, four street links and amphitheatre, Market Street Park with water play terrace, lawns and cycleway, council street and footway outlines, secondary façades on 260 named lanes and side streets, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | Market Street intersection ties, Collins Arch sky bridge levels, more shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane, The Causeway and the Elizabeth Street corner | Current Centrepoint redevelopment, finer roof ornament and platform layouts |
-| Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
+| Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, graded Collins and Little Collins approaches, City Square and Town Hall Station canopy | Modern terrace heights and the Collins Street edge |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Graded library forecourt with surveyed paths, Melbourne Central stop 8, Architectural Fragment, State Library street façades and surveyed roofs, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Check the library ridge lines and entrance grades, audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |

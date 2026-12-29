@@ -103,14 +103,17 @@ function theatre(b,block,solid,low,regent){
   const w=regent?18:21,h=regent?21.5:20.6
   // Hold the eaves level and run the masonry below the low corner.
   const level=elevation(x,z)
+  function masonry(u,v,width,depth,top,style){
+    block(u,(top-level)/2,v,width,top+level,depth,style)
+  }
   if(regent){
-    block(62.5,10.1,-384,95,22.8,18,stone)
-    block(73.5,10.75,-401.5,47,21.5,17,stone)
-    block(103.75,17.75,-392.5,13.5,35.5,35,stone)
+    masonry(62.5,-384,95,18,21.5,stone)
+    masonry(73.5,-401.5,47,17,21.5,stone)
+    masonry(103.75,-392.5,13.5,35,35.5,stone)
     block(103.75,38.25,-393,13.5,5.5,12,roof)
     block(46.5,24.5,-384,7,6,18,roof)
   }else{
-    block(-45,9.65,z,56,h+1.3,w,pale)
+    masonry(-45,z,56,w,h,pale)
     block(-23,21.7,z,6,2.2,18,stone)
   }
   b.push(x,0,z,dir*turn)

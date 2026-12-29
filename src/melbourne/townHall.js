@@ -21,7 +21,15 @@ function facade(b,x,z,yaw,w,n,low,admin=false){
   for(let i=0;i<n;i++){
     const u=width*(i+.5)-w/2
     const sill=elevation(x+u*Math.cos(yaw),z-u*Math.sin(yaw))
-    arch(b,u,.44+sill,2.56,4.2-sill,Math.abs(u)<7?door:glass)
+    // The band under the first floor stays level. The uphill bays on
+    // Collins and Little Collins lose their tall ground-floor arches.
+    if(sill<=2.58)arch(b,u,.44+sill,2.56,4.2-sill,Math.abs(u)<7?door:glass)
+    else if(sill<3.72){
+      const h=4.23-sill
+      inset(b,u,4.61-h/2,.06,2.54,h,glass)
+      inset(b,u,4.61-h/2,.1,.14,h,cream)
+      b.box(u,sill+.32,.16,2.97,.18,.31,cream)
+    }
     arch(b,u,6.52,2.58,5.54)
     inset(b,u,14.37,.07,2.3,2.94,glass)
     inset(b,u,14.37,.1,.12,2.94,cream)

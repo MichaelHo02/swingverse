@@ -1,4 +1,4 @@
-import {elevation} from './grade.js'
+import {elevation,pave} from './grade.js'
 // The council footprint stops at the Westin. Use the post-construction
 // station layout on the open block between Collins and Flinders Lane.
 import {Batch,rng} from '../world/batch.js'
@@ -47,6 +47,7 @@ function hotel(b,block,solid,low){
     for(let i=-3;i<=3;i++)for(let j=0;j<12;j++){
       const u=i*3.75
       const sill=j===0?elevation(62.5+s*47.5,-359.5-s*u):0
+      if(sill>2.94)continue
       const y=2.55+j*4.28+sill/2
       inset(b,u,y,.06,3.23,3.4-sill,blue)
       inset(b,u,y,.1,.09,3.4-sill,steel)
@@ -127,8 +128,12 @@ function pavilion(b,block,solid,low){
 function square(b,block,solid,low){
   const rand=rng(205)
   for(let i=0;i<24;i++)for(let j=0;j<8;j++){
-    b.box(16.5+4*i,.071,-341.8+j*4.5,3.97,.109,4.46,
-      {kind:'stone',color:[0x897c79,0x9f928b,0x958682][Math.floor(rand()*3)]})
+    const x=16.5+4*i,z=-341.8+j*4.5,y=.1255
+    const tile={kind:'stone',color:[0x897c79,0x9f928b,0x958682][Math.floor(rand()*3)]}
+    // The first five courses climb from the station gates to Collins.
+    if(i<5)pave(b,[[x-1.985,y,z-2.23],[x-1.985,y,z+2.23],
+      [x+1.985,y,z+2.23],[x+1.985,y,z-2.23]],tile)
+    else b.box(x,.071,z,3.97,.109,4.46,tile)
   }
   pavilion(b,block,solid,low)
   // The three linear beds follow the surveyed rows of young trees.
@@ -155,19 +160,21 @@ function square(b,block,solid,low){
       }
     }
   }
-  block(16,1.17,-330,.9,2.34,13,pitch)
+  const top=elevation(16,-330)+2.34
+  block(16,top/2,-330,.9,top,13,pitch)
 }
 
 // One small vertex buffer for the digital water wall on the Collins edge.
 // Nearby movement sends a second ripple through the travelling wave.
 export function waterWall(ctx){
   const b=new Batch(),cyan={kind:'light',color:0x56cdfd}
-  b.push(15.52,STREET,-330,-turn)
+  const ground=STREET+elevation(16,-330)
+  b.push(15.52,ground,-330,-turn)
   for(let i=0;i<80;i++)inset(b,(i-39.5)*.155,1,.03,.104,1.55,i%3?cyan:milk)
   b.pop()
   const mesh=b.build(ctx,{name:'City Square digital wall',dynamic:true})
   const pos=mesh.geometry.attributes.position
-  const top=Array.from({length:pos.count},(_,i)=>pos.getY(i)>STREET+1)
+  const top=Array.from({length:pos.count},(_,i)=>pos.getY(i)>ground+1)
   mesh.geometry.computeBoundingSphere()
   mesh.geometry.boundingSphere.radius+=1
   ctx.tick(time=>{
@@ -177,7 +184,7 @@ export function waterWall(ctx){
     for(let i=0;i<pos.count;i++)if(top[i]){
       const z=pos.getZ(i)+330
       const d=p?Math.hypot(p.x-16,p.z+330-z):99
-      pos.setY(i,STREET+1.35+.4*Math.sin(z*1.23+time*2)+.24*Math.cos(z*3-time*3)+
+      pos.setY(i,ground+1.35+.4*Math.sin(z*1.23+time*2)+.24*Math.cos(z*3-time*3)+
         .23*Math.max(0,1-d/11)*Math.sin(d*2-time*5))
     }
     pos.needsUpdate=true

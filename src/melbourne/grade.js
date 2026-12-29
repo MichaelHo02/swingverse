@@ -95,6 +95,39 @@ apron(-86,24)
 apron(-20,20)
 apron(10,20)
 const north={rows,columns,heights}
+
+// The town hall portico and station gates are separate level landings.
+// Recover both hills between Russell and Swanston without extending the
+// station floor north across the tracks or over Little Collins Street.
+const town={rows:[-174,-116,-58,-28,-17,-3,0,3,15,34.5,58,115],
+  columns:[-559,...survey.town.columns,-296]}
+const inTown=(x,z)=>x>=-174&&x<=115&&z>=-559&&z<=-296
+town.heights=town.rows.map(x=>town.columns.map((z,j)=>{
+  if(x===-174||x===115||z===-559||z===-296)return interpolate(north,x,z)
+  const source=Math.abs(x)<=3?0:x===-28?-58:x===34.5?15:x
+  const level=survey.town.levels.find(([u])=>u===source)[1][j-1]-datum
+  // Hold the two rails at the same height and ease the change of
+  // gradient at the Swanston crossing over a tram's wheelbase.
+  if(source===0){
+    const d=-z-296
+    return Math.min(level,Math.max(.03*d,.052*(d-5),.066*(d-10),.08*(d-16.5)))
+  }
+  if(source===-58&&z>=-317)return 0
+  if(x===15&&z>=-344)return Math.min(level,.0325*(-z-296))
+  if(x>=34.5&&z>=-344)return 0
+  return Math.max(0,level)
+}))
+// Round the break at Russell over one 26 m tram. Keep the rail pair level.
+for(const x of [-3,0,3]){
+  const row=town.heights[town.rows.indexOf(x)]
+  const crest=interpolate(north,0,-559)
+  const before=row[1]+(crest-row[1])*13/39,after=row[1]+(row[2]-row[1])*13/37
+  row[1]=(before+after+2*row[1])/4
+}
+for(const row of town.heights)limit(town.columns,j=>row[j],(j,y)=>row[j]=y)
+for(const [j] of town.columns.entries())
+  limit(town.rows,i=>town.heights[i][j],(i,y)=>town.heights[i][j]=y)
+
 // Local refinement between the La Trobe tracks and the north end of
 // the library steps. Keep the corners on the surrounding surface. The
 // podium and bronze plinths occupy the strip from x = -648.5 south.
@@ -197,6 +230,7 @@ victoria.heights=victoria.rows.map(x=>victoria.columns.map(z=>
 
 export function elevation(x,z){
   if(z>=985)return 0
+  if(inTown(x,z))return interpolate(town,x,z)
   if(onLibrary(x,z))return interpolate(library,x,z)
   if(x>=southEdge&&(x<=south.rows[0]||z<=south.columns[0]))return 0
   if(x>=southEdge)return interpolate(inVictoria(x,z)?victoria:south,x,z)
@@ -276,6 +310,8 @@ function surface(b,points,style,grid){
     if(poly.length>=3)emit(poly,i===axis.length-1?-1:i)
   }
   strips(points,rows,0,(band,i)=>strips(band,columns,2,(cell,j)=>{
+    if(grid===north&&i>=0&&j>=0&&inTown(rows[i],columns[j])&&inTown(rows[i+1],columns[j+1]))
+      return surface(b,cell,style,town)
     if(grid===north&&j>=0&&columns[j]>=-396&&columns[j]< -253&&
         (i>=0?rows[i]< -636:cell.every(p=>p[0]<=-745)))
       return surface(b,cell,style,library)

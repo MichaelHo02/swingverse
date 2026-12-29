@@ -6,7 +6,8 @@ const columns=[-1100,-1000,-955,-900,-830,-793,-760,-735,-690,-620,-570,-559,-52
 const southRows=[500,522,565,610,650,690,735,780,820,860,900,950,1000,1050,1100,1150]
 const southColumns=[-900,-830,-760,-700,-650,-600,-550,-500,-450,-405,-360,-330,-314,-298,-282,-265,-250,-230,-185,-145,-110,-70,0,84,168,230,300,400,515,632,760,864,985]
 const libraryRows=[-680,-657]
-const all=rows.concat(southRows,libraryRows)
+const townRows=[-116,-58,-17,0,15,58]
+const all=rows.concat(southRows,libraryRows,-17,15)
 const cuts=all.map(()=>[])
 const transverse=[['Spring',-992],['Exhibition',-760],['Russell',-528],['Swanston',-296],
   ['Elizabeth',-64],['Queen',168],['William',400],['King',632],['Spencer',864]]
@@ -35,7 +36,7 @@ for(const {geometry:g,properties:{altitude:h}} of features){
 // limits) with the original crossings, without rewriting the survey.
 if(process.argv.includes('--audit')){
   const {elevation}=await import('../../src/melbourne/grade.js')
-  for(const [name,x] of [['La Trobe',-696],['Lonsdale',-464],['Bourke',-232],['Collins',0],['Flinders',232]]){
+  for(const [name,x] of [['La Trobe',-696],['Lonsdale',-464],['Bourke',-232],['Little Collins',-116],['Collins',0],['Flinders',232]]){
     const crossings=cuts[rows.indexOf(x)].filter(([z])=>z>=-955&&z<=858)
     if(!crossings.length)throw Error('Missing street contours at '+x)
     const errors=crossings.map(([z,h])=>Math.abs(elevation(x,z)+10-h))
@@ -85,6 +86,10 @@ const south={columns:southColumns,levels:southRows.map(x=>[x,sample(x,southColum
 const axis=[-368,-350,-338.1,-314.9,-296,-274]
 const lines=[-696,...libraryRows].map(x=>sample(x,axis))
 const library=axis.map((z,j)=>[z,...lines.map(line=>line[j])])
-console.log(levels.length*columns.length+southRows.length*southColumns.length+library.length*3,'samples from',cuts.flat().length,'crossings')
+// Between Russell and Swanston sample both streets and the two theatre
+// doorways. Keep the flanks of the hill separate from the station floor.
+const townColumns=[-520,-483,-461,-431,-405,-396,-380,-368,-350,-344,-338.1,-328,-317,-309]
+const town={columns:townColumns,levels:townRows.map(x=>[x,sample(x,townColumns)])}
+console.log(levels.length*columns.length+southRows.length*southColumns.length+library.length*3+townRows.length*townColumns.length,'samples from',cuts.flat().length,'crossings')
 writeFileSync(new URL('../../src/melbourne/levels.json',import.meta.url),
-  JSON.stringify({columns,levels,south,library})+'\n')
+  JSON.stringify({columns,levels,south,library,town})+'\n')

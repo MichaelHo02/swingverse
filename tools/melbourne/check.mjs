@@ -2168,7 +2168,8 @@ assert.ok(Math.abs(ctx.movers(0)[tramCount+1].z-1000.97)<.01,'western train alon
 // Check the concrete, shoulder channel and rail head on both tracks.
 // The safety stripe covers the outer seam at State Library (stop 6).
 for(const [x,z] of [[-696,-382],[-696,-347.2],[-696,-338.1],[-696,-322.6],
-  [-696,-314.9],[-696,-276.6],[-232,-388],[0,-435],[232,320]]){
+  [-696,-314.9],[-696,-276.6],[-232,-388],[0,-517],[0,-435],[0,-381],[0,-350],
+  [0,-341],[0,-328],[0,-314.6],[232,320]]){
   for(const side of [-1,1])for(const [offset,h] of [[1.9,.145],[1.31,.162],[1.2,.225],[2.6,.225],[3.54,.152]]){
     const u=x+offset*side
     probe.ray.origin.set(u,60,z)
@@ -2431,10 +2432,50 @@ assert.equal(rise(0,350),5)
 assert.ok(rise(232,-950)>8&&rise(232,-760)>4)
 assert.equal(rise(232,-520),0)
 assert.equal(rise(0,-296),0)
-// Preserve the level square but recover the hill past both theatres.
+// The high side of City Square meets the hill. Keep the station gates,
+// hotel entrance and the Town Hall portico on their level landings.
 assert.equal(rise(62.5,-344),0)
-for(const [z,h] of [[-514,24],[-484,22],[-455,20],[-427,18],[-409,17],[-380,15],[-364,14]])
-  assert.ok(Math.abs(rise(0,z)+10-h)<3,'Collins Street contour '+z)
+assert.equal(rise(36,-325),0)
+assert.equal(rise(-43.5,-313),0)
+{
+  // Vicmap crossings on Little Collins (23 to 11 m AHD) and Collins
+  // (24 to 11 m). Check the actual contour positions between grid nodes.
+  for(const [x,first,axis] of [
+    [-116,23,[-523.188,-489.702,-472.139,-450.12,-433.236,-416.787,-399.319,
+      -379.596,-368.833,-346.979,-331.211,-318.026,-302.611]],
+    [0,24,[-513.689,-497.269,-484.187,-469.188,-455.171,-439.484,-426.766,
+      -408.62,-393.293,-379.621,-363.592,-346.02,-328.475,-315.235]]
+  ]){
+    const errors=axis.map((z,i)=>Math.abs(elevation(x,z)+10-first+i))
+    assert.ok(Math.max(...errors)<.53&&errors.reduce((a,b)=>a+b)/axis.length<.16,
+      'Russell to Swanston contour fit '+[x,...errors])
+  }
+  for(let z=-520;z<=-296;z+=.25){
+    assert.ok(Math.abs(elevation(-1.9,z)-elevation(1.9,z))<.001,'Collins track pair '+z)
+    for(const x of [-1.9,1.9]){
+      const mean=(elevation(x,z-13)+elevation(x,z+13))/2
+      assert.ok(Math.abs(elevation(x,z)-mean)<.22,'Collins tram pitch '+[x,z])
+    }
+  }
+  const level=([x,z])=>elevation(x,z)-19.2
+  for(const route of [
+    [[-121,-509],[-121,-307]], [[-116,-512],[-116,-310]], [[-113.4,-509],[-113.4,-311]],
+    [[-120,-313],[-57,-313]], [[-10.6,-312],[-10.6,-517]], [[10.6,-312],[10.6,-517]],
+    [[12,-320],[33,-320]], [[14,-340],[20,-340],[20,-330]], [[30,-312],[30,-336]]
+  ])for(const path of [route,route.slice().reverse()])
+    followPath(path,level(path[0]),level(path.at(-1)))
+  for(const [name,x,start,end,offset] of [['Lane paving',-119,-510,-313,.035],
+    ['City Square',18.64,-343,-311,.1255],['City Square',22,-343,-311,.1255]]){
+    const mesh=scene.getObjectByName(name)
+    for(let z=start;z<=end;z+=2.25){
+      const ground=level([x,z])
+      probe.ray.origin.set(x,ground+.25,z)
+      const hit=probe.intersectObject(mesh)[0]
+      assert.ok(hit&&Math.abs(hit.point.y-ground-offset)<.005,'paving contact '+[name,x,z])
+    }
+  }
+  console.log('Collins and Little Collins hills, 27 crossings, both tracks and City Square apron checked')
+}
 for(const [x,z,d] of [[15,-384,1],[-17,-382.5,-1]]){
   for(const u of [-8,0,8]){
     const y=rise(x,z+u)-19.2
@@ -3494,7 +3535,7 @@ ctx.camera.position.copy(spawn)
 ctx.advance(6)
 assert.ok(!wall.visible)
 assert.deepEqual(still,samples())
-assert.ok(at(16,-18,-330).length,'digital wall')
+assert.ok(at(16,-18+elevation(16,-330),-330).length,'digital wall above the terrace')
 assert.ok(at(36,-19,-325).length,'ticket line')
 for(const [x,z,yaw] of [[7,-321,-Math.PI/2],[6,-278,Math.PI/2],[-6,-384,-Math.PI/2],[6,-382,Math.PI/2]]){
   motor.reset([x,-12,z])
