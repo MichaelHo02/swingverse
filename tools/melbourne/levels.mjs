@@ -5,7 +5,8 @@ const rows=[-745,-696,-636,-580,-520,-464,-408,-350,-296,-232,-174,-116,-58,0,58
 const columns=[-1100,-1000,-955,-900,-830,-793,-760,-735,-690,-620,-570,-559,-520,-483,-461,-431,-405,-396,-368,-350,-296,-274,-253,-240,-211,-197,-182,-180,-150,-145,-120,-114,-64,-47,-12,0,29,84,106,126,149,168,192,230,259,289,300,350,383,400,409,435,460,485,515,570,587,632,674,696,738,760,813,864,985]
 const southRows=[500,522,565,610,650,690,735,780,820,860,900,950,1000,1050,1100,1150]
 const southColumns=[-900,-830,-760,-700,-650,-600,-550,-500,-450,-405,-360,-330,-314,-298,-282,-265,-250,-230,-185,-145,-110,-70,0,84,168,230,300,400,515,632,760,864,985]
-const all=rows.concat(southRows)
+const libraryRows=[-680,-657]
+const all=rows.concat(southRows,libraryRows)
 const cuts=all.map(()=>[])
 const transverse=[['Spring',-992],['Exhibition',-760],['Russell',-528],['Swanston',-296],
   ['Elizabeth',-64],['Queen',168],['William',400],['King',632],['Spencer',864]]
@@ -49,18 +50,18 @@ if(process.argv.includes('--audit')){
   }
   process.exit(0)
 }
-const samples=all.map((x,i)=>{
-  const axis=i<rows.length?columns:southColumns
+function sample(x,axis){
+  const i=all.indexOf(x)
   const line=cuts[i].sort(([a],[b])=>a-b)
   if(line.length<(i<rows.length?30:20))throw Error('Insufficient contour coverage at '+x)
-  return [x,axis.map(z=>{
+  return axis.map(z=>{
     const k=line.findIndex(([v])=>v>=z)
     if(k<=0)throw Error('Missing contour bracket at '+[x,z])
     const [a,h]=line[k-1],[b,t]=line[k]
     return Math.round(10*(h+(t-h)*(z-a)/(b-a)))/10
-  })]
-})
-const levels=samples.slice(0,rows.length)
+  })
+}
+const levels=rows.map(x=>[x,sample(x,columns)])
 // Reconcile longitudinal and transverse contours on the western descent.
 // Leave major intersections on the east-west profile and fade corrections
 // across the kerbs so neighbouring blocks keep their original elevations.
@@ -78,7 +79,12 @@ for(const [name,centre,east,west] of [['Queen',168,126,230],['William',400,350,4
     }
   }
 }
-const south={columns:southColumns,levels:samples.slice(rows.length)}
-console.log(levels.length*columns.length+southRows.length*southColumns.length,'samples from',cuts.flat().length,'crossings')
+const south={columns:southColumns,levels:southRows.map(x=>[x,sample(x,southColumns)])}
+// Cross the 24 m and 23 m contours on La Trobe Street. Also sample the
+// footway and the north lawn separately from the library's level entrance.
+const axis=[-368,-350,-338.1,-314.9,-296,-274]
+const lines=[-696,...libraryRows].map(x=>sample(x,axis))
+const library=axis.map((z,j)=>[z,...lines.map(line=>line[j])])
+console.log(levels.length*columns.length+southRows.length*southColumns.length+library.length*3,'samples from',cuts.flat().length,'crossings')
 writeFileSync(new URL('../../src/melbourne/levels.json',import.meta.url),
-  JSON.stringify({columns,levels,south})+'\n')
+  JSON.stringify({columns,levels,south,library})+'\n')

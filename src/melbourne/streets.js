@@ -12,7 +12,7 @@ import {springBends,springZ} from './spring.js'
 import {routes,islands} from './tramStops.js'
 import {footways} from './footways.js'
 import {number,stopLabel} from './platformSigns.js'
-import {drape,roadElevation} from './grade.js'
+import {drape,libraryCuts,roadElevation} from './grade.js'
 import {Batch,rng} from '../world/batch.js'
 import {lanes} from './lanes.js'
 import {lines,junctions,platforms,centre,elizabethStops} from './trams.js'
@@ -246,7 +246,7 @@ function trackPlatforms(ctx,b,street,stops,centre,end){
   const green={kind:'paint',color:0x087252}
   const amber={kind:'paint',color:0xfbb648}
   const milk={kind:'light',color:0xffefce}
-  for(const [x,name] of stops)for(const side of [-1,1]){
+  for(const [x,name,,id] of stops)for(const side of [-1,1]){
     if(stops===elizabethStops&&x===180&&side===1)continue
     const z=u=>centre(u)+4.28*side
     const y=u=>street+roadElevation(u,z(u))
@@ -261,13 +261,19 @@ function trackPlatforms(ctx,b,street,stops,centre,end){
       b.push(m)
       return slope
     }
-    for(const [l,r] of [[-20,-17],[-17,0],[0,17],[17,20]]){
-      const a=x+l,c=x+r,h=y(a)+(l===-20?.12:.36),k=y(c)+(r===20?.12:.36)
+    const cuts=[x-20,x-17,x,x+17,x+20]
+    if(id===302208){
+      cuts.push(...libraryCuts(x-20,x+20,z(x)))
+      cuts.sort((a,b)=>a-b)
+    }
+    const deck=u=>y(u)+.36-.08*Math.max(0,Math.abs(u-x)-17)
+    for(let i=1;i<cuts.length;i++){
+      const a=cuts[i-1],c=cuts[i],h=deck(a),k=deck(c)
       const slope=frame(a,c,h,k)
-      b.box(0,-.126,0,r-l,.252,1.84,stone)
-      b.box(0,.014,-.78,r-l,.028,.18,amber)
+      b.box(0,-.126,0,c-a,.252,1.84,stone)
+      b.box(0,.014,-.78,c-a,.028,.18,amber)
       b.pop()
-      ctx.solid((a+c)/2,(h+k)/2-.126,(z(a)+z(c))/2,1.84,.252,r-l,
+      ctx.solid((a+c)/2,(h+k)/2-.126,(z(a)+z(c))/2,1.84,.252,c-a,
         {yaw:Math.PI/2,slope,tag:'bridge',grip:false})
     }
     frame(x-8,x+8,y(x-8),y(x+8))

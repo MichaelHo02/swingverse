@@ -60,40 +60,23 @@ function between(x){
 }
 heights.splice(street+1,0,between(-680),between(-657))
 rows.splice(street+1,0,-680,-657)
-// Keep the lawn level at x = -680. Match the 11% transverse limit
-// used at Central while retaining the 6.4% longitudinal approach.
-const lawnCrest=11.5+.11*16
+// Keep the rail profile independent of the level shopping concourse.
+// The north passage rises to the fixed floor over the full 39 m.
 for(const [j,z] of columns.entries()){
-  const measured=levels[street][1][j]-datum
-  // The library lawn ends 16 metres south of the roadway. Approach
-  // the landing in two axes rather than clamping the whole road to it.
-  if(z>=-405&&z<=-350){
-    const road=Math.min(measured,lawnCrest+.064*(-350-z))
-    heights[street-1][j]=heights[street][j]=road
-  }
-  if(z<=-350||z>=-64)continue
-  // Keep the fixed Swanston crossing and a continuous descent through
-  // the two adjacent tram stops, then recover the Elizabeth contours.
-  const road=z< -253?11.5+(levels[street][1][columns.indexOf(-253)]-datum-11.5)*(z+296)/43:measured
+  if(z< -405||z>=-64)continue
+  const road=levels[street][1][j]-datum
   heights[street-1][j]=heights[street][j]=road
   if(z> -296){
-    // Inside the Central podium the terrain meets the fixed concourse.
-    // Spread the rise across the whole 39 m instead of a step at the kerb.
     const floor=heights[street+2][j]
     heights[street+1][j]=road+(floor-road)*16/39
   }
 }
-// Split at the 24 m Vicmap crossing after grading the rest of the grid.
-// Adding a column before the mall constraint would flatten Bourke Street.
-// Ease off the crest to keep the 26 m tram close to the rails.
+// Preserve the existing grid split at the 24 m contour through the city.
+// Inserting this before the mall constraint would flatten Bourke Street.
 {
-  const z=-338.1,j=columns.indexOf(-296)
+  const z=survey.library[2][0],j=columns.indexOf(-296)
   const t=(z-columns[j-1])/(columns[j]-columns[j-1])
-  const road=Math.min(24-datum,lawnCrest-.014*(z+350))
-  for(const [i,row] of heights.entries()){
-    const interpolated=row[j-1]+(row[j]-row[j-1])*t
-    row.splice(j,0,i<=street?road:interpolated)
-  }
+  for(const row of heights)row.splice(j,0,row[j-1]+(row[j]-row[j-1])*t)
   columns.splice(j,0,z)
 }
 // The fountain needs a level apron and the Treasury stair is 26 m wide.
@@ -112,6 +95,35 @@ apron(-86,24)
 apron(-20,20)
 apron(10,20)
 const north={rows,columns,heights}
+// Local refinement between the La Trobe tracks and the north end of
+// the library steps. Keep the corners on the surrounding surface. The
+// podium and bronze plinths occupy the strip from x = -648.5 south.
+const library={rows:[-745,-696,-680,-657,-648.5,-636],
+  columns:[-396,...survey.library.map(([z])=>z),-253]}
+const onLibrary=(x,z)=>x<=-636&&z>=-396&&z<=-253
+library.heights=library.rows.map(x=>library.columns.map((z,j)=>{
+  const ground=interpolate(north,x,z)
+  if(!j||j===library.columns.length-1||x>=-648.5)return ground
+  const [,road,edge,lawn]=survey.library[j-1]
+  if(x<=-696)return road-datum
+  if(x===-680)return edge-datum
+  if(z< -350||z> -296)return ground
+  // Ease down to the forecourt without a step at the portico.
+  return Math.min(lawn-datum,11.5+.08*(-648.5-x))
+}))
+
+// Crossing a facet diagonal changes the grade even between the survey
+// rows. Divide the boarding islands at both kinds of break.
+export function libraryCuts(start,end,z){
+  const {rows,columns}=library,j=interval(columns,z)
+  const t=(z-columns[j])/(columns[j+1]-columns[j]),cuts=[]
+  for(let i=1;i<rows.length;i++){
+    const a=rows[i-1],b=rows[i],u=a+t*(b-a)
+    if(a>start&&a<end)cuts.push(a)
+    if(t>0&&t<1&&u>start&&u<end)cuts.push(u)
+  }
+  return cuts
+}
 const south={columns:survey.south.columns,rows:survey.south.levels.map(([x])=>x)}
 export const deckRise=5
 // Each raised vertex affects the adjoining cells. Keep even their outer
@@ -185,6 +197,7 @@ victoria.heights=victoria.rows.map(x=>victoria.columns.map(z=>
 
 export function elevation(x,z){
   if(z>=985)return 0
+  if(onLibrary(x,z))return interpolate(library,x,z)
   if(x>=southEdge&&(x<=south.rows[0]||z<=south.columns[0]))return 0
   if(x>=southEdge)return interpolate(inVictoria(x,z)?victoria:south,x,z)
   return interpolate(z< -1100&&x>=58&&x<=175?lake:north,x,z)
@@ -263,6 +276,9 @@ function surface(b,points,style,grid){
     if(poly.length>=3)emit(poly,i===axis.length-1?-1:i)
   }
   strips(points,rows,0,(band,i)=>strips(band,columns,2,(cell,j)=>{
+    if(grid===north&&j>=0&&columns[j]>=-396&&columns[j]< -253&&
+        (i>=0?rows[i]< -636:cell.every(p=>p[0]<=-745)))
+      return surface(b,cell,style,library)
     if(grid===south&&i>=0&&j>=0&&inVictoria(rows[i],columns[j])&&rows[i]<900&&columns[j]< -405)
       return surface(b,cell,style,victoria)
     if(grid===north&&j<0&&i>=0&&rows[i]>=58&&rows[i]<175&&cell.every(p=>p[2]<=-1100))

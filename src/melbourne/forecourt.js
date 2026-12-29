@@ -68,7 +68,7 @@ function mounted(b,joan){
   b.pop()
 }
 
-export function forecourt(b,solid,x){
+export function forecourt(b,solid,x,foot){
   b.push(x,0,-313.8)
   barry(b)
   b.pop()
@@ -84,15 +84,17 @@ export function forecourt(b,solid,x){
     solid(u,5.54,-324,.78,.96,.77,yaw)
     // Elms flank the lawns. Keep the central view to the steps clear.
     for(const [a,v] of [[20,-333],[36,-320]]){
-      const t=x+s*a
+      const t=x+s*a,y=foot(t,v)
+      b.push(0,y,0)
       b.rod([t,0,v],[t,6.65,v],.38,0x543934,8,.2)
-      solid(t,3.25,v,.66,6.5,.66)
+      solid(t,y+3.25,v,.66,6.5,.66)
       for(let k=0;k<5;k++){
         const f=k*1.257+a,p=t+2.56*Math.cos(f),q=v+2.56*Math.sin(f)
         b.rod([t,3.75,v],[p,7.18,q],.23,0x503834,6,.068)
         b.sphere(p,7.38+.63*(k%2),q,2.49,2.79,2.53,k%2?0x547342:0x71843d,8,5)
       }
       b.sphere(t,9.83,v,3.54,2.83,3.54,0x849345,8,5)
+      b.pop()
     }
   }
 }

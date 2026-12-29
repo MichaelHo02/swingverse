@@ -2165,14 +2165,17 @@ for(const z of [881,925,967,975,996,1017]){
 }
 assert.ok(Math.abs(ctx.movers(0)[tramCount+1].z-1000.97)<.01,'western train alongside platform')
 // Same vertical datum as the original rail, including both steep grades.
-// Check the centre of the concrete, shoulder channel and rail head on
-// both tracks, away from tram islands and intersecting street surfaces.
-for(const [x,z] of [[-696,-382],[-232,-388],[0,-435],[232,320]]){
+// Check the concrete, shoulder channel and rail head on both tracks.
+// The safety stripe covers the outer seam at State Library (stop 6).
+for(const [x,z] of [[-696,-382],[-696,-347.2],[-696,-338.1],[-696,-322.6],
+  [-696,-314.9],[-696,-276.6],[-232,-388],[0,-435],[232,320]]){
   for(const side of [-1,1])for(const [offset,h] of [[1.9,.145],[1.31,.162],[1.2,.225],[2.6,.225],[3.54,.152]]){
     const u=x+offset*side
     probe.ray.origin.set(u,60,z)
     const hit=probe.intersectObject(road)[0]
-    assert.ok(hit&&Math.abs(hit.point.y+19.2-rise(u,z)-h)<.005,'graded tram bed '+[u,z,h])
+    const stripe=x===-696&&offset===3.54&&Math.abs(z+346.5)<26
+    const top=stripe?.32:h
+    assert.ok(hit&&Math.abs(hit.point.y+19.2-roadElevation(u,z)-top)<.005,'graded tram bed '+[u,z,top])
   }
 }
 console.log('Concrete slab, rail grooves and outer joints checked on four tram streets')
@@ -2302,14 +2305,14 @@ for(const [x,z,h] of [[-730,-571,22.1],[876,1017,100.6]]){
   assert.ok(at(x,-19.2+rise(x,z)+h-1,z).length,'boundary building '+[x,z])
 }
 // The former 168 m level concourse must not extend into the road.
-// The south side meets the flat forecourt near Swanston.
+// Check the descent across both running lanes as well as the centre.
 for(const [x,start] of [[-703,-350],[-696,-350],[-689,-320]]){
   for(let z=start;z< -120;z++)
     assert.ok(rise(x,z)>rise(x,z+1),'La Trobe descent '+[x,z])
 }
 assert.ok(rise(-696,-350)>12.7&&rise(-696,-182)<8.5)
 assert.equal(rise(-657,-216),11.5)
-assert.equal(rise(-680,-350),11.5)
+assert.equal(rise(-648.5,-350),11.5)
 for(const route of [
   [[-676,292.6],[-632,292.6],[-632,310.6],[-586,310.6]],
   [[-632,310.6],[-632,328],[-641,328],[-641,339],[-621,339],[-621,348]],
@@ -2346,14 +2349,68 @@ ctx.advance(0)
 assert.ok(!settings.visible,'pavilion details culled at Rialto')
 ctx.camera=null
 console.log('Mint parking aisles, pavilion crossing, roofs, gates and William Street swing checked')
-assert.equal(rise(-696,-296),11.5)
-// Keep the two library landings and the north entrance at Central flat.
-for(const z of [-350,-338.1,-314.9,-296])assert.equal(rise(-680,z),11.5)
+// The Swanston crossing now sits above the portico. Check the 22 m
+// crossing on Swanston and the library footway independently of the rails.
+assert.equal(rise(-696,-296),12.5)
+assert.ok(Math.abs(rise(-656.9,-296)-12)<.01)
+for(const z of [-350,-338.1,-314.9,-296])assert.equal(rise(-648.5,z),11.5)
+for(const [z,h] of [[-377.2,25],[-331.1,24],[-318.5,23],[-278.4,22]])
+  assert.ok(Math.abs(rise(-680,z)+10-h)<.2,'library footway contour '+z)
 for(const [z,h] of [[-367.6,25],[-338.1,24],[-314.9,23],[-274.4,22]])
-  assert.ok(Math.abs(rise(-696,z)+10-h)<.92,'library contour '+z)
+  assert.ok(Math.abs(rise(-696,z)+10-h)<.02,'library contour '+z)
 for(const x of [-698,-694])for(let z=-400;z<=-250;z+=.5){
   const mid=(rise(x,z-13)+rise(x,z+13))*.5
-  assert.ok(Math.abs(rise(x,z)-mid)<.35,'La Trobe tram chord '+[x,z])
+  assert.ok(Math.abs(rise(x,z)-mid)<.2,'La Trobe tram chord '+[x,z])
+}
+// The northern lawn and the council paths must follow the same grade.
+{
+  const grass=scene.getObjectByName('State Library Victoria')
+  for(const [x,z,path] of [[-675,-332],[-658,-322],[-649,-315],[-620,-316],
+    [-660,-329.96,true],[-671,-339.17,true],[-680.3,-321.64,true],[-668,-313,true]]){
+    const y=rise(x,z)-19.2
+    probe.ray.origin.set(x,y+1.3,z)
+    const surface=probe.intersectObject(grass)[0]
+    assert.ok(surface&&Math.abs(surface.point.y-y-.023)<.002,'library grass '+[x,z])
+    const walk=probe.intersectObjects(footways)[0]
+    if(path)assert.ok(walk&&Math.abs(walk.point.y-y-.047)<.002,'library path '+[x,z])
+    else assert.ok(!walk,'lawn covered by paving '+[x,z])
+  }
+  for(const x of [-696,-680,-671,-657,-650])for(let z=-396;z<-253;z++){
+    assert.ok(Math.abs(rise(x+1,z)-rise(x,z))<.10,'library crossfall '+[x,z])
+    assert.ok(Math.abs(rise(x,z+1)-rise(x,z))<.081,'library grade '+[x,z])
+  }
+  const level=p=>rise(...p)-19.2
+  for(const route of [
+    [[-710,-296],[-648,-296]],
+    [[-712,-312.67],[-685,-312.67],[-683,-319],[-679.77,-321.96],[-666.54,-321.85],[-652.99,-335.75]],
+    [[-683,-335.3],[-675.72,-335.3],[-670,-339.19],[-663,-339.19]],
+    [[-679,-317],[-590,-317]],
+    [[-675.5,-313],[-649.5,-341]],
+    [[-702.7,-397],[-702.7,-238]],
+    [[-688.9,-397],[-688.9,-238]],
+    [[-699.1,-401],[-699.1,-242]],
+    [[-692.7,-401],[-692.7,-242]]
+  ])for(const path of [route,route.slice().reverse()])
+    followPath(path,level(path[0]),level(path.at(-1)))
+  // Stop 8 straddles the end of the northern lawn slope. The rendering
+  // and the collision deck should both remain 36 cm above the road
+  // between the two 3 m boarding ramps.
+  const islands=scene.getObjectByName('Swanston tram platforms and wires')
+  for(const z of [-300.28,-291.72]){
+    for(let i=-39;i<=39;i++){
+      const x=-637.7+i*.5,y=rise(x,z)-19.2
+      const deck=y+.36-.08*Math.max(0,Math.abs(i)*.5-17)
+      probe.ray.origin.set(x,y+.6,z)
+      const hit=probe.intersectObject(islands)[0]
+      assert.ok(hit&&Math.abs(hit.point.y-deck)<.003,'Stop 8 mesh '+[x,z,hit?.point.y,deck])
+      assert.ok(at(x,deck-.09,z).some(s=>s.tag==='bridge'&&Math.abs(geo.top(s,x,z)-deck)<.003),
+        'Stop 8 surface '+[x,z,deck])
+    }
+    const north=[-660,z],south=[-615,z]
+    for(const [a,c] of [[north,south],[south,north]])
+      followPath([a,c],level(a),level(c))
+  }
+  console.log('La Trobe north lawn, Swanston crossing, stop 8 decks, council paths and both tracks checked')
 }
 // Independent Vicmap crossings in metres AHD, including both ends
 // of the Elizabeth valley and William crest.

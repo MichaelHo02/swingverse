@@ -1562,7 +1562,12 @@ Both street approaches lead to surface barriers. The underground interchange, ov
 
 ## State Library Victoria forecourt and La Trobe Reading Room
 
-The [library's sculpture history](https://guides.slv.vic.gov.au/slvhistory/statuesmurals) records the 2.97 m figure of Sir Redmond Barry and its 2.58 m pedestal. The three static bronze studies use the approach in Manhattan's Madison Square. Their positions, the mounted figures, the trees and diagonal walks are approximations.
+The [library's sculpture history](https://guides.slv.vic.gov.au/slvhistory/statuesmurals) records the 2.97 m figure of Sir Redmond Barry and its 2.58 m pedestal. The three static bronze studies use the approach in Manhattan's Madison Square. The figures and trees are approximate. The lawns follow the slope beneath the
+[City of Melbourne Footpaths](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/)
+surface. The north diagonal, curved path and La Trobe approach come from
+strips 1517453, 1517454 and 1517465. The rear apron uses 1517459. Grass
+sits 24 mm below the paving. The lamps and elms are planted at the local
+grade, with stepped plinths across the Swanston frontage.
 
 The [dome history](https://guides.slv.vic.gov.au/slvhistory/dome) describes a 114 ft span, first-floor reading room and four galleries. The [reading room](https://www.slv.vic.gov.au/visit/our-magnificent-spaces/la-trobe-reading-room) has radiating desks and green glass lamps. The model keeps the existing roof height and opens the octagonal shell around a 34.75 m internal span. A simplified straight stair connects the portico to the reading floor. The model has fewer seats, a stylised skylight and closed galleries, side rooms and lifts. The furniture and inner lining use the same distance culling as the arcades.
 
@@ -1623,47 +1628,42 @@ The [centre history](https://www.melbournecentral.com.au/centre-info/our-heritag
 
 Download the [Vicmap WFS extract](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:el_contour_1to5m&outputFormat=application/json&srsName=EPSG:4326&bbox=144.946,-37.83,144.983,-37.801,EPSG:4326) and run `node tools/melbourne/levels.mjs /path/to/contours.geojson`. The importer interpolates between contour crossings along local z and writes heights in metres AHD. The CBD grid has 18 rows of 65 samples and the southern grid adds 16 rows of 33 samples. The [original Melbourne Water surveys](https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-elevation) date to the 1970s and 1980s. They describe broad hills and valleys. Kerbs, station works and current roads need newer measurements.
 
-The first 12 additional columns sample contour transitions along La Trobe
-Street, including the two 15 m AHD crossings near Elizabeth and both
-29 m crossings on the William Street crest. The western edge of the
-Melbourne Central landing now transitions independently of the road.
-On the 2026-12-20 WFS extract the mean absolute difference from the
-56 centreline contour crossings between local z −955 and 858 fell from
-0.37 to 0.23 m. The maximum remains 1.53 m. This measures fit to the
-historical source. It does not establish present-day street heights.
-The motor checks this 1,813 m stretch in both directions. Inspect
-`node tools/melbourne/visual.mjs latrobe flagstaffHill latrobeWest`.
-The former `latrobe` camera on Lonsdale is now named `lonsdale`.
+The motor covers 1,813 m each way on La Trobe and Lonsdale. The Lonsdale
+profile follows the eastern descent, Elizabeth valley and western crest,
+then falls towards Spencer Street. At the 53 contour crossings its mean
+absolute difference is 0.056 m and its maximum is 0.277 m. Inspect
+`lonsdaleEast lonsdaleValley lonsdale lonsdaleWest`.
 
-Ten more columns add 180 samples across the CBD. They follow Lonsdale
-Street from the eastern descent through Elizabeth Street to the western
-crest and the fall towards Spencer Street. The motor covers 1,813 m each
-way on both Lonsdale and La Trobe. Inspect `lonsdaleEast lonsdaleValley
-lonsdale lonsdaleWest`. On the same extract the Lonsdale mean absolute
-error fell from 0.119 to 0.064 m, and the maximum from 0.536 to 0.319 m.
-The La Trobe mean fell again to 0.197 m. Swanston and the library landing
-still constrain the La Trobe maximum.
+### La Trobe and Swanston
 
-A further 12 columns add 216 samples. The centreline drops from 19 m
-AHD at local z −211 through 18 m at −197 and 17 m at −180 to 16 m at
-−150. Spread the transition to the fixed shopping floor across 39 m.
-The cross slope here reaches about 11%, a gameplay compromise at the
-podium. The north shop windows follow the pavement. East of Swanston,
-approach the level library lawn in both axes. The mean absolute error at
-the 56 La Trobe crossings is now 0.108 m, with the maximum still 1.53 m
-at the library approach. Lonsdale averages 0.056 m with a 0.277 m maximum.
-Inspect `centralGrade centralSill libraryGrade latrobe`.
+The local refinement adds 18 samples over six sections, with separate
+profiles on La Trobe Street, its southern footway and the north lawn at
+local x −696, −680 and −657. The road passes the 24 m and 23 m AHD
+contours at z −338.1 and −314.9. The centre of the intersection is now
+22.5 m AHD. Swanston continues downhill through the 22 m crossing near
+x −657 to the level portico and reading room entrance at 21.5 m.
+The lawn is eased into the steps over its last 8.5 m. A maximum cross
+slope of about 10% is a gameplay compromise. The stair and the three
+monuments keep their original levels.
 
-At the State Library approach, split the final descent at the 24 m
-Vicmap contour (local z −338.1) after grading
-the grid. Other streets retain the original samples. A maximum 11%
-cross slope to the lawn is a gameplay compromise. Soften the crest
-and ease into Swanston so the difference between the centre and mean
-end heights of a 26 m tram stays under 0.35 m on both tracks here.
-The 56-crossing La Trobe mean absolute error falls to 0.087 m and the
-maximum to 0.908 m. The lawn and Swanston crossing remain at 21.5 m
-AHD. A current kerb and rail survey is still needed. Compare
-`visual.mjs --paint libraryRise latrobeEast`.
+The two stop 8 boarding islands on Swanston (DTP 302208) have separate
+cuts at each survey row and facet diagonal. The deck, collision and
+pedestrians follow the same slope changes. Both decks rise 36 cm above
+the road between their end ramps. The difference between the centre and
+mean end heights of a 26 m La Trobe tram stays under 20 cm on both tracks
+at the library. Beyond the crossing, La Trobe descends from 19 m AHD
+at z −211 through 18 m at −197 and 17 m at −180 to 16 m at −150.
+The Melbourne Central passage meets the shopping floor over 39 m.
+The cross slope at that podium reaches about 11%.
+
+At the 56 La Trobe crossings the mean absolute difference from Vicmap
+fell from 0.087 to 0.034 m and the maximum from 0.908 to 0.125 m.
+Those values measure agreement with historical contours, not current
+rail or kerb heights. A modern survey of the two stops, slope breaks and
+lawn is still needed. Inspect `visual.mjs --paint libraryDownhill
+libraryTracks libraryCrest libraryCrossing latrobeEast` and
+`visual.mjs --paint libraryUpper libraryNorth libraryLawns libraryCorner
+libraryRise centralSill latrobe flagstaffHill latrobeWest`.
 
 Narrowing the Collins Street landing from z −405 to −350 restores the
 climb beyond Swanston while preserving the Town Hall portico and station
@@ -1679,9 +1679,17 @@ to compare the current playable surface with historical contour crossings
 from z −955 to 858 without regenerating data. This measures interpolation
 and deliberate gameplay adjustments against the input survey. The 10 m
 floor and level entrances still affect Bourke, Collins and Flinders.
-Their maximum absolute differences are 3.00, 3.00 and 8.00 m respectively.
+Their maximum absolute differences are 2.00, 3.00 and 8.00 m respectively.
 
-The playable CBD grid uses a 10 m AHD floor. On La Trobe, the model descends 6.5 m from Swanston to Elizabeth and rises 14 m towards William. Two interpolated grid rows hold the library lawn and the Melbourne Central shopping floor level while the street falls about 4.3 m across the 168 m stretch past State Library Station. The station roof stays horizontal above the sloping paving. The northern passage of Melbourne Central climbs to meet the shopping floor. Elizabeth falls a further 5 m to Bourke. Flinders rises east from Federation Square. Horizontal landings protect entrances, arcade floors, railway decks and the Rialto start. Slopes are capped at 8 percent along each grid axis. Terrain, roads, tracks, traffic and movement share a triangulated surface. Run `check.mjs` to verify two-way traversals of all five avenues and Elizabeth, road and rail elevations, exposed river water and edge paving.
+The playable CBD grid uses a 10 m AHD floor. La Trobe descends 7.5 m
+from Swanston to Elizabeth and rises 14 m towards William. Elizabeth
+falls a further 5 m to Bourke. Flinders rises east from Federation
+Square. Level landings protect entrances, arcade floors, railway decks
+and the Rialto start. The main grid caps slopes at 8% along each axis,
+with local exceptions at the library and Melbourne Central described
+above. Terrain, roads, tracks, traffic and movement share a triangulated
+surface. Use `check.mjs` to test both directions of all five avenues
+and Elizabeth, road and rail elevations, river access and edge paving.
 
 The protected mall landing now stops near the first tram platforms
 instead of extending across both neighbouring hills. At the 55 Vicmap
@@ -1787,6 +1795,6 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
-| Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
+| Northern CBD | Graded library forecourt with surveyed paths, Melbourne Central stop 8, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
 | Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall with eight islands, public Bourke footbridge, ticket gates and Collins access, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior, measured clearances and roof fittings, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, Spencer outlet frontage, coach terminal, Docklands connection, western towers and through services beyond the Route 96 short workings |
