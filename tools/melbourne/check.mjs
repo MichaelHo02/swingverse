@@ -2765,7 +2765,23 @@ for(const [yaw,count,level] of [[Math.PI/2,270,6.25],[Math.PI,116,6.25],[-Math.P
   assert.equal(motor.action.mode,'ground')
   assert.ok(Math.abs(motor.position.y+19.2-level)<.1,'platform ramp')
 }
-console.log('Southern Cross roof, entrance, footbridge and platform checked')
+// Approach from the street on foot. At each level make the player
+// turn onto the landing, descend and pass the first posts and seats.
+for(const [i,z] of [915,927.8,940.6,953.4,966.2,979,995,1011].entries()){
+  const paths=[
+    [[-191,876,0],[-191,893,0],[-175,893,0],[-175,901,0],[-208,901,6.25],
+     [-208,z,6.25],[-181.5,z,.58],[-180.9,z+1.46,.58],[-72,z+1.46,.58]]
+  ]
+  if(i>=4)paths.push([[-11.4,946,5.5],[-11.4,972.75,7.5],[-31,972.75,8.28],
+    [-31,z,8.28],[-60.5,z,.58],[-61,z+1.46,.58],[-72,z+1.46,.58]])
+  for(const path of paths)for(const r of [path,path.slice().reverse()]){
+    followPath(r,r[0][2]-19.2,r.at(-1)[2]-19.2)
+    assert.equal(motor.action.mode,'ground','platform '+(2*i+1))
+  }
+}
+assert.ok(at(-14.45,-11.55,969).length&&at(-14.45,-11.55,976).length,'Collins edge guards')
+assert.ok(at(14.45,-11.55,972.75).length,'opposite footway guard')
+console.log('Southern Cross wave roof, Spencer entrance, all eight islands and four Collins ramps checked both ways')
 
 const yarra=scene.getObjectByName('Island · rivers')
 yarra.updateMatrixWorld()
@@ -2880,11 +2896,23 @@ console.log('Enterprize Wharf, Scar grove, Batman Park, Aquarium entrance, river
 // Verify that both pairs of rails physically meet the station throat.
 {
   const tracks=scene.children.filter(m=>m.name==='Flinders Street viaduct')
+  const shed=scene.getObjectByName('Southern Cross Station platform fittings')
+  const saved=ctx.camera
+  ctx.camera=new PerspectiveCamera()
+  for(const [x,y,z,visible] of [[-5,-9,972,true],[-214,-12,904,true],[100,90,425,false]]){
+    ctx.camera.position.set(x,y,z)
+    ctx.advance(0)
+    assert.equal(shed.visible,visible,'Southern Cross fittings range')
+  }
+  ctx.camera=saved
   for(const centre of [987,1003])for(const side of [-1,1])for(const rail of [-.72,.72]){
     const z=centre+side*2.03+rail
     probe.ray.origin.set(-13.6,-18,z)
     const hit=probe.intersectObjects(tracks)[0]
     assert.ok(hit&&Math.abs(hit.point.y+19.2-.21)<.04,'Southern Cross running rail '+[z,hit?.point.y])
+    probe.ray.origin.set(-30,-18,z)
+    const inside=probe.intersectObject(shed)[0]
+    assert.ok(inside&&Math.abs(inside.point.y+19.2-.26)<.015,'through rail below new bridge '+z)
   }
 }
 for(const start of [14,149]){

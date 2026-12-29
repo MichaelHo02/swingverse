@@ -956,7 +956,33 @@ and `visual.mjs --paint crowneRoof crowneCourt crownePool crowneDrum`.
 
 ## Southern Cross and the western rail approaches
 
-The Spencer Street train hall follows the 2023 survey envelope of structure 812676. The roof profiles, vents and lighting are modelled procedurally. [Grimshaw’s project description](https://grimshaw.global/projects/rail-and-mass-transit/southern-cross-station/) informed the glass frontage and freestanding retail pods. [DDA Engineers](https://dda-engineers.co.uk/project/southern-cross-station) describes the steel roof, ventilation and Y supports. The playable western limit is z = 1020. The station includes seven representative island platforms, a footbridge, ramps, departure boards and stationary regional trains. Platform numbers and track spacing are illustrative.
+The Spencer Street train hall follows the City of Melbourne 11 May 2023
+survey envelope for structure 812676. The gabled roof (record 3296) spans
+8.3–17.6 m above the structure datum. Five procedural waves approximate
+this range and lift the final valley over the Collins Street walkway.
+[Grimshaw's station photographs](https://grimshaw.global/projects/rail-and-mass-transit/southern-cross-station/)
+inform the warm underside, glass valleys, dark trusses, glazed frontage
+and retail pods. [DDA Engineers](https://dda-engineers.co.uk/project/southern-cross-station)
+describes the steel roof, ventilation and branching supports.
+
+The [Infranexus precinct map](https://cdn.prod.website-files.com/649cd7d2ccb50f7aab0c363e/664adba2b3c1f7bff05a0afa_Infranexus-SCS-map.pdf)
+shows platforms 1–16, the Bourke Street Bridge and Upper Ground Collins
+access to platforms 9–16. The game fits eight paired platforms inside
+the z = 1020 boundary. Five 12.8 m gaps leave room for the wider metro
+tracks and their connection to the viaduct. The Spencer concourse leads
+up to the 6.25 m northern bridge. On the Collins side an opening in the
+station footway leads through the ticket gates to an 8.28 m mezzanine.
+The station uses continuous walkable slopes in place of escalator steps.
+The layout, levels, supports, buffers and parked trains are illustrative.
+
+The movement checks walk each island from Spencer and the four metro
+islands from Collins, then reverse each journey. They also test canopy
+grips, roof traversal, level changes, the guarded footway, running rails
+under the new bridge and distance culling of the platform fittings.
+Inspect the entrances with `visual.mjs --paint stationUpper stationGates
+stationBourke stationNorth`, the hall with `visual.mjs --paint stationMetro
+stationLink stationHall stationRegional` and the roof with
+`visual.mjs --paint stationSwell`.
 
 The same `build.mjs` footprint command also emits `decks.json` with ten-metre cross-sections through structure 812243. Where the two outlines merge, the generator estimates their division. The Flinders platform approaches are modelled by hand. The moving three-car train runs a fictional three-minute shuttle from Flinders Street to Southern Cross. The station and viaduct share the same vehicle builder and the train uses the game's moving tram support.
 
@@ -970,8 +996,8 @@ and 7.5 m Collins Street rise over 90 m are gameplay estimates. The
 elevated road uses separate collision from the tracks below. Tests check
 the eight running rails, both pavements, the road and tram profile,
 and 17 seconds on the middle coach roof in each direction beneath the road.
-The northern exit, other platforms, switches and Docklands continuation
-remain incomplete. Use `visual.mjs --paint railBend railStation railMouth railCollins railDeparture railPlatform`.
+The Bourke Street exit beyond the concourse, individual platform lengths,
+switches, coach terminal and Docklands continuation remain incomplete. Use `visual.mjs --paint railBend railStation railMouth railCollins railDeparture railPlatform`.
 
 The map check walks both axes of the wave roof, tests the swing grip and entrance, ascends the concourse ramp and descends to a platform. It samples train clearance and alignment over a cycle and checks that a stationary rider travels with the roof of the centre carriage. Cross-braces, poles, wires, signs and seats are decorative. Sloped strips approximate the doubly curved roof.
 
@@ -1659,4 +1685,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior, measured clearances and roof fittings, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and through services beyond the Route 96 short workings |
+| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall with eight islands and Collins access, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior, measured clearances and roof fittings, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, Bourke Street exit, coach terminal, Docklands connection, western towers and through services beyond the Route 96 short workings |

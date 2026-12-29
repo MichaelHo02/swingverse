@@ -1,4 +1,5 @@
 import {number} from './platformSigns.js'
+import {islands,stationAccess} from './southernAccess.js'
 // Spencer Street frontage and train hall, City of Melbourne structure 812676.
 // x follows the platforms. The back of the shed tapers towards Collins St.
 import {rect,bands} from '../island/landmarks/kit.js'
@@ -9,13 +10,19 @@ const steel={kind:'iron',color:0x314453},white={kind:'paint',color:0xe8edef}
 const sky={kind:'glass',color:0x70afc0},blue={kind:'glass',color:0x235475}
 const light={kind:'light',color:0xffedbb},gold={kind:'paint',color:0xfdb637}
 const concrete={kind:'stone',color:0x938d89},ink={kind:'iron',color:0x1b2836}
+const lining={kind:'paint',color:0xf8d599,glow:.21}
+const vault={kind:'glass',color:0x729fdf,glow:.22}
 const sides=[-1,1]
 const tau=2*Math.PI
 // Five 42 m bays. Offset the crests in the transverse direction so the
 // roof swells around the vents and drains towards the spine trusses.
 export function shedHeight(x,z){
   const u=(x+117)*tau/42,v=(z-900)*tau/36
-  return 12.9+3.25*Math.cos(u+.28*Math.sin(v))+1.45*Math.cos(v)
+  const wave=12.9+3.25*Math.cos(u+.28*Math.sin(v))+1.45*Math.cos(v)
+  // Ease the last valley up over the high end of the Collins footway.
+  // The same edge is used by the surface, collision and steelwork.
+  const edge=Math.max(0,Math.min(1,(x+25)/13))*Math.max(0,Math.min(1,(z-920)/46))
+  return wave+edge*(13.45-wave)
 }
 
 function canopy(b,solid,low){
@@ -26,14 +33,16 @@ function canopy(b,solid,low){
     for(let j=0;j<depth;j+=3){
       const z=878+j,c=z+3
       const p=point(x,z),q=point(x,c),r=point(a,c),s=point(a,z)
-      const skylight=(j%36===3||j%36===6)&&i%12>2&&i%12<9
-      b.quad(p,q,r,s,skylight?sky:silver)
+      const skylight=i%12===0||i%12===11||j===0
+      b.quad(p,q,r,s,skylight?vault:silver)
+      if(!skylight)b.quad(point(x,z,-.13),point(a,z,-.13),point(a,c,-.13),point(x,c,-.13),lining)
       // Each collision strip uses the mean height of its two end edges.
       const h=(p[1]+q[1])/2,k=(r[1]+s[1])/2
       solid(x+1.75,(h+k)/2-.29,z+1.5,3,.58,3.5,Math.PI/2,0,(k-h)/3.5)
       if(!low||i%3===0)b.quad(p,q,point(x+.085,c,.052),point(x+.085,z,.052),seam)
       if(j%12===0){
-        b.beam(point(x,z,-.26),point(a,z,-.26),.23,.42,white)
+        b.beam(point(x,z,-.3),point(a,z,-.3),.23,.42,steel)
+        if(i%3===0)b.box(x,shedHeight(x,z)-.57,z,.31,.14,.35,light)
         if(!low&&j+12<=depth){
           const v=i%2?12:0
           // Bend the brace with the roof so it stays below the valley.
@@ -42,10 +51,17 @@ function canopy(b,solid,low){
           b.beam(mid,point(a,z+12-v,-.39),.11,.1,steel)
         }
       }
+      if(i%12===1||i%12===11){
+        if(low)b.quad(p,q,point(x,c,-.47),point(x,z,-.47),steel)
+        else b.beam(point(x,z,-.26),point(x,c,-.26),.2,.43,steel)
+      }
       if(i%12===0){
         b.beam(point(x,z,-.3),point(x,c,-.3),.33,.44,steel)
-        b.beam(point(x,z,-1.42),point(x,c,-1.42),.23,.22,white)
-        b.beam(point(x,z,j%6?-.3:-1.42),point(x,c,j%6?-1.42:-.3),.16,.16,white)
+        b.beam(point(x,z,-1.42),point(x,c,-1.42),.23,.22,steel)
+        if(!low||j%6===0)for(const side of sides){
+          const outer=x+side*3.5
+          if(outer>=-222)b.beam(point(x,z,-1.42),point(outer,c,-.35),.16,.16,steel)
+        }
       }
       if(j===0||j+3===depth){
         const v=j===0?z:c
@@ -65,12 +81,28 @@ function canopy(b,solid,low){
       b.rod([x,y+.14,z],[x,y+.22,z],2.22,silver,12)
     }
   }
+  // Finish the outer half-truss over the signed Collins entrance.
+  for(let j=0;j<141;j+=3){
+    const z=878+j
+    b.beam(point(-12,z,-.46),point(-12,z+3,-.46),.31,.56,steel)
+    b.beam(point(-12,z,-1.11),point(-15.5,z+3,-.35),.15,.15,steel)
+    b.beam(point(-12,z,-1.12),point(-12,z+3,-1.12),.21,.22,steel)
+  }
   for(let x=-222;x<=-12;x+=42){
-    for(const z of [888,915,947,979,1011]){
-      const h=shedHeight(x,z)-4.6
-      b.rod([x,0,z],[x,h,z],.57,white,10,.42)
-      solid(x,h/2,z,1.14,h,1.14,0,.57)
-      for(const s of sides)b.rod([x,h,z],point(x,z+s*6,-1.15),.35,white,8,.21)
+    for(const z of [888,915,953.4,979,1011]){
+      // Keep the Y posts on the islands, clear of the Collins pavement
+      // and the two new inclines under the last full span.
+      const a=x===-12?-17:x,c=x===-54&&z>=979?z+2.83:z
+      const h=shedHeight(a,z)-4.6
+      b.rod([a,0,c],[a,h,c],.57,white,10,.42)
+      solid(a,h/2,c,1.14,h,1.14,0,.57)
+      for(const s of sides){
+        const v=z+s*6
+        const cap=point(a,v,-1.33)
+        b.rod([a,h,c],cap,.35,white,8,.21)
+        b.rod(cap,point(a,v,-.03),.24,steel,8,.17)
+        b.box(a,cap[1],v,.58,.27,.58,silver)
+      }
     }
   }
 }
@@ -114,7 +146,7 @@ function frontage(b,block,solid){
   }
 }
 
-// Stationary regional consist. The carriage bodies also support landings.
+// Shared by the moving train and the stationary regional and metro sets.
 export function coach(b,end,regional=false){
   const paint=regional?{kind:'paint',color:0x773881}:{kind:'paint',color:0x1474b4}
   b.box(0,.47,0,2.55,.77,16.5,ink)
@@ -146,18 +178,30 @@ export function coach(b,end,regional=false){
   }
 }
 
-function platforms(b,block,solid,low){
-  for(let i=0;i<7;i++){
-    const z=915+i*16
-    block(-118,.29,z,208,.58,8.6,concrete)
+function platformFittings(b,block,solid,low){
+  for(const [i,z] of islands.entries()){
+    // Compress the regional end. On platform 11/12 only the eastern
+    // edge moves, leaving the western four through tracks on the viaduct.
+    const left=i<=5?2.72:4.3,right=i<5?2.72:4.3
+    block(-118,.29,z+(right-left)/2,208,.58,left+right,concrete)
     for(const s of sides){
-      b.box(-118,.6,z+4*s,208,.05,.27,gold)
-      const v=z+5.97*s
-      b.box(-118,.045,v,208,.075,3.65,steel)
+      const edge=s<0?left:right
+      b.box(-118,.6,z+(edge-.3)*s,208,.05,.27,gold)
+      const v=z+(edge<4?4.42:5.97)*s
+      b.box(-118,.045,v,208,.075,3.32,steel)
       for(const r of [-.72,.72])b.box(-118,.17,v+r,208,.18,.11,silver)
+      // Only the two pairs of through tracks continue beneath Collins.
+      if(v<984||v>1006){
+        block(-15.72,.95,v,.36,.43,2.46,gold)
+        for(const r of [-.72,.72]){
+          b.beam([-14.37,.2,v+r],[-15.67,1.11,v+r],.21,.2,steel)
+          b.box(-15.6,.55,v+r,.22,.73,.19,steel)
+          b.box(-15.96,.97,v+r,.16,.34,.42,ink)
+        }
+      }
       if(!low)for(let x=-218;x< -14;x+=3)b.box(x,.102,v,.23,.08,2.58,concrete)
     }
-    for(let x=-168;x<=-25;x+=42){
+    for(let x=-168;x<=(i<4?-25:-60);x+=42){
       b.box(x,2.3,z,.12,4,.14,ink)
       for(const s of sides){
         b.push(x,0,z+s*.13,s<0?Math.PI:0)
@@ -170,40 +214,22 @@ function platforms(b,block,solid,low){
       for(const s of sides)b.box(x+3+s,.77,z,.13,.42,.65,steel)
       b.box(x,4.25,z,4.3,.18,.68,light)
     }
-    if(i%2===0)for(let j=0;j<5;j++){
-      const x=-181+j*18.3,v=z+5.97
+    if([0,2,4,7].includes(i))for(let j=0;j<5;j++){
+      const x=-181+j*18.3,v=z+(right<4?4.42:5.97)
       b.push(x,.25,v,Math.PI/2)
-      coach(b,j===0?-1:j===4?1:0,true)
+      coach(b,j===0?-1:j===4?1:0,i<4)
       b.pop()
       solid(x,2.05,v,17.9,3.6,3)
     }
   }
-  // Raised footbridge and inclined access from the Spencer St concourse.
-  block(-208,5.92,962,10,.66,124,concrete)
-  b.box(-212.85,6.8,962,.18,1.1,124,sky)
-  function ramp(z,end,h){
-    const run=end+203,rise=h-6.07
-    b.beam([-203,6.07,z],[end,h,z],3.5,.34,steel)
-    solid(-203+run/2,6.07+rise/2,z,3.5,.34,run,Math.PI/2,0,rise/run)
-    for(const s of sides){
-      const a=z+s*1.7
-      b.beam([-203,7.19,a],[end,h+1.12,a],.12,.11,white)
-      for(let j=0;j<=6;j++)b.box(-203+run*j/6,6.69+rise*j/6,a,.09,1,.09,steel)
-    }
-  }
-  ramp(901,-178,-.17)
-  for(let i=0;i<7;i++){
-    const z=915+i*16
-    ramp(z,-181,.41)
-    b.box(-203.15,6.8,z-7,.18,1.1,10,sky)
-    for(const s of sides)block(-208+s*3,3.24,z,.55,5.32,.55,steel)
-  }
 }
 
-function build(b,block,solid,low){
+function build(b,block,solid,low,interior){
   canopy(b,solid,low)
   frontage(b,block,solid)
-  platforms(b,block,solid,low)
+  stationAccess(b,block,solid,low)
+  // Blocks (platform slabs and stops) and collision remain at distance.
+  interior(detail=>platformFittings(detail,block,solid,low),'platform fittings')
 }
 
 export const southernCross={

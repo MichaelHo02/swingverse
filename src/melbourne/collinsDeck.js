@@ -4,6 +4,8 @@ import {Batch,STREET,ashlar,steel,granite,lamp} from '../island/water/kit.js'
 import {inset} from '../world/bridge/landing/relief.js'
 
 export const deckStart=880,deckCrest=970
+// Southern Cross Upper Ground opens only onto the station-side footway.
+export const stationEntryEnd=deckCrest+5.5
 export const deckHeight=z=>Math.min(7.5,Math.max(0,(z-deckStart)/12))
 export const overTrack=(x,z,h,yaw)=>x>15&&x<51&&z>923&&z<1024&&yaw===.0018&&[13.5,29.5,32,33.5].includes(h)
 const lining={kind:'stone',color:0x544e57},blue={kind:'glass',color:0x486476}
@@ -28,12 +30,13 @@ export function trackBuilding(ctx,b,x,z,w,d,h,yaw){
 export function collinsDeck(ctx){
   const b=new Batch()
   b.push(0,STREET,0)
-  for(const [a,c] of [[deckStart,deckCrest],[deckCrest,1020]]){
+  for(const [a,c] of [[deckStart,deckCrest],[deckCrest,stationEntryEnd],[stationEntryEnd,1020]]){
     const h=deckHeight(a),k=deckHeight(c),mid=(a+c)/2
     const span=(x,y,w,t,style)=>b.beam([x,h+y,a],[x,k+y,c],w,t,style)
     span(0,-.38,29.2,.82,granite)
     ctx.solid(0,STREET+(h+k)/2-.41,mid,29.2,.82,c-a,{slope:(k-h)/(c-a),tag:'bridge'})
     for(const s of [-1,1]){
+      if(s===-1&&a===deckCrest)continue
       span(s*14.45,-.24,.34,1.02,ashlar)
       for(const y of [.64,1.2])span(s*14.45,y,.12,.1,steel)
       for(let z=a;z<c;z+=2.5)b.box(s*14.45,deckHeight(z)+.68,z,.12,1.12,.12,steel)
