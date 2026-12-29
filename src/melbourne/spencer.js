@@ -1,3 +1,4 @@
+import {parapet,spencerIron} from './spencerIron.js'
 import {spencerNorth,spencerStops} from './spencerLine.js'
 import {junctionPoint,junctionStop} from './normanbyProfile.js'
 // Council 806853. The footprint is centred at z=861.84. Ease the
@@ -6,6 +7,8 @@ import {stopLabel} from './platformSigns.js'
 import {Batch,STREET,asphalt,granite,steel,lamp,ashlar} from '../island/water/kit.js'
 
 export const spencer=['Spencer Street Bridge',408,862,523,862,32]
+// Two openings in the western parapet link the covered crossing.
+export const spencerLinks=[[410.4,414.75],[517,522]]
 export const profile=[[341,0],[390,4],[408,5],[447,5.5],[485,5.5],[523,5],[545,4],[596,0]]
 export function spencerRise(x){
   if(x<341)return 0
@@ -44,7 +47,7 @@ export function spencerTram(t,side,ground){
 
 export function spencerBridge(ctx){
   const b=new Batch(),iron={kind:'iron',color:0x35535b}
-  const stone={kind:'stone',color:0x525566},paint={kind:'paint',color:0xffefcd}
+  const paint={kind:'paint',color:0xffefcd}
   const sides=[-1,1],yaw=Math.PI/2
   b.push(0,STREET,862,yaw)
   for(let i=1;i<profile.length;i++){
@@ -64,27 +67,15 @@ export function spencerBridge(ctx){
     for(const s of sides){
       line(s*14.15,.066,3.7,.12,granite)
       line(s*12.25,.1,.18,.11,ashlar)
-      line(s*15.8,-.46,.4,1.6,ashlar)
-      line(s*15.8,1.18,.14,.14,iron)
-      solid(s*15.8,.6,.32,1.2,'rail')
-      const count=Math.ceil(len/2)
-      for(let j=0;j<count;j++){
-        const d=a+j*len/count
-        b.box(s*15.8,spencerRise(d)+.73,d,.1,.94,.1,iron)
-      }
+      const gap=s<0&&spencerLinks.find(([l,r])=>l>=a&&r<=c)
+      for(const [l,r] of gap?[[a,gap[0]],[gap[1],c]]:[[a,c]])
+        parapet(ctx,b,s,l,r,spencerRise(l),spencerRise(r))
       for(const t of [.94,2.38])line(s*t,.078,.09,.05,steel)
       for(const t of [3.7,7.8])for(let d=a+1;d<c-3;d+=8)
         b.beam([s*t,spencerRise(d)+.085,d],[s*t,spencerRise(d+3)+.085,d+3],.13,.02,paint)
     }
   }
-  for(const d of [447,485]){
-    b.box(0,.2,d,31,7.8,2.9,stone)
-    b.box(0,3.55,d,32,.7,3.6,ashlar)
-    solidPier(d)
-  }
-  function solidPier(d){
-    ctx.solid(d,STREET+.2,862,31,7.8,2.9,{yaw,tag:'pier'})
-  }
+  spencerIron(ctx,b,spencerRise)
   for(const d of [292,341,374,408,447,485,523,560,596]){
     const y=spencerRise(d)
     for(const s of sides){

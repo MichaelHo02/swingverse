@@ -7,6 +7,7 @@ import {rampTraffic} from './rampTraffic.js'
 import {victoriaWalks} from './victoriaWalks.js'
 import {treasuryWalks} from './treasuryWalks.js'
 import {gardenWalks} from './flagstaffWalks.js'
+import {spencerRise} from './spencer.js'
 import {crossingEnds,spencerStops} from './spencerLine.js'
 import {cityRoad,cityWalks,cityPoint} from './cityRoad.js'
 import {kPoint,wayPoint} from './kingsProfile.js'
@@ -284,6 +285,7 @@ export function walks(low,shapes){
     file(x,z,a,c,6,.13)
   }
   for(const z of [848,876])file(352,z,581,z,14,.29)
+  file(414,885,524,885,9,.74)
   for(const bridge of bridges){
     if(bridge===walker){
       for(let i=1;i<walk.length;i++)add(...walk[i-1],...walk[i],6,.85)
@@ -335,6 +337,7 @@ const arenaWalks=[...parkStops,[755]].flatMap(([d])=>[-1,1].map(side=>{
 }))
 
 export function pedestrianRise(x,z){
+  if(x>=411&&x<=526&&Math.abs(z-885)<2)return spencerRise(x)-.05-elevation(x,z)
   if(x>crossingEnds[0]+4&&x<crossingEnds[1]-4&&Math.abs(Math.abs(z-864)-4.4)<.88)return .19
   if(junctionRise(x,z))return .17
   if(Math.abs(Math.abs(z-400)-4.17)<.83&&williamStops.some(([u])=>Math.abs(x-u)<17))return .21

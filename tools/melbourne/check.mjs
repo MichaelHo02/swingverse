@@ -1,3 +1,4 @@
+import {spencerRise} from '../../src/melbourne/spencer.js'
 import {arc,tangent,spencerPoint} from '../../src/melbourne/spencerLine.js'
 import {junctionPoint,junctionStop} from '../../src/melbourne/normanbyProfile.js'
 import {forumDatum,forumDial} from '../../src/melbourne/forum.js'
@@ -481,7 +482,7 @@ console.log('Exhibition Centre boarding stage, stair return and adjacent water c
     }
   }
 }
-for(const start of [0,15,70,158,365,451,525]){
+for(const start of [0,15,62,70,158,365,451,460,525]){
   const boat=ctx.movers(start)[tramCount+coaches.length]
   motor.reset([boat.x,boat.y+boat.h/2,boat.z],0,start)
   for(let i=1;i<=600;i++){
@@ -492,7 +493,7 @@ for(const start of [0,15,70,158,365,451,525]){
     assert.ok(Math.hypot(p.x-q.x,p.z-q.z,p.y-q.y-q.h/2)<.1,'boat roof ride at '+t)
   }
 }
-console.log('Yarra channel clearance, boarding stage and four bridge transits checked')
+console.log('Yarra channel clearance, boarding stage and six bridge transits checked')
 const basinWalk=[[296,408],[301.4,408.8],[314.65,406.9],[327.2,405.1],[325.6,396],[323.4,381]]
 for(const path of [basinWalk,basinWalk.slice().reverse()])followPath(path,-19.2,-19.2)
 for(const [x,z] of [[307,409.4],[315,408.2],[325,406.4]]){
@@ -687,7 +688,7 @@ const landings=[
   [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795],
   [...parkPoint(-86,-80),16.1],[1040.58,-1038.33,26.2],[910.62,-1013.64,19.25],
   [...parkPoint(-144,55),.5],[...parkPoint(-72,153),.5],[...parkPoint(-182,105),.5],
-  [262,190,6.124],[194.5,347.9,17.5],[-185,-161,37.7],[441.58,-607.03,11.5],[-251,-1119,8.6]
+  [262,190,6.124],[194.5,347.9,17.5],[-185,-161,37.7],[441.58,-607.03,11.5],[403.41,832.87,9],[-251,-1119,8.6]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -1626,6 +1627,64 @@ for(const side of [0,1]){
   followPath(path.reverse(),-19.2,-19.2)
 }
 console.log("Spencer Street Bridge deck, footways and river walks checked")
+{
+  const mesh=scene.getObjectByName('Spencer Street covered footbridge')
+  assert.ok(mesh)
+  const north=[[339,876],[390,876],[412.6,876],[412.6,885]]
+  const gallery=[[416,885],[447,885],[485,885],[519.6,885]]
+  for(const south of [[[519.6,876],[545,876],[598,876]],[[526.25,885],[532,885],[544.6,885]]]){
+    const path=[...north,...gallery,...south]
+    followPath(path,-19.2,-19.2)
+    followPath(path.reverse(),-19.2,-19.2)
+  }
+  const roofY=x=>-19.2+spencerRise(x)+2.99
+  const roof=[412,447,485,519,524].map(x=>[x,885])
+  followPath(roof,roofY(412),roofY(524))
+  followPath(roof.reverse(),roofY(524),roofY(412))
+  assert.ok(ctx.mapBlocks.list.some(({center:[x,z]})=>Math.hypot(x-469,z-885)<.01),'gallery crowd')
+  for(const x of [412.5,426,458,482,499,519.6,525]){
+    const y=roofY(x)
+    probe.ray.origin.set(x,y+1,885.7)
+    const top=probe.intersectObject(mesh)[0]
+    assert.ok(top&&Math.abs(top.point.y-y)<.05,'Spencer gallery roof '+x)
+    probe.ray.origin.set(x,y-1,885.7)
+    const deck=probe.intersectObject(mesh)[0]
+    assert.ok(deck&&Math.abs(deck.point.y-y+2.89)<.02,'Spencer gallery paving '+x)
+    assert.ok(Math.abs(pedestrianRise(x,885)+roadElevation(x,885)-spencerRise(x)+.05)<.01)
+    assert.ok(at(x,y-.07,885).some(s=>s.tag==='shelter'&&s.grip))
+    motor.reset([x,y+1.4,885])
+    for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+    assert.ok(Math.abs(motor.position.y-y)<.05,'Spencer gallery landing '+x)
+  }
+  for(const side of [0,1]){
+    const path=[]
+    for(let z=874;z<=894;z+=1)path.push([bank(z,side)+(side?3:-1.55),z,0])
+    followPath(path,-19.2,-19.2)
+    followPath(path.reverse(),-19.2,-19.2)
+  }
+  console.log('Covered Spencer crossing, both approaches, stairs, roof, riverside paths and landings checked')
+}
+{
+  const mesh=scene.getObjectByName('Batman Park river pavilion')
+  assert.ok(mesh)
+  for(const [u,v] of [[0,0],[2,0],[-2,0],[0,3],[0,-3]]){
+    const x=403.41+u,z=832.87+v
+    const y=-19.2+9-.83*Math.max(Math.abs(u),Math.abs(v)-.52)/4.53
+    probe.ray.origin.set(x,0,z)
+    const hit=probe.intersectObject(mesh)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-y)<.07,'pavilion hip '+[x,z,hit?.point.y,y])
+    motor.reset([x,y+2,z])
+    for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+    assert.ok(Math.abs(motor.position.y-y)<.16,'pavilion landing '+[x,z,motor.position.y,y])
+  }
+  const road=scene.getObjectByName('Spencer Street Bridge')
+  for(const s of [-1,1]){
+    const side=new Raycaster(new Vector3(466,-19.2+4.63,862-s*20),new Vector3(0,0,s))
+    const hit=side.intersectObject(road)[0]
+    assert.ok(hit&&Math.abs(hit.distance-3.77)<.03,'Spencer plaque')
+  }
+  console.log('Batman Park river pavilion hipped roof and bridge name plates checked')
+}
 for(const side of [-1,1]){
   const main=[-205,-175,-75,0,75,155,200].map(d=>southPoint(d,7.1*side))
   followPath(main,-6.2,-6.2)

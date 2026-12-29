@@ -1,4 +1,5 @@
 import {exhibitionQuay} from './exhibitionQuay.js'
+import {spencerWalk} from './spencerWalk.js'
 import {spencer,spencerBridge} from './spencer.js'
 import {kings} from './kingsProfile.js'
 import {kingsBridge} from './kings.js'
@@ -222,6 +223,7 @@ function terrain(ctx,b){
   queensBridge(ctx)
   kingsBridge(ctx)
   spencerBridge(ctx)
+  spencerWalk(ctx)
 }
 
 export function waterfront(ctx,blocks){

@@ -4,6 +4,20 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  spencerSky:[472,52,928,467,-18,865,69,64],
+  spencerRiver:[467,-15.1,790,464,-15.7,853,85,47],
+  spencerPlaque:[461,-17.2,837,466,-14.55,846,68,34],
+  spencerPavilion:[432,-11,806,402,-15,835,72,53],
+  glassSteps:[550,-15.7,889,524,-14.2,885,63,52],
+  spencerEast:[482,-16.5,813,441,-15.5,847,85,50],
+  spencerStairs:[550,-14.2,894,519,-15.2,884,63,57],
+  spencerQuay:[536,-16.6,906,513,-15,877,74,54],
+  glassWalk:[417,-12.18,884.8,501,-11.7,885,51,56],
+  glassReturn:[518,-12.2,884,430,-11.9,886,71,56],
+  glassLanding:[402,-11.4,875,420,-13.3,883,83,55],
+  glassChannel:[470,-17.8,924,462,-13.4,881,473,53],
+  glassWest:[500,3,958,463,-8,883,481,52],
+  glassRail:[464,-12,874,444,-12,882,81,58],
   spencerBoard:[-32,-15.5,875,-72,-17,864,375,56],
   spencerApproach:[-119,-3,857,-66,-17,866,375,47],
   spencerDoors:[-25,-17.02,860,-43,-17.2,862,375,53],
