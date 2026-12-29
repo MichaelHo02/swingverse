@@ -688,7 +688,8 @@ const landings=[
   [489,-147,30.5],[581,-104,106.5],[580,-45,131.5],[512,-26,84.5],[-651,424,11.6],[-631.33,358.8,14.5],[-631.3,339,4.17],[327,570,15],[-416.1,-698,16.5],[-369.35,-996.32,3.795],
   [...parkPoint(-86,-80),16.1],[1040.58,-1038.33,26.2],[910.62,-1013.64,19.25],
   [...parkPoint(-144,55),.5],[...parkPoint(-72,153),.5],[...parkPoint(-182,105),.5],
-  [262,190,6.124],[194.5,347.9,17.5],[-185,-161,37.7],[441.58,-607.03,11.5],[403.41,832.87,9],[-251,-1119,8.6]
+  [262,190,6.124],[194.5,347.9,17.5],[-185,-161,37.7],[441.58,-607.03,11.5],
+  [403.41,832.87,9],[433.16,924.19,51.1],[-251,-1119,8.6]
 ]
 assert.equal(landings.length,precinct.length)
 for(const [i,[x,z,roof]] of landings.entries()){
@@ -1610,6 +1611,45 @@ for(const path of [[[-219,815],[-219,852]],[[-219,852],[-155,852]]]){
   }
   for(const z of [573,585])assert.ok(at(40,-18,z).some(s=>s.tag==='pier'))
   console.log('Rialto Collins passage, court return, glazed canopy and podium landings checked')
+}
+{
+  const riverHotel=scene.getObjectByName('Crowne Plaza Melbourne')
+  const deck=scene.getObjectByName('North Wharf hotel boardwalk')
+  assert.ok(riverHotel&&deck)
+  riverHotel.geometry.computeBoundingBox()
+  const {min,max}=riverHotel.geometry.boundingBox
+  assert.ok(min.x>368&&min.z>883&&max.x<441&&max.z<967,'Crowne Plaza survey extent')
+  // From under the Spencer crossing to the quay beyond the hotel.
+  const walk=[[410,878],[412.25,885],[415,889],[424,894],[430.2,899],[435.5,905],[439,910],
+    [441.04,916],[441.9,924],[441.5,930],[439.98,936],[437.1,943],[433.65,949],
+    [428.88,955],[422.7,960],[421,969],[421,975]]
+  for(const path of [walk,walk.slice().reverse()])followPath(path,-19.2,-19.2)
+  for(const [x,z,h] of [[433.16,924.19,51.1],[408,924,18],[403,944,4.5],
+    [416,898,44.2],[422,946,44.2],[386,958,51.1],[386,889,51.1],[400,920,20.1],
+    [383,926,25.7],[442,924,.035],[434.7,901,.035],[429.3,955,.035]]){
+    const y=-19.2+h
+    if(h<1)assert.ok(ctx.waterAt(x,z),'deck projects over channel')
+    probe.ray.origin.set(x,60,z)
+    const hit=probe.intersectObject(h<1?deck:riverHotel)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-y)<.05,'hotel surface '+[x,z,h])
+    motor.reset([x,y+3,z])
+    for(let j=1;j<=90;j++)motor.step(j/60,1/60)
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.abs(motor.position.y-y)<.04,'hotel landing '+[x,z,h])
+  }
+  for(const [x,z] of [[447,924],[440,950]])assert.equal(land(x,z),'swim')
+  for(const dir of [-1,1]){
+    motor.reset([455,-12,924-26*dir])
+    motor.velocity.z=22*dir
+    let held=0
+    for(let j=1;j<=99;j++){
+      motor.step(j/60,1/60,{y:1,grip:true,gripDown:j===1},dir>0?Math.PI:0)
+      const a=motor.action.anchor
+      if(motor.action.mode==='swing'&&a&&Math.hypot(a.x-440,a.z-924)<7)held++
+    }
+    assert.ok(held>60&&dir*(motor.position.z-924)>17,'swing past Crowne Plaza stair tower')
+  }
+  console.log('North Wharf boardwalk, channel, hotel terraces and both Yarra swings checked')
 }
 const launchRoof=scene.getObjectByName("Rialto Towers")
 probe.ray.origin.set(spawn.x,260,spawn.z)

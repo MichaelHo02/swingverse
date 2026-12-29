@@ -881,6 +881,37 @@ The 2023 survey predates the new towers on the former convention centre site. Th
 
 When refreshing the survey, check for new building polygons here before regenerating the two towers. The small former structure 903393 is currently excluded at runtime. Check both rooftops, lane clearance, traffic and train motion after changes.
 
+### Crowne Plaza Melbourne and the riverside walk
+
+Regenerate `crowne.json` using the City of Melbourne [building footprints](https://data.melbourne.vic.gov.au/explore/dataset/2023-building-footprints/)
+and [footpaths](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/)
+exports described above, both under CC BY 4.0.
+
+```sh
+node tools/melbourne/crowne.mjs /path/to/export.geojson /path/to/footpaths.geojson
+node tools/melbourne/build.mjs /path/to/export.geojson
+```
+
+Structures 816896 and 816897 share a 1.7 m AHD datum. Fourteen surveyed
+tiers replace the rectangular strips. The room wings rise to 44.2 m above
+the local ground and the round stair tower to 51.1 m. The two outer
+arcs and inner row of rooms follow the upper floor outline. The lobby
+setback, cladding, columns, glazing and signs interpret the hotel's
+[river elevation](https://www.melbourne.crowneplaza.com/wp-content/uploads/2026/09/CrownePlaza_Exterior_WebRes_2160x1200-e1789102414929.jpg).
+The terrace pool is a shallow decorative surface. Its shape, the plant
+room infill and the ground floor recess are estimates. Recheck the
+[hotel redevelopment](https://www.melbourne.crowneplaza.com/) before
+updating the exterior. Hotel rooms and the car park are closed.
+
+The outer edge of path FP00000153 (1556127) is sampled every two metres
+from z 889 to 961. A deck projects beyond the five-metre Vicmap bank
+samples. The walking surface overlaps both quays while the channel stays
+open beyond the rail. Materials, lights, deck height and piles are
+illustrative. Motor checks cover the walk in both directions, roof and
+deck landings, water beyond the edge and swings past the river stair tower.
+Inspect `visual.mjs --paint crowneRiver crowneEast crowneBoardwalk crowneReturn`
+and `visual.mjs --paint crowneRoof crowneCourt crownePool crowneDrum`.
+
 ## Southern Cross and the western rail approaches
 
 The Spencer Street train hall follows the 2023 survey envelope of structure 812676. The roof profiles, vents and lighting are modelled procedurally. [Grimshaw’s project description](https://grimshaw.global/projects/rail-and-mass-transit/southern-cross-station/) informed the glass frontage and freestanding retail pods. [DDA Engineers](https://dda-engineers.co.uk/project/southern-cross-station) describes the steel roof, ventilation and Y supports. The playable western limit is z = 1020. The station includes seven representative island platforms, a footbridge, ramps, departure boards and stationary regional trains. Platform numbers and track spacing are illustrative.
@@ -1586,4 +1617,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Library forecourt, Architectural Fragment, reading room, State Library Station, Melbourne Central and Shot Tower Square, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Audit street gaps, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Southern Cross train hall, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and through services beyond the Route 96 short workings |
+| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown passage, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Crown garage interior and portal survey, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, remaining Southern Cross platform links, Docklands connection, western towers and through services beyond the Route 96 short workings |

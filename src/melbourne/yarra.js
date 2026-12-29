@@ -1,5 +1,6 @@
 import {exhibitionQuay} from './exhibitionQuay.js'
 import {spencerWalk} from './spencerWalk.js'
+import {crowneWalk} from './crowneWalk.js'
 import {spencer,spencerBridge} from './spencer.js'
 import {kings} from './kingsProfile.js'
 import {kingsBridge} from './kings.js'
@@ -180,7 +181,7 @@ function terrain(ctx,b){
       const inland=x=>!side&&z>=-90&&z< -40?Math.max(349,x-width):x+s*width
       b.quad([a,STREET+.04,z],[c,STREET+.04,z+step],[inland(c),STREET+.04,z+step],
         [inland(a),STREET+.04,z],side?planks:ashlar)
-      if(i%5===0&&Math.abs(z)<940&&!bridges.some(r=>Math.abs(z-r[side?4:2])<r[5]/2+4)){
+      if(i%5===0&&Math.abs(z)<940&&(side||z<889)&&!bridges.some(r=>Math.abs(z-r[side?4:2])<r[5]/2+4)){
         b.rod([a+s,STREET,z],[a+s,STREET+4,z],.1,steel,6)
         b.sphere(a+s,STREET+4,z,.32,.5,.32,lamp,6,4)
         if(side){
@@ -235,6 +236,7 @@ export function waterfront(ctx,blocks){
   promenade(ctx,bank,bridges)
   gardens(ctx,bank)
   northbank(ctx,bank)
+  crowneWalk(ctx,bank)
   exhibitionQuay(ctx,bank)
   alleyJetty(ctx,bank)
   flindersWalk(ctx,bank)

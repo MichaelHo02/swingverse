@@ -286,6 +286,10 @@ export function walks(low,shapes){
   }
   for(const z of [848,876])file(352,z,581,z,14,.29)
   file(414,885,524,885,9,.74)
+  // Short tangents clear the drum and the rail of the overwater walk.
+  add(424,894,439.45,909,7,.44)
+  add(441.7,911,441.94,936,7,.32)
+  add(439.5,939,423.1,959,7,.47)
   for(const bridge of bridges){
     if(bridge===walker){
       for(let i=1;i<walk.length;i++)add(...walk[i-1],...walk[i],6,.85)

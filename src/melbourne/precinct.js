@@ -1,3 +1,4 @@
+import {crowne} from './crowne.js'
 import {riverPavilion} from './riverPavilion.js'
 import {railHotel} from './railHotel.js'
 import {rattler} from './rattler.js'
@@ -82,6 +83,7 @@ export const precinct=[
   melbourneWalk,
   artPlay,
   riverPavilion,
+  crowne,
   annexe
 ]
 export function precinctLandmarks(ctx){

@@ -4,6 +4,16 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  crowneRiver:[532,-11.6,968,409,3.2,932,478,42],
+  crowneEast:[462,-6,831,406,2,918,66,47],
+  crowneDrum:[486,-14,904,432,.3,927,452,56],
+  crowneRoof:[446,80,906,405,11,925,78,47],
+  crowneCourt:[411,21,932,403,-1,923,14,60],
+  crownePool:[406.9,6.5,939.6,408,-1.3,923,14,64],
+  crowneBoardwalk:[430,-16.8,895,442,-16.2,928,468,54],
+  crowneReturn:[429,-16.1,961,443,-15,927,469,48],
+  crowneColonnade:[423,-16.9,900,434,-16.8,939,69,58],
+  crowneWest:[453,-5.1,997,410,-2.3,949,9,52],
   spencerSky:[472,52,928,467,-18,865,69,64],
   spencerRiver:[467,-15.1,790,464,-15.7,853,85,47],
   spencerPlaque:[461,-17.2,837,466,-14.55,846,68,34],
