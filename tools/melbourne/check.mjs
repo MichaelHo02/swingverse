@@ -1,4 +1,7 @@
 import {spencerRise} from '../../src/melbourne/spencer.js'
+import {archBase,bridgeFloor} from '../../src/melbourne/collinsArch.js'
+import archTiers from '../../src/melbourne/arch.json' with {type:'json'}
+import {inside as insideRing} from '../../src/island/polygon.js'
 import {arc,tangent,spencerPoint} from '../../src/melbourne/spencerLine.js'
 import {junctionPoint,junctionStop} from '../../src/melbourne/normanbyProfile.js'
 import {forumDatum,forumDial} from '../../src/melbourne/forum.js'
@@ -681,6 +684,7 @@ const landings=[
   [527,-241,18.8],[679,-228,162],[818,-222,19.5],
   [-634.5,-402,43.5],[-633,-208,84],[-737,-329,23.9],
   [-236,-1036,25.1],[-5,-1035,20],[-324,-972,21.5],[-165,-974,37.1],[-117,900,17.6],
+  [25,362,148.3],
   [-252,-86,53.1],[-321,-150.5,44],[-296,-201,29],
   [-212,-131,14],[-25,-130,29],[-20,-320,32.5],
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
@@ -1547,6 +1551,57 @@ assert.ok(at(-33,houseY+45,426).some(s=>s.grip),'Collins House extension')
 for(const [a,c] of [[416,451],[451,416]])
   followPath([[-12,a],[-12,c]],rise(-12,a)-19.2,rise(-12,c)-19.2)
 console.log('Collins House terrace, level 14 cantilever, roof grips and footway checked')
+// The arch should be traversable at street and swinging heights. Check
+// every public approach and its return, including the stone stair.
+{
+  const building=scene.getObjectByName('Collins Arch')
+  const ground=([x,z])=>roadElevation(x,z)-19.2
+  for(const route of [
+    [[16.8,342],[102.5,342]],
+    [[75,386],[75,342],[17,342]],
+    [[65.4,303.3],[62.3,312.6],[62.3,342],[99.9,342]],
+    [[90,312],[79.55,312],[79.55,316],[79.55,325.55],[79.55,342],[75,342],[75,386]],
+    [[24.1,313.6],[24.1,341.5],[24.1,383]]
+  ])for(const path of [route,route.slice().reverse()]){
+    followPath(path,ground(path[0]),ground(path.at(-1)))
+  }
+  assert.equal(archTiers.length,39)
+  assert.ok(!buildingStrips.some(([x,z])=>x>20&&x<101&&z>312&&z<385),'arch filled by survey boxes')
+  const level=archBase-19.2
+  const beds=shapes.filter(p=>p.x>47&&p.x<96&&p.z>350&&p.z<375&&p.w===1.25&&p.d===4.31)
+  assert.equal(beds.length,24)
+  for(const p of beds)for(const dx of [-.625,.625])for(const dz of [-2.155,2.155]){
+    const top=archTiers.findLast(([,a,h,r])=>insideRing([r],p.x+dx,p.z+dz))
+    assert.ok(top&&Math.abs(p.y-p.h/2-level-top[2])<.01,'unsupported terrace planting '+[p.x,p.z])
+  }
+  for(const [x,z,h] of [[25,362,148.3],[31,340,143.1],[41,321,130.7],[57,319,111.5],
+    [71.5,326,95.4],[89.5,329,69.8],[99,332,56.8],[57,358,130.7],[72,360,124.1],[91,365,112.3]]){
+    probe.ray.origin.set(x,140,z)
+    const hit=probe.intersectObject(building)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-level-h)<.035,'arch profile '+[x,z,h])
+    motor.reset([x,level+h+2,z])
+    for(let i=1;i<=90;i++)motor.step(i/60,1/60)
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.abs(motor.position.y-level-h)<.035,'arch landing '+[x,z,h])
+  }
+  for(let x=23;x<48;x+=3){
+    assert.equal(at(x,level+bridgeFloor-1.6,342).length,0,'skybridge clearance')
+    assert.ok(at(x,level+bridgeFloor,342).length,'skybridge support')
+  }
+  for(const dir of [-1,1]){
+    motor.reset([dir<0?58:8,64,342])
+    motor.velocity.x=25*dir
+    let frames=0
+    for(let i=1;i<=103;i++){
+      motor.step(i/60,1/60,{y:1,grip:i<=77,gripDown:i===1},dir>0?-Math.PI/2:Math.PI/2)
+      if(motor.action.mode==='swing'&&motor.action.anchor)frames++
+    }
+    assert.ok(frames>60&&dir*(motor.position.x-34)>27,'swing through Collins Arch')
+  }
+  for(const [x,z] of [[59,342],[75,366],[62.3,324]])
+    assert.ok(ctx.mapBlocks.list.some(g=>Math.hypot(g.center[0]-x,g.center[1]-z)<3),'arch walking line '+[x,z])
+  console.log('Collins Arch four street links, amphitheatre, ten roof levels and both swings checked')
+}
 const collinsTower=scene.getObjectByName('568 Collins Street')
 for(const [x,z,h] of [[-36,730,222.5],[-37,739,217.5],[-37,722,217.5],[-16,732,40.5]]){
   const y=h-19.2

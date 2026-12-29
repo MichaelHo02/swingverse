@@ -238,6 +238,33 @@ directions of the lane. The Cathedral Room, upper galleries and
 internal connections remain closed.
 Check `visual.mjs --paint gothicBank stockExchange queenPassage queenTower queenRoof`.
 
+## Collins Arch, 447 Collins Street
+
+`build.mjs` preserves all 39 profiles of structure 900617 from the
+City building survey, captured 20 January 2022. Each entry in
+`arch.json` records the object ID, bottom, top and perimeter in local
+metres. Heights run from the structure minimum of 8.6 m AHD to the
+surveyed upper screen at 156.9 m AHD. The model uses this 148.3 m range
+above the Flinders Lane entry. [Woods Bagot](https://www.woodsbagot.com/projects/collins-arch/)
+describes a 164 m architectural height. The reason for the difference
+is unresolved. The stepped terraces and roof plant retain the survey
+heights and replace 611 generic boxes.
+
+The [SHoP site axonometric](https://www.shoparc.com/projects/collins-arch/)
+and [OCULUS plan and photos](https://www.oculus.info/projects/collins-arch)
+guide the centre court, timber-lined William link, Market Street
+amphitheatre and through route from Collins to Flinders Lane. Two cuts
+continue the courtyard past the Collins facade up to a soffit at 108.4 m.
+This estimates the lower edge of the [eight-level sky bridge](https://cbusproperty.com.au/asset/collins-arch/).
+The column spacing, shop footprints, 16 treads, return ramp and terrace
+planting are interpretations. Three pedestrian walks use the court and
+its street links. The hotel, residential and office interiors are closed.
+
+Check both directions on each approach, swing through the arch, land on
+ten heights and test all four corners of 24 planting beds against the
+survey. Inspect `visual.mjs --paint archSouth archBridge archSpan archSky
+archCrown` and `visual.mjs --paint archLane archStairs archGallery archFront`.
+
 ## 530 Collins Street
 
 Seven profiles of City structure 818705 preserve the four curved
@@ -1361,7 +1388,7 @@ but only part of that platform is walkable. The motor checks the accessible
 sections in both directions, and the harness probes both ridge heights.
 Inspect `arenaGables arenaBoard arenaReturn` with visual.mjs.
 
-The custom deck replaces the solid survey strips of 817817. The generated files contain 23,961 generic building boxes and 2,815 distant envelopes, separate from the dedicated landmark models.
+The custom deck replaces the solid survey strips of 817817. The generated files contain 23,350 generic building boxes and 2,815 distant envelopes, separate from the dedicated landmark models.
 
 The exporter keeps the first copy of each identical rounded box, including rotation and height. Removing 273 repeat rows saved 267 active solids and 10,032 high or 8,412 low triangles across CBD shells and storefronts. Before and after JPEGs matched pixel for pixel at auroraSouth, auroraCrest, auroraStreet, clarendonStack and springMuseum during this change.
 ## ArtPlay at Birrarung Marr
@@ -1722,7 +1749,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Southbank and Yarra | Melbourne Square twin towers, Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn, spectator paths and Centrepiece terrace stairs, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Tennis HQ and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
-| Central grid | 333 Collins Street, Queen and Collins, Council street and footway outlines, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | More shopfronts and surveyed road heights |
+| Central grid | 333 Collins Street, Queen and Collins, Collins Arch with centre court, four street links and amphitheatre, council street and footway outlines, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | Market Street Park, Collins Arch sky bridge levels, more shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane, The Causeway and the Elizabeth Street corner | Current Centrepoint redevelopment, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |

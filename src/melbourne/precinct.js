@@ -1,4 +1,5 @@
 import {crowne} from './crowne.js'
+import {collinsArch} from './collinsArch.js'
 import {crownPodium} from './crownPodium.js'
 import {riverPavilion} from './riverPavilion.js'
 import {railHotel} from './railHotel.js'
@@ -63,6 +64,7 @@ export const precinct=[
   ...north,
   ...east,
   southernCross,
+  collinsArch,
   ...mall,
   ...arcades,
   civic,

@@ -248,6 +248,11 @@ export function walks(low,shapes){
   add(37,-340,91,-340,7,.78)
   // Queen Street to the former Stock Exchange courtyard.
   file(-49.2,153,-49.2,130,8,.48)
+  // Collins Arch. The quieter walk beside the timber steps stays at
+  // grade and meets the William Street link in the centre court.
+  file(18,342,100,342,7,1.16)
+  file(75,349,75,383,8,.83)
+  file(62.3,308,62.3,340,8,.61)
   // Southern Cross concourse and the Spencer Street entrance.
   add(-214,890.7,-20,890.7,5)
   add(-208,896,-26,896,7)
