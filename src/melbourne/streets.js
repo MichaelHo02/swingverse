@@ -135,7 +135,8 @@ function canopy(ctx,street){
     const entrance=Math.hypot(x+10.3,z+130.2)<.5||Math.hypot(x+644.4,z+305.4)<.5
     // Keep the chase camera clear of the lower foliage on sloping roads.
     const shade=rand()
-    if(!entrance&&(Math.abs(x+232)<14||Math.abs(x)<14)&&r>=2.25&&z>=-977&&z<=848){
+    const market=x>16&&x<100&&z>290&&z<312
+    if(market||!entrance&&(Math.abs(x+232)<14||Math.abs(x)<14)&&r>=2.25&&z>=-977&&z<=848){
       planeTree(b,x,street,z,r,shade,ctx.low)
       continue
     }

@@ -253,6 +253,8 @@ export function walks(low,shapes){
   file(18,342,100,342,7,1.16)
   file(75,349,75,383,8,.83)
   file(62.3,308,62.3,340,8,.61)
+  // The wide bluestone path outside the colonnade crosses the park.
+  file(19.8,311.35,98.4,311.35,8,.54)
   // Southern Cross concourse and the Spencer Street entrance.
   add(-214,890.7,-20,890.7,5)
   add(-208,896,-26,896,7)

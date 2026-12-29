@@ -1,6 +1,7 @@
 import {spencerRise} from '../../src/melbourne/spencer.js'
 import {archBase,bridgeFloor} from '../../src/melbourne/collinsArch.js'
 import archTiers from '../../src/melbourne/arch.json' with {type:'json'}
+import marketSurvey from '../../src/melbourne/marketPark.json' with {type:'json'}
 import {inside as insideRing} from '../../src/island/polygon.js'
 import {arc,tangent,spencerPoint} from '../../src/melbourne/spencerLine.js'
 import {junctionPoint,junctionStop} from '../../src/melbourne/normanbyProfile.js'
@@ -1601,6 +1602,68 @@ console.log('Collins House terrace, level 14 cantilever, roof grips and footway 
   for(const [x,z] of [[59,342],[75,366],[62.3,324]])
     assert.ok(ctx.mapBlocks.list.some(g=>Math.hypot(g.center[0]-x,g.center[1]-z)<3),'arch walking line '+[x,z])
   console.log('Collins Arch four street links, amphitheatre, ten roof levels and both swings checked')
+}
+// Market Street Park. Traverse the cycle lanes and the crossing, and
+// use the lower tread to walk on and off both raised lawns.
+{
+  const pathLevel=([x,z])=>roadElevation(x,z)-19.2
+  const routes=[
+    [[15.5,298.74],[18,300.47],[59.5,300.47],[59.34,311.31],[102.3,311.31]],
+    [[16,311.39],[100,311.39]],
+    [[67.1,312],[67.1,305.9],[64.7,303.1],[64.73,298.74],[62.44,298.09],[62.49,286.17]],
+    [[18,293.54],[99.3,293.54]],
+    [[18,295.04],[99.3,295.04]],
+    [[18,288.16],[99.3,288.16]],
+    [[19.7,300.37],[99,300.37]]
+  ]
+  for(const route of routes)for(const path of [route,route.slice().reverse()])
+    followPath(path,pathLevel(path[0]),pathLevel(path.at(-1)))
+  for(const route of [
+    [[36.86,306.7],[34.1,306.7],[26,306.7]],
+    [[24,323],[26.72,323],[29,323]]
+  ]){
+    const [x,z]=route.at(-1),start=pathLevel(route[0]),end=pathLevel([x,z])+(x===26?.346:.414)
+    followPath(route,start,end)
+    assert.equal(motor.action.mode,'ground')
+    followPath(route.slice().reverse(),end,start)
+  }
+  assert.equal(marketSurvey.items.length,19)
+  for(const [x,z,type] of marketSurvey.items){
+    const point=at(x,pathLevel([x,z])+.24,z)
+    assert.ok(point.some(p=>p.tag==='fixture'),type+' at Market Street '+[x,z])
+  }
+  assert.ok(ctx.mapBlocks.list.some(p=>Math.abs(p.center[1]-311.35)<.02&&p.S.length>75))
+  const market=scene.getObjectByName('Market Street Park')
+  const flow=scene.getObjectByName('Market Street Park runnels'),saved=ctx.camera
+  ctx.camera=new PerspectiveCamera()
+  ctx.camera.position.set(46,-16,304)
+  ctx.advance(0)
+  assert.ok(market.visible)
+  if(ctx.low)assert.ok(!flow)
+  else{
+    const pos=flow.geometry.attributes.position
+    assert.equal(pos.count,24)
+    const x0=pos.getX(0)
+    const a=new Vector3(),c=new Vector3()
+    // Include the ends of both channels and a full wrap.
+    for(const t of [.4,4,6.7,9.6,9.74,9.86,9.97,12.8]){
+      ctx.advance(t)
+      assert.ok(flow.visible)
+      if(t===.4)assert.ok(pos.getX(0)>x0+.04)
+      for(let i=0;i<pos.count;i+=4){
+        a.fromBufferAttribute(pos,i)
+        c.fromBufferAttribute(pos,i+2)
+        assert.ok(a.distanceTo(c)<.73,'stream wrap '+[i,t])
+        assert.ok(Math.abs(a.y-pathLevel([a.x,a.z])-.174)<.004,'stream grading')
+      }
+    }
+  }
+  ctx.camera.position.set(-420,135,635)
+  ctx.advance(13)
+  assert.ok(!market.visible&&!flow?.visible)
+  ctx.camera=saved
+  ctx.advance(0)
+  console.log('Market Street Park two lawns, central crossing, cycle lanes, paths, inventory and runnels checked')
 }
 const collinsTower=scene.getObjectByName('568 Collins Street')
 for(const [x,z,h] of [[-36,730,222.5],[-37,739,217.5],[-37,722,217.5],[-16,732,40.5]]){

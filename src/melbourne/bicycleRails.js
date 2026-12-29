@@ -7,7 +7,7 @@ const chrome={kind:'zinc',color:0xc5cace},zinc={kind:'zinc',color:0x858d98}
 const rubber={kind:'iron',color:0x282937},paint=[0xd05632,0x278395,0xf0b038,0x47749e]
 const parked=new Set([1,3,7,10,12,16,20,24,27])
 
-function cycle(b,index,low){
+export function cycle(b,index,low){
   const frame={kind:'paint',color:paint[index%4]}
   const tube=(a,c,r=.022,m=frame)=>b.rod(a,c,r,m,low?4:6,r,false)
   const n=low?12:20

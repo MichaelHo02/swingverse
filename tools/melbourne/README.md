@@ -265,6 +265,39 @@ ten heights and test all four corners of 24 planting beds against the
 survey. Inspect `visual.mjs --paint archSouth archBridge archSpan archSky
 archCrown` and `visual.mjs --paint archLane archStairs archGallery archFront`.
 
+## Market Street Park
+
+[OCULUS](https://www.oculus.info/projects/market-street-park) describes a
+1,900 m² park completed in 2021, including 1,300 m² reclaimed from the
+road. Its plan and photographs guide the two terraced lawns, stone
+seating with timber tops, planted edges and water play area. A footway
+along the Collins Arch columns connects the play area and amphitheatre
+to both ends of the block. The lawns have a shallow entry step each.
+The two runnels are decorative. Only the higher graphics tier animates
+the water. The channel shapes, sign, planting and seats on the lawn
+edges are estimates.
+
+Run `node tools/melbourne/marketPark.mjs roads.geojson footpaths.geojson furniture.geojson`
+with the City of Melbourne [Road Segment](https://data.melbourne.vic.gov.au/explore/dataset/road-segment/),
+[Footpaths](https://data.melbourne.vic.gov.au/explore/dataset/footpaths/)
+and [Street Furniture](https://data.melbourne.vic.gov.au/explore/dataset/street-furniture-including-bollards-bicycle-rails-bins-drinking-fountains-horse-/)
+exports. Segment 20180 and strips 1387380 and 1387381 set the width and
+skew at three sections between Collins Street and Flinders Lane. The
+survey gives 12 bollards, six bicycle hoops and a bench. Two parked
+bicycles illustrate usage. The trees keep their mapped positions.
+
+The [Bicycle Network](https://data.melbourne.vic.gov.au/explore/dataset/bicycle-network/)
+records around 52025–52031 give 1.5 m lanes. The line for 52025 crosses
+the new park. The model fits both lanes side by side between the park
+kerb and the median trees. Exact crossing markings, separator geometry
+and ties to the adjoining intersections need a current survey. The
+one-way carriageway has no moving vehicles on this block.
+
+Check both directions of the two cycle lanes, the street crossing, the
+through paths and both lawn entrances. Inspect `visual.mjs --paint
+marketTop marketLawn marketChannel marketPlay marketSign marketPath`
+and `visual.mjs --paint marketCross marketLoop marketBikes`.
+
 ## 530 Collins Street
 
 Seven profiles of City structure 818705 preserve the four curved
@@ -1749,7 +1782,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Southbank and Yarra | Melbourne Square twin towers, Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn, spectator paths and Centrepiece terrace stairs, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Tennis HQ and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
-| Central grid | 333 Collins Street, Queen and Collins, Collins Arch with centre court, four street links and amphitheatre, council street and footway outlines, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | Market Street Park, Collins Arch sky bridge levels, more shopfronts and surveyed road heights |
+| Central grid | 333 Collins Street, Queen and Collins, Collins Arch with centre court, four street links and amphitheatre, Market Street Park with water play terrace, lawns and cycleway, council street and footway outlines, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | Market Street intersection ties, Collins Arch sky bridge levels, more shopfronts and surveyed road heights |
 | Bourke Street Mall | GPO, Myer, David Jones, pedestrians, paving, trams, Royal and Block arcades, Melbourne Walk, Union Lane, The Causeway and the Elizabeth Street corner | Current Centrepoint redevelopment, finer roof ornament and platform layouts |
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, City Square and Town Hall Station canopy | Station access and finer façade details |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |

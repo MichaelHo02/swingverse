@@ -1,4 +1,5 @@
 import {podiumContact,rialtoPlaza} from './rialtoPlaza.js'
+import {marketPark} from './marketPark.js'
 import {edges} from './bounds.js'
 import {railHotelStrip} from './railHotel.js'
 import {normanby} from './normanby.js'
@@ -317,6 +318,7 @@ export async function city(ctx,progress){
     if(i%3000===0)await progress(i/cityBlocks.length)
   }
   streets(ctx,street)
+  marketPark(ctx)
   normanby(ctx)
   barakBridge(ctx)
   precinctLandmarks(ctx)
