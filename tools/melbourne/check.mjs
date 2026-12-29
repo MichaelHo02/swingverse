@@ -684,6 +684,7 @@ const landings=[
   [261.5,-258,39],[149.2,-336.6,93.2],[281,-399,22.5],
   [527,-241,18.8],[679,-228,162],[818,-222,19.5],
   [-634.5,-402,43.5],[-633,-208,84],[-737,-329,23.9],
+  [-620.46,-110.74,211],
   [-236,-1036,25.1],[-5,-1035,20],[-324,-972,21.5],[-165,-974,37.1],[-117,900,17.6],
   [25,362,148.3],
   [-252,-86,53.1],[-321,-150.5,44],[-296,-201,29],
@@ -1677,6 +1678,48 @@ for(const [x,z,h] of [[-36,730,222.5],[-37,739,217.5],[-37,722,217.5],[-16,732,4
 }
 for(const [a,c] of [[711,750],[750,711]])followPath([[-11.5,a],[-11.5,c]],-19.2,-19.2)
 console.log('568 Collins spine, both shoulders, podium and two-way footway checked')
+{
+  const tower=scene.getObjectByName('Melbourne Central Tower')
+  const datum=rise(-586,-98)-19.2
+  const heading=Math.atan2(.46,61.76),c=Math.cos(heading),s=Math.sin(heading)
+  assert.ok(!buildingStrips.some(([x,z,,,h])=>x> -680&&x< -586&&z> -140&&z< -79&&h===211),
+    'flat tower cap left inside pitched roof')
+  const landings=[[-620.5,-138,151.5],[-654,-91,15],[-596,-88,15],[-635.8,-78.36,6.88]]
+  // Independently sampled glass cross-sections of the 2018 cloud.
+  for(const [d,h] of [[-24,187.5],[-17,194.5],[-7,204.5],[0,211],[7,204.5],[17,194.5],[24,187.5]])
+    landings.push([-620.46+d*s,-110.74+d*c,h])
+  for(const end of [-29.25,29.25])landings.push([-620.46+end*c,-110.74-end*s,246])
+  for(const [x,z,h] of landings){
+    const top=datum+h
+    probe.ray.origin.set(x,top+5,z)
+    const hit=probe.intersectObject(tower)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-top)<.18,'Central glass, ribs or mast '+[x,z,h])
+    assert.ok(at(x,top-.07,z).some(p=>p.grip),'Central grip '+[x,z])
+    motor.reset([x,top+4,z])
+    for(let i=1;i<=100;i++)motor.step(i/60,1/60)
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.abs(motor.position.y-top)<.035,'Central landing '+[x,z,h])
+  }
+  const ground=([x,z])=>rise(x,z)-19.2
+  for(const route of [
+    [[-678,-76.6],[-588,-76.6]],[[-680,-75],[-579,-75]],
+    [[-686,-80],[-686,-126]],[[-587,-81],[-586,-103],[-582,-127]]
+  ])for(const path of [route,route.slice().reverse()])followPath(path,ground(path[0]),ground(path.at(-1)))
+  for(const [x,y,z,yaw] of [[-620,103,-52,0],[-562,95,-111,Math.PI/2],
+    [-619,112,-164,Math.PI],[-681,118,-109,-Math.PI/2]]){
+    motor.reset([x,y,z])
+    motor.velocity.set(-20*Math.sin(yaw),2,-20*Math.cos(yaw))
+    let swings=0,anchor
+    for(let i=1;i<=70;i++){
+      motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},yaw)
+      anchor??=motor.action.anchor
+      if(motor.action.mode==='swing')swings++
+    }
+    assert.ok(swings>45&&anchor&&Math.abs(anchor.x+620.46)+Math.abs(anchor.z+110.74)<33,
+      'Central Tower swing '+[x,z,swings])
+  }
+  console.log('Melbourne Central Tower glass slopes, twin aerials, podium, street walks and four swings checked')
+}
 const auroraRoof=scene.getObjectByName('Aurora Melbourne Central')
 auroraRoof.material.side=DoubleSide
 for(const [x,z,h] of [[-735,-175,270.2],[-742,-195,270.2],[-724,-196,270.2],

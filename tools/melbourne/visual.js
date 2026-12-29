@@ -4,6 +4,16 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  towerGable:[-540,139,-41,-622,151,-110,102,61],
+  towerRidge:[-612.3,212.8,-61,-621,191,-112,66,53],
+  towerTwin:[-626,214.6,-241,-620,185,-110,124,45],
+  towerGlass:[-670,117,-134,-618,110,-111,214,64],
+  towerWest:[-631.2,-5.6,-63.5,-635.8,-8.4,-80.1,48,61],
+  towerAtrium:[-684.8,14.7,-75.7,-644,-1,-90,59,55],
+  towerElizabeth:[-550,-7.4,-64.3,-625,21,-102,20,62],
+  towerOffice:[-591.6,8.7,-72.1,-622,35,-110,141,55],
+  towerSouth:[-560,59.3,-121,-619,33,-114,24,61],
+  towerFromCone:[-688,117,-259,-619,89,-114,94,63],
   lonsdaleLane:[-581.44,-5.35,-288,-580,-12.2,-157,26,49],
   lonsdaleAscent:[-581.62,-8.3,-147,-581,-5.65,-271,69,43],
   lonsdaleCurve:[-578.6,-9.85,-125,-579.85,-9.03,-231,84,55],

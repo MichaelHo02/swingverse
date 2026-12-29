@@ -1459,7 +1459,7 @@ but only part of that platform is walkable. The motor checks the accessible
 sections in both directions, and the harness probes both ridge heights.
 Inspect `arenaGables arenaBoard arenaReturn` with visual.mjs.
 
-The custom deck replaces the solid survey strips of 817817. The generated files contain 23,210 generic building boxes and 2,815 distant envelopes, separate from the dedicated landmark models.
+The custom deck replaces the solid survey strips of 817817. The generated files contain 23,186 generic building boxes and 2,815 distant envelopes, separate from the dedicated landmark models.
 
 The exporter keeps the first copy of each identical rounded box, including rotation and height. Removing 273 repeat rows saved 267 active solids and 10,032 high or 8,412 low triangles across CBD shells and storefronts. Before and after JPEGs matched pixel for pixel at auroraSouth, auroraCrest, auroraStreet, clarendonStack and springMuseum during this change.
 ## ArtPlay at Birrarung Marr
@@ -1688,6 +1688,28 @@ Use `visual.mjs --paint sapphirePair sapphireBridge sapphireVoid`.
 
 The [centre history](https://www.melbournecentral.com.au/centre-info/our-heritage) gives the 50 m Shot Tower and glass cone. The two simplified ground-floor passages connect Swanston and La Trobe streets through Shot Tower Square. The first gallery has stair access. The upper galleries and individual shops are closed. The gold watch starts at Melbourne time and runs on elapsed game time, without the hourly show. The motor tests cover both approaches, a circuit around the tower, a balcony round trip and all three watch hands.
 
+### Melbourne Central Tower, 360 Elizabeth Street
+
+The three 2023 City of Melbourne profiles of building 807044 (20135–20137)
+replace 24 generic strips. The podium, shoulder and peak stand 15, 151.5
+and 211 m above the 13 m AHD Elizabeth Street datum. The two aerials
+reach the [CTBUH tip height of 246 m](https://www.skyscrapercenter.com/building/wd/1425).
+Their bracing, window spacing and entrance canopy are approximations
+based on [GPT's exterior views](https://www.gpt.com.au/office/properties/melbourne-central-tower).
+
+The [City's 2018 point cloud](https://data.melbourne.vic.gov.au/explore/dataset/city-of-melbourne-3d-point-cloud-2018/)
+and [2020 true orthophoto](https://data.melbourne.vic.gov.au/explore/dataset/2020-aerial-imagery-true-ortho/)
+are licensed CC BY 4.0. Project tile `Tile_+015_+012` from MGA94 zone 55
+into the map frame. Let u run along the long diagonal of 20137 and v
+across it, in metres from the centre. For returns above 190 m AHD with
+`4 < |v| < 23.5` and `|u| + |v| < 26`, the two faces fall 0.998 and
+0.999 m per metre from intercepts of 224.48 and 224.49 m AHD. Both the
+glass and the collision strips use a 1:1 pitch with a 1 m wide ridge
+at 224 m AHD. The point cloud does not resolve the aerial tips.
+
+Use `visual.mjs --paint towerTwin towerRidge towerWest towerAtrium`.
+The motor checks 13 landings, four swings and four two-way street routes.
+
 ## CBD grades and street coverage
 
 Download the [Vicmap WFS extract](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:el_contour_1to5m&outputFormat=application/json&srsName=EPSG:4326&bbox=144.946,-37.83,144.983,-37.801,EPSG:4326) and run `node tools/melbourne/levels.mjs /path/to/contours.geojson`. The importer interpolates between contour crossings along local z and writes heights in metres AHD. The CBD grid has 18 rows of 65 samples and the southern grid adds 16 rows of 33 samples. The [original Melbourne Water surveys](https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-elevation) date to the 1970s and 1980s. They describe broad hills and valleys. Kerbs, station works and current roads need newer measurements.
@@ -1896,6 +1918,6 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, graded Collins and Little Collins approaches, Town Hall clock tower and ridges, City Square and station canopy | Modern terrace heights, measured canopy layout and the Collins Street edge |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
-| Northern CBD | Graded library forecourt with surveyed paths, Melbourne Central stop 8, Architectural Fragment, State Library street façades and surveyed roofs, reading room, State Library Station, Melbourne Central and Shot Tower Square, Little Lonsdale slope and stepped awnings, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Check the library ridge lines and entrance grades, audit street gaps, check the Central Tower crown and the two retail bridges, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
+| Northern CBD | Graded library forecourt with surveyed paths, Melbourne Central stop 8, Architectural Fragment, State Library street façades and surveyed roofs, reading room, State Library Station, Melbourne Central and Shot Tower Square, Central Tower pitched crown and aerials, Little Lonsdale slope and stepped awnings, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Check the library ridge lines and entrance grades, audit street gaps and the two retail bridges, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
 | Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall with eight islands, public Bourke footbridge, ticket gates and Collins access, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Measured clearances and roof fittings, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, Spencer outlet frontage, coach terminal, Docklands connection, western towers and through services beyond the Route 96 short workings |

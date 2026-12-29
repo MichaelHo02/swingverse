@@ -37,6 +37,7 @@ import {mall} from './mall.js'
 import {southernCross} from './southern.js'
 import {east} from './east.js'
 import {north} from './north.js'
+import {centralTower} from './centralTower.js'
 // As in island/landmarks, suppress the survey massing only where a custom
 // model replaces it. Share projected centres with the atlas and the mirror.
 import {Batch} from '../world/batch.js'
@@ -62,6 +63,7 @@ export const precinct=[
     mirror:[[281,-399,57,37,23,0],[318,-476,135,49,24,-.16],[360,-343,36,27,15,0]]},
   ...arts,
   ...north,
+  centralTower,
   ...east,
   southernCross,
   collinsArch,
