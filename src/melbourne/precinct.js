@@ -38,6 +38,7 @@ import {southernCross} from './southern.js'
 import {east} from './east.js'
 import {north} from './north.js'
 import {centralTower} from './centralTower.js'
+import {retailLinks} from './retailLinks.js'
 // As in island/landmarks, suppress the survey massing only where a custom
 // model replaces it. Share projected centres with the atlas and the mirror.
 import {Batch} from '../world/batch.js'
@@ -105,6 +106,7 @@ export function precinctLandmarks(ctx){
   metropol(ctx)
   rattler(ctx)
   railHotel(ctx)
+  retailLinks(ctx)
   forum(ctx,start)
   for(const {name,build,at,entry=at,dial,pediment,animate} of precinct){
     const level=STREET+ctx.elevation(...entry)

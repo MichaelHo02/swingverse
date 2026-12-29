@@ -1720,6 +1720,68 @@ console.log('568 Collins spine, both shoulders, podium and two-way footway check
   }
   console.log('Melbourne Central Tower glass slopes, twin aerials, podium, street walks and four swings checked')
 }
+{
+  const links=scene.getObjectByName('Melbourne Central retail bridges')
+  const up=new Raycaster(new Vector3(),new Vector3(0,1,0))
+  // Each end laps the host wall. Check above the shop awnings and below
+  // the cornices, independently of the rendering of the glass.
+  for(const [a,c,ends] of [[-587,-574,[-201,-191,-174]],[-481,-448,[-197,-192,-188]]]){
+    const y=25-29.2
+    for(const z of ends){
+      const walls=geo.query(a,z-.1,c,z+.1,[],y,y+.1).filter(s=>!s.dynamic&&s.minY<=y&&s.maxY>=y)
+      for(let x=a;x<=c;x+=.1)
+        assert.ok(walls.some(s=>geo.overlap(s,x,z,.01)),'gap at link '+[x,z])
+      for(const x of [a,c])
+        assert.ok(walls.some(s=>s.tag!=='bridge'&&geo.overlap(s,x,z,.01)),'missing landing wall '+[x,z])
+    }
+  }
+  for(const [x,z,h] of [[-581,-199.7,31.66],[-584,-191.67,34.2],[-579,-191,34.2],
+    [-581,-185.3,30.91],[-581,-175.86,32.28],[-583,-180.3,29.8],
+    [-477,-192.5,29.15],[-466,-196,29.15],[-452,-188,29.15]]){
+    const top=h-29.2
+    probe.ray.origin.set(x,top+6,z)
+    const hit=probe.intersectObject(links)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-top)<.125,'retail bridge glass '+[x,z,h,hit?.point.y])
+    assert.ok(at(x,top-.06,z).some(p=>p.tag==='bridge'&&p.grip),'retail bridge grip '+[x,z])
+    motor.reset([x,top+2,z])
+    for(let i=1;i<=90;i++)motor.step(i/60,1/60)
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.abs(motor.position.y-top)<.035,'retail bridge landing '+[x,z,h,motor.position.y])
+  }
+  for(const [lines,a,c,lo] of [[[-584.5,-581,-577],-202,-173,21.8],
+    [[-477,-471,-464,-458,-452],-198,-187,19.45]])for(const x of lines){
+    for(let z=a;z<=c;z++){
+      const floor=rise(x,z)-19.2
+      up.ray.origin.set(x,floor,z)
+      const hit=up.intersectObject(links)[0]
+      assert.ok(hit&&hit.distance>5.4&&Math.abs(hit.point.y-(lo-29.2))<.17,
+        'soffit clearance '+[x,z,hit?.distance])
+      assert.ok(!geo.query(x-.4,z-.4,x+.4,z+.4,[],floor,floor+5.4)
+        .some(s=>s.tag==='bridge'&&geo.overlap(s,x,z,.4)&&geo.bottom(s,x,z,.4)<floor+5.4),
+        'bridge collision in traffic lane '+[x,z])
+    }
+    const run=[[x,a-8],[x,c+8]]
+    for(const path of [run,run.slice().reverse()])
+      followPath(path,rise(...path[0])-19.2,rise(...path.at(-1))-19.2)
+  }
+  for(const [a,c,z,h] of [[-584.6,-576.6,-191.8,34.2],[-478,-451,-192.2,29.15]]){
+    const path=[[a,z],[c,z]]
+    for(const run of [path,path.slice().reverse()])followPath(run,h-29.2,h-29.2)
+  }
+  // A high swing should clear the glass from either side of each street.
+  for(const [x,z,d] of [[-581,-187.5,16],[-465,-192.25,6]])for(const dir of [-1,1]){
+    const start=z-dir*(d+17)
+    motor.reset([x,rise(x,start)-.5,start])
+    motor.velocity.set(0,2,dir*28)
+    let swings=0
+    for(let i=1;i<=125;i++){
+      motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},dir===1?Math.PI:0)
+      if(motor.action.mode==='swing')swings++
+    }
+    assert.ok(swings>80&&dir*(motor.position.z-z)>5,'swing over retail bridge '+[x,z,dir])
+  }
+  console.log('Melbourne Central retail bridges, nine roof contacts, two-way walks, street clearances and four swings checked')
+}
 const auroraRoof=scene.getObjectByName('Aurora Melbourne Central')
 auroraRoof.material.side=DoubleSide
 for(const [x,z,h] of [[-735,-175,270.2],[-742,-195,270.2],[-724,-196,270.2],

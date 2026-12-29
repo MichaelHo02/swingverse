@@ -4,6 +4,18 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  centralBubble:[-580.9,-10.1,-163,-581,-5.2,-190,37,59],
+  centralLink:[-581,-10.2,-216.1,-581,-3.8,-203.6,89,59],
+  centralBow:[-581.2,-9.8,-155.2,-580.9,-4.5,-171.3,43,55],
+  centralWalkUnder:[-581,-11.6,-176,-580.4,-9,-212,124,63],
+  centralShopLink:[-580.2,16.4,-137,-580.5,-3.1,-185,31,54],
+  centralBubbleTop:[-551.5,39,-168,-581,1,-189,51,59],
+  lonsdaleOver:[-464,-11.7,-174.4,-464.5,-6.3,-186.3,32,85],
+  lonsdaleTube:[-469.1,-10.1,-210.2,-463,-5.6,-198.2,47,85],
+  lonsdaleRoof:[-472.7,35.5,-223,-464,4,-193,84,57],
+  lonsdaleUnder:[-470.2,-13,-181,-463,-10,-222,63,66],
+  lonsdaleMezz:[-456.5,-6.15,-182,-467,-4.35,-194,54,61],
+  retailView:[-400,89.4,-177,-535,7.7,-191,121,48],
   towerGable:[-540,139,-41,-622,151,-110,102,61],
   towerRidge:[-612.3,212.8,-61,-621,191,-112,66,53],
   towerTwin:[-626,214.6,-241,-620,185,-110,124,45],

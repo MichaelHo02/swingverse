@@ -1710,6 +1710,31 @@ at 224 m AHD. The point cloud does not resolve the aerial tips.
 Use `visual.mjs --paint towerTwin towerRidge towerWest towerAtrium`.
 The motor checks 13 landings, four swings and four two-way street routes.
 
+### Little Lonsdale and Lonsdale Street retail bridges
+
+The City building footprints leave the two roads open to the sky. The
+2018 point cloud and 2020 orthophoto cited above show the connections
+between Melbourne Central, its Lonsdale Street wing (812233) and
+Emporium (813318). Both bridges are exterior models with closed sides.
+
+* Across Little Lonsdale, sample the tile between local x −584 and −578.
+  The roof spans approximately z −204 to −171, with shoulders at 29.8 m
+  AHD and a raised strip near z −192 at 34.2 m AHD. Three curved skylights
+  approximate the lower peaks. Sloped collision strips share the glass
+  profile. The model overlaps both façades across the 10–11 m street gap.
+* Across Lonsdale, the two long edges are near z −198.2 and −186.3.
+  The median roof return across the central span is 29.15 m AHD. The
+  bridge spans roughly 31 m between façades. The roof grid, braces,
+  curved end glazing on Little Lonsdale and lighting are illustrative.
+
+The survey does not establish the underside heights. The model uses
+21.8 m and 19.45 m AHD respectively. Recheck these against as-built
+sections if available. The tests check the overlap with all four façades,
+over 5.4 m of clearance at 150 street samples, two-way paths along and
+below both roofs, nine landing points and four swings.
+Use `visual.mjs --paint centralBow centralShopLink centralBubbleTop centralWalkUnder`
+and `visual.mjs --paint lonsdaleOver lonsdaleTube lonsdaleRoof lonsdaleUnder`.
+
 ## CBD grades and street coverage
 
 Download the [Vicmap WFS extract](https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=open-data-platform:el_contour_1to5m&outputFormat=application/json&srsName=EPSG:4326&bbox=144.946,-37.83,144.983,-37.801,EPSG:4326) and run `node tools/melbourne/levels.mjs /path/to/contours.geojson`. The importer interpolates between contour crossings along local z and writes heights in metres AHD. The CBD grid has 18 rows of 65 samples and the southern grid adds 16 rows of 33 samples. The [original Melbourne Water surveys](https://www.land.vic.gov.au/maps-and-spatial/spatial-data/vicmap-catalogue/vicmap-elevation) date to the 1970s and 1980s. They describe broad hills and valleys. Kerbs, station works and current roads need newer measurements.
@@ -1918,6 +1943,6 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Collins and Swanston | Manchester Unity, Regent, Athenaeum, Westin, graded Collins and Little Collins approaches, Town Hall clock tower and ridges, City Square and station canopy | Modern terrace heights, measured canopy layout and the Collins Street edge |
 | Swanston lanes | Capitol theatre and arcade, Nicholas Building, Cathedral Arcade, Howey and Presgrave, Manchester Lane, Scott and Cocker alleys | Fine glazing, Manchester Unity through route and rear shopfronts |
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
-| Northern CBD | Graded library forecourt with surveyed paths, Melbourne Central stop 8, Architectural Fragment, State Library street façades and surveyed roofs, reading room, State Library Station, Melbourne Central and Shot Tower Square, Central Tower pitched crown and aerials, Little Lonsdale slope and stepped awnings, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Check the library ridge lines and entrance grades, audit street gaps and the two retail bridges, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
+| Northern CBD | Graded library forecourt with surveyed paths, Melbourne Central stop 8, Architectural Fragment, State Library street façades and surveyed roofs, reading room, State Library Station, Melbourne Central and Shot Tower Square, Central Tower pitched crown and aerials, both retail bridges to Emporium, Little Lonsdale slope and stepped awnings, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Check the library ridge lines and entrance grades, audit street gaps and retail bridge soffit heights, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
 | Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall with eight islands, public Bourke footbridge, ticket gates and Collins access, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge, covered pedestrian crossing, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Measured clearances and roof fittings, surveyed Spencer Street Bridge approach and quay levels, turning basin steps, Spencer outlet frontage, coach terminal, Docklands connection, western towers and through services beyond the Route 96 short workings |
