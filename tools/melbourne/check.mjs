@@ -2798,6 +2798,24 @@ assert.ok(at(-14.45,-11.55,969).length&&at(-14.45,-11.55,976).length,'Collins ed
 assert.ok(at(14.45,-11.55,972.75).length,'opposite footway guard')
 console.log('Southern Cross wave roof, Spencer entrance, all eight islands and four Collins ramps checked both ways')
 {
+  for(const [x,z,y] of [[-24.5,884.8,7.42],[-151,903,4],[-83,903,4]]){
+    motor.reset([x,y-18.4,z])
+    for(let i=1;i<=60;i++)motor.step(i/60,1/60)
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.abs(motor.position.y+19.2-y)<.04,'concourse roofs '+[x,z,y])
+  }
+  for(const route of [
+    [[-27.4,876],[-27.4,888],[-21.5,888],[-21.5,880],[-27.4,880]],
+    [[-117,877],[-117,894],[-152,894],[-152,898.3],[-166,898.3],[-166,907.7],[-137,907.7],[-137,894]],
+    [[-26,895],[-68,895],[-68,907.7],[-98,907.7],[-98,895],[-119,895]]
+  ])for(const r of [route,route.slice().reverse()]){
+    followPath(r,-19.2,-19.2)
+  }
+  for(const x of [-193,-117,-43])assert.ok(at(x,-13.6,898).length,'suspended sign')
+  for(const z of [891,925,964])assert.ok(at(-14.69,-19.2+(z-880)/12+1.7,z).length,'Collins screen')
+  console.log('Southern Cross clock, retail circuits, suspended signs and Collins glazing checked')
+}
+{
   // Both public flights to each of the four ticket banks. Turn onto the
   // station bridge once through the gate and check the full public deck too.
   for(const x of [-233.1,-228.1]){
@@ -2951,12 +2969,14 @@ console.log('Enterprize Wharf, Scar grove, Batman Park, Aquarium entrance, river
 {
   const tracks=scene.children.filter(m=>m.name==='Flinders Street viaduct')
   const shed=scene.getObjectByName('Southern Cross Station platform fittings')
+  const hall=scene.getObjectByName('Southern Cross Station concourse fittings')
   const saved=ctx.camera
   ctx.camera=new PerspectiveCamera()
   for(const [x,y,z,visible] of [[-5,-9,972,true],[-214,-12,904,true],[100,90,425,false]]){
     ctx.camera.position.set(x,y,z)
     ctx.advance(0)
     assert.equal(shed.visible,visible,'Southern Cross fittings range')
+    assert.equal(hall.visible,visible,'concourse fittings range')
   }
   ctx.camera=saved
   for(const centre of [987,1003])for(const side of [-1,1])for(const rail of [-.72,.72]){
@@ -3154,7 +3174,7 @@ const clocks=precinct.filter(p=>p.dial)
 clocks.push({name:'Olderfleet',dial:fleetDial})
 clocks.push({name:'Forum Melbourne',dial:forumDial})
 for(const {name,pediment} of precinct)if(pediment)clocks.push({name:name+' pediment',dial:pediment})
-assert.equal(clocks.reduce((n,{dial})=>n+dial[4].filter(d=>d!==null).length,0),22)
+assert.equal(clocks.reduce((n,{dial})=>n+dial[4].filter(d=>d!==null).length,0),26)
 for(const {name,dial} of clocks){
   const [,,,r,offsets,heading=0]=dial,mesh=scene.getObjectByName(name+' clock hands')
   const pos=mesh.geometry.attributes.position
@@ -3204,7 +3224,7 @@ for(const {name,dial} of clocks){
     }
   }
 }
-console.log('Twenty-two civic clock faces synchronised with Central, near and far visibility checked')
+console.log('Twenty-six civic clock faces synchronised with Central, near and far visibility checked')
 console.log('Royal and Block arcade passages, Block Place, vaults, dome and interior culling checked')
 motor.reset([-43.5,-10,-313])
 for(let i=1;i<=120;i++)motor.step(i/60,1/60)

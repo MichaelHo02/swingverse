@@ -1,10 +1,10 @@
 import {number} from './platformSigns.js'
 import {islands,stationAccess} from './southernAccess.js'
 import {stationCourt} from './stationCourt.js'
+import {concourse,waterDial} from './southernHall.js'
 // Spencer Street frontage and train hall, City of Melbourne structure 812676.
 // x follows the platforms. The back of the shed tapers towards Collins St.
-import {rect,bands} from '../island/landmarks/kit.js'
-import {lettering,inset} from '../world/bridge/landing/relief.js'
+import {lettering} from '../world/bridge/landing/relief.js'
 
 const silver={kind:'zinc',color:0xbac5cf},seam={kind:'iron',color:0x728998}
 const steel={kind:'iron',color:0x314453},white={kind:'paint',color:0xe8edef}
@@ -108,7 +108,7 @@ function canopy(b,solid,low){
   }
 }
 
-function frontage(b,block,solid){
+function frontage(b,solid){
   b.push(-117,0,879,Math.PI)
   for(const y of [5,7,9])b.box(0,y,.28,210,.13,.19,steel)
   for(const u of [-83,0,83]){
@@ -121,32 +121,6 @@ function frontage(b,block,solid){
     for(let i=-3;i<=3;i++)b.box(u+i*5,3.94,1.1,.09,1.51,.1,steel)
   }
   b.pop()
-  for(const x of [-167,-67]){
-    // Leave the last pair of Spencer Street bollards outside the shop.
-    const z=x===-67?883.95:882
-    block(x,2.3,z,37,4.6,5.9,blue)
-    bands(b,rect(x,z,18.5,2.95),[.4,4.38],steel,{h:.23,d:.19})
-    for(let i=-8;i<=8;i++)b.box(x+i*2,2.24,z-3,.08,4.48,.14,white)
-  }
-  // Freestanding retail pods and departure boards on the concourse.
-  for(const x of [-151,-83]){
-    block(x,2,903,22,4,7,steel)
-    b.box(x,4.1,903,23,.26,8,white)
-    for(let i=-4;i<=4;i++)inset(b,x+i*2.3,2.1,906.54,2.09,3.1,i%3?blue:light)
-    b.box(x,3.88,906.74,22,.16,.25,light)
-    b.push(x,0,899.4,Math.PI)
-    for(let i=-4;i<=4;i++)inset(b,i*2.3,2.1,0,2.16,2.9,i%3?sky:light)
-    b.pop()
-  }
-  for(const x of [-193,-117,-43]){
-    b.push(x,0,898,Math.PI)
-    b.box(0,5.6,0,14,2.9,.32,ink)
-    for(let i=-2;i<=2;i++){
-      for(let j=-3;j<=3;j++)inset(b,i*2.72,5.55+j*.31,.18,2.22-.08*((j+i+6)%4),.108,j===3?gold:light)
-      b.box(i*2.72,8,0,.075,2,.08,steel)
-    }
-    b.pop()
-  }
 }
 
 // Shared by the moving train and the stationary regional and metro sets.
@@ -229,15 +203,16 @@ function platformFittings(b,block,solid,low){
 
 function build(b,block,solid,low,interior){
   canopy(b,solid,low)
-  frontage(b,block,solid)
+  frontage(b,solid)
   stationAccess(b,block,solid,low)
   // Blocks (platform slabs and stops) and collision remain at distance.
   interior(detail=>platformFittings(detail,block,solid,low),'platform fittings')
   interior(detail=>stationCourt(detail,solid,low),'street furniture')
+  interior(detail=>concourse(detail,block,solid,low,shedHeight),'concourse fittings')
 }
 
 export const southernCross={
-  name:'Southern Cross Station',at:[-117,954],build,
+  name:'Southern Cross Station',at:[-117,954],build,dial:waterDial,
   contains:(x,z,h)=>x>=-241&&x<=-11&&z>875&&z<1110&&h<=17.6,
   mirror:[[-117,954,210,152,17.6,0]]
 }

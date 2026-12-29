@@ -975,6 +975,23 @@ station footway leads through the ticket gates to an 8.28 m mezzanine.
 The station uses continuous walkable slopes in place of escalator steps.
 The layout, levels, supports, buffers and parked trains are illustrative.
 
+[Museums Victoria, ST 26256](https://collections.museumsvictoria.com.au/items/405219)
+records the four faces of the Water Tower Clock, originally installed at
+Flinders Street in 1882–83 and later restored with an electric movement
+at Southern Cross. The [2024 entrance view](https://commons.wikimedia.org/wiki/File:Southern_Cross_station_entrance_(15_August_2024).jpg)
+guides the dark square case at the Spencer and Collins corner. The game
+uses that lightbox for the running trams at the two stop 1 platforms.
+Its height, dial proportions, lettering and exact position are estimates.
+
+The [2017 shop view](https://commons.wikimedia.org/wiki/File:Shops_in_Southern_Cross_railway_station_2017.jpg)
+guides the coffee bars and timber counters. The names label shop types
+and the hanging boards group platform numbers by the trains represented
+here. The boards do not display a live timetable. The shops are closed
+volumes. The Collins glass screen follows the inclined pavement as far
+as the Upper Ground entrance. Check the case and concourse with
+`visual.mjs --paint waterClock waterDial waterApproach stationFoyer
+stationBoardWide stationFood stationShops stationTicket stationGlass`.
+
 The movement checks walk each island from Spencer and the four western
 islands from Collins, then reverse each journey. They also test canopy
 grips, roof traversal, level changes, the guarded footway, running rails
@@ -1163,13 +1180,14 @@ The three north-side landmarks use the precinct registry, island landmark bands 
 
 The movement checks cover both arms of the GPO colonnade, both sides of the mall, three roof landings, swing approaches, awnings and the full tram cycle. The department stores have closed interiors.
 
-The GPO, Melbourne Town Hall and Flinders Street Station towers each have
-four working faces. They share Melbourne Central’s local starting time with
-Gaunt’s clock in the Royal Arcade and the Flinders entrance pediment. Hands advance once per simulated second
+The GPO, Melbourne Town Hall, Flinders Street Station and Southern Cross
+each have four working faces. They share Melbourne Central’s local starting
+time with the clocks at Olderfleet and the Forum, Gaunt’s clock in the
+Royal Arcade and the Flinders entrance pediment. Hands advance once per simulated second
 when nearby and catch up on approach. The 13 smaller station departure
 clocks still show illustrative service times. Inspect `gpoDial gpoQuarter`
 15 simulated minutes apart, plus `gauntDial hallDial stationDial`.
-The motor harness compares all 28 moving hands to Melbourne Central at
+The motor harness compares all 52 moving hands to Melbourne Central at
 four elapsed times, including a complete 12-hour cycle.
 
 ### Mall seats, security posts and The Public Purse
