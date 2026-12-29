@@ -1,5 +1,6 @@
 import {elevation} from './grade.js'
-import {bands,rect} from '../island/landmarks/kit.js'
+import {bands,chamfer,rect} from '../island/landmarks/kit.js'
+import {surveyTier} from './surveyTier.js'
 import {both,brass,glass,inset,lettering,ring,slash} from '../world/bridge/landing/relief.js'
 import {arch,mansard} from './east.js'
 
@@ -71,31 +72,64 @@ function portico(b,block,solid,low){
   }
 }
 
+// City structure 818838, profiles 27719 and 27722. Both share the same
+// clipped corners. The four dials share the clock updater and one local centre.
+const towerX=-19.72,towerZ=-320.09
+const towerPlan=chamfer(towerX,towerZ,2.94,2.85,1)
+function belfry(b,solid,low){
+  const x=towerX,z=towerZ
+  surveyTier(b,towerPlan,24.8,.01,stone,w=>b.box(w/2,21.9,-.08,w,5.8,.16,stone))
+  solid(x,21.9,z,5.88,5.8,5.7)
+  bands(b,towerPlan,[19.84,24.36,24.79],cream,{h:.26,d:.26})
+  for(let i=0;i<4;i++){
+    const d=i%2?2.94:2.85
+    b.push(x,0,z,i*Math.PI/2)
+    for(const side of both)column(b,side*1.73,d,20.03,4.22,.13,low)
+    ring(b,0,22.06,d+.036,1.49,1.32,base,24)
+    ring(b,0,22.06,d+.05,1.54,1.49,cream,24)
+    if(!low)for(const s of both)slash(b,1.51*s,23.11,0,24.01,d+.09,.13,cream)
+    b.pop()
+  }
+  // Bell roof and lantern. The survey gives their combined height.
+  const cap=(a,c,r,t,ink)=>{
+    b.rod([x,a,z],[x,c,z],r,ink,low?8:16,t)
+    solid(x,(a+c)/2,z,2*r,c-a,2*r,0,(r+t)/2)
+  }
+  cap(24.8,25.98,2.92,2.87,stone)
+  cap(25.98,28.26,2.89,2.4,slate)
+  cap(28.26,30.1,2.4,1.36,slate)
+  cap(30.1,32.13,1.22,1.22,base)
+  cap(32.13,34,1.35,.16,slate)
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4,c=Math.cos(a),s=Math.sin(a)
+    b.rod([x+1.2*c,30.08,z+1.2*s],[x+1.2*c,32.16,z+1.2*s],.12,cream,5)
+  }
+  for(const y of [30.12,32.1])b.rod([x,y-.11,z],[x,y+.12,z],1.42,stone,8)
+}
+
+function ridge(b,solid,x,z,width,depth,eaves,rise,wall){
+  const peak=eaves+rise
+  for(const side of both){
+    const a=x-side*width/2,c=x+side*width/2,edge=z+side*depth/2
+    b.quad([a,eaves,edge],[c,eaves,edge],[c,peak,z],[a,peak,z],slate)
+    b.tri([c,eaves,edge],[c,eaves,z-side*depth/2],[c,peak,z],wall)
+    solid(x,eaves+rise/2-.15,z+side*depth/4,width,.3,depth/2,0,0,-side*rise*2/depth)
+  }
+}
+
 function townHall(b,block,solid,low){
   block(-44,10,-344.5,54,20,55,stone)
   bands(b,rect(-44,-344.5,27,27.5),[.32,19.87],cream,{h:.46,d:.6})
   facade(b,-44,-317,0,54,13,low)
   facade(b,-17,-344.5,Math.PI/2,55,13,low)
-  block(-44,22.4,-328,52,4.8,18,slate)
+  // Keep the Collins corner clear for the tower. The pitched wing
+  // drops back to the Swanston eaves on both sides of the ridge.
+  ridge(b,solid,-47,-328,46,20,20,4.8,slate)
   block(-41.5,22.75,-355,33,5.5,34,stone)
   // The main auditorium is taller than the Swanston wing.
-  for(const s of both){
-    b.quad([-58,25.5,-355+s*17],[-25,25.5,-355+s*17],[-25,29.9,-355],[-58,29.9,-355],slate)
-    solid(-41.5,27.55,-355+s*8.5,33,.3,17,0,0,-s*4.4/17)
-    const x=-41.5+s*16.5
-    b.tri([x,25.5,-372],[x,25.5,-338],[x,29.9,-355],stone)
-  }
+  ridge(b,solid,-41.5,-355,33,34,25.5,4.4,stone)
   portico(b,block,solid,low)
-  const x=-20,z=-320
-  block(x,23.5,z,6.5,7,6.5,stone)
-  bands(b,rect(x,z,3.25,3.25),[20,21,26.55,27],cream,{h:.31,d:.33})
-  for(let i=0;i<4;i++){
-    b.push(x,0,z,i*Math.PI/2)
-    for(const s of both)column(b,s*2.68,3.26,21,5.35,.29,low)
-    b.pop()
-  }
-  mansard(b,solid,x,z,27,6.94,5.5,slate)
-  b.rod([x,32.5,z],[x,34,z],.11,brass,6)
+  belfry(b,solid,low)
   // Council administration offices continue up Swanston to Little Collins.
   block(-91.5,8.9,-333.5,41,17.8,37,stone)
   block(-93,19.9,-332,34,4.2,27,slate)
@@ -108,7 +142,7 @@ function townHall(b,block,solid,low){
 
 export const civic={
   name:'Melbourne Town Hall',at:[-43.5,-313],build:townHall,
-    dial:[-20,23.85,-320,2.12,[3.32,3.32,3.32,3.32]],
+  dial:[towerX,22.06,towerZ,1.33,[2.94,3.03,2.94,3.03]],
   contains:(x,z)=>x> -112&&x< -16&&z< -308&&(z> -352||x> -71&&z> -372),
-  mirror:[[-44,-344.5,54,55,20,0],[-41.5,-355,33,34,29.9,0],[-20,-320,6.5,6.5,34,0],[-91.5,-333.5,41,37,22,0]]
+  mirror:[[-44,-344.5,54,55,20,0],[-41.5,-355,33,34,29.9,0],[towerX,towerZ,5.88,5.7,34,0],[-91.5,-333.5,41,37,22,0]]
 }

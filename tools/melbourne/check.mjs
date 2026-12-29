@@ -687,7 +687,7 @@ const landings=[
   [-236,-1036,25.1],[-5,-1035,20],[-324,-972,21.5],[-165,-974,37.1],[-117,900,17.6],
   [25,362,148.3],
   [-252,-86,53.1],[-321,-150.5,44],[-296,-201,29],
-  [-212,-131,14],[-25,-130,29],[-20,-320,32.5],
+  [-212,-131,14],[-25,-130,29],[-19.72,-320.09,34],
   [-20.5,-277.5,59.6],[103.75,-393,41],[-23,-382.5,22.8],
   [31,-325,9.76],[31,-363.5,59.5],
   [-55,-267,43],[135.5,-271,49.5],[206,-260,10.5],[170,-268,8.44],[-724,-270,14],
@@ -3504,7 +3504,34 @@ motor.velocity.set(0,0,-25)
 for(let i=1;i<=45&&!motor.action.anchor;i++)
   motor.step(i/60,1/60,{y:1,grip:true,gripDown:i===1},0)
 assert.ok(motor.action.anchor?.z<=-309,'Town Hall swing approach')
-console.log('Town Hall tower, balcony, portico and swing approach checked')
+{
+  // Compare the faces seen from above with actual motor landings. Shoot
+  // below the pavilion ceiling for the rear stone sill and its top rail.
+  for(const [x,z,h] of [[-19.72,-320.09,34],[-47,-323,22.4],[-47,-333,22.4],
+    [-42,-346.5,27.7],[-42,-363.5,27.7],[30,-326,9.76],[39.6,-327,1.1],[40.1,-327,3]]){
+    const mesh=scene.getObjectByName(x>0?'City Square':'Melbourne Town Hall')
+    const top=h-19.2
+    probe.ray.origin.set(x,top+3,z)
+    const hit=probe.intersectObject(mesh)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-top)<.01,'civic roof or sill '+[x,z])
+    motor.reset([x,top+3,z])
+    for(let i=1;i<=90;i++)motor.step(i/60,1/60)
+    assert.equal(motor.action.mode,'ground')
+    assert.ok(Math.abs(motor.position.y-top)<.02,'civic landing '+[x,z])
+  }
+  const square=scene.getObjectByName('City Square')
+  for(const x of [24,30,33])for(const z of [-329,-325,-320.5]){
+    const ground=elevation(x,z)-19.2
+    probe.ray.origin.set(x,ground+.3,z)
+    const hit=probe.intersectObject(square)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-ground-.155)<.005,'tactile strip on slope '+[x,z])
+  }
+  for(const h of [2,4.17,5.2]){
+    const sight=new Raycaster(new Vector3(48,h-19.2,-325.7),new Vector3(-1,0,0),0,25)
+    assert.equal(sight.intersectObject(square).length,0,'clear view from City Square '+h)
+  }
+}
+console.log('Town Hall roof landings, balcony, portico, swing, City Square sightlines and paving checked')
 // Check the cascade in motion and ensure it disappears from distant views.
 const cascade=scene.getObjectByName('NGV Waterwall')
 ctx.camera.position.set(818,-12,-264)

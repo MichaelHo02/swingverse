@@ -67,54 +67,51 @@ function pod(b,block,x,z,w,d,h){
 
 function pavilion(b,block,solid,low){
   const x=31,z=-325
-  // Long louvres beneath the glass and a lattice of smaller cross beams.
-  block(x,9.65,z,25,.22,23,skylight)
-  for(let i=-5;i<=5;i++){
-    b.box(x+i*2.4,9.33,z,.18,.57,23,steel)
-    b.box(x,9.32,z+i*2.24,25,.55,.16,steel)
-  }
-  for(let i=-22;i<=22;i++)b.beam([x-12.45,8.93,z+i*.5],[x+12.45,8.93,z+i*.5],.14,.36,wood)
+  // RSHP's four steel trees and 96 laminated panels. Keep the diffuse
+  // underside in the same batch as the plaza, with deeper primary ribs.
+  const frame={kind:'paint',color:0xe9e1d0}
+  const lightwell={kind:'glass',color:0xd2e6e6,glow:.38}
+  block(x,9.65,z,25,.22,23,lightwell)
+  for(let i=-4;i<=4;i++)b.box(x+i*25/8,9.54,z,.13,.39,23,steel)
+  for(let i=-6;i<=6;i++)b.box(x,9.55,z+i*23/12,25,.38,.105,steel)
   for(const s of both){
-    b.box(x+s*12.48,9.28,z,.24,1.1,23.28,steel)
-    b.box(x,9.28,z+s*11.5,25,1.1,.24,steel)
-    b.box(x+s*12.48,8.68,z,.18,.1,23,milk)
+    b.box(x+s*10.8,9.12,z,.28,.51,23,frame)
+    b.box(x,9.12,z+s*10.45,25,.51,.28,frame)
     for(const t of both){
       const a=x+s*7,c=z+t*7
-      b.rod([a,0,c],[a,5.62,c],.47,steel,10,.34)
-      solid(a,2.81,c,.88,5.62,.88)
+      block(a,1.64,c,.88,3.28,.88,frame)
       for(const i of both)for(const j of both){
-        b.rod([a,5.18,c],[a+i*3.8,9.24,c+j*3.6],.28,steel,8,.16)
-        if(!low)b.rod([a,5.6,c],[a+i*3.8,9,c+j*3.6],.046,milk,5)
+        const dx=i*3.8,dz=j*3.45,length=Math.hypot(dx,dz)
+        b.beam([a,2.98,c],[a+dx,9.4,c+dz],.44,.46,frame)
+        solid(a+dx/2,6.19,c+dz/2,.44,.72,length,Math.atan2(dx,dz),0,6.42/length)
+        if(!low)b.box(a+dx,9.29,c+dz,.64,.18,.64,steel)
       }
     }
   }
   // The ticket line terminates the playable surface entrance at grade.
-  block(39.5,2.39,z,1.4,4.78,11.8,blue)
   for(let j=-3;j<=3;j++){
     block(36,.57,z+j*1.62,2.8,1.14,.38,steel)
     b.box(35,1.18,z+j*1.62,.51,.1,.31,pitch)
     b.box(34.97,1.24,z+j*1.62,.26,.034,.23,{kind:'light',color:0x62e785})
   }
-  // Glazed screen behind the ticket line, with a low fluted plinth.
-  for(const s of both){
-    b.push(39.5+s*.71,0,z,s*turn)
-    for(let i=-5;i<=5;i++){
-      inset(b,i,2.3,.02,.92,2.49,i%2?skylight:glass)
-      b.box(i-.5,2.29,.08,.065,2.55,.13,iron)
-      inset(b,i,1.76,.045,.92,.06,milk)
-    }
-    for(let i=-23;i<=23;i++)b.box(i*.24,.58,.07,.14,1.05,.13,steel)
-    for(const y of [1.12,3.51])b.box(0,y,.12,11.64,.09,.18,iron)
-    b.pop()
+  // Open sightline from Flinders Lane. Pick out the glass edges instead
+  // of filling the balustrade with opaque panels.
+  block(39.5,.55,z,1.4,1.1,11.8,pitch)
+  solid(40.1,2.05,z,.14,1.9,11.8)
+  for(let i=-4;i<=4;i++){
+    b.box(40.1,2.05,z+i*1.46,.08,1.9,.067,steel)
+    if(!low&&i<4)b.box(40.1,2.86,z+(i+.5)*1.46,.03,.095,1.38,skylight)
   }
-  for(const s of both){
-    const a=s<0?21.6:40.36
-    b.push(a,0,z,s*turn)
-    stationBlade(b,9)
-    b.pop()
-    solid(a,4.17,z,.22,1.19,12)
+  for(const y of [.5,1.1])b.box(40.18,y,z,.14,.065,11.8,steel)
+  b.box(40.1,2.96,z,.14,.08,11.8,steel)
+  b.push(21.6,0,z,-turn)
+  stationBlade(b,9.55,'TOWN HALL',.5)
+  b.pop()
+  solid(21.6,4.17,z,.22,.595,6)
+  for(const a of [24,30,33]){
+    const l=a-.245,r=a+.245,y=.155
+    pave(b,[[l,y,z-5],[l,y,z+5],[r,y,z+5],[r,y,z-5]],ochre)
   }
-  for(const a of [24,30,33])b.box(a,.148,z,.49,.02,10,ochre)
   pod(b,block,28,-340,12,5.3,6.7)
   pod(b,block,101,-338.5,12,7,6.4)
   pod(b,block,102,-316,13,8,5.1)
@@ -199,10 +196,10 @@ export const citySquare=[
     mirror:[[62.5,-359.5,95,31,53,0],[31,-363.5,20,23,59.5,0],[95,-363.5,20,23,59.5,0]]}
 ]
 
-export function stationBlade(b,ceiling,name='TOWN HALL'){
-  b.box(0,4.17,0,12,1.19,.22,pitch)
-  for(const s of both)b.rod([s*5.5,4.72,0],[s*5.5,ceiling,0],.06,iron,5)
-  lettering(b,name,.7,4.17,.15,.72,milk,Math.min(1,12/name.length))
-  inset(b,-4.75,4.17,.15,1.06,1.06,ochre)
-  lettering(b,'T',-4.75,4.17,.18,.7,pitch)
+export function stationBlade(b,ceiling,name='TOWN HALL',scale=1){
+  b.box(0,4.17,0,12*scale,1.19*scale,.22,pitch)
+  for(const s of both)b.rod([s*5.5*scale,4.17+.55*scale,0],[s*5.5*scale,ceiling,0],.06,iron,5)
+  lettering(b,name,.7*scale,4.17,.15,.72*scale,milk,Math.min(1,12/name.length))
+  inset(b,-4.75*scale,4.17,.15,1.06*scale,1.06*scale,ochre)
+  lettering(b,'T',-4.75*scale,4.17,.18,.7*scale,pitch)
 }
