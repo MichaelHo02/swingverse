@@ -1,7 +1,7 @@
 // Council bridge 812973, the covered pedestrian crossing west of Spencer.
 // Keep its deck, roof and the riverside paths below independently playable.
 import {Batch,STREET,lamp} from '../island/water/kit.js'
-import {spencerRise,spencerLinks} from './spencer.js'
+import {spencerRise,spencerLinks,profile} from './spencer.js'
 
 const frame={kind:'zinc',color:0xb7c6cd},seam={kind:'iron',color:0x465669}
 const glass={kind:'glass',color:0x527d96},sky={kind:'glass',color:0x789db1}
@@ -22,7 +22,8 @@ export function spencerWalk(ctx){
     if(tag)ctx.solid((a+c)/2,STREET+(l+r)/2,centre+z,w,t,c-a,
       {yaw,slope:(r-l)/(c-a),tag,grip:tag!=='rail'})
   }
-  const knots=[...spencerLinks[0],447,485,...spencerLinks[1],523,end]
+  const knots=[...spencerLinks.flat(),...profile.map(([x])=>x).filter(x=>x>start&&x<end),end]
+    .sort((a,c)=>a-c)
   for(let i=1;i<knots.length;i++){
     const a=knots[i-1],c=knots[i]
     const line=(...args)=>strip(a,c,...args)
@@ -36,7 +37,7 @@ export function spencerWalk(ctx){
       line(s*2.2,.066,cover-.26,.035,lamp)
       // Two open bays connect to the road footway through the
       // belvederes. No rail or collision plane crosses these thresholds.
-      if(s<0&&(i===1||i===5)){
+      if(s<0&&spencerLinks.some(([l,r])=>a>=l&&c<=r)){
         line(-5.05,4.13,-.24,.48,paving,'bridge')
         for(const x of [a,c]){
           const y=floor(x)
@@ -102,20 +103,21 @@ export function spencerWalk(ctx){
     }
   }
   for(const x of [447,485]){
+    const bearing=floor(x)-2.18
     b.box(x,-1.3,0,2.6,4.95,5.7,kerb)
     ctx.solid(x,STREET-1.25,centre,2.6,5,5.7,{tag:'pier'})
     for(const s of sides){
-      b.beam([x,1,s*1.38],[x,3.42,s*2.72],.87,1.4,frame)
-      b.box(x,3.25,s*2.66,1.5,.41,.81,seam)
+      b.beam([x,1,s*1.38],[x,bearing,s*2.72],.87,1.4,frame)
+      b.box(x,bearing-.17,s*2.66,1.5,.41,.81,seam)
     }
     b.box(x,1.16,0,2.88,.39,6,frame)
-    ctx.solid(x,STREET+2.29,centre,1.47,2.43,5.9,{tag:'pier'})
+    ctx.solid(x,STREET+(1+bearing)/2,centre,1.47,bearing-1,5.9,{tag:'pier'})
   }
   b.box(start,floor(start)+.57,0,.12,1.14,6,frame)
   ctx.solid(start,STREET+floor(start)+.57,centre,.12,1.14,6,{tag:'rail',grip:false})
   // Return to the Exhibition Centre apron below the blade. Match a
   // continuous collision slope to the visible treads at their centres.
-  const rise=floor(end),run=16.5,n=29
+  const rise=floor(end),run=16.5,n=Math.ceil(rise/.17)
   for(let i=0;i<n;i++){
     const y=rise*(1-(i+.5)/n),x=end+run*(i+.5)/n
     b.box(x,y-.22,0,run/n,.44,5.7,paving)

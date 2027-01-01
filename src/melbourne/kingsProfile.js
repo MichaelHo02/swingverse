@@ -4,9 +4,21 @@ const yaw=Math.atan2(1,.264),x=Math.sin(yaw),z=Math.cos(yaw)
 export const kYaw=yaw
 export const kPoint=(d,u=0)=>[365+x*d+z*u,634+z*d-x*u]
 export const kings=['Kings Bridge',...kPoint(-12),...kPoint(129),40]
-export const upper=[[-56,0],[-12,3.9],[20,6.4],[60,9],[100,10.6],[130,11],[152,11],[183,11.5],[205,12],[225,12.5],[245,13],[322,13]]
-export const lower=s=>[[-29,0],[-7,4.2],[12,5],[106,5],[s>0?119:135,4.9],[s>0?143:154,3.5],[s>0?180:191,0]]
-const west=lower(-1),east=lower(1)
+// The 2018 City cloud separates three longitudinal profiles. Translate
+// all three together so the 9.60 m AHD road meets the 11 m Crown entry.
+const measured=rows=>rows.map(([d,h])=>[d,h+1.4])
+export const upper=[[-56,0],...measured([[-12,2.51],[0,3.10],[20,4.04],
+  [35,4.64],[60,5.72],[85,6.75],[105,7.59],[130,8.69],[152,9.60]]),
+  [183,11.5],[205,12],[225,12.5],[245,13],[322,13]]
+// The low roads crest separately. Blend the last exposed sections above
+// the promenade into the covered surface lanes below the high viaduct.
+const west=[[-29,0],...measured([[-7,2.36],[0,2.77],[20,3.82],[40,4.59],
+  [50,5.11],[65,5.22],[85,5.01],[100,4.66],[115,3.71]]),
+  [135,3.92],[154,2.84],[191,0]]
+const east=[[-29,0],...measured([[-7,2.66],[0,3.05],[20,4.02],[40,4.66],
+  [55,4.90],[65,4.91],[85,4.46],[95,4],[105,3.13]]),
+  [119,3.92],[143,2.79],[180,0]]
+export const lower=s=>s>0?east:west
 export function kLevel(d,spans){
   if(d<spans[0][0])return 0
   for(let i=1;i<spans.length;i++){

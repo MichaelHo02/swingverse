@@ -9,9 +9,15 @@ import {Batch,STREET,asphalt,granite,steel,lamp,ashlar} from '../island/water/ki
 export const spencer=['Spencer Street Bridge',408,862,523,862,32]
 // Two openings in the western parapet link the covered crossing.
 export const spencerLinks=[[410.4,414.75],[517,522]]
-export const profile=[[341,0],[390,4],[408,5],[447,5.5],[485,5.5],[523,5],[545,4],[596,0]]
+// 2018 City cloud, tile +014 +009. Centreline medians in metres AHD,
+// translated to keep the existing playable crest and both river walks.
+// Blend back to the level grid beyond the sampled portion at each end.
+const survey=[[390,3.05],[408,3.53],[428,4.23],[447,4.83],[455,5.13],
+  [466,5.18],[477,5.08],[485,4.88],[502,4.31],[523,3.47],[545,2.18]]
+const shift=5.5-5.18
+export const profile=[[341,0],...survey.map(([d,h])=>[d,h+shift]),[575,.86],[596,0]]
 export function spencerRise(x){
-  if(x<341)return 0
+  if(x<profile[0][0])return 0
   for(let i=1;i<profile.length;i++){
     const [a,h]=profile[i-1],[c,k]=profile[i]
     if(x<=c)return h+(x-a)*(k-h)/(c-a)
@@ -60,9 +66,12 @@ export function spencerBridge(ctx){
     }
     line(0,-.42,32,.94,asphalt)
     solid(0,-.43,32,.94,'bridge')
+    // Shallower beams below the dry approaches leave headroom over
+    // the riverside walks, including the lower south abutment.
+    const web=a>=408&&c<=523?.7:.31
     for(let t=-14;t<=14;t+=4){
-      line(t,-1.23,.22,.7,iron)
-      line(t,-1.58,.56,.1,steel)
+      line(t,-.88-web/2,.22,web,iron)
+      line(t,-.88-web,.56,.1,steel)
     }
     for(const s of sides){
       line(s*14.15,.066,3.7,.12,granite)
@@ -75,7 +84,7 @@ export function spencerBridge(ctx){
         b.beam([s*t,spencerRise(d)+.085,d],[s*t,spencerRise(d+3)+.085,d+3],.13,.02,paint)
     }
   }
-  spencerIron(ctx,b,spencerRise)
+  spencerIron(ctx,b,spencerRise,profile)
   for(const d of [292,341,374,408,447,485,523,560,596]){
     const y=spencerRise(d)
     for(const s of sides){

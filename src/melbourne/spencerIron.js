@@ -38,7 +38,7 @@ export function parapet(ctx,b,s,l,r,start,end){
   }
 }
 
-function steelwork(b,s,rise,low){
+function steelwork(b,s,rise,profile,low){
   const t=s*16.025
   // Deep haunches at each support, shallower under the suspended span.
   const bottom=x=>rise(x)-1.47-.98*Math.max(0,1-Math.min(Math.abs(x-447),Math.abs(x-485))/19)**2
@@ -59,10 +59,16 @@ function steelwork(b,s,rise,low){
           b.box(t+s*.139,bottom(a)+h*j/5,a,.039,.056,.065,iron)
       }
     }
-    b.beam([t,rise(l)-.14,l],[t,rise(r)-.14,r],.41,.21,zinc)
-    b.beam([t,rise(l)+.045,l],[t,rise(r)+.045,r],.41,.16,alabaster)
+    // Keep the two fascia bands against the curved road, including
+    // the crown between the two in-river bearings.
+    for(let i=1;i<profile.length;i++){
+      const [a,h]=profile[i-1],[c,k]=profile[i]
+      if(a<l||c>r)continue
+      b.beam([t,h-.14,a],[t,k-.14,c],.41,.21,zinc)
+      b.beam([t,h+.045,a],[t,k+.045,c],.41,.16,alabaster)
+    }
   }
-  b.push(t,4.63,466,s*Math.PI/2)
+  b.push(t,rise(466)-.87,466,s*Math.PI/2)
   b.box(0,0,.082,4.64,.89,.16,iron)
   b.box(0,0,.17,4.48,.77,.07,ivory)
   lettering(b,'SPENCER STREET BRIDGE',0,.147,.211,.216,ink)
@@ -71,19 +77,21 @@ function steelwork(b,s,rise,low){
   b.pop()
 }
 
-export function spencerIron(ctx,b,rise){
-  for(const s of sides)steelwork(b,s,rise,ctx.low)
+export function spencerIron(ctx,b,rise,profile){
+  for(const s of sides)steelwork(b,s,rise,profile,ctx.low)
   for(const d of [447,485]){
     // Bluestone facing on the caissons. Extend the rounded noses out
     // to the bearing line without narrowing the centre navigation span.
-    b.box(0,-.37,d,30,6.86,2.9,blue)
-    b.box(0,3.1,d,32.47,.35,3.42,base)
-    ctx.solid(d,STREET-.24,862,30,7.14,2.9,{yaw:Math.PI/2,tag:'pier'})
+    const cap=rise(d)-2.4,baseY=-3.8
+    b.box(0,(baseY+cap)/2,d,30,cap-baseY,2.9,blue)
+    b.box(0,cap,d,32.47,.35,3.42,base)
+    const height=cap+.18-baseY
+    ctx.solid(d,STREET+baseY+height/2,862,30,height,2.9,{yaw:Math.PI/2,tag:'pier'})
     for(const s of sides){
       const t=15*s
-      b.rod([t,-3.8,d],[t,3,d],1.45,blue,12)
-      ctx.solid(d,STREET-.35,862-t,2.9,6.9,2.9,{r:1.45,tag:'pier'})
-      b.rod([t,2.85,d],[t,3.28,d],1.5,base,12,1.72)
+      b.rod([t,baseY,d],[t,cap-.1,d],1.45,blue,12)
+      ctx.solid(d,STREET+baseY+height/2,862-t,2.9,height,2.9,{r:1.45,tag:'pier'})
+      b.rod([t,cap-.25,d],[t,cap+.18,d],1.5,base,12,1.72)
       b.rod([t,-2.46,d],[t,-2.15,d],1.54,base,12)
       if(!ctx.low)for(let j=0;j<8;j++){
         const h=-1.78+.59*j
@@ -91,8 +99,8 @@ export function spencerIron(ctx,b,rise){
       }
     }
     for(let t=-14;t<=14;t+=4){
-      b.box(t,3.55,d,.88,.58,1.65,iron)
-      b.box(t,3.8,d,1.17,.18,2.2,zinc)
+      b.box(t,cap+.45,d,.88,.58,1.65,iron)
+      b.box(t,cap+.7,d,1.17,.18,2.2,zinc)
     }
   }
   // The survey flares out to z 843 / 881 at both ends. The western

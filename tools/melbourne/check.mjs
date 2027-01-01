@@ -1878,6 +1878,31 @@ for(const path of [[[-219,815],[-219,852]],[[-219,852],[-155,852]]]){
 const launchRoof=scene.getObjectByName("Rialto Towers")
 probe.ray.origin.set(spawn.x,260,spawn.z)
 assert.ok(Math.abs(probe.intersectObject(launchRoof)[0].point.y-spawn.y)<.1,"Rialto launch roof")
+{
+  const bridge=scene.getObjectByName('Spencer Street Bridge')
+  // Interleaved medians not used as profile vertices. The model holds
+  // its 5.5 m crest, so compare differences from the 5.18 m AHD summit.
+  for(const [x,h] of [[398,3.25],[419,3.91],[437,4.55],[461,5.17],[471,5.18],
+    [493,4.64],[511,4.02],[520,3.68],[530,3.04],[539,2.57]]){
+    assert.ok(Math.abs(spencerRise(x)-5.5-(h-5.18))<.11,'Spencer survey '+x)
+    for(const z of [848,854,862,870,876]){
+      const y=roadElevation(x,z)-19.2
+      probe.ray.origin.set(x,y+.29,z)
+      const hit=probe.intersectObject(bridge)[0]
+      assert.ok(hit&&Math.abs(hit.point.y-y)<.14,'Spencer surface '+[x,z])
+      const deck=at(x,y-.01,z).find(s=>s.tag==='bridge'&&s.grip)
+      assert.ok(deck&&Math.abs(geo.top(deck,x,z)-y-.04)<.01,'Spencer solid '+[x,z])
+    }
+  }
+  const up=new Raycaster(new Vector3(),new Vector3(0,1,0))
+  for(const side of [0,1])for(let z=846;z<=878;z+=.5){
+    const x=bank(z,side)+(side?3:-3)
+    up.ray.origin.set(x,-19.2,z)
+    const hit=up.intersectObject(bridge)[0]
+    assert.ok(hit&&hit.distance>=2.2,'Spencer quay soffit '+[x,z,hit?.distance])
+  }
+  console.log('Spencer crest and approach grades, 10 survey controls and 50 deck samples checked')
+}
 // Cross each level independently, then follow both river paths below.
 for(const z of [848,862,876]){
   const path=[339,390,408,447,485,523,545,598].map(x=>[x,z])
@@ -1964,6 +1989,27 @@ followPath(throughCity.reverse(),-19.2+rise(995,824),-19.2+rise(846,531))
 console.log("Both southern access ramps, Kings Way and City Road checked")
 const kingsMesh=scene.getObjectByName('Kings Bridge split decks')
 kingsMesh.material.side=DoubleSide
+{
+  // Check three longitudinal cuts at independent stations. At d=30
+  // high returns obscure the eastern lane, so use the neighbouring cuts.
+  for(const [d,west,main,east] of [[15,3.62,3.78,3.83],[30,4.30,4.36,null],
+    [45,4.91,5.10,4.75],[70,5.21,6.19,4.78],[75,5.11,6.30,4.64],
+    [90,4.91,6.94,4.32],[110,4.14,7.79,null],[140,null,9.15,null]]){
+    for(const [s,h] of [[-1,west],[0,main],[1,east]]){
+      if(h===null)continue
+      const [x,z]=kPoint(d,13*s)
+      assert.ok(Math.abs(roadElevation(x,z)-1.4-h)<.16,'Kings survey grade '+[d,s])
+    }
+  }
+  const up=new Raycaster(new Vector3(),new Vector3(0,1,0))
+  for(const side of [0,1])for(let z=610;z<=700;z+=.5){
+    const x=bank(z,side)+(side?4:-4)
+    up.ray.origin.set(x,-19.2,z)
+    const hit=up.intersectObject(kingsMesh)[0]
+    if(hit)assert.ok(hit.distance>2.4,'Kings quay headroom '+[x,z,hit.distance])
+  }
+  console.log('Kings three carriageway profiles and clearance over both river walks checked')
+}
 for(const s of [-1,0,1]){
   const spans=s?lower(s):upper
   const route=s?spans.map(([d])=>kPoint(d,18*s)):
@@ -1987,10 +2033,11 @@ for(const s of [-1,1]){
   high.push(kPoint(340,41+s*4.6))
   followPath(high,-8.2,-6.2)
   followPath(high.reverse(),-6.2,-8.2)
-  const low=lower(s).slice(3).map(([d])=>kPoint(d,13*s))
+  const low=lower(s).filter(([d])=>d>=100).map(([d])=>kPoint(d,13*s))
+  const start=-19.2+roadElevation(...low[0])+.04
   low.push(wayPoint(225,6*s),wayPoint(240,6*s))
-  followPath(low,-14.2,-19.2)
-  followPath(low.reverse(),-19.2,-14.2)
+  followPath(low,start,-19.2)
+  followPath(low.reverse(),-19.2,start)
 }
 for(const side of [0,1]){
   const route=[]
@@ -2009,12 +2056,13 @@ console.log('Kings Way through Crown, both low ramps, footways and river underpa
   followPath(walk,ground(walk[0]),ground(walk.at(-1)))
   followPath(walk.slice().reverse(),ground(walk.at(-1)),ground(walk[0]))
   for(const s of [-1,1]){
-    const ramp=lower(s).slice(3).map(([d])=>kPoint(d,18*s))
+    const ramp=lower(s).filter(([d])=>d>=100).map(([d])=>kPoint(d,18*s))
+    const start=-19.2+roadElevation(...ramp[0])+.04
     const exit=s===1?[649.3,678.4]:[659,699]
     ramp.push(...[225,245,260,275].map(d=>wayPoint(d,11*s)),
       wayPoint(s===1?284:288,10.7*s),exit)
-    followPath(ramp,-14.2,ground(exit))
-    followPath(ramp.reverse(),ground(exit),-14.2)
+    followPath(ramp,start,ground(exit))
+    followPath(ramp.reverse(),ground(exit),start)
   }
   console.log('Both Kings footways and Whiteman Street past the Crown podium checked')
 }

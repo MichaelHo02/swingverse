@@ -4,6 +4,22 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  spencerCrest:[463,-13.35,772,466,-16.4,861,89,39],
+  spencerGirders:[445,-17.85,824,459,-17.02,851,83,56],
+  spencerTracks:[373,-12.8,859.6,442,-14.0,860,30,44],
+  spencerDownhill:[468,-10.35,875.5,546,-14.3,865,52,51],
+  glassGrade:[418,-13.8,885,468,-13.45,885,51,53],
+  footLanding:[548,-14.55,879,521,-15.35,885,64,57],
+  pierShade:[412,-17.6,841,412,-17.79,885,38,61],
+  kingRampNorth:[334,-10.1,621,412,-12.55,646,56,48],
+  kingCrownSpan:[425,-12.5,544,421,-15.35,649,57,44],
+  kingSplit:[392,8,725,401,-14.3,641,44,50],
+  kingOverwater:[456,-17.9,722,425,-18.66,635,78,49],
+  crownWalkEast:[480,-17.35,642,493,-17.32,695,83,61],
+  crownWalkWest:[492.4,-17.35,707,479.2,-17.17,646,73,55],
+  crownRiverside:[440,-11.9,682,501,-15.9,663,164,53],
+  crownUnderpass:[489,-17.48,671,483.4,-17.1,646,55,60],
+  crownBoardwalk:[489.4,-13.7,719,479,-17.2,643,87,60],
   centralBubble:[-580.9,-10.1,-163,-581,-5.2,-190,37,59],
   centralLink:[-581,-10.2,-216.1,-581,-3.8,-203.6,89,59],
   centralBow:[-581.2,-9.8,-155.2,-580.9,-4.5,-171.3,43,55],
