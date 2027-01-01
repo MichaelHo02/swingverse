@@ -1,4 +1,6 @@
 import {exhibitionQuay} from './exhibitionQuay.js'
+import {riverLandings} from './riverLandings.js'
+import {onCrownQuay} from './crownQuay.js'
 import {spencerWalk} from './spencerWalk.js'
 import {crowneWalk} from './crowneWalk.js'
 import {spencer,spencerBridge} from './spencer.js'
@@ -179,6 +181,7 @@ function terrain(ctx,b){
       const width=side?10:5
       // Keep the quay paving on the river side of the subway ramp wall.
       const inland=x=>!side&&z>=-90&&z< -40?Math.max(349,x-width):x+s*width
+      if(side&&onCrownQuay(z))continue
       b.quad([a,STREET+.04,z],[c,STREET+.04,z+step],[inland(c),STREET+.04,z+step],
         [inland(a),STREET+.04,z],side?planks:ashlar)
       if(i%5===0&&Math.abs(z)<940&&(side||z<889)&&!bridges.some(r=>Math.abs(z-r[side?4:2])<r[5]/2+4)){
@@ -238,6 +241,7 @@ export function waterfront(ctx,blocks){
   northbank(ctx,bank)
   crowneWalk(ctx,bank)
   exhibitionQuay(ctx,bank)
+  riverLandings(ctx)
   alleyJetty(ctx,bank)
   flindersWalk(ctx,bank)
   afloat(ctx,bank)

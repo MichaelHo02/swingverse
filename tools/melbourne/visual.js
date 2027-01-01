@@ -4,6 +4,32 @@ import {Scene,WebGLRenderer,MeshLambertMaterial,MeshBasicMaterial,HemisphereLigh
 import {city} from '../../src/melbourne/index.js'
 
 const views={
+  crownFlames:[411,-9.2,550,466,-9.8,542,2.37,46,1],
+  crownFireWalk:[494,-16.2,716,517,-11,761,3.9,48,1],
+  crownFireWest:[474,-9.23,775,520,-10.8,768,4.4,52,1],
+  crownFireEast:[397,-12.3,434,440,-10.2,427,1.84,50,1],
+  crownPalms:[478,-13.45,711,498,-13.85,694,62,46],
+  kingsAtNight:[481,-17.39,648,492,-17.3,690,5,55,1],
+  crownLawn:[509.1,-16.66,757,498,-16.1,704,45,56],
+  crownCircle:[511.6,-16.96,758,518,-16.2,780,74,59],
+  crownApron:[493,3,772,518.8,-18.92,769,62,59],
+  overCrownPier:[480,14.5,742,506,-19,733,56,56],
+  crownEastPalm:[480,-17.4,621,485,-14.6,640,52,53],
+  batmanPads:[443,23,761,412.9,-19.6,764,87,51],
+  batmanPontoon:[429,-15.72,793,412,-21,765,33,52],
+  batmanRail:[397.6,-16.75,770.3,413,-20.98,763,71,58],
+  batmanFenders:[430,-20,746,407,-20.4,772,51,46],
+  batmanApproach:[396,-15.56,754,402,-18.4,769,74,52],
+  southMooring:[474,-8.7,788,506,-20.3,768,81,52],
+  southBerth:[482,-18.6,735,503,-20.45,780,46,44],
+  southLanding:[513,-16.4,781,499,-20.64,759,43,56],
+  southJettyWalk:[504,-19.62,785,499,-20.46,752,86,56],
+  southDockAbove:[490,24,770,507,-18,767,88,50],
+  southQuayPath:[498.1,-17.28,717,518,-17.35,798,86,55],
+  southTurn:[519.5,-17.52,808,503.6,-17,737,83,54],
+  kingCanopy:[496,-17.4,664,507,-15,645,41,50],
+  westBanks:[473,55,858,454,-14,730,71,57],
+  riverPair:[440,55,750,464,-18.8,766,67,67],
   spencerCrest:[463,-13.35,772,466,-16.4,861,89,39],
   spencerGirders:[445,-17.85,824,459,-17.02,851,83,56],
   spencerTracks:[373,-12.8,859.6,442,-14.0,860,30,44],
@@ -695,12 +721,12 @@ async function init(){
   const ctx=painted?await (await import('./paint.js')).paintedStage(city,options.has('low')):await simpleStage()
   const {camera,renderer}=ctx
   window.renderMap=name=>{
-    const [x,y,z,a,h,c,time=12,fov=60]=views[name]
+    const [x,y,z,a,h,c,time=12,fov=60,night=0]=views[name]
     camera.fov=fov
     camera.updateProjectionMatrix()
     camera.position.set(x,y,z)
     camera.lookAt(a,h,c)
-    ctx.draw(time)
+    ctx.draw(time,night)
     const gl=renderer.getContext(),pixel=new Uint8Array(4)
     let lo=255,hi=0
     for(let i=1;i<8;i++)for(let j=1;j<5;j++){

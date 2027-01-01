@@ -788,6 +788,42 @@ Survey structure 800304 sets the alignment for [Sandridge Bridge](https://visitp
 
 [Crown Towers](https://www.skyscrapercenter.com/building/crown-towers/3829) uses survey 816936, an oval façade and an offset rooftop landing at 152.5 m. The terraces and [eight gas brigades](https://www.crownmelbourne.com.au/general/gas-brigades) are exterior approximations. The evening effect repeats every 36 seconds in game. Check both directions along the quay and over Sandridge, the stair ascent, the moving figures and the daylight cutoff with `check.mjs`.
 
+### Crown west promenade and Batman Park landings
+
+Use the [2023 City building footprints](https://data.melbourne.vic.gov.au/explore/dataset/2023-building-footprints/)
+and [2020 City orthophoto](https://data.melbourne.vic.gov.au/explore/dataset/2020-aerial-imagery-true-ortho/)
+with the 2018 point cloud cited under Spencer Street Bridge. All three
+are City of Melbourne data under CC BY 4.0. The map uses the projected
+positions and dimensions. No imagery or point clouds ship with the game.
+
+* At Batman Park, structure 805660 gives a 29.03 × 8.07 m platform
+  (9702) and a short gangway (9701). The two yellow rings, white H marks
+  and mooring positions follow the photograph. The ramp flares slightly
+  to fit the player. The pads are static and have no aircraft service.
+* Opposite, structure 805659 includes a shared landing (12055) with two
+  opposing ramps to roughly 12.1 × 4.2 m pontoons (12056 and 12057). The
+  shore steps meet the bank used for swimming. The surfaces sit 0.5 m
+  above game water here and 1 m above it at Batman Park. The shapes,
+  rails, freeboards and fixed ramp slopes approximate the landings.
+* Follow the 5 m river cuts from z 625 to 830 for the bluestone walk,
+  rail below Kings Bridge and access to the floating decks. The aerial
+  image locates the two lawns, three tree pits, curved seats and palms.
+  Lighting, paving, furniture and planting details are interpretations.
+* The eight [Gas Brigades](https://www.crownmelbourne.com.au/general/gas-brigades)
+  share a line of elevated caps near 12 m AHD. Take median positions of
+  high returns within 2 m of the photographed caps. Use the same positions
+  for the solids, shell and moving flames. Heights use the existing game
+  promenade level. Flame shape, timing and wind drift are stylised.
+
+Check all four return walks, dry landings, swimming alongside each deck,
+boat clearance, both promenade routes, eight cap positions and fire
+animation in both tiers. With `visual.mjs --paint`, inspect `batmanPads
+batmanRail southMooring southDockAbove southLanding riverPair` and
+`quay crownLawn crownCircle crownPalms crownEastPalm crownFireWest
+crownFireWalk kingsAtNight`. The optional ninth view value selects
+the game's night lighting. Verify the current layout, tidal range,
+quay elevations and newer riverfront works against a later survey.
+
 ### Crown Metropol
 
 Structure 813488 has fourteen City survey sections. The 94.5 m curved
@@ -1960,7 +1996,7 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | District | Current coverage | Remaining work |
 | --- | --- | --- |
 | Flinders and Swanston | Forum Melbourne, Flinders Street Station, Federation Square with two surveyed riverside pavilions, cathedral, station concourse, Campbell Arcade and Degraves Street subway, Elizabeth Street subway, river ramp, platform stairs, trains beneath the square, Young & Jackson and two metro entrances | Refine heritage façades, platform assignments and Town Hall connection |
-| Southbank and Yarra | Melbourne Square twin towers, Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
+| Southbank and Yarra | Melbourne Square twin towers, Freshwater Place, Prima Pearl and three other custom towers, Princes, Evan Walker, Queens and Sandridge bridges, Route 58 segment, western promenade, Crown jetties and eight surveyed flame towers, Ponyfish Island, Flinders Walk, Arbory, Afloat, Queensbridge Square, Crown terraces and Southgate | Wharves, current quay heights and road bridge profiles |
 | Melbourne Park | Rod Laver Arena, Margaret Court Arena, Show Courts 2 and 3, ten Western Courts, Garden Square lawn, spectator paths and Centrepiece terrace stairs, entrance plazas, Barak Bridge, treetop approach, Richmond trains and Route 70 with 7B gable shelters | Arena concourses, exact stand profiles, Tennis HQ and eastern boundary |
 | Arts precinct and parks | Arts Centre spire, NGV, Hamer Hall terrace and forecourt, St Kilda Road trams, sloped gardens, Queen Victoria Gardens lake with two islands, six paths, waterfall, Lady Clarke rotunda, Queen Victoria Memorial and domed fountain, Birrarung Marr, ArtPlay and Federation Bells | Sculpture, railway landscaping, exact terrace outline and escalators |
 | Central grid | 333 Collins Street, Queen and Collins, Collins Arch with centre court, four street links and amphitheatre, Market Street Park with water play terrace, lawns and cycleway, council street and footway outlines, secondary façades on 260 named lanes and side streets, Degraves, Centre Place and Hardware Lane with 2025 dining frontages, Hosier, Rutledge, Town Hall and Block Place | Market Street intersection ties, Collins Arch sky bridge levels, more shopfronts and surveyed road heights |
@@ -1970,4 +2006,4 @@ Prioritise street relief, missing blocks, open spaces, façade detail and transp
 | Chinatown | Six Little Bourke heritage exteriors, five gates, lanterns, shopfronts, Cohen Place, Chinese Museum, guardian lions, Tianjin Garden, eight side lanes, Market Lane restaurants, Section 8 courtyard and pedestrians | Other heritage upper storeys, individual murals and remaining passages |
 | Northern CBD | Graded library forecourt with surveyed paths, Melbourne Central stop 8, Architectural Fragment, State Library street façades and surveyed roofs, reading room, State Library Station, Melbourne Central and Shot Tower Square, Central Tower pitched crown and aerials, both retail bridges to Emporium, Little Lonsdale slope and stepped awnings, RMIT Storey Hall, Aurora Melbourne Central, Abode318, Sapphire by the Gardens, La Trobe tram corridor, both Flagstaff Station entrances, Flagstaff Gardens paths and furniture, former Royal Mint, Garden Pavilion and open-air car park | Check the library ridge lines and entrance grades, audit street gaps and retail bridge soffit heights, verify the as-built pavilion and model Flagstaff memorial and recreation areas |
 | Eastern CBD | Collins Place, 80, 101 and 120 Collins Street, Parliament, Members’ Annexe roof garden and courtyard, Princess Theatre, Old Treasury, Hotel Windsor, five Parliament Station entrances, Gordon Reserve, Burston Reserve and Great Petition, Parliament Gardens and Treasury Gardens paths, furniture, walkers, ornamental lake, Kennedy, Clarke and Burns memorials | Nicholls paving etching, emergency services memorial, rear chambers and detailed rooflines |
-| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall with eight islands, public Bourke footbridge, ticket gates and Collins access, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge and covered pedestrian crossing with surveyed gradients, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge with three surveyed profiles and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park and bicycle parking | Measured clearances and roof fittings, Spencer street tie-ins and quay levels, turning basin steps, Spencer outlet frontage, coach terminal, Docklands connection, western towers and through services beyond the Route 96 short workings |
+| Western CBD | Crown Metropol, Yarra sightseeing launch, South Wharf landing, Melbourne Exhibition Centre, Olderfleet, Route 58 from Flagstaff to Casino, Rialto twin towers, launch and Collins Street plaza, Bourke Place, 530, 555 and 568 Collins Street, Collins House, Meriton Suites, Melbourne Grand, Aspire Melbourne, Premier Tower, Upper West Side and its roof garden, West Side Place, North Wharf towers, Crowne Plaza and river boardwalk, Southern Cross train hall with eight islands, public Bourke footbridge, ticket gates and Collins access, Grand Hotel Melbourne, twin viaducts with Blue Line, Raising the Rattler Pole, moving commuter train, Banana Alley Vaults and jetty, Immigration Museum, Spencer Street Bridge and covered pedestrian crossing with surveyed gradients, Batman Park pavilion and Route 96 from Southern Cross to Normanby Road, Kings Bridge with three surveyed profiles and Crown podium with skew portals, rooftop Aviary, Whiteman footways, Kings Way ramp traffic and City Road, Melbourne Aquarium, Enterprize Wharf and turning basin return, Batman Park, floating helipad and bicycle parking | Measured clearances and roof fittings, Spencer street tie-ins and quay levels, turning basin steps, Spencer outlet frontage, coach terminal, Docklands connection, western towers and through services beyond the Route 96 short workings |

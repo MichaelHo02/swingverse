@@ -26,12 +26,13 @@ export async function paintedStage(city,low=false){
   await city(ctx,()=>{})
   const shade=canyon(ctx.towers??ctx.shapes,ctx.canyon)
   const still=new Vector3()
-  return {camera:ctx.camera,renderer,draw(time){
+  return {camera:ctx.camera,renderer,draw(time,night=0){
     // Static spectator camera. Match the first update in game/play.js
     // without importing the actor, its assets or the game UI.
     const p=ctx.camera.position
     ctx.cut()
-    ctx.u.night.value=shade(p,still,0)
+    ctx.u.dusk.value=night
+    ctx.u.night.value=night||shade(p,still,0)
     ctx.u.wind.value=.5+Math.sin(time*.97+.052*p.x)*.13+
       Math.cos(time*1.59+.037*p.z)*.09+.118*Math.sin(2.19*time)
     ctx.render(time,0,p)

@@ -27,7 +27,7 @@ const grass={kind:'leaf',color:0x617841},paving={kind:'stone',color:0xb39885}
 const wood={kind:'wood',color:0x68483b}
 const greens=[0x345942,0x4c6938,0x60793a,0x768344].map(color=>({kind:'leaf',color}))
 
-function palm(b,x,z,h,r,low){
+export function palm(b,x,z,h,r,low,detail=false){
   b.rod([x,STREET+elevation(x,z),z],[x,h,z],.33,wood,6,.24)
   const reserve=(x>-120&&x< -60&&z<-1007&&z>-1060)||
     (x> -440&&x< -345&&z< -1050&&z> -1120)
@@ -35,11 +35,11 @@ function palm(b,x,z,h,r,low){
     b.rod([x,h-1.24,z],[x,h,z],.29,wood,8,.69)
     r*=1.42
   }
-  const count=reserve?(low?12:22):(low?6:11)
+  const count=reserve||detail?(low?12:22):(low?6:11)
   for(let i=0;i<count;i++){
     b.push(x,h,z,i*Math.PI*2/count)
     const m=i%2?.4:1.15
-    if(reserve&&!low){
+    if((reserve||detail)&&!low){
       // Joined, arching fronds with a serrated outer edge.
       const ridge=t=>[0,4*m*t*(1-t)-1.4*t*t,t*r]
       for(let j=0;j<9;j++){

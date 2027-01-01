@@ -1,4 +1,5 @@
 import {crownPromenade} from './crown.js'
+import {onCrownQuay,crownQuay} from './crownQuay.js'
 import {Batch,STREET,steel,lamp,planks,ashlar} from '../island/water/kit.js'
 
 const cream={kind:'cloth',color:0xffedcd}
@@ -47,10 +48,13 @@ export function promenade(ctx,bank,bridges){
     // Leave openings at the decks and at regular swimming exits.
     if(bridges.some(r=>Math.abs(z+2.5-r[4])<r[5]/2+5)||z%40===0)continue
     const p=(d,h)=>[bank(z+d,1)+.38,STREET+h,z+d]
-    for(const d of [0,2.5,5])b.rod(p(d,0),p(d,1.12),.055,steel,5)
-    for(const h of [.42,.72,1.1])b.rod(p(0,h),p(5,h),h===1.1?.065:.024,steel,5)
+    if(!onCrownQuay(z)){
+      for(const d of [0,2.5,5])b.rod(p(d,0),p(d,1.12),.055,steel,5)
+      for(const h of [.42,.72,1.1])b.rod(p(0,h),p(5,h),h===1.1?.065:.024,steel,5)
+    }
     if(z%50===0){
       const [x,y,u]=p(2.5,.78)
+      b.box(x+.05,y+.31,u,.24,.07,.28,steel)
       const ring=i=>[x+.14,y+.35*Math.sin(i*Math.PI/8),u+.35*Math.cos(i*Math.PI/8)]
       for(let i=0;i<16;i++)b.rod(ring(i),ring(i+1),.092,i%4?enamel:cream,6)
     }
@@ -74,4 +78,5 @@ export function promenade(ctx,bank,bridges){
   }
   b.build(ctx,{name:'Southbank Promenade'})
   crownPromenade(ctx,bank)
+  crownQuay(ctx,bank)
 }

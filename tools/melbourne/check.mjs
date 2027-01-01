@@ -674,6 +674,30 @@ assert.ok(flames.visible)
 flames.geometry.computeBoundingBox()
 assert.ok(flames.geometry.boundingBox.max.y> -5)
 assert.ok(flames.geometry.attributes.position.array.every(Number.isFinite))
+{
+  // Centres picked from the 2020 orthophoto, with allowance for the
+  // small offset to the projected 2018 cloud and the height of the caps.
+  const sites=[[439.3,422.7],[454.3,488.3],[465.3,537.7],[474.7,578.3],
+    [486,627.7],[502.8,701.6],[514,750.4],[521.6,783.4]]
+  const towers=shapes.filter(s=>s.tag==='beacon')
+  const p=flames.geometry.attributes.position
+  for(const [i,[x,z]] of sites.entries()){
+    const base=towers.find(s=>Math.hypot(s.x-x,s.z-z)<2)
+    assert.ok(base,'Crown tower '+i)
+    ctx.advance(.42*i+1.3)
+    let foot=false,tip=false,count=0
+    for(let j=0;j<p.count;j++){
+      const r=Math.hypot(p.getX(j)-base.x,p.getZ(j)-base.z)
+      if(r>5)continue
+      const h=p.getY(j)-(base.y+base.h/2)
+      if(h>=0&&h<.08&&r<.35)foot=true
+      if(h>6)tip=true
+      count++
+    }
+    assert.ok(foot&&tip&&count>90,'flame rooted on Crown tower '+i)
+  }
+  console.log('All eight Crown fire caps and staggered plume heights checked')
+}
 ctx.advance(10)
 assert.ok(!flames.visible)
 ctx.u.dusk.value=0
@@ -1874,6 +1898,51 @@ for(const path of [[[-219,815],[-219,852]],[[-219,852],[-155,852]]]){
     assert.ok(held>60&&dir*(motor.position.z-924)>17,'swing past Crowne Plaza stair tower')
   }
   console.log('North Wharf boardwalk, channel, hotel terraces and both Yarra swings checked')
+}
+{
+  const quay=scene.getObjectByName('Crown west promenade')
+  for(const u of [2.1,4]){
+    const path=[]
+    for(let z=625;z<830;z+=5){
+      const x=bank(z+2.5,1)+u
+      probe.ray.origin.set(x,-17,z+2.5)
+      const top=probe.intersectObject(quay)[0]
+      assert.ok(top&&Math.abs(top.point.y+19.16)<.025,'Crown walk '+[x,z,top?.point.y])
+      path.push([x,z+2.5])
+    }
+    followPath(path,-19.2,-19.2)
+    followPath(path.toReversed(),-19.2,-19.2)
+  }
+  console.log('Crown west promenade, 82 paving samples and two return paths checked')
+}
+{
+  const pads=scene.getObjectByName('Batman Park floating helipad')
+  const berths=scene.getObjectByName('Crown promenade jetties')
+  const park=[[397.44,768.83],[400.91,768.13],[409.76,766.36],[413.13,765.69]]
+  const crown=[[511.8,769.4],[508.29,770.2],[503.87,771.21]]
+  // World coordinates from the 2023 polygons. Sample each branch,
+  // switching between the landing, the sloping gangway and the pontoon.
+  for(const [mesh,y,path,water] of [
+    [pads,-21.2,[...park,[411.07,755.35]],[416.95,754.18]],
+    [pads,-21.2,[...park,[415.14,775.75]],[421.03,774.57]],
+    [berths,-21.7,[...crown,[502.98,767.31],[501.32,760.05],[499.07,751.59]],[496.1,754.52]],
+    [berths,-21.7,[...crown,[504.76,775.11],[506.41,782.38],[508.05,790.98]],[504.1,789.64]]
+  ]){
+    const [x,z]=path.at(-1)
+    assert.ok(ctx.waterAt(x,z))
+    assert.equal(land(x,z),'ground')
+    assert.ok(Math.abs(motor.position.y-y)<.02,mesh.name)
+    assert.equal(land(...water),'swim')
+    followPath(path,-19.2,y)
+    followPath(path.toReversed(),y,-19.2)
+    for(const [u,v] of [path.at(-1),path.at(-2)]){
+      probe.ray.origin.set(u,-17,v)
+      const hit=probe.intersectObject(mesh)[0]
+      assert.ok(hit&&Math.abs(hit.point.y-y)<.065,'pontoon surface '+[u,v,hit?.point.y])
+      assert.ok(at(u,y-.03,v).some(s=>s.grip&&Math.abs(geo.top(s,u,v)-y)<.015))
+    }
+  }
+  console.log('Batman Park helipads and Crown jetties, four return walks and open water checked')
 }
 const launchRoof=scene.getObjectByName("Rialto Towers")
 probe.ray.origin.set(spawn.x,260,spawn.z)
